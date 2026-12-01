@@ -127,11 +127,12 @@ namespace SevenBells
             if(observed!=null)observed.FoeStruck-=OnStrike;
             viewport.gameObject.SetActive(true);
             observed=battle;observed.FoeStruck+=OnStrike;
-            var picture=new MaterialPropertyBlock();picture.SetTexture("_MainTex",regionalFields[battle.Region]);picture.SetTexture("_BaseMap",regionalFields[battle.Region]);
+            var picture=new MaterialPropertyBlock();picture.SetTexture("_MainTex",regionalFields[battle.Scenery]);picture.SetTexture("_BaseMap",regionalFields[battle.Scenery]);
             garden.GetComponent<MeshRenderer>().SetPropertyBlock(picture);
-            if(field3d){field3d.Build(battle.Region);field3d.SkinHud(game);}
+            chapterArt.SetRoster(battle.Scenery);
+            if(field3d){field3d.Build(battle.Scenery,battle.Night,battle.InBelfry?Battlefield3D.BelfryProps:battle.Dungeon==1?Battlefield3D.VaultProps:Battlefield3D.NoProps);field3d.SkinHud(game);}
             if(tileProperties==null)tileProperties=new MaterialPropertyBlock();
-            floor.Show(battle.Region);
+            floor.Show(battle.Scenery);
             game.skillPanel.Bind(battle);
             game.gateHealth.Bind(battle);
             ClearReadouts();ClearActors();
@@ -450,7 +451,7 @@ namespace SevenBells
                 if(actors.TryGetValue(foe,out var caster))
                 {
                     if(caster.rig)caster.rig.Cast(true);
-                    var technique=BossTechnique.For(Battle.Region,Battle.FinalRound,Battle.Dungeon);
+                    var technique=BossTechnique.For(Battle.BossRegion,Battle.FinalRound,Battle.Dungeon);
                     GameSfx.Play(technique.SoundKey, .83f, priority: 60);
                     int rgb=technique.Tint;
                     var tint=rgb==0 ? new Color32(255,204,118,255) : new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,255);

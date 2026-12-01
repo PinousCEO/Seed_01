@@ -75,11 +75,15 @@ namespace SevenBells
             var video=SummonArt(actions,"RewardedSummon","VideoPlate");
             Anchor(video.rectTransform,Middle,new Vector2(0,33),new Vector2(597,79));
             Caption(video.transform,"광고 보고 1회 소환",-88,9,276,26,PaperInk,TextAnchor.MiddleCenter);
-            // This project has no rewarded video placement configured.
+            // Rewarded video: one free pull from the pool on show. Odds are on the plate just above.
             var videoButton=video.gameObject.AddComponent<Button>();
-            videoButton.targetGraphic=video;videoButton.interactable=false;
+            videoButton.targetGraphic=video;videoButton.interactable=RewardedAds.Available(AdPlacement.FreeSummon);
             var adColors=videoButton.colors;adColors.disabledColor=new Color(.72f,.78f,.80f,1);videoButton.colors=adColors;
-            Caption(video.transform,"광고 준비 중",-88,-18,276,14,PaperInk,TextAnchor.MiddleCenter);
+            Caption(video.transform,RewardedAds.Status(AdPlacement.FreeSummon),-88,-18,276,14,PaperInk,TextAnchor.MiddleCenter);
+            videoButton.onClick.AddListener(()=>{
+                if(overlay || leaving || MenuTileWipe.Playing)return;
+                RewardedAds.Show(AdPlacement.FreeSummon,()=>{profile.Award(ExpeditionProfile.SummonCost(1));Pull(1);});
+            });
             DrawButton(actions,1,-149,"SinglePlate",MailInk);
             DrawButton(actions,ExpeditionProfile.BundleDraws,149,"BundlePlate",PaperInk);
 

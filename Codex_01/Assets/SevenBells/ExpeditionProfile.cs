@@ -309,15 +309,21 @@ namespace SevenBells
             return mode switch { 1=>90+10*region, 2=>6+region/3, _=>0 };
         }
         public static string DungeonLoot(int mode,int region) =>
-            (mode==1?"은화 ":"각인석 ")+DungeonPayout(mode,region);
-        public void DungeonReward(int mode)
+            mode==Belfry.Mode ? Belfry.Loot(BelfryEntry.Stage,BelfryEntry.Oaths) : (mode==1?"은화 ":"각인석 ")+DungeonPayout(mode,region);
+        public void DungeonReward(int mode, int vaultBonus = 0)
         {
             int amount=DungeonPayout(mode,region);
             if(amount==0)return;
-            if(mode==1)silver+=amount; else seals+=amount;
+            if(mode==1)silver+=amount+vaultBonus; else seals+=amount;
             Save();
         }
         public void Award(int amount) { if (amount <= 0) return; tickets += amount; Save(); }
+        // Supplies from a rewarded ad: shop hand-outs and the doubled expedition haul.
+        internal void GrantAdBonus(int silverAmount, int sealAmount, int keyAmount)
+        {
+            silver += Math.Max(0, silverAmount); seals += Math.Max(0, sealAmount); tickets += Math.Max(0, keyAmount);
+            Save();
+        }
 
         // ---- Compatibility with the old hero lobby until it is replaced ----
         public int Count => gear.Select(g => g.id).Distinct().Count();

@@ -1,7 +1,7 @@
 // Illustrated stickers for companion skills: one atlas, tinted and faded per vertex.
 Shader "SevenBells/Pet Sticker"
 {
-    Properties { _MainTex("Atlas",2D)="white"{} }
+    Properties { _MainTex("Atlas",2D)="white"{} [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest("Depth test",Float)=8 }
     SubShader
     {
         Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Transparent+40" "RenderType"="Transparent" "IgnoreProjector"="True" }
@@ -9,7 +9,7 @@ Shader "SevenBells/Pet Sticker"
         {
             Tags { "LightMode"="SRPDefaultUnlit" }
             Blend SrcAlpha OneMinusSrcAlpha, Zero One
-            ZWrite Off ZTest Always Cull Off
+            ZWrite Off ZTest [_ZTest] Cull Off
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag

@@ -10,7 +10,8 @@ namespace SevenBells
         Heal, Ward, Buff,
         Shot, Dart, Slash, Sweep, Meteor, ExtraHit, Arc, Drain,
         Slow, Poison, Burn, Mark, Peel, Push, Silence,
-        Trap, TrapSprung, FireFloor, Mirror, MirrorBurst
+        Trap, TrapSprung, FireFloor, Mirror, MirrorBurst,
+        Toll
     }
 
     public sealed partial class BellBattle

@@ -24,13 +24,13 @@ namespace SevenBells
             int sum=0,biggest=1,count=0;
             foreach(var entry in battle.damageBySpecies){sum+=entry.hp;biggest=Mathf.Max(biggest,entry.hp);}
             for(int kind=0;kind<5;kind++){
-                int id=battle.Region*5+kind;var entry=battle.damageBySpecies[id];
+                int id=battle.Scenery*5+kind;var entry=battle.damageBySpecies[id];
                 if(entry.hits==0)continue;
                 int i=count++;names[i].transform.parent.gameObject.SetActive(true);
-                names[i].text=RaidCodex.Species[id];
+                names[i].text=battle.EnemyName(kind);
                 values[i].text=entry.hp+" 피해    "+entry.hits+"타"+(entry.armor>0?"    방어도 흡수 "+entry.armor:"");
                 bars[i].anchorMax=new Vector2(entry.hp/(float)biggest,1);
-                var tex=WatermillArt.Specimen(id,game.court.chapterArt.monsterRosters[battle.Region].roles[kind].material.mainTexture);
+                var tex=battle.Dungeon==1?Resources.Load<Texture2D>("Watermill/VaultGuard"+kind):WatermillArt.Specimen(id,game.court.chapterArt.monsterRosters[battle.Scenery].roles[kind].material.mainTexture);
                 portraits[i].texture=tex;
                 float scale=Mathf.Min(62f/tex.width,58f/tex.height);
                 portraits[i].rectTransform.sizeDelta=new Vector2(tex.width,tex.height)*scale;

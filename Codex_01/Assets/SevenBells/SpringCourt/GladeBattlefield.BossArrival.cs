@@ -52,9 +52,9 @@ namespace SevenBells
         {
             arrivalActor=actor;
             float duration=battle.FinalRound?2.85f:1.95f;
-            var info=BossTechnique.For(battle.Region,battle.FinalRound,battle.Dungeon);
+            var info=BossTechnique.For(battle.BossRegion,battle.FinalRound,battle.Dungeon);
             GameSfx.Warm(info.SoundKey);
-            int rgb=info.Tint==0 ? BossTechnique.For(battle.Region).Tint : info.Tint;
+            int rgb=info.Tint==0 ? BossTechnique.For(battle.BossRegion).Tint : info.Tint;
             Color tint=new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,255);
             var panel=UiKit.Rect("BossArrival",viewport.transform);
             UiKit.Fill(panel);
@@ -96,7 +96,7 @@ namespace SevenBells
             UiKit.Fill(border.rectTransform);border.raycastTarget=false;border.accent=tint;border.Region=guardian?battle.Region:0;
             var caption=UiKit.Rect("BossInscription",panel);UiKit.Fill(caption);
             ArrivalLabel(caption,"Rank",battle.Dungeon!=0?"던전 수호자":battle.FinalRound?"지역 수호자":"중간 보스",.272f,19,tint);
-            ArrivalLabel(caption,"Name",RaidCodex.Species[actor.foe.species],.204f,50,new Color32(255,248,226,255));
+            ArrivalLabel(caption,"Name",battle.EnemyName(actor.foe.kind),.204f,50,new Color32(255,248,226,255));
             string technique=info.Name,tell=info.Tell;
             ArrivalLabel(caption,"Technique",technique,.117f,26,tint);
             ArrivalLabel(caption,"Telegraph",tell,.061f,20,new Color32(235,229,216,255));

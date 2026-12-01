@@ -26,8 +26,22 @@ namespace SevenBells
             new[]{-1,0,-1,1,-1,-1}, new[]{0,-1,2,-1,0,-1}, new[]{-1,1,0,-1,-1,1},
             new[]{0,2,-1,-1,1,0}, new[]{1,-1,-1,-1,-1,2}
         };
+        // The Belfry sends its monsters up close, so their shadows fall on the board at once.
+        static readonly int[][] BelfryLanes = {
+            new[]{-1,0,-1,-1,0,-1}, new[]{0,-1,1,-1,-1,0}, new[]{-1,0,-1,4,-1,1},
+            new[]{0,-1,0,2,-1,0}, new[]{0,-1,-1,-1,-1,1}
+        };
         public static RegionalEncounter DungeonRound(int dungeon,int region,int room)
         {
+            if(dungeon==Belfry.Mode)
+            {
+                bool final=room==BelfryLanes.Length;
+                return new RegionalEncounter {
+                    Phase=final?"최종 보스":"종합", Lanes=BelfryLanes[room-1], LeaderKind=final?3:-1,
+                    TargetHealth=final ? 210+region*42 : Get(region,1).TargetHealth*(85+10*room)/100,
+                    ReserveCount=room==1?0:final?1:2, ReserveKind=final?0:(room%2), Interval=2
+                };
+            }
             bool vault=dungeon==1;
             var lanes=vault?VaultLanes:TrialLanes;
             bool last=room==lanes.Length;

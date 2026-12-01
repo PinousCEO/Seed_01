@@ -111,8 +111,32 @@ namespace SevenBells
                 return bed.Finish(RaidCodex.Routes[region]+" Puzzle Relief");
             }
 
-            // The pieces travel over this fixed inlaid rack. Its six columns and
-            // five rows use the same pitch as SetRune and the pointer hit boxes.
+            public Mesh VaultLattice()
+            {
+                s=new Surface();
+                Color oak=C(0x71512e),gold=C(0xae8543);
+                for(int x=-3;x<=3;x++)
+                    Bar(P(x,-2.49f),P(x,2.49f),.039f,.64f,oak);
+                for(int y=0;y<=5;y++)
+                    Bar(P(-3,y-2.5f),P(3,y-2.5f),.043f,.62f,oak);
+                for(int x=-3;x<=3;x++)
+                for(int y=0;y<=5;y++)
+                    Disc(P(x,y-2.5f),.035f,.035f,8,.60f,gold);
+                return s.Finish("Vault timber lattice");
+            }
+
+            public Mesh VaultSetting()
+            {
+                s=new Surface();
+                var shadow=C(0x112a22);var bronze=C(0x856439);var gilt=C(0xd3a75e);
+                Disc(P(.018f,-.040f),.425f,.426f,32,.13f,shadow);
+                Disc(Vector2.zero,.405f,.405f,40,.09f,bronze);
+                Disc(Vector2.zero,.387f,.387f,40,.063f,gilt);
+                Disc(Vector2.zero,.371f,.372f,40,.036f,C(0x263d32));
+                Disc(P(0,-.01f),.326f,.332f,32,.014f,shadow);
+                return s.Finish("Recessed brass collet");
+            }
+
             public Mesh Rack()
             {
                 s=new Surface();

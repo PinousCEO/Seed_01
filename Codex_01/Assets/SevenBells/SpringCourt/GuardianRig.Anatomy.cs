@@ -21,6 +21,11 @@ namespace SevenBells
         // FitToCell and any whole-animal pose are applied to the bones and skin together.
         static Limb L(Joint type,int x,int y,int z,int tx,int ty,int tz,int radius)
             =>new(type,new Vector3(x,y,z)*.01f,new Vector3(tx,ty,tz)*.01f,radius*.01f);
+        static readonly Limb[] vaultStag={
+            L(Pincer,-10,28,-40,-32,63,-85,25),L(Pincer,10,28,-40,32,63,-85,25),
+            L(Foot,-25,25,-20,-50,3,-30,13),L(Foot,25,25,-20,50,3,-30,13),
+            L(Foot,-25,25,20,-50,3,11,13),L(Foot,25,25,20,50,3,11,13)
+        };
         static readonly Limb[][] finals={
             new[]{L(Pincer,-15,20,-18,-33,25,-64,18),L(Pincer,15,20,-18,33,25,-64,18),L(Tail,0,18,19,0,11,69,19)},
             new[]{L(Head,0,21,-25,0,22,-61,31),L(Foot,-16,19,-20,-43,6,-31,15),L(Foot,16,19,-20,43,6,-31,15),L(Tail,4,14,38,42,23,49,20)},

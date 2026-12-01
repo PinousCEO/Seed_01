@@ -76,8 +76,9 @@ namespace SevenBells
         void Shop()
         {
             var p=CatalogPage("SupplyCounter","조합 상점","보유 은화  "+profile.Gold.ToString("N0"));
-            CatalogTab(p,"ShopFeatured","추천 보급",null,0,2,shopSection==0,()=>{shopSection=0;Refresh();});
-            CatalogTab(p,"ShopSingles","단품 교환",null,1,2,shopSection==1,()=>{shopSection=1;Refresh();});
+            CatalogTab(p,"ShopFeatured","추천 보급",null,0,3,shopSection==0,()=>{shopSection=0;Refresh();});
+            CatalogTab(p,"ShopSingles","단품 교환",null,1,3,shopSection==1,()=>{shopSection=1;Refresh();});
+            CatalogTab(p,"ShopFree","무료 보급",null,2,3,shopSection==2,()=>{shopSection=2;Refresh();});
             if(shopSection==0){
                 var offer=ExpeditionProfile.Offers[2];
                 PaintedCover(p,3,"조합 추천",offer.name);
@@ -90,6 +91,26 @@ namespace SevenBells
                 }
                 Caption(p,"단품 구매보다 은화 20 절약",-310,-350,316,21,FinePrint);
                 BuyButton(p,2,173,-348,278);
+            }else if(shopSection==2){
+                // Free supplies for watching a rewarded ad, a few times a day.
+                for(int i=0;i<2;i++){
+                    var placement=i==0?AdPlacement.ShopSilver:AdPlacement.ShopSeals;
+                    int silver=i==0?RewardedAds.ShopSilverAmount:0,stones=i==0?0:RewardedAds.ShopSealsAmount;
+                    string contents=i==0?"은화 "+silver+"개":"각인석 "+stones+"개";
+                    var card=Block(p,"FreeSupply"+i,0,165-i*201,648,174,Denim,13);
+                    Exhibit(card.transform,"Merchandise",WatermillArt.Get(i==0?"silver":"stone"),-237,0,117);
+                    Caption(card.transform,i==0?"은화 보급":"각인석 보급",-145,29,278,30,Letter);
+                    Caption(card.transform,contents+"  ·  "+RewardedAds.Status(placement),-145,-24,300,20,FinePrint);
+                    bool open=RewardedAds.Available(placement);
+                    var watch=Block(card.transform,"WatchAd"+i,210,0,185,69,open?Vellum:Denim,12);
+                    Caption(watch.transform,"광고 보기",-92,0,184,24,open?Midnight:FinePrint,TextAnchor.MiddleCenter);
+                    Click(watch,()=>RewardedAds.Show(placement,()=>{
+                        profile.GrantAdBonus(silver,stones,0);
+                        GameSfx.Play("Interface/purchase", .68f, priority: 139);
+                        receipt=contents+" 획득";Refresh();
+                    }), tap: false).interactable=open;
+                }
+                Caption(p,"광고를 끝까지 보면 표시된 보급을 받습니다  ·  매일 자정에 횟수 초기화",-316,-260,632,18,FinePrint,TextAnchor.MiddleCenter);
             }else{
                 for(int i=0;i<2;i++){
                     var offer=ExpeditionProfile.Offers[i];

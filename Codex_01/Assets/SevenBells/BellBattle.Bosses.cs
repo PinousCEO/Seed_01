@@ -93,7 +93,7 @@ namespace SevenBells
         }
         static void Mend(Foe foe,int percent)=>foe.hp=Math.Min(foe.maxHp,foe.hp+Percent(foe.maxHp,percent));
 
-        Task BossStrike(Foe boss,int percent)=>Strike(boss,Percent(RaidCodex.Breach(boss.species),percent));
+        Task BossStrike(Foe boss,int percent)=>Strike(boss,Percent(BreachOf(boss),percent));
 
         void SignalTechnique(Foe foe)
         {
@@ -148,7 +148,7 @@ namespace SevenBells
         async Task ResolveRegionalPattern()
         {
             var boss=regionalLeader;
-            var technique=BossTechnique.For(Region,FinalRound,Dungeon);
+            var technique=BossTechnique.For(BossRegion,FinalRound,Dungeon);
             nextPatternTurn=turn+technique.Period;
             if(tideInterrupted){tideInterrupted=false;message=technique.Name+" 차단 성공";return;}
             SignalTechnique(boss);

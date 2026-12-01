@@ -33,7 +33,11 @@ namespace SevenBells
                     if (!Creature.Build(b, species, out fromStudio)) return null;
                     break;
             }
-            var m = new Mesh { name = RaidCodex.Species[species], indexFormat = b.v.Count > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
+            return Finish(b,RaidCodex.Species[species]);
+        }
+        static Mesh Finish(B b,string name)
+        {
+            var m = new Mesh { name = name, indexFormat = b.v.Count > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
             m.SetVertices(b.v); m.SetNormals(b.n); m.SetColors(b.c); m.SetTriangles(b.t, 0);
             m.RecalculateBounds();
             return m;

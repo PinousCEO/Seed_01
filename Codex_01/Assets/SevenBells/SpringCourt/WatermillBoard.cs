@@ -41,7 +41,9 @@ namespace SevenBells
         readonly MeshFilter[] details = new MeshFilter[2];
         BuoyGeometry.RegionalBed relief;
         int bedRegion = -1;
+        bool vaultTray;
         float pitch;
+        Mesh vaultCoin;
 
         internal void Build(SevenBellsGame owner)
         {
@@ -98,9 +100,20 @@ namespace SevenBells
             view.transform.SetAsFirstSibling();
         }
 
+        // The Belfry is fought by moonlight: the bed under the runes takes the same cold light as the field.
+        internal void SetNight(bool night)
+        {
+            reliefPaint.SetFloat("_Night",night?1:0);
+            if(!night)return;
+            var cool=new Color(.20f,.22f,.44f,1);
+            lens.backgroundColor=cool;
+            game.court.chapterArt.tray.color=cool;
+        }
         internal void SetRegion(int region)
         {
-            if (bedRegion == region) return;
+            bool vault = game.Battle.Dungeon == 1;
+            if (bedRegion == region && vaultTray == vault) return;
+            vaultTray = vault;
             var art = game.court.chapterArt;
             ReleaseRelief();
             bool brook = region == 0;
@@ -109,11 +122,11 @@ namespace SevenBells
             var sprite = brook ? WatermillArt.Get("sluice") : null;
             relief = brook ? null : new BuoyGeometry.RegionalBed(region);
             regionalMesh = brook ? BuoyGeometry.Water(sprite, Color.white) : relief.Terrain(ViewWidth+.02f,ViewHeight+.02f);
-            regionalRack = brook ? null : relief.Rack();
+            regionalRack = brook ? null : vault ? relief.VaultLattice() : relief.Rack();
             rack.sharedMesh=regionalRack;
             rack.gameObject.SetActive(!brook);
-            regionalMount = brook ? null : relief.Mount();
-            regionalDetail = brook ? null : relief.Ornament();
+            regionalMount = brook ? null : vault ? relief.VaultSetting() : relief.Mount();
+            regionalDetail = brook || vault ? null : relief.Ornament();
             foreach (var b in floats)
             {
                 b.wave.SetActive(brook);
@@ -123,16 +136,16 @@ namespace SevenBells
             foreach (var part in details)
             {
                 part.sharedMesh = regionalDetail;
-                part.gameObject.SetActive(!brook);
+                part.gameObject.SetActive(!brook && !vault);
             }
             bed.sharedMesh = regionalMesh;
-            if (!brook)
+            if (!brook && !vault)
             {
                 reliefPaint.mainTexture=Resources.Load<Texture2D>("Watermill/Regions/"+RaidCodex.RouteKey(region)+"-bed");
                 reliefPaint.SetFloat("_Region",region);
             }
             else reliefPaint.mainTexture=null;
-            bed.GetComponent<MeshRenderer>().sharedMaterial = brook ? Paint(sprite.texture) : reliefPaint;
+            bed.GetComponent<MeshRenderer>().sharedMaterial = brook ? Paint(sprite.texture) : vault ? Paint(Resources.Load<Texture2D>("Watermill/Regions/vault-workbench")) : reliefPaint;
             lens.backgroundColor = brook ? WatermillArt.Lagoon : relief.BaseColor;
             art.tray.sprite = sprite;
             art.tray.type = Image.Type.Simple;
@@ -174,13 +187,16 @@ namespace SevenBells
         internal void SetRune(int index,Rune rune,bool selected)
         {
             var b=floats[index];
-            int symbol=rune.star?5:rune.color;
+            int symbol=rune.coin?6:rune.star?5:rune.color;
             if (b.symbol!=symbol)
             {
-                b.symbol=symbol;b.emblem.sharedMesh=emblems[symbol];b.emblemRenderer.sharedMaterial=paints[symbol];
+                b.symbol=symbol;
+                if (rune.coin && !vaultCoin) vaultCoin=Own(BuoyGeometry.VaultCoin());
+                b.emblem.sharedMesh=rune.coin?vaultCoin:emblems[symbol];
+                b.emblemRenderer.sharedMaterial=rune.coin?Paint(Texture2D.whiteTexture):paints[symbol];
             }
             b.selected=selected;
-            int id=rune.essence?(rune.owner>=0?rune.owner:game.Battle.hero):-1;
+            int id=!rune.coin && rune.essence?(rune.owner>=0?rune.owner:game.Battle.hero):-1;
             if (b.owner==id) return;
             b.owner=id;
             b.gear.gameObject.SetActive(id>=0);

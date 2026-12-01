@@ -15,6 +15,7 @@ namespace SevenBells
                 case BattleCue.Shot:case BattleCue.Dart:return .24f;
                 case BattleCue.Meteor:return .34f;
                 case BattleCue.Slash:case BattleCue.Sweep:case BattleCue.ExtraHit:case BattleCue.Arc:return .12f;
+                case BattleCue.Toll:return .3f;
                 case BattleCue.Drain:return .16f;
                 default:return 0;
             }
@@ -54,6 +55,7 @@ namespace SevenBells
             needsTick=true;
             PrepareIce();
             if(look>0 && !sustain && PetCue(look-1,cue,from,ground,u))return;
+            if(GearArt(cue,from,ground,u,sustain))return;
             float T=ContactTime(cue);
             var to=ground+U*(.28f*u);
             switch(cue){

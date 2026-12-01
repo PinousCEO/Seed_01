@@ -32,6 +32,15 @@ namespace SevenBells
         int? boardPointer;
         int originalOrder;
         int rewardedRoom;
+        internal bool BelfryPaid {get;private set;}
+        Image[] sealMarks;
+        static Sprite sealArt;
+        // What this expedition has paid out so far, for the doubled-haul offer on the result screen.
+        int runSilver, runSeals, runKeys;
+        bool revived, doubled;
+        internal bool CanDoubleHaul => !doubled && runSilver+runSeals+runKeys>0 && RewardedAds.Available(AdPlacement.DoubleReward);
+        internal string HaulText => (runSilver>0?"은화 +"+runSilver+"  ":"")+(runSeals>0?"각인석 +"+runSeals+"  ":"")+(runKeys>0?"열쇠 +"+runKeys:"");
+        internal void ClaimDoubleHaul(){if(doubled)return;doubled=true;profile.GrantAdBonus(runSilver,runSeals,runKeys);}
         ExpeditionProfile profile;
         public Button returnToTown;
         internal bool Finished => phase==Phase.End;
@@ -132,8 +141,19 @@ namespace SevenBells
             if(Battle.hp>0 && Battle.cleared && Battle.room>rewardedRoom)
             {
                 rewardedRoom=Battle.room;
+                int silver=profile.Gold,seals=profile.Stones,keys=profile.Keys;
                 if(Battle.Dungeon==0)firstClear=profile.CompleteGate(Battle.room,Battle.victory);
-                else if(Battle.victory)profile.DungeonReward(Battle.Dungeon);
+                else if(Battle.victory && Battle.InBelfry)BelfryPaid=Belfry.Claim(profile,Battle.BelfryStage,Battle.BelfryOaths);
+                else if(Battle.victory)profile.DungeonReward(Battle.Dungeon, Battle.VaultBonus);
+                runSilver+=profile.Gold-silver;runSeals+=profile.Stones-seals;runKeys+=profile.Keys-keys;
+            }
+            if(Battle.hp<=0 && !revived && RewardedAds.Available(AdPlacement.Revive))
+            {
+                // One rewarded revive per expedition; declining goes to the normal result.
+                phase=Phase.End;
+                BattleSkin.ReviveOffer(this,()=>{revived=true;Battle.Revive();phase=Phase.Play;Render();archive.Present();},()=>BattleSkin.Result(this,false));
+                Render();archive.Present();
+                return;
             }
             if(Battle.hp<=0 || Battle.victory)
             {
@@ -191,7 +211,7 @@ namespace SevenBells
         {
             if(!ReadyForMove)return;
             if(a!=dragA || b!=dragB)ResetDrag();
-            if(!RuneBoard.Adjacent(a,b))return;
+            if(!RuneBoard.Adjacent(a,b) || Battle.board.runes[a].coin || Battle.board.runes[b].coin)return;
             if(dragA<0){dragA=a;dragB=b;originalOrder=Socket(a).GetSiblingIndex();Socket(a).SetAsLastSibling();}
             var from=tiles[a].rectTransform.anchoredPosition;
             var to=tiles[b].rectTransform.anchoredPosition;
@@ -210,9 +230,19 @@ namespace SevenBells
         public bool TryMove(int a,int b)
         {
             if(!ReadyForMove || !RuneBoard.Adjacent(a,b))return false;
-            selected=-1;var board=Battle.board;board.Swap(a,b);var matches=board.Matches(b,a);
+            if (Battle.board.runes[a].coin || Battle.board.runes[b].coin)
+            {
+                ResetDrag(); selected=-1;
+                Battle.message="금화 아래의 보석을 지워 떨어뜨리세요"; Render(); return false;
+            }
+            selected=-1;var board=Battle.board;
+            // A rune in a monster's shadow cannot be picked up; the swap bounces back.
+            bool held=Battle.RuneSealed(a) || Battle.RuneSealed(b);
+            if(!held)board.Swap(a,b);
+            var matches=held?new List<RuneMatch>():board.Matches(b,a);
             bool valid=matches.Count>0;
-            if(!valid)board.Swap(a,b);
+            if(!valid && !held)board.Swap(a,b);
+            if(held)Battle.message="그림자에 봉인된 보석입니다 · 사슬의 상하좌우에서 매치하세요";
             phase=Phase.Resolving;
             gemFx.PlayCue(valid?CombatCue.Swap:CombatCue.Return);
             
@@ -248,12 +278,13 @@ namespace SevenBells
                 yield return null;
             }
             ResetDrag();
-            if(!valid){phase=Phase.Play;Battle.message="같은 보석 3개 연결";Render();yield break;}
+            if(!valid){phase=Phase.Play;if(!Battle.RuneSealed(a) && !Battle.RuneSealed(b))Battle.message="같은 보석 3개 연결";Render();yield break;}
             Render();Battle.StartTurn();StartSpells(matches);
             yield return ResolveMove(matches);
         }
         void StartSpells(List<RuneMatch> matches)
         {
+            Battle.LocateSealHits(matches);
             Battle.BeginCascade();
             Battle.message=BellCodex.Colors[matches[0].color]+" 주문";
             court.Cast(matches);
@@ -271,7 +302,15 @@ namespace SevenBells
                 }
                 while(court.ActiveCasts>0 || hud.IsPaused)yield return null;
                 foreach(var m in matches)foreach(int i in m.cells)SetRuneVisible(i,true);
+                int coinStart = Battle.VaultCoinCell;
                 yield return WaitForRule(Battle.Resolve(matches));Render();
+                bool collected = coinStart >= 0 && Battle.VaultCoinCell < 0;
+                if (collected && watermill)
+                {
+                    int exit = coinStart % RuneBoard.Width;
+                    var coin = Battle.board.runes[exit]; coin.coin = true;
+                    watermill.SetRune(exit, coin, false);
+                }
                 float rowSpacing=tiles[RuneBoard.Width].rectTransform.anchoredPosition.y-tiles[0].rectTransform.anchoredPosition.y;
                 bool soundedLanding=false;
                 for(float t=0;t<1;t+=Time.deltaTime/.30f)
@@ -291,6 +330,12 @@ namespace SevenBells
                 }
                 for(int i=0;i<RuneBoard.Count;i++)Socket(i).anchoredPosition=tiles[i].rectTransform.anchoredPosition;
 
+                if (collected)
+                {
+                    Battle.message="금화 회수 · 승리 시 은화 +15";
+                    GameSfx.Play("Interface/purchase", .55f);
+                    Render();
+                }
                 matches=Battle.board.Matches();
                 if(matches.Count>0)StartSpells(matches);
             }
@@ -318,15 +363,74 @@ namespace SevenBells
                 if(watermill)watermill.SetRune(i,r,selected==i);
                 SetRuneVisible(i,runeIcons[i].enabled);
                 marks[i].text=Battle.pin==i?"고정":"";
+                ShowSeal(i,Battle.RuneSealed(i));
             }
+            if(Battle.InBelfry)ShowBells(Battle.Bells);
 
+
+        }
+        Image[] bellPips;
+        static Sprite[] bellArt;
+        // Seven bells under the round title: one lights for every seal broken.
+        void ShowBells(int lit)
+        {
+            if(bellPips==null)
+            {
+                Sprite Load(string name)
+                {
+                    var texture=new Texture2D(2,2,TextureFormat.RGBA32,false){name=name,wrapMode=TextureWrapMode.Clamp};
+                    texture.LoadImage(Resources.Load<TextAsset>("Expedition/"+name).bytes,true);
+                    return Sprite.Create(texture,new Rect(0,0,texture.width,texture.height),Vector2.one*.5f,100);
+                }
+                bellArt??=new[]{Load("BellDim"),Load("BellLit")};
+                var row=UiKit.Rect("BelfryBells",hud.safeContent);
+                row.anchorMin=row.anchorMax=new Vector2(.5f,1);row.pivot=new Vector2(.5f,1);
+                row.sizeDelta=new Vector2(Belfry.BellCount*46,44);row.anchoredPosition=new Vector2(0,-82);
+                bellPips=new Image[Belfry.BellCount];
+                for(int i=0;i<bellPips.Length;i++)
+                {
+                    var pip=UiKit.Rect("Bell"+i,row).gameObject.AddComponent<Image>();
+                    pip.raycastTarget=false;pip.preserveAspect=true;
+                    pip.rectTransform.sizeDelta=new Vector2(42,40);
+                    pip.rectTransform.anchoredPosition=new Vector2((i-(bellPips.Length-1)*.5f)*46,0);
+                    bellPips[i]=pip;
+                }
+            }
+            for(int i=0;i<bellPips.Length;i++)bellPips[i].sprite=bellArt[i<lit?1:0];
+        }
+        // A chain over each rune that lies in a monster's shadow (the Silent Belfry).
+        void ShowSeal(int cell,bool on)
+        {
+            if(sealMarks==null)
+            {
+                if(!on)return;
+                if(!sealArt)
+                {
+                    var texture=new Texture2D(2,2,TextureFormat.RGBA32,false){name="Rune seal",wrapMode=TextureWrapMode.Clamp};
+                    texture.LoadImage(Resources.Load<TextAsset>("Expedition/RuneSeal").bytes,true);
+                    sealArt=Sprite.Create(texture,new Rect(0,0,texture.width,texture.height),Vector2.one*.5f,100);
+                }
+                sealMarks=new Image[RuneBoard.Count];
+            }
+            var mark=sealMarks[cell];
+            if(!mark)
+            {
+                if(!on)return;
+                mark=UiKit.Rect("ShadowSeal",runeIcons[cell].transform).gameObject.AddComponent<Image>();
+                mark.sprite=sealArt;mark.raycastTarget=false;mark.preserveAspect=true;
+                // Small enough that the rune's colour still reads underneath.
+                UiKit.Place(mark.rectTransform,new Vector2(.2f,.16f),new Vector2(.8f,.76f),Vector2.zero,Vector2.zero);
+                sealMarks[cell]=mark;
+            }
+            mark.enabled=on && runeIcons[cell].enabled;
+            runeIcons[cell].color=on?new Color(.74f,.74f,.84f,1):Color.white;
         }
         void SetRuneVisible(int cell,bool visible)
         {
             var piece=Battle.board.runes[cell];
             runeIcons[cell].enabled=visible;
-            engravingMarks[cell].enabled=visible && piece.engraved;
-            threadMarks[cell].enabled=visible && piece.thread;
+            engravingMarks[cell].enabled=visible && !piece.coin && piece.engraved;
+            threadMarks[cell].enabled=visible && !piece.coin && piece.thread;
             marks[cell].enabled=visible;
         }
         async Task ShowTransmutation(IReadOnlyList<int> changed,HashSet<int> matched)

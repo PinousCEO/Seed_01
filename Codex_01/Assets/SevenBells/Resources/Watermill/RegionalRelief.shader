@@ -1,6 +1,6 @@
 Shader "SevenBells/Regional Puzzle Relief"
 {
-    Properties { [MainTexture] _MainTex("Bed painting",2D)="white" {} _Region("Region",Float)=1 }
+    Properties { [MainTexture] _MainTex("Bed painting",2D)="white" {} _Region("Region",Float)=1 _Night("Moonlit",Range(0,1))=0 }
     SubShader
     {
         Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" }
@@ -15,6 +15,7 @@ Shader "SevenBells/Regional Puzzle Relief"
             TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
             CBUFFER_START(UnityPerMaterial)
                 float _Region;
+                float _Night;
             CBUFFER_END
             struct Attributes { float3 pos:POSITION; float2 uv:TEXCOORD0; };
             struct Varyings { float4 pos:SV_POSITION; float2 uv:TEXCOORD0; float2 local:TEXCOORD1; };
@@ -61,7 +62,11 @@ Shader "SevenBells/Regional Puzzle Relief"
                 float nearest=length(delta*float2(1,1.06));
                 float2 onGrid=float2(3.0,2.5)-abs(i.local-float2(.040,-.065));
                 float occlusion=(1-smoothstep(.32,.48,nearest))*step(0,min(onGrid.x,onGrid.y));
-                return half4(c*(1-.32*occlusion),1);
+                c*=1-.32*occlusion;
+                // Moonlit: keep the drawing, cool it to the blue-violet of the night battlefield above.
+                float grey=dot(c,float3(.30,.59,.11));
+                c=lerp(c,lerp(float3(.10,.11,.24),float3(.50,.56,.92),saturate(grey*1.25)),_Night*.78);
+                return half4(c,1);
             }
             ENDHLSL
         }

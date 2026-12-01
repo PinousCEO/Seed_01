@@ -22,7 +22,13 @@ namespace SevenBells
             while(game.hud.IsPaused)await Awaitable.NextFrameAsync(token);
             float tile=CellWidth;
             var lift=lens.transform.up*(tile*.3f);
-            if(cue==BattleCue.Heal || cue==BattleCue.Ward || cue==BattleCue.Buff)
+            if(cue==BattleCue.Toll)
+            {
+                var middle=(CellPoint(BellBattle.Columns*3+2)+CellPoint(BellBattle.Columns*3+3))*.5f;
+                Vfx.Spells.Cue(cue,middle,middle,tile);
+                GameSfx.Play("Bosses/barrow_bell", .9f, priority: 58);
+            }
+            else if(cue==BattleCue.Heal || cue==BattleCue.Ward || cue==BattleCue.Buff)
             {
                 var gate=AugmentGate(tile);
                 Vfx.Spells.Cue(cue,gate,gate,tile,false,look);

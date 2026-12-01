@@ -8,15 +8,16 @@ namespace SevenBells
     public struct Rune
     {
         public int color;
-        public bool engraved, star, thread, essence;
+        public bool coin, engraved, star, thread, essence;
         public int owner;
-        public bool Plain => !engraved && !star && !thread && !essence;
-        public Rune(int color) { this.color = color; owner=-1; essence = engraved = star = thread = false; }
+        public bool Plain => !coin && !engraved && !star && !thread && !essence;
+        public Rune(int color) { this.color = color; owner=-1; coin = essence = engraved = star = thread = false; }
     }
 
     public sealed class RuneMatch
     {
         public readonly List<int> cells = new List<int>();
+        internal List<(int cell, Foe caster)> sealHits;
         internal AugmentMatchState? augmentState;
         public bool horizontal, vertical, wildcard;
         public int origin, color;
@@ -29,6 +30,9 @@ namespace SevenBells
         public readonly Rune[] runes = new Rune[Count];
         public readonly int[] fallDistance = new int[Count];
         readonly System.Random random;
+        // Cells the player cannot pick up this turn. They still fall and still match.
+        public Func<int,bool> Sealed;
+        bool Held(int cell) => runes[cell].coin || (Sealed!=null && Sealed(cell));
         public RuneBoard(System.Random random)
         {
             this.random=random;
@@ -61,26 +65,33 @@ namespace SevenBells
         }
         public void EnsureMove()
         {
-            if (HasMove()) return;
+            if (HasMove() && !HasTriple()) return;
             var original = (Rune[])runes.Clone();
             for (int n = 0; n < 128; n++)
             {
-                for (int i = Count - 1; i > 0; i--) Swap(i, random.Next(i+1));
+                for (int i = Count - 1; i > 0; i--)
+                {
+                    int j = random.Next(i+1);
+                    if (!runes[i].coin && !runes[j].coin) Swap(i,j);
+                }
                 if (!HasTriple() && HasMove()) return;
             }
             // A star guarantees a legal swap even on a board packed with stored specials.
             // Restore every original piece before granting it, preferring an ordinary socket.
             Array.Copy(original, runes, Count);
-            int slot = Array.FindIndex(runes, r => r.Plain);
-            if (slot < 0) slot = Array.FindIndex(runes, r => !r.essence);
+            int slot = -1;
+            for (int i = 0; i < Count && slot < 0; i++) if (runes[i].Plain && !Held(i) && (i % Width < Width - 1 && !Held(i + 1) || i % Width > 0 && !Held(i - 1))) slot = i;
+            if (slot < 0) slot = Array.FindIndex(runes, r => r.Plain);
+            if (slot < 0) slot = Array.FindIndex(runes, r => !r.coin && !r.essence);
             runes[Math.Max(0, slot)].star = true;
         }
         public bool HasMove()
         {
             for (int a=0;a<Count;a++)
             {
-                if (a%Width<Width-1 && MakesMatch(a,a+1)) return true;
-                if (a+Width<Count && MakesMatch(a,a+Width)) return true;
+                if (Held(a)) continue;
+                if (a%Width<Width-1 && !Held(a+1) && MakesMatch(a,a+1)) return true;
+                if (a+Width<Count && !Held(a+Width) && MakesMatch(a,a+Width)) return true;
             }
             return false;
         }
@@ -97,13 +108,13 @@ namespace SevenBells
             for (int i=0;i<Count;i++)
             {
                 var rune=runes[i];
-                if (rune.star) continue;
+                if (rune.star || rune.coin) continue;
                 if (i%Width>=2 && SameColor(i-1,rune.color) && SameColor(i-2,rune.color)) return true;
                 if (i>=2*Width && SameColor(i-Width,rune.color) && SameColor(i-2*Width,rune.color)) return true;
             }
             return false;
         }
-        bool SameColor(int cell,int color) => !runes[cell].star && runes[cell].color==color;
+        bool SameColor(int cell,int color) => !runes[cell].coin && !runes[cell].star && runes[cell].color==color;
         public List<RuneMatch> Matches(int dest = -1, int source = -1)
         {
             if (Adjacent(dest, source) && (runes[dest].star || runes[source].star))
@@ -111,7 +122,7 @@ namespace SevenBells
                 int star = runes[dest].star ? dest : source;
                 int color = runes[star == dest ? source : dest].color;
                 var m = new RuneMatch { wildcard=true, horizontal=true, origin=dest, color=color };
-                for (int i=0;i<Count;i++) if (i==star || runes[i].color==color) m.cells.Add(i);
+                for (int i=0;i<Count;i++) if (!runes[i].coin && (i==star || runes[i].color==color)) m.cells.Add(i);
                 return new List<RuneMatch>{m};
             }
             var groups = new List<RuneMatch>();
@@ -123,7 +134,7 @@ namespace SevenBells
                 for (int p=0;p<length;)
                 {
                     int first=p++, i=start+first*step;
-                    while (p<length && !runes[i].star && !runes[start+p*step].star && runes[start+p*step].color==runes[i].color) p++;
+                    while (p<length && !runes[i].coin && !runes[i].star && SameColor(start+p*step,runes[i].color)) p++;
                     if (p-first<3) continue;
                     var m=new RuneMatch{horizontal=axis==0,vertical=axis==1,color=runes[i].color};
                     for(int q=first;q<p;q++) m.cells.Add(start+q*step);

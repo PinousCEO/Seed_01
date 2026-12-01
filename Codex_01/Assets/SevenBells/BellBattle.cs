@@ -86,18 +86,21 @@ namespace SevenBells
             get
             {
                 if(regionalLeader!=null && regionalLeader.hp>0 && nextPatternTurn==turn+1)
-                    return BossTechnique.For(Region,FinalRound,Dungeon).Name+" 예고 · "+BellCodex.Colors[RaidCodex.Weakness(regionalLeader.species)]+" 명중으로 차단";
+                    return BossTechnique.For(BossRegion,FinalRound,Dungeon).Name+" 예고 · "+BellCodex.Colors[RaidCodex.Weakness(regionalLeader.species)]+" 명중으로 차단";
                 if(encounterLeader==null || encounterLeader.hp<=0 || nextPatternTurn!=turn+1)return "";
                 return encounterLeader.kind==4 ? "다음 턴 · 북울음메기가 선두 호위를 전진시킵니다" : "다음 턴 · 1·6열 급류! 양끝 호위 처치로 차단";
             }
         }
-        public string Location => Dungeon==1?"은화 금고":Dungeon==2?"각인의 시련":RaidCodex.Routes[Region];
+        public string Location => Dungeon==1?"금화금고":Dungeon==2?"각인의 시련":InBelfry?"침묵의 종탑 "+belfryStage+"단계":RaidCodex.Routes[Region];
         public string RoundStory => Dungeon switch {
-            1 => $"금고의 적은 체력의 {VaultArmorPercent}%, 보스는 {VaultBossArmorPercent}%만큼 추가 방어도를 갖습니다.",
+            1 => $"금화 아래 같은 열의 보석을 없애세요. 금화를 바닥까지 내리면 승리 보상에 은화 {CoinValue}개가 추가됩니다. 금고의 적은 체력의 {VaultArmorPercent}%, 보스는 {VaultBossArmorPercent}%만큼 추가 방어도를 갖습니다.",
             2 => $"4매치 기본탄은 공격력의 {TrialShotPercent(4)}%, 5개 이상은 {TrialShotPercent(5)}% 피해를 줍니다.",
+            Belfry.Mode => "몬스터가 성문에 가까울수록 그 열의 보석이 위에서부터 봉인됩니다. 사슬의 상하좌우에서 매치하면 그 칸이 이번 라운드 동안 열리며 그 몬스터에게 공격력의 "+Belfry.BreakPercent+"% 피해를 주고 종이 하나 켜집니다. 종 "+Belfry.BellCount+"개가 모두 켜지면 타종: 모든 몬스터에게 공격력의 "+Belfry.TollPercent+"% 피해를 주고 일반 병력을 한 칸 밀어냅니다.",
             _ => RaidCodex.ChapterStory(Region)
         };
-        public string Objective => FinalRound?"보스 "+RaidCodex.Species[Region*5+3]+" 처치":encounter?.LeaderKind==4?RaidCodex.Species[Region*5+4]+"와 호위를 처치하세요":Dungeon==1?"방어도를 갖춘 금고지기를 쓰러뜨리세요.":Dungeon==2?"4개 이상 매치로 추가 피해를 주세요.":"몬스터를 모두 처치하세요";
+        internal static readonly string[] VaultGuardNames={"금실 달팽이","금가루 나방","봉랍 두꺼비","왕관 사슴벌레","엽전 거북"};
+        internal string EnemyName(int kind) => Dungeon==1?VaultGuardNames[kind]:RaidCodex.Species[Scenery*5+kind];
+        public string Objective => FinalRound?"보스 "+EnemyName(3)+" 처치":encounter?.LeaderKind==4?EnemyName(4)+"와 호위를 처치하세요":Dungeon==1?"금화 아래에서 매치해 맨 아래로 떨어뜨리세요.":Dungeon==2?"4개 이상 매치로 추가 피해를 주세요.":InBelfry?"사슬 옆에서 매치해 봉인을 깨세요.":"몬스터를 모두 처치하세요";
         public event Action<int> HeroSkillActivated;
         public event Action<int,int> ExperienceGained;
         public struct DamageTotal { public int hp, armor, hits; }
@@ -144,6 +147,7 @@ namespace SevenBells
             Dungeon=dungeon;RoundLimit=dungeon==0?RaidCodex.Rounds(startRoute):dungeon==1?3:5;
             baseHealth=MaxHealth+(profile==null?0:profile.GearVitality);hp=HealthLimit;
             random=new System.Random(seed);board=new RuneBoard(random);NextRoom();
+            if(InBelfry)board.Sealed=RuneSealed;
         }
         Foe At(int x,int y) => foes.Find(f=>f.Covers(x,y));
         bool Fits(Foe f,int x,int y)
@@ -155,22 +159,46 @@ namespace SevenBells
         Foe Add(int x,int y,int kind)
         {
             if(At(x,y)!=null)return null;
-            int id=Region*5+kind;
+            int id=Scenery*5+kind;
             var f=new Foe{x=x,y=y,kind=kind,species=id,armor=RaidCodex.Armor(id),
                 clock=RaidCodex.Period(id)};
-            sightings.Add(id);
+            if(Dungeon!=1)sightings.Add(id);
             int troopHp=encounter.LeaderKind<0 ? encounter.TargetHealth : RegionalEncounter.Get(Region,1).TargetHealth;
             int rolePercent=kind switch { 1=>65, 2=>78, 4=>90, _=>100 };
             f.hp=(troopHp*rolePercent+50)/100;
             if(Dungeon==1)f.armor+=kind==3?Percent(encounter.TargetHealth,VaultBossArmorPercent):Percent(f.hp,VaultArmorPercent);
+            if(InBelfry)f.hp=Percent(f.hp,BelfryHealthPercent);
             f.maxHp=f.hp;foes.Add(f);return f;
         }
+        public int VaultCoinCell { get; private set; } = -1;
+        public int VaultBonus { get; private set; }
+        const int CoinValue = 15;
+
+        void SettleVaultCoin()
+        {
+            if (VaultCoinCell < 0) return;
+            VaultCoinCell = Array.FindIndex(board.runes, rune => rune.coin);
+            if (VaultCoinCell < 0 || VaultCoinCell >= RuneBoard.Width) return;
+            board.runes[VaultCoinCell].coin = false;
+            VaultBonus += CoinValue;
+            VaultCoinCell = -1;
+        }
+
         public void NextRoom()
         {
             room++;foes.Clear();Array.Clear(fire,0,Cells);Array.Clear(mirrors,0,Cells);Array.Clear(traps,0,Cells);
             turn=combo=0;cleared=bossEnraged=false;pin=-1;pinUses=Party.Contains(5)?1:0;
             shield=0;
+            openedSeals.Clear();
+            if (Dungeon == 1)
+            {
+                if (VaultCoinCell >= 0) board.runes[VaultCoinCell].coin = false;
+                VaultCoinCell = (RuneBoard.Height - 1) * RuneBoard.Width + (room * 2 - 1) % RuneBoard.Width;
+                board.runes[VaultCoinCell].coin = true;
+                board.EnsureMove();
+            }
             keepWard=false;
+            if(room==1 && Oath(3))hp=Percent(HealthLimit,Belfry.CrackedGatePercent);
             encounter=Dungeon==0 ? RegionalEncounter.Get(Region,room) : RegionalEncounter.DungeonRound(Dungeon,Region,room);
             encounterLeader=null; regionalLeader=null; FeaturedFoe=null; patternCount=0; nextPatternTurn=3; tideInterrupted=false;
             arrivals=encounter.ReserveCount;
@@ -180,15 +208,15 @@ namespace SevenBells
                 int bossRow=Dungeon>0?BackRow-1:Region<4?4:3;
                 var boss=Add(2,bossRow,3);
                 FeaturedFoe=boss;
-                boss.size=2;boss.hp=boss.maxHp=encounter.TargetHealth;
+                boss.size=2;boss.hp=boss.maxHp=InBelfry?Percent(encounter.TargetHealth,BelfryHealthPercent):encounter.TargetHealth;
                 if(Dungeon==0 && Region==0)encounterLeader=boss;
-                else {regionalLeader=boss;nextPatternTurn=BossTechnique.OpeningTurn(Region,true,Dungeon);}
+                else {regionalLeader=boss;nextPatternTurn=BossTechnique.OpeningTurn(BossRegion,true,Dungeon);}
             }
             for(int x=0;x<Columns;x++)
             {
                 int kind=opening[x];
                 if(kind<0 || FinalRound && (x==2 || x==3 || kind==3))continue;
-                Add(x,encounter.EntryRow(Region,room,x,kind),kind);
+                Add(x,Math.Max(1,encounter.EntryRow(Region,room,x,kind)-(Oath(1)?1:0)),kind);
             }
             if(encounter?.LeaderKind==4)
             {
@@ -214,7 +242,7 @@ namespace SevenBells
         bool Has(int id)=>cards.Contains(id);
         public Task<bool> TryPinRune(int cell)
         {
-            if (pinUses <= 0 || cell < 0 || cell >= RuneBoard.Count) return Task.FromResult(false);
+            if (pinUses <= 0 || cell < 0 || cell >= RuneBoard.Count || board.runes[cell].coin) return Task.FromResult(false);
             pin = cell;
             pinUses--;
             return Task.FromResult(true);
@@ -320,6 +348,7 @@ namespace SevenBells
         }
         public async Task Resolve(List<RuneMatch> matches)
         {
+            if(InBelfry)await BreakSeals(matches);
             var removed=new HashSet<int>();var replacements=new Dictionary<int,Rune>();
             foreach(var m in matches)
             {
@@ -335,6 +364,7 @@ namespace SevenBells
             string weave = await ResolveWeave(matches, removed, replacements);
             foreach(var pair in replacements){removed.Remove(pair.Key);board.runes[pair.Key]=pair.Value;}
             board.Fall(removed,removed.Contains(pin)?-1:pin);pin=-1;
+            SettleVaultCoin();
             message=weave??LastSpell??string.Join("  ·  ",matches.Select(m=>$"{BellCodex.Colors[m.color]} 보석 {m.cells.Count}개"));
         }
         public async Task EndTurn()
@@ -373,7 +403,7 @@ namespace SevenBells
                     f.clock=RaidCodex.Period(f.species);
                     if(RaidCodex.TraitFor(f.species)==6)f.hp=Math.Min(f.maxHp,f.hp+Percent(f.maxHp,1));
                     if(f.kind==2 && arrivals>0 && Spawn()){arrivals--;enemyActions.Add(new EnemyAction{from=f.Cell,to=f.Cell,kind=f.kind,action=ActionKind.Summon});}
-                    else if(f.kind==1)await Strike(f,Percent(RaidCodex.Breach(f.species),50));
+                    else if(f.kind==1)await Strike(f,Percent(BreachOf(f),50));
                     else if(f.kind==4 && f!=FeaturedFoe){var ally=foes.Where(n=>n!=f).OrderBy(n=>n.armor).ThenBy(n=>n.y).FirstOrDefault();if(ally!=null){ally.armor=Math.Max(ally.armor,Math.Min(4,ally.armor+2));}}
                 }
                 if(hp<=0)break;
@@ -421,7 +451,7 @@ namespace SevenBells
         Task Strike(Foe f,int? power=null)
         {
             int from=f.Cell, before=hp;
-            int attack=power??RaidCodex.Breach(f.species),blocked=Math.Min(shield,attack);
+            int attack=power??BreachOf(f),blocked=Math.Min(shield,attack);
             shield-=blocked;hp=Math.Max(0,hp-(attack-blocked));
             enemyActions.Add(new EnemyAction{from=from,to=from,kind=f.kind,source=f,ranged=power.HasValue,action=ActionKind.Attack,
                 hpAfter=Math.Max(0,hp),shieldAfter=shield,hpLost=Math.Max(0,before-Math.Max(0,hp)),absorbed=blocked});

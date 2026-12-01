@@ -79,7 +79,12 @@ namespace SevenBells
         {
             if (!creatureMeshes.TryGetValue(species, out var model))
             {
-                model.mesh = MonsterSculptor.Build(species, out model.fromStudio);
+                if(builtProps==VaultProps)
+                {
+                    model.mesh=MonsterSculptor.VaultGuard(species%5);
+                    model.fromStudio=Matrix4x4.identity;
+                }
+                else model.mesh = MonsterSculptor.Build(species, out model.fromStudio);
                 if (!model.mesh) return null;
                 creatureMeshes.Add(species, model);
             }
@@ -101,7 +106,7 @@ namespace SevenBells
             if (featured || species % 5 == 3)
             {
                 var skin = go.AddComponent<SkinnedMeshRenderer>();
-                go.AddComponent<GuardianRig>().Bind(skin, model.mesh, species, model.fromStudio);
+                go.AddComponent<GuardianRig>().Bind(skin, model.mesh, species, model.fromStudio, builtProps==VaultProps && species%5==3);
                 r = skin;
             }
             else
@@ -120,9 +125,12 @@ namespace SevenBells
             glowFrames[cell].SetActive(amount > .04f);
         }
 
-        public void Build(int region)
+        bool night, builtNight;
+        int builtProps;
+        public void Build(int region, bool atNight = false, int props = NoProps)
         {
-            if (region == builtRegion && root) return;
+            if (region == builtRegion && atNight == builtNight && props == builtProps && root) return;
+            night = builtNight = atNight; builtProps = props;
             ReleaseRegionMeshes();
             if (root) Destroy(root.gameObject);
             builtRegion = region;
@@ -139,6 +147,24 @@ namespace SevenBells
             minX = a.x - cw * .5f; maxX = z.x + cw * .5f; minZ = a.z - ch * .5f; maxZ = z.z + ch * .5f;
             midX = (minX + maxX) * .5f;
 
+            movingWork=null;
+            if (props == VaultProps)
+            {
+                var chamber = new MB();
+                VaultChamber(chamber, a.y);
+                Emit("GoldVaultChamber", chamber, solid, true);
+            }
+            else BuildRegionalTerrain(region, props);
+            GlowFrames();
+
+            foreach (var t in root.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = layer;
+            foreach (var c in court.groundCells) c.enabled = false;
+            if (court.garden) court.garden.gameObject.SetActive(false);
+            Atmosphere();
+        }
+
+        void BuildRegionalTerrain(int region, int props)
+        {
             PlanLayout();
             var ground = new MB(); solidMB = ground; canopyMB = new MB(); var foliage = new MB(); var leafCards = new MB(); var pond = new MB();
             Ground(ground);
@@ -170,22 +196,16 @@ namespace SevenBells
             movingWork=null;
             if(region!=0)
             {
-                RegionalSurround(ground,region);
-                RegionalWorkshop(ground,region);
+                if(props==NoProps){RegionalSurround(ground,region);RegionalWorkshop(ground,region);}
             }
-            RegionLandmark(ground, region);
+            if(props==NoProps)RegionLandmark(ground, region);
+            else DungeonProps(ground, props);
 
             Emit("Terrain", ground, solid, true);
             Emit("GroundFoliage", foliage, grass, false);
             Emit("Canopy", canopyMB, canopy ? canopy : solid, true);
             Emit("Leaves", leafCards, leafMaterial, true);
             if (region == 0) Emit("Pond", pond, water, false);
-            GlowFrames();
-
-            foreach (var t in root.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = layer;
-            foreach (var c in court.groundCells) c.enabled = false;
-            if (court.garden) court.garden.gameObject.SetActive(false);
-            Atmosphere();
         }
 
         void ReleaseRegionMeshes()
@@ -670,6 +690,20 @@ namespace SevenBells
             RenderSettings.fog = false;
             court.lens.clearFlags = CameraClearFlags.SolidColor;
             court.lens.backgroundColor = P.grassLow;
+            if (night)
+            {
+                // Moonlight through the tower: cold key light, deep blue shadows.
+                foreach (var l in FindObjectsByType<Light>(FindObjectsSortMode.None))
+                {
+                    if (l.type != LightType.Directional) continue;
+                    l.color = new Color(.62f, .72f, 1f); l.intensity = 1.0f;
+                    break;
+                }
+                RenderSettings.ambientSkyColor = new Color(.24f, .29f, .54f);
+                RenderSettings.ambientEquatorColor = new Color(.18f, .20f, .40f);
+                RenderSettings.ambientGroundColor = new Color(.10f, .11f, .24f);
+                court.lens.backgroundColor = new Color(.04f, .05f, .12f);
+            }
         }
 
         // ---------- 메시 생성 도구 ----------

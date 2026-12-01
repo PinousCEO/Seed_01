@@ -28,7 +28,8 @@ namespace SevenBells
                 StyleHealth(game);
                 StyleMenus(game);
             }
-            game.watermill.SetRegion(game.Battle.Region);
+            game.watermill.SetRegion(game.Battle.Scenery);
+            game.watermill.SetNight(game.Battle.Night);
             game.Render();
         }
 
@@ -121,6 +122,36 @@ namespace SevenBells
             Control(game.threadButton);
         }
 
+        // Offered once per expedition when the gate falls. The reward is stated before the ad.
+        public static void ReviveOffer(SevenBellsGame game,System.Action revive,System.Action giveUp)
+        {
+            var root=UiKit.Rect("ReviveOffer",game.hud.safeContent);UiKit.Fill(root);
+            var shade=root.gameObject.AddComponent<Image>();shade.color=new Color(.02f,.06f,.08f,.84f);shade.raycastTarget=true;
+            var frame=WatermillArt.Plate(UiKit.Panel("Offer",root,Color.white),"slate");
+            frame.rectTransform.sizeDelta=new Vector2(625,430);
+            var font=game.roomTitle.font;
+            Text Line(string name,string value,int size,float y,Color color)
+            {
+                var t=UiKit.Label(name,frame.transform,font,size,color,TextAnchor.MiddleCenter);
+                t.rectTransform.sizeDelta=new Vector2(568,80);t.rectTransform.anchoredPosition=Vector2.up*y;t.text=value;return t;
+            }
+            Line("Title","성문이 무너졌습니다",42,140,WatermillArt.Gold);
+            Line("Reward",$"광고를 보면 성문 체력 {RewardedAds.ReviveHealthPercent}%와 보호막으로 이어서 싸웁니다",22,72,WatermillArt.Cream);
+            Line("Limit","원정당 1회  ·  "+RewardedAds.TodayLabel(AdPlacement.Revive),19,30,WatermillArt.Cream);
+            Button Plate(string name,string copy,string art,float y,Color ink)
+            {
+                var face=WatermillArt.Plate(UiKit.Panel(name,frame.transform,Color.white),art);
+                face.rectTransform.sizeDelta=new Vector2(400,78);face.rectTransform.anchoredPosition=Vector2.up*y;face.raycastTarget=true;
+                var button=face.gameObject.AddComponent<Button>();button.targetGraphic=face;
+                var text=UiKit.Label("Copy",face.transform,font,28,ink,TextAnchor.MiddleCenter);UiKit.Fill(text.rectTransform);text.text=copy;
+                return button;
+            }
+            var watch=Plate("WatchAdRevive","광고 보고 부활","brass",-56,new Color32(70,41,19,255));
+            var leave=Plate("DeclineRevive","포기하고 결과 보기","slate",-146,WatermillArt.Cream);
+            watch.onClick.AddListener(()=>RewardedAds.Show(AdPlacement.Revive,()=>{Object.Destroy(root.gameObject);revive();}));
+            leave.onClick.AddListener(()=>{Object.Destroy(root.gameObject);giveUp();});
+        }
+
         public static void Result(SevenBellsGame game,bool firstClear)
         {
             GameSfx.Play(game.Battle.victory ? "Board/victory" : "Board/retreat", .85f, priority: 100);
@@ -130,7 +161,8 @@ namespace SevenBells
             var frame=WatermillArt.Plate(UiKit.Panel("Return",root,Color.white),"slate");
             var b=game.Battle;var font=game.roomTitle.font;
             int accessory=firstClear?ExpeditionProfile.FirstClearAccessory(b.Region):-1;
-            frame.rectTransform.sizeDelta=new Vector2(625,firstClear?(accessory>=0?615:550):380);
+            bool haul=game.CanDoubleHaul;
+            frame.rectTransform.sizeDelta=new Vector2(625,(firstClear?(accessory>=0?615:550):380)+(haul?200:0));
             Text Line(string name,string value,int size,float y,Color color)
             {
                 var t=UiKit.Label(name,frame.transform,font,size,color,TextAnchor.MiddleCenter);
@@ -139,7 +171,7 @@ namespace SevenBells
             float shift=firstClear?86:0;
             Line("Region",b.Location+"   ·   "+b.room+"라운드",23,133+shift,WatermillArt.Cream);
             Line("Result",b.victory?"원정 돌파":"원정 종료",46,71+shift,WatermillArt.Gold);
-            string bonus=b.victory && b.Dungeon>0?"  ·  "+ExpeditionProfile.DungeonLoot(b.Dungeon,b.Region):"";
+            string bonus=!b.victory || b.Dungeon==0?"":"  ·  "+(b.InBelfry?(game.BelfryPaid?Belfry.Loot(b.BelfryStage,b.BelfryOaths):"보상 횟수 없음"):ExpeditionProfile.DungeonLoot(b.Dungeon,b.Region)+(b.VaultBonus>0?" + "+b.VaultBonus:""));
             Line("Record",$"레벨 {b.Level}   ·   처치 {b.kills}   ·   증강 {b.cards.Count}"+bonus,23,-7+shift,WatermillArt.Cream);
             if(firstClear)
             {
@@ -174,6 +206,20 @@ namespace SevenBells
             var button=face.gameObject.AddComponent<Button>();button.targetGraphic=face;button.onClick.AddListener(game.ReturnToTown);
             var text=UiKit.Label("Return",face.transform,font,30,new Color32(70,41,19,255),TextAnchor.MiddleCenter);
             UiKit.Fill(text.rectTransform);text.text="원정 본부로";
+            if(!haul)return;
+            // Optional: watch an ad to receive this expedition's supplies a second time.
+            var ad=WatermillArt.Plate(UiKit.Panel("WatchAdDoubleHaul",frame.transform,Color.white),"brass");
+            ad.rectTransform.sizeDelta=new Vector2(520,92);ad.rectTransform.anchoredPosition=face.rectTransform.anchoredPosition+Vector2.down*98;ad.raycastTarget=true;
+            var adButton=ad.gameObject.AddComponent<Button>();adButton.targetGraphic=ad;
+            var adTitle=UiKit.Label("Offer",ad.transform,font,25,new Color32(70,41,19,255),TextAnchor.MiddleCenter);
+            adTitle.rectTransform.sizeDelta=new Vector2(500,40);adTitle.rectTransform.anchoredPosition=Vector2.up*17;adTitle.text="광고 보고 원정 보상 한 번 더";
+            var adDetail=UiKit.Label("Reward",ad.transform,font,19,new Color32(70,41,19,255),TextAnchor.MiddleCenter);
+            adDetail.rectTransform.sizeDelta=new Vector2(500,34);adDetail.rectTransform.anchoredPosition=Vector2.down*19;adDetail.text=game.HaulText;
+            adButton.onClick.AddListener(()=>RewardedAds.Show(AdPlacement.DoubleReward,()=>{
+                game.ClaimDoubleHaul();
+                adButton.interactable=false;adTitle.text="추가 보상을 받았습니다";
+                GameSfx.Play("Interface/purchase", .68f, priority: 139);
+            }));
         }
     }
 }

@@ -12,9 +12,9 @@ namespace SevenBells
         float age, gait, stride, hitAge = 10, actionAge = 10, fall;
         bool special;
         float tempo;
-        internal void Bind(SkinnedMeshRenderer renderer, Mesh source, int species, Matrix4x4 fromStudio)
+        internal void Bind(SkinnedMeshRenderer renderer, Mesh source, int species, Matrix4x4 fromStudio, bool vaultBoss=false)
         {
-            limbs = Parts(species);
+            limbs = vaultBoss ? vaultStag : Parts(species);
             tempo = 1.5f + (species / 5 % 6) * .14f;
             Vector3[] vertices = source.vertices;
             bool final = species % 5 == 3;

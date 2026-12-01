@@ -217,12 +217,59 @@ namespace SevenBells
             {
                 int mode=i+1;bool vault=mode==1;
                 var place=new Vector2(vault?-.245f:.245f,0);
-                string title=vault?"은화 금고":"각인의 시련";
+                string title=vault?"금화금고":"각인의 시련";
                 var button=Button(pages,vault?"SilverVault":"EngravingTrial",title,Gold,new Vector2(place.x*700,0),new Vector2(284,80),31,
                     ()=>Depart(mode),new Vector2(.5f,.38f));
                 var ribbon=Picture("DungeonReward",button.transform,"pennant");
                 Anchor(ribbon.rectTransform,new Vector2(.5f,0),new Vector2(0,-39),new Vector2(286,60));
                 Text(ribbon.transform,(vault?"3라운드":"5라운드")+"   ·   "+ExpeditionProfile.DungeonLoot(mode,profile.Region),19,Cream,Vector2.zero,TextAnchor.MiddleCenter,257);
+            }
+            // The Silent Belfry: shadow seals on the board, oaths for a better reward, daily entries.
+            var belfry=Button(pages,"SilentBelfry","침묵의 종탑",Gold,new Vector2(0,0),new Vector2(330,84),32,OpenBelfry,new Vector2(.5f,.22f));
+            var banner=Picture("DungeonReward",belfry.transform,"pennant");
+            Anchor(banner.rectTransform,new Vector2(.5f,0),new Vector2(0,-39),new Vector2(420,60));
+            Text(banner.transform,Belfry.Open+"단계   ·   오늘 보상 "+Belfry.FreeLeft+"/"+Belfry.FreeEntries+(Belfry.Passes>0?"  +"+Belfry.Passes:""),19,Cream,Vector2.zero,TextAnchor.MiddleCenter,400);
+        }
+
+        int belfryStage, belfryOaths;
+        void OpenBelfry()
+        {
+            if(belfryStage<1 || belfryStage>Belfry.Open)belfryStage=Belfry.Open;
+            var p=PlazaDialog("침묵의 종탑",860);if(!p)return;
+            void Reopen(){ClosePlazaDialog();OpenBelfry();}
+            Text(p,"몬스터가 성문에 가까워질수록 그 열의 보석이\n위에서부터 봉인됩니다. 사슬의 상하좌우에서\n매치하면 그 칸이 열리고 종이 하나 켜집니다.\n종 일곱 개가 켜지면 타종: 전체 피해 + 한 칸 밀어내기",19,Cream,new Vector2(0,-136),TextAnchor.MiddleCenter,470,new Vector2(.5f,1));
+            // stage
+            var prev=DialogButton(p,"BelfryStageDown","◀",196,()=>{belfryStage--;Reopen();});
+            Anchor((RectTransform)prev.transform,Vector2.one*.5f,new Vector2(-170,196),new Vector2(70,60));prev.interactable=belfryStage>1;
+            var next=DialogButton(p,"BelfryStageUp","▶",196,()=>{belfryStage++;Reopen();});
+            Anchor((RectTransform)next.transform,Vector2.one*.5f,new Vector2(170,196),new Vector2(70,60));next.interactable=belfryStage<Belfry.Open;
+            Text(p,belfryStage+"단계",34,Gold,new Vector2(0,196),TextAnchor.MiddleCenter,240,Vector2.one*.5f);
+            Text(p,"5라운드  ·  몬스터 체력 +"+Belfry.StageHealthPercent*(belfryStage-1)+"%",18,Muted,new Vector2(0,150),TextAnchor.MiddleCenter,440,Vector2.one*.5f);
+            // oaths
+            Text(p,"맹세  ·  하나마다 은화 보상 +"+Belfry.OathBonusPercent+"%",21,Cream,new Vector2(0,104),TextAnchor.MiddleCenter,440,Vector2.one*.5f);
+            for(int i=0;i<Belfry.OathNames.Length;i++)
+            {
+                int bit=1<<i;bool sworn=(belfryOaths&bit)!=0;
+                var face=UiKit.Panel("Oath"+i,p,sworn?new Color32(150,104,44,255):new Color32(45,74,79,255),14);
+                Anchor(face.rectTransform,Vector2.one*.5f,new Vector2(0,50-i*62),new Vector2(440,54));
+                Text(face.transform,(sworn?"◆ ":"◇ ")+Belfry.OathNames[i],22,sworn?Cream:Muted,new Vector2(-206,0),TextAnchor.MiddleLeft,190,Vector2.one*.5f,default,true);
+                Text(face.transform,Belfry.OathRules[i],17,sworn?Cream:Muted,new Vector2(82,0),TextAnchor.MiddleRight,250,Vector2.one*.5f);
+                Click(face,()=>{belfryOaths^=bit;Reopen();});
+            }
+            // reward and entry
+            Text(p,"보상  ·  "+Belfry.Loot(belfryStage,belfryOaths),23,Gold,new Vector2(0,-212),TextAnchor.MiddleCenter,460,Vector2.one*.5f);
+            Text(p,"오늘 보상 "+Belfry.FreeLeft+"/"+Belfry.FreeEntries+(Belfry.Passes>0?"  ·  광고 입장권 "+Belfry.Passes:"")+"  ·  패배하면 횟수를 쓰지 않습니다",17,Muted,new Vector2(0,-246),TextAnchor.MiddleCenter,470,Vector2.one*.5f);
+            if(Belfry.CanEnter)
+                DialogButton(p,"EnterBelfry","입장",-306,()=>{
+                    BelfryEntry.Stage=belfryStage;BelfryEntry.Oaths=belfryOaths;
+                    ClosePlazaDialog();Depart(Belfry.Mode);
+                });
+            else
+            {
+                bool open=RewardedAds.Available(AdPlacement.DungeonEntry);
+                var watch=DialogButton(p,"WatchAdBelfry","광고 보고 입장권 받기",-306,()=>RewardedAds.Show(AdPlacement.DungeonEntry,()=>{Belfry.AddPass();Reopen();}));
+                Anchor((RectTransform)watch.transform,Vector2.one*.5f,new Vector2(0,-306),new Vector2(340,66));watch.interactable=open;
+                Text(p,RewardedAds.Status(AdPlacement.DungeonEntry),16,Muted,new Vector2(0,-350),TextAnchor.MiddleCenter,440,Vector2.one*.5f);
             }
         }
 

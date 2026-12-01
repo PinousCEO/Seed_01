@@ -59,6 +59,63 @@ namespace SevenBells
             return s.Finish("코르크 부표 · 황동 테");
         }
 
+        // Pierced gold coin. Stepped rims and the fluted edge catch the board's upper-left light.
+        public static Mesh VaultCoin()
+        {
+            var s = new Surface();
+            const int sides = 48;
+            Color gold = new Color32(238, 172, 56, 255);
+            Color patina = new Color32(125, 70, 26, 255);
+            Color polished = new Color32(255, 231, 154, 255);
+            void Ring(float radius, float z, Color tint, bool square = false, bool fluted = false)
+            {
+                int first = -1;
+                for (int i = 0; i < sides; i++)
+                {
+                    float a = i * 2 * Mathf.PI / sides;
+                    var dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                    float r = square ? radius / Mathf.Max(Mathf.Abs(dir.x), Mathf.Abs(dir.y)) : radius;
+                    float light = .88f + .12f * Vector2.Dot(dir, new Vector2(-.707f,.707f));
+                    if (fluted && i % 2 == 0) { r -= .012f; light *= .71f; }
+                    int vertex = s.Point(new Vector3(dir.x*r, dir.y*r, z), Vector2.zero, tint*light);
+                    if (i == 0) first = vertex;
+                    if (first == 0) continue;
+                    int n = (i+1)%sides;
+                    s.Quad(first+i-sides,first+n-sides,first+n,first+i);
+                }
+            }
+            Ring(.44f,.09f,patina);
+            Ring(.48f,.052f,gold,false,true);
+            Ring(.48f,-.028f,gold,false,true);
+            Ring(.455f,-.068f,polished);
+            Ring(.42f,-.07f,gold);
+            Ring(.398f,-.045f,patina);
+            Ring(.382f,-.057f,gold);
+            Ring(.195f,-.057f,gold,true);
+            Ring(.173f,-.079f,polished,true);
+            Ring(.145f,-.076f,gold,true);
+            Ring(.136f,.075f,patina,true);
+            // Four raised mint marks around the square hole, each with a bright and a shaded facet.
+            for (int i = 0; i < 4; i++)
+            {
+                float angle = i * Mathf.PI / 2;
+                Vector2 radial = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                Vector2 tangent = new Vector2(-radial.y, radial.x);
+                int Mark(float x, float y, float z, Color tint)
+                {
+                    Vector2 p = radial * (.29f + y) + tangent * x;
+                    return s.Point(new Vector3(p.x,p.y,z),Vector2.zero,tint);
+                }
+                int a = Mark(-.085f,0,-.061f,patina);
+                int b = Mark(0,.049f,-.061f,gold);
+                int c = Mark(.085f,0,-.061f,patina);
+                int d = Mark(0,-.049f,-.061f,patina);
+                int peak = Mark(-.012f,.005f,-.097f,polished);
+                s.Tri(a,b,peak); s.Tri(b,c,peak); s.Tri(c,d,peak); s.Tri(d,a,peak);
+            }
+            return s.Finish("Pierced vault gold");
+        }
+
         public static Mesh Emblem(Sprite sprite, Vector2[] edge)
         {
             var s = new Surface();
