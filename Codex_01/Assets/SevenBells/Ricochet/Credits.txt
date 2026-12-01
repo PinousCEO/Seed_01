@@ -1,0 +1,8 @@
+Heroes — Kay Lousberg, KayKit-Character-Pack-Adventures-1.0
+https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47
+
+Hostiles — Kay Lousberg, KayKit-Character-Pack-Skeletons-1.0
+https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/tree/15b62b9bad122f72926c10fb14d622c73819fa54
+
+Hall — Kay Lousberg, KayKit-Dungeon-Remastered-1.0
+https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/tree/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07

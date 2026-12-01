@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: ae38ac0fcdf7525e8db427c3c0bf5c26
+AudioImporter:
+  externalObjects: {}
+  serializedVersion: 8
+  defaultSettings:
+    serializedVersion: 2
+    loadType: 0
+    sampleRateSetting: 0
+    sampleRateOverride: 44100
+    compressionFormat: 0
+    quality: 1
+    conversionMode: 0
+    preloadAudioData: 1
+  platformSettingOverrides: {}
+  forceToMono: 0
+  normalize: 1
+  loadInBackground: 0
+  ambisonic: 0
+  3D: 1
+  userData: "CC0 1.0 | https://freesound.org/people/qubodup/sounds/442774/ | qubodup | trimmed, mono, level matched"
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: 6103a26eef4e50f6a475a185664f34ed
+AudioImporter:
+  externalObjects: {}
+  serializedVersion: 8
+  defaultSettings:
+    serializedVersion: 2
+    loadType: 0
+    sampleRateSetting: 0
+    sampleRateOverride: 44100
+    compressionFormat: 0
+    quality: 1
+    conversionMode: 0
+    preloadAudioData: 1
+  platformSettingOverrides: {}
+  forceToMono: 0
+  normalize: 1
+  loadInBackground: 0
+  ambisonic: 0
+  3D: 1
+  userData: "CC0 1.0 | https://freesound.org/people/itinerantmonk108/sounds/668786/ | itinerantmonk108 | trimmed, mono, level matched"
+  assetBundleName: 
+  assetBundleVariant: 
