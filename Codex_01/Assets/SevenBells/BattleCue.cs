@@ -11,13 +11,21 @@ namespace SevenBells
         Shot, Dart, Slash, Sweep, Meteor, ExtraHit, Arc, Drain,
         Slow, Poison, Burn, Mark, Peel, Push, Silence,
         Trap, TrapSprung, FireFloor, Mirror, MirrorBurst,
-        Toll
+        Toll,
+        // Weapon spells. Spread takes the tile the fire leaves, then the tiles it reaches. Storm takes the tiles struck.
+        Freeze, Seed, Bloom, Spread, Storm,
+        // The broken bottle, then the three tiles where its embers land.
+        EmberScatter
     }
 
     public sealed partial class BellBattle
     {
         static readonly int[] NoCells = Array.Empty<int>();
-        // look: 0 for the plain picture, or companion id + 1 for that companion's own.
+        // Positive looks are companion id + 1. Zero is the ordinary effect.
+        internal const int BottleLook=-1;
+        Task FireCue(BattleCue cue,bool bottle,params int[] cells) =>
+            PresentCue==null ? Task.CompletedTask : PresentCue(cue,bottle?BottleLook:cueLook,cells);
+
         internal Func<BattleCue,int,int[],Task> PresentCue;
         int cueLook;
 

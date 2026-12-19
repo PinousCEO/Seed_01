@@ -4,8 +4,8 @@ using UnityEngine.Rendering;
 
 namespace SevenBells
 {
-    // Textured sprite particles for the ten "classic" spells. Sprites are drawn in one mesh
-    // from one atlas; refracting shock rings use a second mesh that samples the opaque scene.
+    // Flow-mapped flames, smoke and light share a dynamic mesh. Unity particle systems
+    // draw the tumbling fragments and trailing sparks. Both use the battle clock.
     internal sealed partial class ClassicVfx
     {
         internal enum Face { Billboard, Ground, Velocity, Upright }
@@ -40,7 +40,7 @@ namespace SevenBells
         static Texture2D Load(string path,TextureWrapMode wrap)
         {
             var t=new Texture2D(2,2,TextureFormat.RGBA32,true,true){name=path,wrapMode=wrap,filterMode=FilterMode.Bilinear};
-            t.LoadImage(Resources.Load<TextAsset>(path).bytes,true);
+            t.LoadImage(GameContent.Load<TextAsset>(path).bytes,true);
             return t;
         }
         GameObject Holder(string name,Transform parent,int layer,Mesh m,Material mat)
@@ -53,9 +53,9 @@ namespace SevenBells
             r.shadowCastingMode=ShadowCastingMode.Off;r.receiveShadows=false;
             return go;
         }
-        internal ClassicVfx(Transform parent,int layer,Camera lens)
+        internal ClassicVfx(Transform parent,int layer,Camera lens,SpellParticleArt particleArt)
         {
-            this.lens=lens;iceParent=parent;iceLayer=layer;
+            this.lens=lens;this.particleArt=particleArt;iceParent=parent;iceLayer=layer;
             atlas=Load("Expedition/ClassicVfxAtlas",TextureWrapMode.Clamp);
             noise=Load("Expedition/ClassicVfxNoise",TextureWrapMode.Repeat);
             material=new Material(Resources.Load<Shader>("Expedition/ClassicVfx")){name="Classic spell sprites",mainTexture=atlas};
@@ -79,7 +79,7 @@ namespace SevenBells
                 face=Face.Billboard,grow=1,stretch=1,erode0=0,erode1=0,soft=.35f,hold=0,fadeIn=0,add=1,heat=0,bright=1,layer=1,
                 rot=Rand()*360,axis=Vector3.up,seed=Rand()*8};
         }
-        internal void Add(in Particle p){if(live.Count<6000)live.Add(p);}
+        internal void Add(in Particle p){if(live.Count<6000){live.Add(p);needsTick=true;}}
         internal void Warp(Vector3 pos,float size0,float size1,float life,float power,Color32 tint,float at)
         {
             ripples.Add(new Ripple{pos=pos,size0=size0,size1=size1,life=life,power=power,tint=tint,age=-at});
@@ -88,9 +88,68 @@ namespace SevenBells
 
         internal void Clear()
         {
-            ClearIce();ClearStickers();live.Clear();ripples.Clear();jolts.Clear();mesh.Clear();rippleMesh.Clear();
+            ClearIce();ClearStickers();bursts.Clear();frostForms.Clear();
+            foreach(var emitter in ejecta)emitter?.Clear();
+            live.Clear();ripples.Clear();jolts.Clear();mesh.Clear();rippleMesh.Clear();
             if(lens && shakeOffset!=Vector3.zero)lens.transform.position-=shakeOffset;
             shakeOffset=Vector3.zero;shake=0;needsTick=false;
+        }
+
+        // One reusable pair of Shuriken systems per active element. The holder has an
+        // identity world transform, so the emitters use the same coordinates as the mesh.
+        readonly SpellParticleArt particleArt;
+        readonly SpellParticleEmitter[] ejecta=new SpellParticleEmitter[5];
+        struct ImpactBurst { public Vector3 pos; public float when,scale; public int school,count,form; }
+        readonly List<ImpactBurst> bursts=new(32);
+
+        void Fragments(int school,Vector3 pos,float scale,float delay,int count,int form=-1)
+        {
+            if((uint)school>=ejecta.Length || bursts.Count>=128)return;
+            needsTick=true;
+            bursts.Add(new ImpactBurst{school=school,pos=pos,scale=scale,when=clock+delay,count=count,form=form});
+        }
+
+        bool TickBursts(float dt,Vector3 forward)
+        {
+            bool visible=false;
+            foreach(var system in ejecta)if(system!=null)visible|=system.Advance(dt);
+            for(int i=bursts.Count-1;i>=0;i--){
+                var b=bursts[i];
+                if(b.when>clock)continue;
+                bursts.RemoveAt(i);
+                int e=b.school;
+                var emitter=ejecta[e];
+                if(emitter==null){
+                    emitter=ejecta[e]=new SpellParticleEmitter(holder.transform,particleArt);
+                    emitter.Begin(e,true);
+                }
+                var pigment=SpellParticleArt.Palette[e];
+                var edge=pigment.edge;
+                var body=pigment.body;
+                // Keep late fragments in the colours of the cast that produced them.
+                if((uint)b.form<10){
+                    switch(e){
+                        case 0:edge=Flames[b.form].core;body=Flames[b.form].mantle;break;
+                        case 1:edge=FrostColors[b.form].light;body=FrostColors[b.form].mid;break;
+                        case 2:edge=VoltColors[b.form].edge;body=VoltColors[b.form].haze;break;
+                    }
+                }
+                float drift=Rand(0,6.28f);
+                for(int j=0;j<b.count;j++){
+                    bool trail=(j%3)!=0;
+                    float a=j*2.4f+drift+Rand(-.22f,.22f);
+                    var dir=R*Mathf.Cos(a)+U*(Mathf.Sin(a)+(e==0?.56f:.18f))+forward*Rand(-.3f,.3f);
+                    float speed=Rand(2.1f,5.6f)*(e==2?1.42f:e==3?.72f:1f);
+                    var color=trail?Color32.Lerp(edge,C(255,255,240),Rand(.08f,.55f)):body;
+                    var angles=new Vector3(Rand(0,360),Rand(0,360),Rand(0,360));
+                    emitter.Emit(trail?SpellParticleArt.Layer.Glint:SpellParticleArt.Layer.Fragment,
+                        b.pos-forward*1.75f+dir*(.13f*b.scale),dir*(speed*b.scale),
+                        (trail?Rand(.095f,.19f):Rand(.112f,.235f))*b.scale,
+                        Rand(.31f,.71f)*(e==2?.72f:1),color,angles,state|1u);
+                }
+                visible=true;
+            }
+            return visible || bursts.Count!=0;
         }
 
         void Quad(Vector3 o,Vector3 x,Vector3 y){verts.Add(o-x-y);verts.Add(o-x+y);verts.Add(o+x+y);verts.Add(o+x-y);}
@@ -98,7 +157,7 @@ namespace SevenBells
 
         internal void Tick(float dt)
         {
-            if(!needsTick)return;
+            if(!needsTick || dt<=0)return;
             clock+=dt;
             // The view kicks on heavy hits. Remove last frame's offset before applying the new one.
             if(shakeOffset!=Vector3.zero)lens.transform.position-=shakeOffset;
@@ -108,6 +167,7 @@ namespace SevenBells
             if(shakeOffset!=Vector3.zero)lens.transform.position+=shakeOffset;
 
             var right=R;var up=U;var forward=lens.transform.forward;
+            bool flying=TickBursts(dt,forward);
             TickIce(dt,forward);
             TickStickers(dt,right,up,forward);
             verts.Clear();tints.Clear();rippleUv.Clear();tris.Clear();
@@ -141,48 +201,50 @@ namespace SevenBells
                 write++;
             }
             live.RemoveRange(write,live.Count-write);
-            for(int layer=0;layer<3;layer++)
-            for(int i=0;i<live.Count;i++){
-                var p=live[i];
-                if(p.layer!=layer || p.age<0)continue;
-                float k=Mathf.Clamp01(p.age/Mathf.Max(.0001f,p.life));
-                float g=Mathf.Clamp01(k/Mathf.Max(.0001f,p.grow));g=1-(1-g)*(1-g)*(1-g);
-                float size=Mathf.LerpUnclamped(p.size0,p.size1,g);
-                float fade=Mathf.Clamp01((k-p.hold)/Mathf.Max(.0001f,1-p.hold));
-                Color32 c=Color32.Lerp(p.c0,p.c1,fade);
-                if(p.fadeIn>0)c.a=(byte)(c.a*Mathf.Clamp01(p.age/p.fadeIn));
-                if(p.flicker>0)c.a=(byte)(c.a*(1-p.flicker*(.5f+.5f*Mathf.Sin(clock*41+p.seed*23))));
-                float erode=Mathf.Lerp(p.erode0,p.erode1,fade);
-                // Lift everything but ground decals towards the lens so a hit covers its target.
-                Vector3 x,y,o=p.layer>0?p.pos-forward*1.4f:p.pos;
-                switch(p.face){
-                    case Face.Ground:
-                        var q=Quaternion.Euler(0,p.rot,0);x=q*Vector3.right*(size*.5f);y=q*Vector3.forward*(size*.5f*p.stretch);break;
-                    case Face.Velocity:
-                        var d=p.vel.sqrMagnitude>.0001f?p.vel:p.axis;
-                        var flat=(right*Vector3.Dot(d,right)+up*Vector3.Dot(d,up)).normalized;
-                        if(flat.sqrMagnitude<.01f)flat=up;
-                        float tail=p.trail>0?Mathf.Max(size*1.5f,d.magnitude*p.trail):p.length>0?p.length:size*p.stretch;
-                        y=flat*(tail*.5f);x=Vector3.Cross(flat,forward)*(size*.5f);break;
-                    case Face.Upright:
-                        // Anchored at its foot and extended along the axis.
-                        var a=p.axis.normalized;var side=Vector3.Cross(a,forward);
-                        side=side.sqrMagnitude<.0001f?right:side.normalized;
-                        y=a*(p.length>0?p.length*.5f:size*.5f*p.stretch);x=side*(size*.5f);o+=y;break;
-                    default:
-                        float rad=p.rot*Mathf.Deg2Rad,cs=Mathf.Cos(rad),sn=Mathf.Sin(rad);
-                        x=(right*cs+up*sn)*(size*.5f);y=(up*cs-right*sn)*(size*.5f*p.stretch);break;
+            for(int layer=0;layer<3;layer++){
+                if(layer==2)DrawFrostForms(dt,right,up,forward);
+                for(int i=0;i<live.Count;i++){
+                    var p=live[i];
+                    if(p.layer!=layer || p.age<0)continue;
+                    float k=Mathf.Clamp01(p.age/Mathf.Max(.0001f,p.life));
+                    float g=Mathf.Clamp01(k/Mathf.Max(.0001f,p.grow));g=1-(1-g)*(1-g)*(1-g);
+                    float size=Mathf.LerpUnclamped(p.size0,p.size1,g);
+                    float fade=Mathf.Clamp01((k-p.hold)/Mathf.Max(.0001f,1-p.hold));
+                    Color32 c=Color32.Lerp(p.c0,p.c1,fade);
+                    if(p.fadeIn>0)c.a=(byte)(c.a*Mathf.Clamp01(p.age/p.fadeIn));
+                    if(p.flicker>0)c.a=(byte)(c.a*(1-p.flicker*(.5f+.5f*Mathf.Sin(clock*41+p.seed*23))));
+                    float erode=Mathf.Lerp(p.erode0,p.erode1,fade);
+                    // Lift everything but ground decals towards the lens so a hit covers its target.
+                    Vector3 x,y,o=p.layer>0?p.pos-forward*1.4f:p.pos;
+                    switch(p.face){
+                        case Face.Ground:
+                            var q=Quaternion.Euler(0,p.rot,0);x=q*Vector3.right*(size*.5f);y=q*Vector3.forward*(size*.5f*p.stretch);break;
+                        case Face.Velocity:
+                            var d=p.vel.sqrMagnitude>.0001f?p.vel:p.axis;
+                            var flat=(right*Vector3.Dot(d,right)+up*Vector3.Dot(d,up)).normalized;
+                            if(flat.sqrMagnitude<.01f)flat=up;
+                            float tail=p.trail>0?Mathf.Max(size*1.5f,d.magnitude*p.trail):p.length>0?p.length:size*p.stretch;
+                            y=flat*(tail*.5f);x=Vector3.Cross(flat,forward)*(size*.5f);break;
+                        case Face.Upright:
+                            // Anchored at its foot and extended along the axis.
+                            var a=p.axis.normalized;var side=Vector3.Cross(a,forward);
+                            side=side.sqrMagnitude<.0001f?right:side.normalized;
+                            y=a*(p.length>0?p.length*.5f:size*.5f*p.stretch);x=side*(size*.5f);o+=y;break;
+                        default:
+                            float rad=p.rot*Mathf.Deg2Rad,cs=Mathf.Cos(rad),sn=Mathf.Sin(rad);
+                            x=(right*cs+up*sn)*(size*.5f);y=(up*cs-right*sn)*(size*.5f*p.stretch);break;
+                    }
+                    if(p.flip)x=-x;
+                    int cell=(int)p.sprite;
+                    int n=verts.Count;
+                    Quad(o,x,y);
+                    var fx=new Vector4(p.add,p.heat*(1-.8f*fade),p.bright,0);
+                    var where=new Vector4(cell%4,4-cell/4,p.seed,p.flow);
+                    uv0.Add(new Vector4(0,0,erode,p.soft));uv0.Add(new Vector4(0,1,erode,p.soft));
+                    uv0.Add(new Vector4(1,1,erode,p.soft));uv0.Add(new Vector4(1,0,erode,p.soft));
+                    for(int j=0;j<4;j++){tints.Add(c);uv1.Add(fx);uv2.Add(where);}
+                    Indices(n);
                 }
-                if(p.flip)x=-x;
-                int cell=(int)p.sprite;
-                int n=verts.Count;
-                Quad(o,x,y);
-                var fx=new Vector4(p.add,p.heat*(1-.8f*fade),p.bright,0);
-                var where=new Vector4(cell%4,4-cell/4,p.seed,p.flow);
-                uv0.Add(new Vector4(0,0,erode,p.soft));uv0.Add(new Vector4(0,1,erode,p.soft));
-                uv0.Add(new Vector4(1,1,erode,p.soft));uv0.Add(new Vector4(1,0,erode,p.soft));
-                for(int j=0;j<4;j++){tints.Add(c);uv1.Add(fx);uv2.Add(where);}
-                Indices(n);
             }
             mesh.Clear();
             if(verts.Count>0){
@@ -203,8 +265,8 @@ namespace SevenBells
                 }
                 live[i]=p;
             }
-            needsTick=live.Count!=0 || exposures.Count!=0 || jolts.Count!=0 || shakeOffset!=Vector3.zero ||
-                ripples.Count!=0 || stickers.Count!=0 || solids.Count!=0 || chunks.Count!=0 || vines.Count!=0 || rimes.Count!=0;
+            needsTick=flying || frostForms.Count!=0 || live.Count!=0 || exposures.Count!=0 || jolts.Count!=0 || shakeOffset!=Vector3.zero ||
+                ripples.Count!=0 || stickers.Count!=0 || ribbons.Count!=0 || solids.Count!=0 || chunks.Count!=0 || vines.Count!=0 || rimes.Count!=0;
         }
 
         internal void Dispose()

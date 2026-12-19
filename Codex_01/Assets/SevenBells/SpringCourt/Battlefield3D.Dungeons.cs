@@ -21,7 +21,7 @@ namespace SevenBells
             Bevel(surround,new Vector3(midX,level-.33f,centerZ),new Vector3(maxX-minX+24,.42f,maxZ-minZ+24),iron,iron,0,.045f);
             for(int i=0;i<surround.uv.Count;i++)surround.uv[i]=new Vector2(-1,0);
             if(!regionalGround)regionalGround=new Material(Resources.Load<Shader>("Watermill/RegionalGround"));
-            regionalGround.mainTexture=Resources.Load<Texture2D>("Watermill/Regions/vault-workbench");
+            regionalGround.mainTexture=GameContent.Load<Texture2D>("Watermill/Regions/vault-workbench");
             regionalGround.SetVector("_CourtRect",new Vector4(minX-.88f*cw,minZ-.55f*ch,
                 1/(maxX-minX+1.76f*cw),1/(maxZ-minZ+1.48f*ch)));
             Emit("VaultTimberGallery",surround,regionalGround,true);

@@ -9,7 +9,7 @@ namespace SevenBells
     // along a curve, tumbling fragments when things break, and a stain spreading over the floor.
     internal sealed partial class ClassicVfx
     {
-        enum Shape : byte { Spike, Ball, Pillar, Plate }
+        enum Shape : byte { Spike, Ball, Pillar, Plate, Flask, Meteor, Ember }
         struct Solid
         {
             public Vector3 foot, axis, vel; public float width, height, age, life, seed, fade, gravity, drag, spin, glow;
@@ -120,6 +120,9 @@ namespace SevenBells
 
         void BuildSolid(in Solid c,Vector3 forward)
         {
+            if(c.shape==Shape.Ember){BuildEmber(c);return;}
+            if(c.shape==Shape.Flask){BuildFlask(c,forward);return;}
+            if(c.shape==Shape.Meteor){BuildMeteor(c,forward);return;}
             float t=c.age;
             float left=c.life-t;
             float dissolve=left<c.fade?1-left/c.fade:0;

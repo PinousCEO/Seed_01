@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: SevenBells Plaza
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: SevenBells Plaza
+  m_GUID: 5b24028eab85792418654cf58a829096
+  m_SerializeEntries:
+  - m_GUID: 0210d30e36d0417fafe8340f9b38ab90
+    m_Address: plaza/PlazaRuins
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 10b45076a86e4ab6b6452cce5c058afb
+    m_Address: plaza/VillageWorks
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2d9876e132e1495e8e32b8224f7721a7
+    m_Address: plaza/VillageYard
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 360ab226a7094dc39310fea5c6445786
+    m_Address: plaza/PlazaSpring
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4034a9a383bd450fa3d057198c7c53a7
+    m_Address: plaza/VillageDecor
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4c7943b287254200be4191a18245d1ac
+    m_Address: plaza/VillageSites
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 526317eca25f48f1bfb8de1ef62e7c76
+    m_Address: plaza/PlazaCrew
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ddd1fdfd8d54f29a6d1d6f32f5b25da
+    m_Address: plaza/VillageTrim
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: c063cecb6436d03419081f2f654a0e9e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 406bcd4004f1ca64ca771e657d56090d, type: 2}
+    - {fileID: 11400000, guid: 85121b8fea6019c49938e47eb7e22c33, type: 2}

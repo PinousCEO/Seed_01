@@ -23,18 +23,18 @@ namespace SevenBells
             smith = forge;
             opened = Time.unscaledTime;
             raycastTarget = false;
-            texture = Resources.Load<Texture2D>(Art + (smith ? "SummonForge" : "SummonGrove"));
+            texture = GameContent.Load<Texture2D>(Art + (smith ? "SummonForge" : "SummonGrove"));
             paint = new Material(Resources.Load<Shader>(Art + (smith ? "PaintedForge" : "PaintedManor")));
             material = paint;
             if (smith)
-                paint.SetTexture("_Tool", Resources.Load<Texture2D>(Art + "SmithHammerGrip"));
+                paint.SetTexture("_Tool", GameContent.Load<Texture2D>(Art + "SmithHammerGrip"));
             else
             {
-                paint.SetTexture("_Garden", Resources.Load<Texture2D>(Art + "ManorOrchard"));
-                paint.SetTexture("_Residents", Resources.Load<Texture2D>(Art + "ManorResidents"));
+                paint.SetTexture("_Garden", GameContent.Load<Texture2D>(Art + "ManorOrchard"));
+                paint.SetTexture("_Residents", GameContent.Load<Texture2D>(Art + "ManorResidents"));
             }
             sound = GuildSettings.Source(gameObject);
-            cue = Resources.Load<AudioClip>(Art + (smith ? "HammerContact" : "FernRustle"));
+            cue = GameContent.Load<AudioClip>(Art + (smith ? "HammerContact" : "FernRustle"));
             UpdatePaint();
         }
 

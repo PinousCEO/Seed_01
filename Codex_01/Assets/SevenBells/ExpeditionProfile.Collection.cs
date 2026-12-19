@@ -25,7 +25,7 @@ namespace SevenBells
         public List<PetReward> OpenPets(int amount)
         {
             var results=new List<PetReward>();
-            if(!CanOpen(amount))return results;
+            if(!HasAccess(JourneyFeature.Pets) || !CanOpen(amount))return results;
             bool rare=false;
             for(int i=0;i<amount;i++)
             {
@@ -33,7 +33,7 @@ namespace SevenBells
                 var pet=GuildCollection.DrawPet(tier);
                 rare|=tier>=EquipmentCodex.RareTier;
                 int refund=0;
-                if(pets.Contains(pet.id)){refund=1+tier;seals+=refund;}else pets.Add(pet.id);
+                if(pets.Contains(pet.id)){refund=1+tier;seals=Credit(seals,refund);}else pets.Add(pet.id);
                 results.Add(new PetReward(pet,refund));
             }
             tickets-=SummonCost(amount);Save();return results;
@@ -54,7 +54,8 @@ namespace SevenBells
         {
             if(index<0 || index>=Offers.Length)return false;
             var offer=Offers[index];
-            if(silver<offer.silver)return false;
+            if(silver<offer.silver || !CanStore(offer) || ExchangeLeft(index)==0)return false;
+            town.purchases[index]++;
             silver-=offer.silver;tickets+=offer.keys;seals+=offer.stones;Save();return true;
         }
     }

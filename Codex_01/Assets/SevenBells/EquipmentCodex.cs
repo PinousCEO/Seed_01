@@ -56,11 +56,11 @@ namespace SevenBells
         public static string SupportRule(int id) => IsAccessory(id) ? "" : RaidCodex.SpellPassive(Prototype(id));
         public static int AttackStat(GearItem g) => IsAccessory(g.id) ? Definition(g.id).attack + g.tier/2 + g.level/5 : 0;
         public static int HealthStat(GearItem g) => IsAccessory(g.id) ? Definition(g.id).health + 2*g.tier + g.level : 0;
-        public static int SpellPower(GearItem g,bool essence) => IsAccessory(g.id) ? 0 : g.level + 2*System.Math.Max(0,g.tier-RareTier) +
+        public static int SpellPower(GearItem g,bool essence) => IsAccessory(g.id) ? 0 : g.level + (g.level>0?4:0) + 2*System.Math.Max(0,g.tier-RareTier) +
             (Definition(g.id).variant == (essence ? 2 : 1) ? (essence ? 3 : 2) : 0);
 
         public static int Power(int tier, int level) => tier * 2 + level;
-        
+
         public static int LevelCap(int tier) => 5 + tier * 5;
         public static int StoneCost(int level) => 1 + level / 2;
         public static int GoldCost(int level) => 20 + level * 15;

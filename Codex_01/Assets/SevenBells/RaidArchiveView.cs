@@ -9,7 +9,7 @@ namespace SevenBells
     public sealed class RaidArchiveView : MonoBehaviour
     {
         SevenBellsGame game;
-        EnemyJournal journal;
+        bool roomsLoaded;
         readonly Queue<int> fresh=new Queue<int>();
         int[] rooms = new int[RaidCodex.Species.Length];
         FieldGuide book;
@@ -22,26 +22,35 @@ namespace SevenBells
         float noticeTime;
         Vector2 badgeHome;
         public bool IsOpen => book != null;
-        public bool HasEntry(int species) => rooms[species] > 0;
+        public bool HasEntry(int species)
+        {
+            if(!roomsLoaded)ReadRooms();
+            return rooms[species]>0;
+        }
         public void Initialize(SevenBellsGame owner)
         {
             game=owner;
-            badgeHome=encounter.GetComponent<RectTransform>().anchoredPosition;
+            var badge=(RectTransform)encounter.transform;
+            badgeHome=badge.anchoredPosition+Vector2.down*game.hud.HeaderDepth;
+            badge.anchoredPosition=badgeHome;
             encounter.gameObject.SetActive(false);
             encounter.onClick.AddListener(OpenEncounter);
-            try{OpenJournal();}catch(Exception e){Debug.LogError("도감 DB 열기 실패: "+e.Message);}
         }
-        void OpenJournal()
+        void ReadRooms()
         {
-            if(journal!=null)return;
-            journal=EnemyJournal.Open();
-            try{rooms=journal.FirstRooms();}catch{journal.Dispose();journal=null;throw;}
+            try
+            {
+                using var journal=EnemyJournal.Open();
+                rooms=journal.FirstRooms();
+                roomsLoaded=true;
+            }
+            catch(Exception e){Debug.LogError("도감 DB 열기 실패: "+e.Message);}
         }
         public void Record(BellBattle battle)
         {
             if(battle.sightings.Count==0)return;
             try{
-                OpenJournal();
+                using var journal=EnemyJournal.Open();
                 var entries=journal.Discover(battle.sightings,battle.room,battle.hero);
                 foreach(int id in entries){rooms[id]=battle.room;fresh.Enqueue(id);}
                 battle.sightings.Clear();
@@ -78,11 +87,12 @@ namespace SevenBells
             int id=shown;shown=-1;encounter.gameObject.SetActive(false);
             OpenBook(0,id);
         }
-        public void Threat(BellBattle battle)
+        // The old scene includes a full-width toast over the front row.
+        internal void HideThreatBar()
         {
-            var front=battle.foes.Where(f=>f.y==0).ToArray();
-            threatPanel.SetActive(front.Length>0);
-            if(front.Length>0)threat.text=$"돌파 임박  {front.Length}마리 · 최대 {front.Sum(f=>RaidCodex.Breach(f.species))} 피해";
+            // Both references are serialized in the battle scene shipped with the client.
+            if(threat)threat.enabled=false;
+            threatPanel.SetActive(false);
         }
         public void Open(int section)=>OpenBook(section,-1);
         void OpenBook(int section,int id)
@@ -90,15 +100,16 @@ namespace SevenBells
             if(book || game.Battle==null)return;
             game.hud.CancelBoardInput();
             var battle=game.Battle;
+            ReadRooms();
             book=FieldGuide.Show(game.hud.safeContent,game.roomTitle.font,rooms,
                 species=>game.court.chapterArt.monsterRosters[species/5].roles[species%5].material.mainTexture,
-                battle.cards.OrderBy(card=>card).ToArray(), game.progression.IconFor, battle.Region,section,id,Close,currentRun:true);
+                battle.cards.OrderBy(card=>card).ToArray(),game.progression.IconFor,battle.Region,section,id,Close,
+                currentRun:true,augmentProgress:battle.AugmentProgress,run:battle,weaponIcon:SpellIllustration.Get);
         }
         public void Close()
         {
             if(!book)return;
             book.gameObject.SetActive(false);Destroy(book.gameObject);book=null;
         }
-        void OnDestroy(){journal?.Dispose();}
     }
 }

@@ -61,6 +61,7 @@ namespace SevenBells
             while(game.hud.IsPaused)await Awaitable.NextFrameAsync(token);
             int x=cell%BellBattle.Columns, y=cell/BellBattle.Columns;
             var end=CellPoint(cell)+Vector3.up*.12f;
+            var art=Vfx.Spells.Art;
             var shot=Vfx.Spells.Cast(element,-1,GatePoint(x),end,.76f,0,.20f,true);
             uint cast=shot.CastNumber;
             while(!shot.Landed(cast))await Awaitable.NextFrameAsync(token);
@@ -69,6 +70,23 @@ namespace SevenBells
 
             int axis=shape==AugmentImpact.Wave?0:shape==AugmentImpact.Row?1:2;
             float reach=axis==0?radius:axis==1?Mathf.Max(x,BellBattle.Columns-1-x):Mathf.Max(y,BellBattle.Rows-1-y);
+            if(art!=null)
+            {
+                footprintBuffer.Clear();
+                for(int i=0;i<groundCells.Length;i++)
+                {
+                    int dx=Mathf.Abs(i%BellBattle.Columns-x),dy=Mathf.Abs(i/BellBattle.Columns-y);
+                    if(axis==0?dx+dy<=radius:axis==1?dy==0:dx==0)footprintBuffer.Add(CellPoint(i));
+                }
+                art.Footprint(element,CellPoint(cell),footprintBuffer.ToArray(),CellWidth,0);
+                // Hold for as long as the painted band took to cross, so damage still follows the sweep.
+                for(float elapsed=0;elapsed<.18f;)
+                {
+                    await Awaitable.NextFrameAsync(token);
+                    if(!game.hud.IsPaused)elapsed+=Time.deltaTime;
+                }
+                return;
+            }
             var layer=RentImpactLayer();
             var ink=new MaterialPropertyBlock();
             ink.SetVector(ImpactOrigin,new Vector4(x+.5f,y+.5f,0,0));

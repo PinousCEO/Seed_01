@@ -58,10 +58,18 @@ namespace SevenBells
         };
         static readonly BossTechnique vault=new("coin_press","주화 압착","방어도를 최대 3 소모해 성문에 돌파 공격력 30% 피해를 줍니다. 소모한 방어도 1당 계수 +15%p",4,0xFFCA70);
         static readonly BossTechnique trial=new("sigil_split","각인 분열","홀수 시전에는 각인 호위를 부르고, 짝수에는 돌파 공격력 30%로 성문을 칩니다. 생존 호위 한 마리당 +15%p, 최대 네 마리",4,0xB69CFF);
+        static readonly BossTechnique[] workshops={
+            new("sand_dive","쐐기 박기","남은 바위 하나마다 방어도 2를 얻고 한 칸 전진합니다",4,0xE4AD69),
+            new("glacial_charge","서리 숨결","남은 구근 하나마다 체력을 3% 회복하고 성문을 칩니다",4,0x99D1EC),
+            new("kiln_door","풀무질","등불이 완성되기 전에는 가마의 성문 공격이 두 배로 강해집니다",4,0xEE9B66),
+            new("apple_graft","마른 뿌리","마른 꽃밭 하나마다 모든 호위의 체력을 5% 회복합니다",3,0x9AD19B),
+            new("windmill_gust","맞바람","돛이 남아 있으면 선두 호위를 전진시키고, 모두 펴면 자신이 한 칸 후퇴합니다",3,0x8CDCD8)
+        };
         // The first cast introduces the boss before mature builds can burst it down.
         public static int OpeningTurn(int region,bool final,int dungeon=0)=>
             final && region>0 && dungeon==0 ? 2 : For(region,final,dungeon).Period;
-        public static BossTechnique For(int region,bool final=true,int dungeon=0)=>dungeon==1?vault:dungeon==2?trial:final?techniques[region]:sentinels[region];
+        public static BossTechnique For(int region,bool final=true,int dungeon=0)=>WorkshopDungeon.For(dungeon)!=null?
+            workshops[dungeon-WorkshopDungeon.Lockyard]:dungeon==1?vault:dungeon==2?trial:final?techniques[region]:sentinels[region];
     }
 
     public sealed partial class BellBattle
@@ -84,7 +92,7 @@ namespace SevenBells
         }
         void Reinforce(Foe boss,int kind)
         {
-            if(foes.Count>=7 || !Spawn(kind))return;
+            if(foes.Count>=7 || Spawn(kind)==null)return;
             enemyActions.Add(new EnemyAction{from=boss.Cell,to=boss.Cell,source=boss,kind=boss.kind,action=ActionKind.Summon});
         }
         static void Fortify(Foe foe,int n)
@@ -110,7 +118,7 @@ namespace SevenBells
             {
                 case 1:
                     int ember=Array.FindIndex(fire,t=>t>0);
-                    if(ember>=0)fire[ember]=0;
+                    if(ember>=0){fire[ember]=0;bottleFire[ember]=false;}
                     Fortify(boss,ember>=0?4:1);break;
                 case 2:
                     if(rear!=null){int dx=Math.Sign(boss.x-rear.x);StepPattern(rear,dx,dx==0?-1:0);}break;
@@ -150,10 +158,31 @@ namespace SevenBells
             var boss=regionalLeader;
             var technique=BossTechnique.For(BossRegion,FinalRound,Dungeon);
             nextPatternTurn=turn+technique.Period;
-            if(tideInterrupted){tideInterrupted=false;message=technique.Name+" 차단 성공";return;}
+            if(tideInterrupted){Deflections++;tideInterrupted=false;message=technique.Name+" 차단 성공";return;}
             SignalTechnique(boss);
             var escorts=foes.Where(f=>f!=boss).OrderBy(f=>f.y).ThenBy(f=>f.x).ToArray();
-            if(Dungeon>0)
+            if(Workshop!=null)
+            {
+                int remaining=Math.Max(Workshop.NeedsLargeLamp?1:0,Workshop.Goal-Workshop.Done);
+                switch(Dungeon)
+                {
+                    case WorkshopDungeon.Lockyard:
+                        Fortify(boss,2*remaining);StepPattern(boss,0,-1);break;
+                    case WorkshopDungeon.Glasshouse:
+                        Mend(boss,3*remaining);await BossStrike(boss,40);break;
+                    case WorkshopDungeon.Lampworks:
+                        await BossStrike(boss,remaining>0?80:40);break;
+                    case WorkshopDungeon.Garden:
+                        foreach(var escort in escorts)Mend(escort,5*remaining);
+                        break;
+                    case WorkshopDungeon.Ferry:
+                        if(remaining==0)StepPattern(boss,0,1);
+                        else if(escorts.Length>0)StepPattern(escorts[0],0,-1);
+                        break;
+                }
+                patternCount++;message=technique.Name;return;
+            }
+            if(Dungeon==1 || Dungeon==2)
             {
                 if(Dungeon==1)
                 {
@@ -174,7 +203,7 @@ namespace SevenBells
                 message=technique.Name+" · "+technique.Tell;
                 return;
             }
-            switch(Region){
+            switch(BossRegion){
                 case 1: await BossStrike(boss,60);break;
                 case 2: boss.poison=0;Sidestep(boss);break;
                 case 3: Sidestep(boss);StepPattern(boss,0,-1);break;

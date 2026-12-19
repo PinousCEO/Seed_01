@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -5,13 +6,16 @@ namespace SevenBells
 {
     public sealed partial class MainMenu
     {
-        static readonly Color Midnight = new Color32(23,38,53,255), Denim = new Color32(38,59,74,255),
-            Vellum = new Color32(249,232,191,255), Letter = new Color32(237,241,233,255),
-            FinePrint = new Color32(178,201,201,255), BrassLine = new Color32(185,147,89,255);
-        static readonly string[] CoverArt = { "Forge", "Jewels", "Companions", "Provisions" };
-        static readonly Color[] PoolAccents = { new Color32(255,176,107,255), new Color32(128,229,214,255),new Color32(236,196,255,255) };
+        static readonly Color Midnight = GuildTheme.Slate, Denim = GuildTheme.Tile, Vellum = GuildTheme.Ivory,
+            Letter = GuildTheme.White, FinePrint = GuildTheme.Muted;
 
         int shopSection;
+        static readonly (string name, string label)[] ShopTabs = {
+            ("ShopFeatured", "보급 상점"), ("ShopSingles", "단품 교환"), ("ShopFree", "무료 보급"), ("GuildMerch","조합 상품"),
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            ("ShopPreview", "미리보기"),
+#endif
+        };
 
         static Image Block(Transform parent,string name,float x,float y,float width,float height,Color color,int radius=0)
         {
@@ -27,101 +31,140 @@ namespace SevenBells
             label.resizeTextForBestFit=true;label.resizeTextMinSize=Mathf.Max(13,size-4);label.resizeTextMaxSize=size;
             return label;
         }
-        RectTransform CatalogPage(string name,string title,string wallet)
+        RectTransform ShopLayout()
         {
-            var mat=Block(pages,name,0,0,720,956,Midnight);UiKit.Fill(mat.rectTransform);
-            var artboard=UiKit.Rect("Layout",mat.transform);Anchor(artboard,Middle,Vector2.zero,new Vector2(720,956));
-            Caption(artboard,title,-319,434,410,43,Letter);
-            Caption(artboard,wallet,80,428,239,22,Vellum,TextAnchor.MiddleRight);
-            Block(artboard,"HeaderRule",0,391,640,2,BrassLine);
-            return artboard;
+            var mat=UiKit.Panel("SupplyCounter",pages,GuildTheme.Slate,0);
+            UiKit.Fill(mat.rectTransform);
+            var art=UiKit.Rect("MarketView",mat.transform);
+            UiKit.Place(art,new Vector2(0,.67f),Vector2.one,Vector2.zero,Vector2.zero);
+            GuildTheme.Art("Market",art,"Market");
+            var layout=UiKit.Rect("Layout",mat.transform);
+            layout.anchorMin=new Vector2(.5f,.67f);layout.anchorMax=layout.anchorMin;
+            layout.pivot=new Vector2(.5f,1);
+            layout.sizeDelta=new Vector2(720,700);layout.anchoredPosition=Vector2.zero;
+            return layout;
         }
-        void CatalogTab(Transform parent,string name,string title,string resource,int index,int count,bool selected,UnityEngine.Events.UnityAction action)
+
+        void ShopTab(RectTransform parent,int index,int position,int count)
         {
-            float width=644f/count,x=(index-(count-1)*.5f)*width;
-            var plate=Block(parent,name,x,338,width-7,69,selected?Denim:Midnight,9);
-            if(resource!=null)Exhibit(plate.transform,"Emblem",WatermillArt.Get(resource),-47,1,42);
-            Caption(plate.transform,title,resource!=null?-21:-width/2,1,resource!=null?98:width,25,selected?Vellum:FinePrint,resource!=null?TextAnchor.MiddleLeft:TextAnchor.MiddleCenter);
-            if(selected)Block(plate.transform,"Underline",0,-31,width-12,3,Vellum);
-            Click(plate,action);
+            bool selected=shopSection==index;
+            var tile=UiKit.Panel(ShopTabs[index].name,parent,Color.clear,0);
+            UiKit.Place(tile.rectTransform,new Vector2((float)position/count,1),new Vector2((position+1f)/count,1),new Vector2(6,-76),new Vector2(-6,-2));
+            var label=UiKit.Label("Label",tile.transform,font,23,selected?GuildTheme.Amber:FinePrint,TextAnchor.MiddleCenter);
+            UiKit.Fill(label.rectTransform);label.text=ShopTabs[index].label;
+            if(selected){
+                var badge=GuildTheme.Inlay(tile.transform,GuildPostcardGraphic.Print.Selected,6);
+                if(receipt==null)GuildMotion.Enter(badge.rectTransform,Vector2.zero,.83f,PageDelay,.2f,true);
+            }
+            Click(tile,()=>{receipt=null;shopSection=index;Refresh();});
         }
-        Image PaintedCover(Transform parent,int art,string overline,string heading)
-        {
-            var frame=Block(parent,"IllustratedBanner",0,111,658,330,BrassLine,0);
-            var cover=Picture("KeyArt",frame.transform,"Atelier/"+CoverArt[art]);
-            UiKit.Fill(cover.rectTransform,2);
-            // A full-width scrim leaves the illustrated subjects visible to the right.
-            var shade=UiKit.Rect("TitleShade",cover.transform).gameObject.AddComponent<CatalogGradient>();
-            UiKit.Fill(shade.rectTransform);shade.raycastTarget=false;
-            Caption(cover.transform,overline,-303,5,247,20,art<3?PoolAccents[art]:Vellum);
-            var title=Caption(cover.transform,heading,-305,-45,335,44,Color.white);WatermillArt.Lettering(title);
-            return cover;
-        }
+
         void OpenSummonDetails()
         {
-            var p=PlazaDialog(PoolNames[summonPool]+" 소환 확률",600);if(!p)return;
-            Caption(p,"등급",-200,171,150,21,Cream);
-            Caption(p,"기본 확률",-20,171,122,20,Cream,TextAnchor.MiddleRight);
-            Caption(p,"보장 칸",108,171,99,20,Cream,TextAnchor.MiddleRight);
-            for(int i=0;i<5;i++){
-                float y=117-i*47;
-                Caption(p,EquipmentCodex.TierNames[i],-194,y,158,23,EquipmentCodex.TierColors[i]);
-                Caption(p,EquipmentCodex.RatePercent(i,false),-26,y,128,22,Letter,TextAnchor.MiddleRight);
-                Caption(p,EquipmentCodex.RatePercent(i,true),108,y,99,22,Letter,TextAnchor.MiddleRight);
+            var page=PlazaDialog(PoolNames[summonPool]+" 소환 확률",624,summonFilm.Poster);
+            if(!page)return;
+            var table=UiKit.Rect("RateTable",page);
+            FromTop(table,32,32,94,250);
+            void Rate(string id,string copy,float left,float right,float y,int size,TextAnchor align)
+            {
+                var label=UiKit.Label(id,table,font,size,Cream,align);
+                FromTop(label.rectTransform,left,right,y,39);
+                label.text=copy;
             }
-            Caption(p,"첫 9회에 희귀 이상이 없으면 10번째에 보장 확률 적용",-240,-124,480,17,Cream,TextAnchor.MiddleCenter);
-            Caption(p,"보너스 1회는 기본 확률 적용",-240,-150,480,17,Cream,TextAnchor.MiddleCenter);
-            Caption(p,summonPool==2?"중복 펫은 등급에 따라 각인석 1~5개로 교환":"같은 품목·등급 3개로 합성 가능",-217,-181,434,17,FinePrint,TextAnchor.MiddleCenter);
+            Rate("Grade","등급",0,280,0,21,TextAnchor.MiddleLeft);
+            Rate("Base","기본 확률",163,110,0,21,TextAnchor.MiddleRight);
+            Rate("Guaranteed","보장 칸",336,0,0,21,TextAnchor.MiddleRight);
+            for(int i=0;i<EquipmentCodex.TierNames.Length;i++)
+            {
+                float y=41+i*42;
+                var swatch=UiKit.Panel("GradeColor"+i,table,EquipmentCodex.TierColors[i],4);
+                UiKit.Place(swatch.rectTransform,TopLeft,TopLeft,new Vector2(1,-y-26),new Vector2(14,-y-13));
+                Rate("Name"+i,EquipmentCodex.TierNames[i],25,280,y,23,TextAnchor.MiddleLeft);
+                Rate("Base"+i,EquipmentCodex.RatePercent(i,false),163,110,y,23,TextAnchor.MiddleRight);
+                Rate("Guaranteed"+i,EquipmentCodex.RatePercent(i,true),336,0,y,23,TextAnchor.MiddleRight);
+            }
+            var rule=UiKit.Panel("RateRule",page,new Color32(124,143,140,255),0);
+            FromTop(rule.rectTransform,32,32,347,2);
+            void Note(string id,string copy,float top,float height)
+            {
+                var label=UiKit.Label(id,page,font,20,FinePrint,TextAnchor.MiddleLeft,FontStyle.Normal);
+                FromTop(label.rectTransform,32,32,top,height);
+                GuildIcons.Set(label,copy);
+            }
+            Note("GuaranteeRule","첫 9회에 희귀 이상이 없으면 10번째에 보장 확률 적용",361,54);
+            Note("BonusRule","보너스 1회는 기본 확률 적용",419,32);
+            Note("DuplicateRule",summonPool==2?$"중복 펫은 등급에 따라 {GuildIcons.Stones} 1~5개로 교환":"같은 품목·등급 3개로 합성 가능",457,46);
         }
+        static string OfferContents(ExpeditionProfile.Offer offer)
+        {
+            string keys=offer.keys>0?$"{GuildIcons.Keys} {offer.keys:N0}":"";
+            string stones=offer.stones>0?$"{GuildIcons.Stones} {offer.stones:N0}":"";
+            return offer.keys>0 && offer.stones>0?keys+" · "+stones:keys+stones;
+        }
+
         void Shop()
         {
-            var p=CatalogPage("SupplyCounter","조합 상점","보유 은화  "+profile.Gold.ToString("N0"));
-            CatalogTab(p,"ShopFeatured","추천 보급",null,0,3,shopSection==0,()=>{shopSection=0;Refresh();});
-            CatalogTab(p,"ShopSingles","단품 교환",null,1,3,shopSection==1,()=>{shopSection=1;Refresh();});
-            CatalogTab(p,"ShopFree","무료 보급",null,2,3,shopSection==2,()=>{shopSection=2;Refresh();});
-            if(shopSection==0){
-                var offer=ExpeditionProfile.Offers[2];
-                PaintedCover(p,3,"조합 추천",offer.name);
-                Caption(p,"상자 구성",-314,-102,290,27,Letter);
-                for(int i=0;i<2;i++){
-                    var card=Block(p,"BundleItem"+i,(i==0?-1:1)*158,-202,302,119,Denim,12);
-                    Exhibit(card.transform,"Item",WatermillArt.Get(i==0?"key":"stone"),-93,0,76);
-                    Caption(card.transform,i==0?"황동 열쇠":"각인석",-42,17,179,23,Letter);
-                    Caption(card.transform,(i==0?offer.keys:offer.stones)+"개",-42,-21,170,22,Vellum);
+            var p=ShopLayout();
+            // Keep shortcut IDs stable when a disabled section is omitted.
+            bool offers=profile.HasAccess(JourneyFeature.Summon);
+            bool Visible(int section)=>section switch {
+                2=>offers && (RewardedAds.Cap(AdPlacement.ShopSilver)>0 || RewardedAds.Cap(AdPlacement.ShopSeals)>0),
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                4=>offers || System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-shopPreview")>=0,
+#endif
+                _=>true
+            };
+            var sections=Enumerable.Range(0,ShopTabs.Length).Where(Visible).ToArray();
+            if(!sections.Contains(shopSection))shopSection=0;
+            for(int i=0;i<sections.Length;i++)ShopTab(p,sections[i],i,sections.Length);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(shopSection==4){ShowProductPreview(p);return;}
+#endif
+            lastDungeonDay=System.DateTime.Today;
+            if(shopSection==3)GuildMarket(p);
+            else if(shopSection==0 || shopSection==1)
+            {
+                int count=shopSection==0?ExpeditionProfile.Offers.Length:2;
+                for(int i=0;i<count;i++){
+                    var offer=ExpeditionProfile.Offers[i];
+                    var card=Block(p,"MarketStall"+i,0,182-i*144,664,125,Vellum,12);
+                    if(receipt==null)GuildMotion.Row(card.rectTransform,i,PageDelay);
+                    Exhibit(card.transform,"Merchandise",WatermillArt.Get(i switch {0=>"GuildUI/ShopKey",1=>"GuildUI/ShopPouch",_=>"GuildUI/ShopChest"}),-263,0,87);
+                    Block(card.transform,"Rule",-204,0,1,64,GuildTheme.Rule);
+                    Caption(card.transform,offer.name,-182,17,331,31,Ink);
+                    Caption(card.transform,OfferContents(offer)+"  ·  오늘 "+profile.ExchangeLeft(i)+"회",-182,-27,328,21,GuildTheme.SecondaryInk);
+                    BuyButton(card.transform,i,237,0,166);
                 }
-                Caption(p,"단품 구매보다 은화 20 절약",-310,-350,316,21,FinePrint);
-                BuyButton(p,2,173,-348,278);
             }else if(shopSection==2){
                 // Free supplies for watching a rewarded ad, a few times a day.
+                int row=0;
                 for(int i=0;i<2;i++){
                     var placement=i==0?AdPlacement.ShopSilver:AdPlacement.ShopSeals;
+                    if(RewardedAds.Cap(placement)==0)continue;
                     int silver=i==0?RewardedAds.ShopSilverAmount:0,stones=i==0?0:RewardedAds.ShopSealsAmount;
-                    string contents=i==0?"은화 "+silver+"개":"각인석 "+stones+"개";
-                    var card=Block(p,"FreeSupply"+i,0,165-i*201,648,174,Denim,13);
-                    Exhibit(card.transform,"Merchandise",WatermillArt.Get(i==0?"silver":"stone"),-237,0,117);
-                    Caption(card.transform,i==0?"은화 보급":"각인석 보급",-145,29,278,30,Letter);
+                    string contents=i==0?$"{GuildIcons.Gold} {silver:N0}":$"{GuildIcons.Stones} {stones:N0}";
+                    var card=Block(p,"FreeSupply"+i,0,165-row++*201,648,174,Denim,13);
+                    Exhibit(card.transform,"Merchandise",WatermillArt.Get(i==0?"GuildUI/CoinStack":"GuildUI/SealStones"),-237,0,117);
+                    if(receipt==null)GuildMotion.Row(card.rectTransform,i,PageDelay);
+                    Caption(card.transform,i==0?"금화 보급":"각인석 보급",-145,29,278,30,Letter);
                     Caption(card.transform,contents+"  ·  "+RewardedAds.Status(placement),-145,-24,300,20,FinePrint);
                     bool open=RewardedAds.Available(placement);
-                    var watch=Block(card.transform,"WatchAd"+i,210,0,185,69,open?Vellum:Denim,12);
-                    Caption(watch.transform,"광고 보기",-92,0,184,24,open?Midnight:FinePrint,TextAnchor.MiddleCenter);
-                    Click(watch,()=>RewardedAds.Show(placement,()=>{
+                    var watch=Block(card.transform,"WatchAd"+i,210,0,185,69,open?Color.clear:Denim,12);
+                    Caption(watch.transform,RewardedAds.AdFree?"바로 받기":"광고 보기",-92,0,184,24,open?GuildTheme.BrassInk:FinePrint,TextAnchor.MiddleCenter);
+                    var claim=Click(watch,()=>RewardedAds.Show(placement,()=>{
                         profile.GrantAdBonus(silver,stones,0);
                         GameSfx.Play("Interface/purchase", .68f, priority: 139);
                         receipt=contents+" 획득";Refresh();
-                    }), tap: false).interactable=open;
+                    }), tap: false);
+                    if(open)claim.targetGraphic=GuildTheme.Inlay(watch.transform,GuildPostcardGraphic.Print.Primary);
+                    claim.interactable=open;
                 }
-                Caption(p,"광고를 끝까지 보면 표시된 보급을 받습니다  ·  매일 자정에 횟수 초기화",-316,-260,632,18,FinePrint,TextAnchor.MiddleCenter);
-            }else{
-                for(int i=0;i<2;i++){
-                    var offer=ExpeditionProfile.Offers[i];
-                    var card=Block(p,"MarketStall"+i,0,165-i*201,648,174,Denim,13);
-                    Exhibit(card.transform,"Merchandise",WatermillArt.Get(offer.icon),-237,0,117);
-                    Caption(card.transform,offer.name,-145,29,278,30,Letter);
-                    Caption(card.transform,offer.Contents,-145,-24,261,22,FinePrint);
-                    BuyButton(card.transform,i,210,0,185);
-                }
+                Caption(p,RewardedAds.AdFree?"광고 없이 보급을 받아요  ·  매일 자정에 횟수 초기화":"광고를 끝까지 보면 표시된 보급을 받습니다  ·  매일 자정에 횟수 초기화",-316,-220,632,18,FinePrint,TextAnchor.MiddleCenter);
             }
-            if(receipt!=null)Caption(p,receipt,-316,-433,632,23,Vellum,TextAnchor.MiddleCenter);
+            if(receipt!=null){
+                var note=Caption(p,receipt,-316,-265,632,23,GuildTheme.Amber,TextAnchor.MiddleCenter);
+                GuildMotion.Enter(note.rectTransform,Vector2.down*16,.94f,0,.27f,true);
+            }
         }
     }
 }

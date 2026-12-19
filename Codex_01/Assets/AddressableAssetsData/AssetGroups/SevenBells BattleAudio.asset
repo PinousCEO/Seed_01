@@ -1,0 +1,587 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: SevenBells BattleAudio
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: SevenBells BattleAudio
+  m_GUID: e382132dc39a51c4cbc9333284a3d895
+  m_SerializeEntries:
+  - m_GUID: 044b041c9d405afca9fe53ed40dc4cbf
+    m_Address: Audio/SFX/Board/hit_b
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0812d129fb415681a330341a81908d49
+    m_Address: Audio/SFX/Board/armor
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0a4bf522cc165430bed8de4a95256526
+    m_Address: Audio/SFX/Pets/pet_029
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0ccb03199b854f9ca3f0f0c9b4941567
+    m_Address: Audio/SFX/Bosses/solar_eclipse
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 11b4b0a0e73257bc9571427ff5fbcc84
+    m_Address: Audio/SFX/Pets/pet_000
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 157eb667f3a5458d9fdf31305acdfd1a
+    m_Address: Audio/SFX/Bosses/beacon_lure
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 176ec0cbd62b5eafb2eee4578996dd37
+    m_Address: Audio/SFX/Pets/pet_017
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 191eb40dda92400db9ceea51ab23c933
+    m_Address: Audio/SFX/Bosses/seam_shell
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1b9ddb2da20e5f6aa2bf944f83aa1659
+    m_Address: Audio/SFX/Pets/pet_028
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1c424338401046ce8bd7344b89d248af
+    m_Address: Audio/SFX/Bosses/crescent_shed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1f3521541be64eaf93757430b1c8db0c
+    m_Address: Audio/SFX/Bosses/tempo_bell
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 251d615ce77e539cb89066b675bc8b24
+    m_Address: Audio/SFX/Pets/pet_012
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 25ac32f7a7aa51d2be9768e222e09e9a
+    m_Address: Audio/SFX/Pets/pet_009
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2aa72a3faa2c56ea94aa9f11a7a2b1f3
+    m_Address: Audio/SFX/Pets/pet_013
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2d6d7c78e94b515f9b8039f55a8a2cea
+    m_Address: Audio/SFX/Board/retreat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 307052b6d2b54070a605994d42ae2547
+    m_Address: Audio/SFX/Bosses/sigil_split
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 324b61291a3d5b0c95a72d70b9135d54
+    m_Address: Audio/SFX/Pets/pet_004
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 34d14ca6e6584993a32c0aa7e15641f1
+    m_Address: Audio/SFX/Bosses/buoy_winch
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 37610f94be74521b99cfa7ffd6ea9d84
+    m_Address: Audio/SFX/Board/shield_block
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 38f4196486f15e4dbe9c694d789b272c
+    m_Address: Audio/SFX/Pets/pet_010
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f81263ec3de4faf919feb2100590af3
+    m_Address: Audio/SFX/Bosses/thread_pull
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 40335dd70c275137bd9db3ba2284334b
+    m_Address: Audio/SFX/Board/boss_arrival
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 443e91f912f0590d920dba4132a30e13
+    m_Address: Audio/SFX/Pets/pet_005
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 497bc0b6b40551e1b15357183c718d75
+    m_Address: Audio/SFX/Pets/pet_022
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4d56e23026d14caf8f1c741765871f30
+    m_Address: Audio/SFX/Bosses/kiln_door
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4dd632b0dabb43cbb5cc77dd27d4d61f
+    m_Address: Audio/SFX/Bosses/graft_sap
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4edb5e03e70a578484f55e0a67d6e265
+    m_Address: Audio/SFX/Board/swap_c
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4ffffe1115c45fcf8b24a4fb2d832773
+    m_Address: Audio/SFX/Board/match_4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 51ab753b11bd409187c4100e86e77cbb
+    m_Address: Audio/SFX/Bosses/apple_graft
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 553bdab68da75afcb7bce70486e31c04
+    m_Address: Audio/SFX/Pets/pet_015
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 56d3bdcea1755262b6613efceb949329
+    m_Address: Audio/SFX/Pets/pet_008
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5708d45c7f5a511fbabea785b1589349
+    m_Address: Audio/SFX/Board/swap_b
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5bee8536e1385c77a49fcd86e3eb9e2f
+    m_Address: Audio/SFX/Pets/pet_007
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5e253d2cbd8a4c4ebdd2acc119a85a23
+    m_Address: Audio/SFX/Bosses/wax_stamp
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 60656c374ee4599c945128f7e8df634c
+    m_Address: Audio/SFX/Pets/pet_026
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 67a6aeb847725f1db5c542e65a2c561a
+    m_Address: Audio/SFX/Board/hit_c
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6976adaa1ce65290b4350a66aade256b
+    m_Address: Audio/SFX/Pets/pet_033
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6ac5648d66f6518b9b4f5010a6483745
+    m_Address: Audio/SFX/Pets/pet_020
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6ceb8600ead0580083861cc41a5d6b18
+    m_Address: Audio/SFX/Pets/pet_006
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6d64b5d3e9214690ab019b36a5184b4a
+    m_Address: Audio/SFX/Bosses/reef_curtain
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6fc60d896e0d4366bdc09c65d48b5197
+    m_Address: Audio/SFX/Bosses/windmill_gust
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 705aaa9974fb4dc0bf0ae3081873da6f
+    m_Address: Audio/SFX/Bosses/root_bandage
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 75fee83dde5a4feab1e294eac031c49e
+    m_Address: Audio/SFX/Bosses/mill_convoy
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 76aa935f64474ce792e1efb8bc9da5f9
+    m_Address: Audio/SFX/Bosses/ebb_and_flow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 77bc89be295440cd8f6bef07a9f4543f
+    m_Address: Audio/SFX/Bosses/forked_torrent
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7804bd43e09240d19c8668bb25fcf64f
+    m_Address: Audio/SFX/Bosses/seal_brand
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 79b4058aa74f5430b77eba80421108e3
+    m_Address: Audio/SFX/Pets/pet_032
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7feab5dd0486426fa52dd5dc7f1aa14b
+    m_Address: Audio/SFX/Bosses/ember_feast
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 81b71571ed1e56f693c36542ec653be1
+    m_Address: Audio/SFX/Pets/pet_024
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8396f791d4e85db399456252a8b493ed
+    m_Address: Audio/SFX/Pets/pet_034
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 84044ff6ab7252d6abc5c1a178d9ace8
+    m_Address: Audio/SFX/Pets/pet_018
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8811c5f1dcea47e4b1ed5ebdd3867872
+    m_Address: Audio/SFX/Bosses/glacial_charge
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 88862b73a6f3d5d43bcd116661e971d0
+    m_Address: pack/BattleAudio
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8a1581e352554cf481c5a4abe3fe10d2
+    m_Address: Audio/SFX/Bosses/sand_dive
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8bdd5aa76f21504a9fef331764df9374
+    m_Address: Audio/SFX/Board/settle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8c44d6e219995534b3f38b0beb273edd
+    m_Address: Audio/SFX/Pets/pet_016
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8cc63345258a5f0bbbc84d0b556ac42f
+    m_Address: Audio/SFX/Board/defeat_b
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 92452f84423445ae9d1537547999faa6
+    m_Address: Audio/SFX/Bosses/express_charge
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 986abcd7706353f6a237a4ac511f6ba8
+    m_Address: Audio/SFX/Pets/pet_014
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9acfeeef479651d1a56c98c90f75d4af
+    m_Address: Audio/SFX/Pets/pet_021
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9be9951fe34b49bd8c7ba56e344c5787
+    m_Address: Audio/SFX/Bosses/twin_anchors
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f904b86355c5912af804a8899a83671
+    m_Address: Audio/SFX/Pets/pet_002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a0ae7728854a49fba04f3e7dd7b83fa2
+    m_Address: Audio/SFX/Bosses/barrow_bell
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a207cd5d61185dabbbace314c4b16291
+    m_Address: Audio/SFX/Pets/pet_031
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a6093be25bd44ad1a527a12203e43215
+    m_Address: Audio/SFX/Bosses/canvas_cover
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aaf0e48a479b50d9ae5a607b8368701b
+    m_Address: Audio/SFX/Pets/pet_025
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ab9ccd4d45e052b6a60adbb102dd15e5
+    m_Address: Audio/SFX/Board/wildcard
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b2e259901bc44c24888da6a142f831d2
+    m_Address: Audio/SFX/Bosses/shift_wagon
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b54de11b167c5fd9b8b2ea1a94a80a9b
+    m_Address: Audio/SFX/Pets/pet_023
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b59ff08e2044416f8b2c2e70fd4583e9
+    m_Address: Audio/SFX/Bosses/ice_shelter
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b9efb3bf466052e0a249cfb777c3eb54
+    m_Address: Audio/SFX/Pets/pet_030
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bd498d181de85888b783103e84ffdc52
+    m_Address: Audio/SFX/Pets/pet_011
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bf828564d58148db808f02c605b5259c
+    m_Address: Audio/SFX/Bosses/pincer_ambush
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c28bffc9f9ae41679c536d4aba3f9024
+    m_Address: Audio/SFX/Bosses/winding_back
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c3e07a949b1d484b96cabcf29e4868fb
+    m_Address: Audio/SFX/Bosses/glass_reflection
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c5337e64e27b553f964f9bbb333facd0
+    m_Address: Audio/SFX/Pets/pet_003
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca806ca6afdb420399f0b50f7b03b28d
+    m_Address: Audio/SFX/Bosses/glass_fan
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc308c3860f84cb7ab5aa5d59c484523
+    m_Address: Audio/SFX/Bosses/coin_press
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d0ca2bbf300a4401b7016c83bfcc4592
+    m_Address: Audio/SFX/Bosses/opal_molt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d3221363e58c4d9fac337402c6c73079
+    m_Address: Audio/SFX/Bosses/honey_armour
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d611b1578fbe4a048d6317927fec8eb0
+    m_Address: Audio/SFX/Bosses/spring_ration
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dbdcf36c4fcf48dba71317847566c3ae
+    m_Address: Audio/SFX/Bosses/paired_scales
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dc11278f5fb74912b0cb3c675217f8ed
+    m_Address: Audio/SFX/Bosses/silken_formation
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ddbb206ceffb53848b48a0790a0cef61
+    m_Address: Audio/SFX/Board/match_5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e0be10d5dbaa5a18bf921accad39b412
+    m_Address: Audio/SFX/Pets/pet_001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e291818297205d5880eafb3f762796a0
+    m_Address: Audio/SFX/Board/breach
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e2ca94b4f8d153a1930979986dbd066a
+    m_Address: Audio/SFX/Board/victory
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e887d302b6f948ceb663993742f4d0c3
+    m_Address: Audio/SFX/Bosses/drum_call
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e8fa1dae770f5d34b9a2f104050cc0e0
+    m_Address: Audio/SFX/Board/essence
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ec660ad3130548558f30acb85c98d112
+    m_Address: Audio/SFX/Bosses/round_song
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f14f7a174c32566eb3b0760a6b3dced5
+    m_Address: Audio/SFX/Pets/pet_019
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f5f661af36e95c34a5130f9910e7aba0
+    m_Address: Audio/SFX/Pets/pet_027
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f9f7df3df2494e04b8b1927230cae39a
+    m_Address: Audio/SFX/Bosses/wax_decree
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fb9fa8bec08e4783a299220c4bf69f38
+    m_Address: Audio/SFX/Bosses/moon_lantern
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: c063cecb6436d03419081f2f654a0e9e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: df7fa608e4e6c5e4595c45e32981d3c8, type: 2}
+    - {fileID: 11400000, guid: 8a53821e5a3eb4d44b82e2b424c7edf9, type: 2}

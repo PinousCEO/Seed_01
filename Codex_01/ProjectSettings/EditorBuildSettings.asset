@@ -6,11 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/SevenBells/Entry.unity
+    guid: 4f59ea68fc6a4b34087c53e4fe3e23c0
+  - enabled: 1
     path: Assets/SevenBells/Main.unity
     guid: f7a78289f3f73a6488d5258b128a7366
   - enabled: 1
     path: Assets/SevenBells/SevenBells.unity
     guid: 26af177ec45e52b4f89174772f274042
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: e1f7e110effdf9d4bb0b62ce560ca3f1, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

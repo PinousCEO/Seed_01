@@ -19,66 +19,69 @@ namespace SevenBells
             Name=name; Action=action; Form=form; Period=period; Reach=reach;
         }
 
+        // Form is the slot of the spell an essence casts, within the weapon's school. In every school the ten
+        // weapons cast ten different spells this way, and none repeats its own starting spell.
         // Forge leaves a core in the matched group. Dye changes surviving pieces.
         // Enchant rewards building a reservoir of the hero's own colour.
         static HeroWeave Forge(string n,int form,int period) => new HeroWeave(n,WeaveAction.Forge,form,period);
         static HeroWeave Dye(string n,int form,int period,WeaveReach reach) => new HeroWeave(n,WeaveAction.Dye,form,period,reach);
         static HeroWeave Enchant(string n,int form,int period,WeaveReach reach) => new HeroWeave(n,WeaveAction.Enchant,form,period,reach);
         public static readonly HeroWeave[] All={
-            Dye("화염 전환",3,3,WeaveReach.Nearest),
-            Forge("얼음 폭발",4,2),
-            Enchant("연쇄 번개",5,2,WeaveReach.Lane),
-            Dye("독 씨앗",4,2,WeaveReach.Row),
-            Forge("빛의 방패",7,2),
-            Enchant("얼음 파도",8,2,WeaveReach.Farthest),
-            Forge("유성 폭격",9,3),
-            Enchant("얼음 관통",3,2,WeaveReach.Row),
-            Forge("쌍번개",1,2),
-            Dye("자연 방패",7,2,WeaveReach.Nearest),
-            Enchant("빛 폭발",4,1,WeaveReach.Farthest),
-            Forge("번개 파도",8,2),
-            Dye("연쇄 화염",5,2,WeaveReach.Farthest),
-            Forge("얼음 강타",2,2),
-            Dye("번개 관통",3,2,WeaveReach.Lane),
-            Forge("연쇄 가시",5,2),
-            Enchant("빛 방벽",7,2,WeaveReach.Lane),
-            Forge("맹독 강타",2,2),
-            Dye("화염 강타",2,2,WeaveReach.Lane),
-            Enchant("얼음 창",3,2,WeaveReach.Nearest),
-            Forge("번개 사슬",5,2),
-            Dye("맹독 저격",6,2,WeaveReach.Row),
-            Forge("성문 방패",7,2),
-            Enchant("빛의 파도",8,2,WeaveReach.Farthest),
-            Forge("화염 폭발",4,2),
-            Dye("눈사태",8,2,WeaveReach.Farthest),
-            Enchant("전격 관통",3,2,WeaveReach.Lane),
-            Dye("포자 폭발",4,2,WeaveReach.Nearest),
-            Forge("빛 보호막",7,2),
-            Enchant("화염 폭풍",9,2,WeaveReach.Row),
-            Dye("화염탄",0,3,WeaveReach.Row),
-            Forge("빙결 관통",3,2),
-            Enchant("쌍전격",1,2,WeaveReach.Lane),
-            Forge("덩굴 파도",8,3),
-            Dye("수호의 빛",7,4,WeaveReach.Farthest),
+            Dye("화염 방사",3,3,WeaveReach.Nearest),
+            Forge("서리 고리",4,2),
+            Enchant("체인 라이트닝",5,2,WeaveReach.Lane),
+            Dye("포자 폭발",4,2,WeaveReach.Row),
+            Forge("신성 보호막",7,2),
+            Enchant("눈사태",8,2,WeaveReach.Farthest),
+            Forge("인페르노",9,3),
+            Enchant("얼음 창",3,2,WeaveReach.Row),
+            Forge("낙뢰",4,2),
+            Dye("가시 울타리",7,2,WeaveReach.Nearest),
+            Enchant("빛의 검",6,1,WeaveReach.Farthest),
+            Forge("연쇄 폭풍",8,2),
+            Dye("번지는 불",5,2,WeaveReach.Farthest),
+            Forge("빙하 강타",6,2),
+            Dye("전도",3,2,WeaveReach.Lane),
+            Forge("맹독",5,2),
+            Enchant("심판의 빛",2,2,WeaveReach.Lane),
+            Forge("기생 씨앗",3,2),
+            Dye("메테오",2,2,WeaveReach.Lane),
+            Enchant("블리자드",9,2,WeaveReach.Nearest),
+            Forge("축전",6,2),
+            Dye("자연의 분노",9,2,WeaveReach.Row),
+            Forge("치유의 빛",1,2),
+            Enchant("축복",8,2,WeaveReach.Farthest),
+            Forge("불바다",8,2),
+            Dye("고드름 낙하",5,2,WeaveReach.Farthest),
+            Enchant("썬더스톰",9,2,WeaveReach.Lane),
+            Dye("생명 흡수",2,2,WeaveReach.Nearest),
+            Forge("낙인",3,2),
+            Enchant("불의 장막",7,2,WeaveReach.Row),
+            Dye("파이어볼",0,3,WeaveReach.Row),
+            Forge("아이스 볼트",0,2),
+            Enchant("갈래 번개",1,2,WeaveReach.Lane),
+            Forge("꽃잎 폭풍",8,3),
+            Dye("빛의 화살",0,4,WeaveReach.Farthest),
             Enchant("불기둥",6,2,WeaveReach.Farthest),
-            Forge("얼음 물결",8,2),
-            Dye("전격 연쇄",5,2,WeaveReach.Row),
-            Enchant("가시 폭발",4,2,WeaveReach.Nearest),
-            Forge("빛의 폭풍",9,3),
-            Forge("화염 관통",3,2),
-            Dye("얼음 송곳",2,3,WeaveReach.Lane),
-            Forge("낙뢰",6,2),
-            Dye("쌍독침",1,3,WeaveReach.Row),
-            Enchant("빛의 심판",9,2,WeaveReach.Farthest),
-            Forge("메테오",2,2),
-            Enchant("얼음 보호막",7,2,WeaveReach.Row),
-            Dye("번개 창",3,3,WeaveReach.Nearest),
-            Forge("연쇄 독침",5,2),
-            Enchant("빛 물결",8,2,WeaveReach.Lane)
+            Forge("얼음 족쇄",1,2),
+            Dye("과부하",2,2,WeaveReach.Row),
+            Enchant("독 구름",6,2,WeaveReach.Nearest),
+            Forge("홀리 노바",9,3),
+            Forge("화염 폭발",4,2),
+            Dye("얼음 감옥",2,3,WeaveReach.Lane),
+            Forge("라이트닝 볼트",0,2),
+            Dye("가시 덫",1,3,WeaveReach.Row),
+            Enchant("단죄",5,2,WeaveReach.Farthest),
+            Forge("화염병",1,2),
+            Enchant("빙벽",7,2,WeaveReach.Row),
+            Dye("감전",7,3,WeaveReach.Nearest),
+            Forge("독침",0,2),
+            Enchant("응징의 빛",4,2,WeaveReach.Lane)
         };
         static readonly string[] Directions={"가까운","같은 세로줄을 우선해","같은 가로줄을 우선해","가장 먼"};
         public static readonly string[] Elements={"화염","얼음","번개","자연","빛"};
-        public static string ImpactText(int hero,int power=0) => RaidCodex.HitRule(All[hero].Form,RaidCodex.EssenceBoost+power)+" · "+RaidCodex.Riders[RaidCodex.Element(hero)];
+        public static int Spell(int hero) => RaidCodex.Element(hero)*10+All[hero].Form;
+        public static string ImpactText(int hero,int power=0) => RaidCodex.SpellBody(Spell(hero),RaidCodex.EssenceBoost+power,true);
         public static string CreationRule(int hero)
         {
             var w=All[hero];string colour=Elements[RaidCodex.Element(hero)];
@@ -100,15 +103,12 @@ namespace SevenBells
         readonly int[] weaveCounts=new int[50];
         public int WeaveProgress => weaveCounts[hero];
         internal Func<IReadOnlyList<int>,HashSet<int>,Task> PresentTransmutation;
-        internal Func<int,int,Task> PresentExtraImpact;
-        internal int[] ImpactCells {get;private set;}=Array.Empty<int>();
-
         int OtherSocket(int origin,int element,WeaveReach reach,bool? same,HashSet<int> removed,Dictionary<int,Rune> replacements)
         {
             int x=origin%RuneBoard.Width,y=origin/RuneBoard.Width;
             int Distance(int i)=>Math.Abs(i%RuneBoard.Width-x)+Math.Abs(i/RuneBoard.Width-y);
             return Enumerable.Range(0,RuneBoard.Count)
-                .Where(i=>!removed.Contains(i) && !replacements.ContainsKey(i) && board.runes[i].Plain && (!same.HasValue || (board.runes[i].color==element)==same.Value))
+                .Where(i=>!board.Fixed(i) && !removed.Contains(i) && !replacements.ContainsKey(i) && board.runes[i].Plain && (!same.HasValue || (board.runes[i].color==element)==same.Value))
                 .OrderBy(i=>reach==WeaveReach.Lane?Math.Abs(i%RuneBoard.Width-x):reach==WeaveReach.Row?Math.Abs(i/RuneBoard.Width-y):0)
                 .ThenBy(i=>reach==WeaveReach.Farthest?-Distance(i):Distance(i)).ThenBy(i=>i).DefaultIfEmpty(-1).First();
         }
@@ -148,16 +148,14 @@ namespace SevenBells
             {
                 int lane=LaneForRune(cell);
                 var target=foes.OrderBy(f=>Math.Abs(f.x-lane)).ThenBy(f=>f.y).FirstOrDefault();
-                var impactTargets=FormTargets(w.Form,target).ToArray();
-                ImpactCells=impactTargets.Select(f=>f.Cell).ToArray();
-                int impact=ImpactCells.Length>0?ImpactCells[0]:lane;
-                if(popped++==0)await CastHeroSkill(cell,impact);
-                else if(PresentExtraImpact!=null)await PresentExtraImpact(cell,impact);
-                await ApplyForm(w.Form,element,impactTargets,RaidCodex.EssenceBoost+essencePower[hero]);
+                var snap=new Snapshot(this);
+                await CastSpell(HeroWeave.Spell(hero),target,RaidCodex.EssenceBoost+essencePower[hero],
+                    sourceRune:cell,extraEssence:popped++>0);
+                snap.Report(this,EffectKind.Essence,hero);
             }
             foreach(var m in matches)
             {
-                if(m.color!=element)continue;
+                if(m.glass || m.color!=element)continue;
                 if(w.Action!=WeaveAction.Dye)
                 {
                     weaveCounts[hero]=Math.Min(w.Period,weaveCounts[hero]+1);
@@ -168,8 +166,8 @@ namespace SevenBells
                 if(w.Action==WeaveAction.Forge)
                 {
                     // A four- or five-gem reward and other weapons' cores keep their own positions.
-                    slot=!replacements.ContainsKey(m.origin)?m.origin:
-                        m.cells.Where(i=>!replacements.ContainsKey(i)).DefaultIfEmpty(-1).First();
+                    slot=!board.Fixed(m.origin) && !replacements.ContainsKey(m.origin)?m.origin:
+                        m.cells.Where(i=>!board.Fixed(i) && !replacements.ContainsKey(i)).DefaultIfEmpty(-1).First();
                     if(slot<0)slot=OtherSocket(m.origin,element,WeaveReach.Nearest,null,removed,replacements);
                 }
                 else slot=OtherSocket(m.origin,element,w.Reach,w.Action==WeaveAction.Enchant,removed,replacements);
@@ -181,6 +179,7 @@ namespace SevenBells
             }
             if(changed.Count>0)
             {
+                if(born>0)EffectResolved?.Invoke(new BattleEffect(EffectKind.Charge,hero,bonus:born));
                 if(PresentTransmutation!=null){
                     var before=changed.Distinct().ToDictionary(cell=>cell,cell=>board.runes[cell]);
                     try{foreach(var pair in before)board.runes[pair.Key]=replacements[pair.Key];await PresentTransmutation(changed,removed);}

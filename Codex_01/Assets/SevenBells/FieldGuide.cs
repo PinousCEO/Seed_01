@@ -8,10 +8,13 @@ namespace SevenBells
     // The same field notes can be read at the mill and during an expedition.
     public sealed class FieldGuide : MonoBehaviour
     {
-        static readonly Color Ink=new Color32(57,47,33,255), Moss=new Color32(47,89,75,255);
+        static readonly Color Ink=GuildTheme.Ink, Moss=GuildTheme.SecondaryInk;
         RectTransform leaf;
         Font font;
         int[] rooms, cards;
+        BellBattle run;
+        int[] equippedWeapons;
+        Func<int,Sprite> weaponIcon;
         Func<int,Texture> portrait;
         Func<int,Sprite> relic;
         int region, species, section, cardIndex, augmentProgress, unlockChapter;
@@ -28,20 +31,24 @@ namespace SevenBells
         Text question;
 
         public static FieldGuide Show(RectTransform parent,Font font,int[] rooms,Func<int,Texture> portraits,int[] cards,
-            Func<int,Sprite> relic,int region,int section,int selected,Action close=null,bool currentRun=false,int augmentProgress=0)
+            Func<int,Sprite> relic,int region,int section,int selected,Action close=null,bool currentRun=false,int augmentProgress=0,
+            BellBattle run=null,Func<int,Sprite> weaponIcon=null)
         {
             var root=UiKit.Rect("FieldGuide",parent);UiKit.Fill(root);
             var book=root.gameObject.AddComponent<FieldGuide>();
             book.font=font;book.rooms=rooms;book.portrait=portraits;book.cards=cards;
             book.relic=relic;
             book.currentRun=currentRun;
+            book.run=run;book.weaponIcon=weaponIcon;
+            book.equippedWeapons=run==null?Array.Empty<int>():run.Party.Where(run.HasWeapon).ToArray();
             book.augmentProgress=augmentProgress;
             book.unlockChapter=augmentProgress==0?0:Math.Min(augmentProgress+1,RaidCodex.Routes.Length);
             book.region=selected>=0?selected/5:region;book.species=selected>=0?selected%5:0;book.section=section;
             if(close!=null){var dim=root.gameObject.AddComponent<Image>();dim.color=new Color(.025f,.075f,.073f,.76f);dim.raycastTarget=true;}
-            var paper=UiKit.Rect("FieldNotes",root).gameObject.AddComponent<Image>();paper.sprite=WatermillArt.Get("journal");paper.raycastTarget=true;
+            var paper=UiKit.Panel("FieldNotes",root,GuildTheme.Ivory,12);paper.raycastTarget=true;
             book.leaf=paper.rectTransform;book.leaf.sizeDelta=new Vector2(650,955);
-            book.Build(close);book.Fit();book.Paint();return book;
+            book.Build(close);book.Fit();book.Paint();
+            GuildMotion.Open(root,book.leaf);return book;
         }
         void Fit()
         {
@@ -61,10 +68,9 @@ namespace SevenBells
         }
         Button Tab(Transform parent,string objectName,string title,float x,float y,float w,float h,UnityEngine.Events.UnityAction action)
         {
-            var face=UiKit.Panel(objectName,parent,Color.white);
-            face.sprite=WatermillArt.Get("bookmark");face.type=Image.Type.Simple;face.raycastTarget=true;
+            var face=UiKit.Panel(objectName,parent,new Color32(221,220,218,255),8);face.raycastTarget=true;
             Place(face.rectTransform,x,y,w,h);
-            var b=face.gameObject.AddComponent<Button>();b.targetGraphic=face;b.onClick.AddListener(action);
+            var b=face.gameObject.AddComponent<Button>();b.targetGraphic=face;b.onClick.AddListener(action);GuildPress.Bind(b);
             var text=UiKit.Label("Name",face.transform,font,21,Ink,TextAnchor.MiddleCenter);UiKit.Fill(text.rectTransform);text.text=title;
             return b;
         }
@@ -72,11 +78,17 @@ namespace SevenBells
         {
             var title=Label("BookTitle",40,0,391,420,63,TextAnchor.MiddleCenter,true);title.text="원정 도감";
             count=Label("CollectionCount",20,0,348,408,43);
-            if(close!=null)Tab(leaf,"CloseButton","닫기",233,396,96,54,()=>close());
-            tabs=new Button[currentRun?2:3];
-            tabs[0]=Tab(leaf,"MonsterTab","마물",currentRun?-98:-185,282,178,55,()=>{section=0;Paint();});
-            tabs[1]=Tab(leaf,"AugmentTab","증강 기록",currentRun?98:0,282,178,55,()=>{section=1;Paint();});
+            if(close!=null){
+                var dismiss=Tab(leaf,"CloseButton","닫기",233,396,96,54,()=>close());
+                dismiss.GetComponent<Image>().color=Color.clear;
+                dismiss.targetGraphic=GuildTheme.Inlay(dismiss.transform,GuildPostcardGraphic.Print.Dismiss);
+                GuildTheme.CloseLettering(dismiss.GetComponentInChildren<Text>());
+            }
+            tabs=new Button[currentRun && run==null?2:3];
+            tabs[0]=Tab(leaf,"MonsterTab","마물",tabs.Length==2?-98:-185,282,178,55,()=>{section=0;Paint();});
+            tabs[1]=Tab(leaf,"AugmentTab","증강 기록",tabs.Length==2?98:0,282,178,55,()=>{section=1;Paint();});
             if(!currentRun)tabs[2]=Tab(leaf,"UnlockTab","해금 일정",185,282,178,55,()=>{section=2;Paint();});
+            else if(run!=null)tabs[2]=Tab(leaf,"WeaponTab","무기 스킬",185,282,178,55,()=>{section=2;Paint();});
             chapter=Label("Location",24,0,208,416,49,TextAnchor.MiddleCenter,true);chapter.color=Moss;
             arrows[0]=Tab(leaf,"PreviousPage","◀",-239,208,68,54,()=>Flip(-1));
             arrows[1]=Tab(leaf,"NextPage","▶", 239,208,68,54,()=>Flip(1));
@@ -95,9 +107,9 @@ namespace SevenBells
                 int index=i;
                 var well=UiKit.Panel("Specimen"+(i+1),row,Moss,40);thumbWells[i]=well;
                 Place(well.rectTransform,(i-2)*97,0,78,78);well.raycastTarget=true;
-                var b=well.gameObject.AddComponent<Button>();b.targetGraphic=well;b.onClick.AddListener(()=>{species=index;Paint();});
+                var b=well.gameObject.AddComponent<Button>();b.targetGraphic=well;GuildPress.Bind(b);b.onClick.AddListener(()=>{species=index;Paint();});
                 var thumb=UiKit.Rect("SpecimenArt",well.transform).gameObject.AddComponent<RawImage>();thumb.raycastTarget=false;thumbs[i]=thumb;
-                var mark=UiKit.Label("Unknown",well.transform,font,24,new Color32(113,100,74,255),TextAnchor.MiddleCenter);
+                var mark=UiKit.Label("Unknown",well.transform,font,24,GuildTheme.SecondaryInk,TextAnchor.MiddleCenter);
                 UiKit.Fill(mark.rectTransform);mark.text="?";hidden[i]=mark;
             }
             entryIndex=Label("PageNumber",18,0,-417,495,42);entryIndex.color=Moss;
@@ -105,29 +117,52 @@ namespace SevenBells
         void Flip(int step)
         {
             if(section==0){region=Mathf.Clamp(region+step,0,RaidCodex.Routes.Length-1);species=0;}
+            else if(section==2 && currentRun)weaponIndex=Mathf.Clamp(weaponIndex+step,0,Mathf.Max(0,equippedWeapons.Length-1));
             else if(section==2)unlockChapter=Mathf.Clamp(unlockChapter+step,0,RaidCodex.Routes.Length);
             else cardIndex=Mathf.Clamp(cardIndex+step,0,Mathf.Max(0,cards.Length-1));
             Paint();
         }
         Text TabText(Button b)=>b.GetComponentInChildren<Text>();
+        int weaponIndex;
         void Paint()
         {
             bool beasts=section==0;int id=region*5+species;bool known=rooms[id]>0;
             for(int i=0;i<tabs.Length;i++)
             {
-                tabs[i].image.sprite=WatermillArt.Get(i==section?"pennant":"bookmark");
-                TabText(tabs[i]).color=i==section?WatermillArt.Cream:Ink;
+                tabs[i].image.color=i==section?GuildTheme.Berry:new Color32(221,220,218,255);
+                TabText(tabs[i]).color=i==section?GuildTheme.White:Ink;
             }
-            bool schedule=section==2;
+            bool weapons=section==2 && currentRun;
+            bool schedule=section==2 && !currentRun;
             bool startingPool=schedule && unlockChapter==0;
             Place(nameLabel.rectTransform,0,startingPool?102:-99,530,66);
             Place(facts.rectTransform,0,startingPool?38:-155,546,64);
             Place(notes.rectTransform,0,startingPool?-163:-247,530,startingPool?270:124);
-            int index=schedule?unlockChapter:beasts?region:cardIndex,max=schedule?RaidCodex.Routes.Length+1:beasts?RaidCodex.Routes.Length:cards.Length;
+            int index=weapons?weaponIndex:schedule?unlockChapter:beasts?region:cardIndex;
+            int max=weapons?equippedWeapons.Length:schedule?RaidCodex.Routes.Length+1:beasts?RaidCodex.Routes.Length:cards.Length;
             arrows[0].interactable=index>0;arrows[1].interactable=index+1<max;
             foreach(var arrow in arrows)TabText(arrow).color=arrow.interactable?Moss:new Color(.31f,.31f,.22f,.25f);
             thumbRow.SetActive(beasts);figure.enabled=beasts&&known;
             relicImage.enabled=!beasts&&cards.Length>0;question.enabled=beasts?!known:cards.Length==0;
+            GuildMotion.Enter(figure.enabled?figure.rectTransform:relicImage.rectTransform,Vector2.up*9,.87f,0,.21f,true);
+            GuildMotion.Enter(nameLabel.rectTransform,Vector2.down*7,1,0,.18f,true);
+            if(weapons)
+            {
+                chapter.text="이번 원정";count.text="장착 중인 무기 스킬  "+max;
+                relicImage.enabled=max>0;question.enabled=false;
+                if(max==0)
+                {
+                    nameLabel.text="장착한 무기가 없습니다";
+                    facts.text="무기를 장착하면 같은 속성 매치로 주문이 발동합니다.";
+                    notes.text="";entryIndex.text="";return;
+                }
+                int owner=equippedWeapons[index],spell=RaidCodex.Starter(owner);
+                relicImage.sprite=weaponIcon?.Invoke(spell);relicImage.enabled=relicImage.sprite!=null;
+                nameLabel.text=RaidCodex.SpellNames[spell];
+                facts.text=BellCodex.Colors[spell/10]+" 매치"+(run.SkillReady(owner)?" · 정수 스킬 "+HeroWeave.All[owner].Name:"");
+                if(owner==5)facts.text+=" · 방마다 실 고정 1회";
+                notes.text=RaidCodex.SpellRule(spell,run.WeaponPower(owner));entryIndex.text=$"{index+1} / {max}";return;
+            }
             if(schedule)
             {
                 var batch=AugmentUnlocks.AtChapter(unlockChapter);

@@ -16,6 +16,7 @@ namespace SevenBells
 
     public sealed partial class BellBattle
     {
+        internal bool FirstDraft=>AugmentProgress==0 && cards.Count==0;
         readonly HashSet<int> spentAugments=new();
         internal Func<int,int[],Task> PresentAugmentMissiles;
         internal Func<int,int,AugmentImpact,int,Task> PresentAugmentImpact;
@@ -38,12 +39,11 @@ namespace SevenBells
             hp=Math.Min(HealthLimit,hp+HealthLimit-oldMax);
             if(id==98 || id==99)PresentStarterSupport?.Invoke(id);
         }
-        List<int> OfferAugments(bool introduceUnlock)
+        internal List<int> OfferRewards(bool introduceUnlock=false)
         {
-            if(cards.Count==0 && AugmentProgress==0)return new List<int>(AugmentUnlocks.FirstDraft);
+            if(FirstDraft)return new List<int>(AugmentUnlocks.FirstDraft);
             var pool=Enumerable.Range(0,BellCodex.Names.Length)
-                .Where(id=>AugmentUnlocks.RequiredChapter(id)<=AugmentProgress && !Has(id) &&
-                    (!BellCodex.IsEvolution(id) || (Has(BellCodex.FirstIngredient(id)) && Has(BellCodex.FirstIngredient(id)+1))))
+                .Where(Eligible)
                 .OrderBy(id=>random.Next()).ToList();
             IEnumerable<int> priority=pool.Where(BellCodex.IsEvolution).Take(1);
             if(introduceUnlock && AugmentProgress>0)
@@ -53,6 +53,9 @@ namespace SevenBells
         void StartAugmentTurn()
         {
             spentAugments.Clear();
+            if(turn==1)ShowBonus(92);
+            if(hp*2<=HealthLimit)ShowBonus(93);
+            if(turn>0 && turn%3==0)ShowBonus(101);
             if((turn==1 && Has(92)) || (hp*2<=HealthLimit && Has(93)) || (turn>0 && turn%3==0 && Has(101)))_=Cue(BattleCue.Buff);
             if(turn==1 && Has(95))GrantAugmentShield(95,Bonus(95));
             if(hp==HealthLimit && Has(97))GrantAugmentShield(97,Bonus(97));
@@ -60,7 +63,9 @@ namespace SevenBells
         }
         void GrantAugmentShield(int id,int percent)
         {
-            shield+=ScaleHealth(percent);
+            int ward=ScaleHealth(percent);
+            shield+=ward;
+            EffectResolved?.Invoke(new BattleEffect(EffectKind.Augment,id,shield:ward));
             AugmentActivated?.Invoke(id);
             _=Cue(BattleCue.Ward);
         }
@@ -68,7 +73,10 @@ namespace SevenBells
         {
             int before=hp;
             hp=Math.Min(HealthLimit,hp+ScaleHealth(percent));
-            if(hp>before){AugmentActivated?.Invoke(id);_=Cue(BattleCue.Heal);}
+            if(hp>before){
+                EffectResolved?.Invoke(new BattleEffect(EffectKind.Augment,id,heal:hp-before));
+                AugmentActivated?.Invoke(id);_=Cue(BattleCue.Heal);
+            }
         }
         void EndAugmentTurn()
         {
@@ -108,14 +116,18 @@ namespace SevenBells
                 bool support=a.Action==AugmentAction.Guard || a.Action==AugmentAction.Heal;
                 if(!support && foes.Count==0)continue;
                 if(a.Once)spentAugments.Add(id);
-                int power=a.PowerAt(m.cells.Count);
+                int power=AugmentPower(id,m.cells.Count);
                 if(a.Action==AugmentAction.Guard)
                 {
                     GrantAugmentShield(id,power);
                     if(id==1)PresentStarterSupport?.Invoke(id);
                 }
                 else if(a.Action==AugmentAction.Heal)HealFromAugment(id,power);
-                else await FireAugment(id,a,m,ScaleAttack(power));
+                else {
+                    var snap=new Snapshot(this);
+                    await FireAugment(id,a,m,ScaleAttack(power));
+                    snap.Report(this,EffectKind.Augment,id);
+                }
             }
         }
         async Task FireAugment(int id,AugmentDefinition a,RuneMatch m,int hit)
@@ -167,6 +179,7 @@ namespace SevenBells
                 case AugmentAction.Break:
                     var armored=foes.OrderByDescending(f=>f.armor).First();
                     await PresentTarget(armored,armored.armor>0?1:0);
+                    totalWorn+=Math.Min(armored.armor,hit);
                     armored.armor=Math.Max(0,armored.armor-hit);break;
                 case AugmentAction.Root:
                     await PresentTarget(front,m.cells.Count);

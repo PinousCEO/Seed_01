@@ -8,8 +8,7 @@ namespace SevenBells
     {
         public enum Symbol { Location, Turn, Pause, Heart, Augments }
         public Symbol symbol;
-        static readonly Color32 Ink=new Color32(21,29,41,232), Edge=new Color32(164,132,81,255),
-            Brass=new Color32(241,205,138,255), White=new Color32(255,246,222,255);
+        static readonly Color32 Ink=GuildTheme.Slate, Edge=GuildTheme.Rule, Brass=GuildTheme.Muted, White=GuildTheme.White;
 
         void Polygon(VertexHelper mesh,Color32 tint,params Vector2[] points)
         {
@@ -27,14 +26,12 @@ namespace SevenBells
             mesh.Clear();
             switch(symbol){
                 case Symbol.Location:
-                    Polygon(mesh,Edge,P(.04f,0),P(.96f,0),P(1,.18f),P(1,.81f),P(.96f,1),P(.04f,1),P(0,.81f),P(0,.18f));
-                    Polygon(mesh,new Color32(24,31,42,255),P(.042f,.025f),P(.958f,.025f),P(.995f,.19f),P(.995f,.80f),P(.958f,.975f),P(.042f,.975f),P(.005f,.80f),P(.005f,.19f));
-                    Polygon(mesh,Brass,P(.032f,.50f),P(.044f,.44f),P(.056f,.50f),P(.044f,.56f));
-                    Polygon(mesh,Brass,P(.944f,.50f),P(.956f,.44f),P(.968f,.50f),P(.956f,.56f));
+                    Box(mesh,Ink,0,0,1,1);
+                    Box(mesh,Edge,0,.983f,1,1);
                     break;
                 case Symbol.Turn:
-                    Polygon(mesh,Ink,P(.105f,0),P(1,0),P(1,1),P(0,1),P(0,.29f));
-                    Box(mesh,Edge,.18f,.956f,.84f,1);
+                    Box(mesh,Ink,0,0,1,1);
+                    Box(mesh,Edge,0,.25f,.012f,.75f);
                     break;
                 case Symbol.Pause:
                     Box(mesh,White,.30f,.23f,.44f,.77f);Box(mesh,White,.56f,.23f,.70f,.77f);

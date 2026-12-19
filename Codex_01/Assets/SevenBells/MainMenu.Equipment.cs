@@ -2,53 +2,46 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
+using Print = SevenBells.GuildPostcardGraphic.Print;
 using UnityEngine.UI;
 
 namespace SevenBells
 {
     public sealed partial class MainMenu
     {
-        // Layout coordinates follow the approved 390 × 694 portrait. Render text at twice that resolution.
-        const float GearPixels = 2f;
-        static readonly Color32 Paper = new Color32(244, 230, 197, 255);
-        static readonly Color32 SelectedPaper = new Color32(248, 215, 143, 255);
-        static readonly Color32 LightInk = new Color32(234, 242, 239, 255);
-        static readonly Color32 LevelBlue = new Color32(180, 222, 255, 255);
-        static readonly Color32 Brass = new Color32(255, 221, 158, 255);
+        const float GearPixels = 2f, GearHeight = 565, InventoryHeight = 184;
+        static readonly Color32 Paper = GuildTheme.Ivory, SelectedPaper = GuildTheme.Sea;
+        static readonly Color32 LightInk = GuildTheme.White, Brass = GuildTheme.Muted;
         static readonly string[] GearSorts = { "기본순", "등급순", "레벨순" };
         RectTransform gearStage, gearDetail, sortMenu;
         ScrollRect gearScroll;
         const int AllCategories = -1;
-        int weaponFilter, accessoryFilter, gearSort;
+        int weaponFilter = AllCategories, accessoryFilter, gearSort;
         int CurrentFilter
         {
             get => tab == Page.Accessories ? accessoryFilter : weaponFilter;
             set { if (tab == Page.Accessories) accessoryFilter = value; else weaponFilter = value; }
         }
 
-        static readonly string[] CategoryMarks = {
-            "markFire", "markIce", "markStorm", "markLeaf", "markSun",
-            "markEarrings", "markNecklace", "markBracelet", "markRing", "markBelt"
+        static readonly string[] ElementMarks = {
+            "markFire", "markIce", "markStorm", "markLeaf", "markSun"
         };
         static readonly string[] SocketKeys = { "Fire", "Ice", "Storm", "Leaf", "Sun", "Earrings", "Necklace", "Bracelet", "Ring", "Belt" };
-        static readonly Vector2[] SocketCenters = { new(91, 109), new(51, 184), new(299, 109), new(339, 184), new(195, 79) };
         float gearScrollPosition = 1;
-        readonly Image[] socketFaces = new Image[EquipmentCodex.Slots];
         sealed class InventoryTile
         {
             public GearItem item;
             public RectTransform rect;
-            public Image backing, enamel;
-            public Slider progress;
-            public Text level, quantity;
+            public Image backing, rim;
+            public Graphic upgradeMark;
+            public Text level;
         }
 
         readonly Dictionary<int, InventoryTile> gearTiles = new Dictionary<int, InventoryTile>();
         Button upgradeButton;
-        int inspectedWeaponUid = -1;
-        bool showingStarter;
-        Image upgradeLock;
-        Text upgradeCaption;
+        Text upgradeCaption, upgradeGold, upgradeStone;
+        RectTransform upgradeCosts;
+        Graphic upgradeReady, upgradeRoute;
 
         static void GearBox(RectTransform rt, float x, float y, float w, float h)
         {
@@ -88,12 +81,14 @@ namespace SevenBells
             return t;
         }
 
-        void GearArt(Transform parent, string name, GearItem item, float cx, float cy, float size)
+        Image GearArt(Transform parent, string name, GearItem item, float cx, float cy, float size)
         {
-            GearImage(parent, name, EquipmentIcon(item.id), cx - size * .5f, cy - size * .5f, size, size, true);
+            return GearImage(parent, name, EquipmentIcon(item.id), cx - size * .5f, cy - size * .5f, size, size, true);
         }
 
-        static Sprite SlotMark(int slot) => GearSkin(CategoryMarks[slot]);
+        static Sprite SlotMark(int slot) => slot < EquipmentCodex.WeaponSlots
+            ? GearSkin(ElementMarks[slot])
+            : EquipmentIcon(EquipmentCodex.AccessoryForSlot(slot));
 
         static Image CenterMark(Transform parent, int slot, float cx, float cy, float size)
         {
@@ -114,27 +109,24 @@ namespace SevenBells
         {
             bool jewelry = tab == Page.Accessories;
             PrepareGearStage(jewelry ? "JewelryWorkshop" : "WeaponWorkshop");
-            GearImage(gearStage, "ItemLight", GearSkin("aura"), 148, 99, 94, 90);
-            int firstSlot = jewelry ? EquipmentCodex.WeaponSlots : 0;
-            int slotCount = jewelry ? EquipmentCodex.AccessorySlots : EquipmentCodex.WeaponSlots;
-            for (int i = 0; i < slotCount; i++) BuildSocket(firstSlot + i, SocketCenters[i]);
-            GearImage(gearStage, "SkillPanel", GearSkin("skillPanel"), 4, 240, 382, 155);
             BuildGearInventoryAndDetail();
         }
 
         void PrepareGearStage(string name)
         {
-            var fade = Picture("WorkshopShade", pages, "GearUI/fade");
-            UiKit.Fill(fade.rectTransform);
-            if (tab == Page.Accessories) fade.color = new Color(1, 1, 1, .84f);
-            gearStage = UiKit.Rect(name, pages);
-            Anchor(gearStage, Vector2.one * .5f, Vector2.zero, GearPixels * new Vector2(390, 694));
-            gearStage.localScale = Vector3.one * (720f / (390 * GearPixels));
-            gearDetail = null;
-            upgradeButton = null;
-            sortMenu = null;
+            var surface=UiKit.Panel("Workshop",pages,GuildTheme.Slate,0);
+            UiKit.Fill(surface.rectTransform);
+            const float scale = 720f / (390 * GearPixels);
+            var art=UiKit.Rect("WorkshopView",surface.transform);
+            UiKit.Place(art,Vector2.zero,Vector2.one,Vector2.up*((GearHeight-133)*GearPixels*scale),Vector2.zero);
+            SummonFilm.Workshop(art,tab==Page.Accessories?1:0);
+            gearStage=UiKit.Rect(name,surface.transform);
+            gearStage.anchorMin=gearStage.anchorMax=gearStage.pivot=Bottom;
+            gearStage.sizeDelta=GearPixels*new Vector2(390,GearHeight);
+            gearStage.anchoredPosition=Vector2.zero;
+            gearStage.localScale=Vector3.one*scale;
+            gearDetail=null;upgradeButton=null;sortMenu=null;
             gearTiles.Clear();
-            System.Array.Clear(socketFaces, 0, socketFaces.Length);
         }
 
         void BuildGearInventoryAndDetail()
@@ -149,7 +141,6 @@ namespace SevenBells
             if (selectedSocket < 0 && (focus == null || !InGearFilter(focus)))
                 focus = visible.FirstOrDefault();
 
-            GearImage(gearStage, "InventoryPanel", GearSkin("inventoryPanel"), 3, 390, 384, 218);
             BuildInventory(visible);
             ShowGearSelection();
         }
@@ -172,100 +163,168 @@ namespace SevenBells
             Open(tab, slot);
         }
 
-        void BuildSocket(int slot, Vector2 center)
+        void ShowEquippedSlots()
         {
-            var g = profile.InSlot(slot);
-            var face = GearImage(gearStage, SocketKeys[slot] + "Socket", GearSkin("slot"), center.x - 28, center.y - 28, 56, 56);
-            socketFaces[slot] = face;
-            if (g != null) GearArt(face.transform, "EquippedItem", g, 28, 28, 27);
-            else GearLabel(face.transform, "+", 0, 0, 56, 56, 18, Muted, TextAnchor.MiddleCenter);
-            var rim = GearPanel(face.transform, "CategoryRim", Brass, 19, -2, 18, 18, 9);
-            var seat = GearPanel(rim.transform, "Enamel", NavyInk, 1, 1, 16, 16, 8);
-            CenterMark(seat.transform, slot, 8, 8, 15);
-            rim.raycastTarget = true;
-            var label = GearLabel(face.transform, g != null ? EquipmentCodex.Name(g.id) : (tab == Page.Accessories ? EquipmentCodex.SlotNames[slot] : "빈 칸"),
-                -20, 52, 96, 15, 10, Cream, TextAnchor.MiddleCenter, true);
-            label.raycastTarget = true;
-            label.name="SocketName";
-            FitLine(label, 96 * GearPixels, 15 * GearPixels, 15);
-            TextEdge(label, NavyInk, 1.8f);
-            Click(face, () => SelectSocket(slot));
+            var panel=PlazaDialog("착용 슬롯",628);
+            if(!panel)return;
+            int first=tab==Page.Accessories?EquipmentCodex.WeaponSlots:0;
+            for(int i=0;i<5;i++)
+            {
+                int slot=first+i;
+                var item=profile.InSlot(slot);
+                var face=UiKit.Panel(SocketKeys[slot]+"Socket",panel,GuildTheme.Tile,8);
+                FromTop(face.rectTransform,24,24,92+i*82,72);
+                Exhibit(face.transform,"EquippedItem",item!=null?EquipmentIcon(item.id):SlotMark(slot),-188,0,49);
+                var label=UiKit.Label("SocketName",face.transform,font,23,Cream);
+                UiKit.Place(label.rectTransform,Vector2.zero,Vector2.one,new Vector2(81,0),new Vector2(-15,0));
+                label.text=item==null?EquipmentCodex.SlotNames[slot]+" · 미착용":EquipmentCodex.Name(item.id);
+                Click(face,()=>{ClosePlazaDialog();SelectSocket(slot);});
+            }
         }
 
-        void ShowGearSelection()
+        void GearShortcut(string id,int column,string label,Print emblem,UnityAction action,Page? nav=null)
         {
-            if (gearDetail)
-            {
-                gearDetail.gameObject.SetActive(false);
-                Destroy(gearDetail.gameObject);
-            }
-            for (int i = 0; i < socketFaces.Length; i++)
-            {
-                var socket = socketFaces[i];
-                if (!socket) continue;
-                socket.sprite = GearSkin(i == selectedSocket ? "slotSelected" : "slot");
-            }
-            foreach (var pair in gearTiles)
-                pair.Value.backing.color = selectedSocket < 0 && focus != null && pair.Key == focus.uid ? SelectedPaper : Paper;
+            var face=UiKit.Panel(id,gearDetail,Color.clear,0);
+            Anchor(face.rectTransform,TopLeft,new Vector2(92+column*147,-199),new Vector2(136,108));
+            DrawShortcut(face.rectTransform,label,0,action,face,null,emblem,nav);
+            if(enteringPage)GuildMotion.Enter(face.rectTransform,Vector2.down*20,.85f,PageDelay+column*.045f,.245f,true);
+        }
 
-            gearDetail = UiKit.Rect("ItemInspector", gearStage);
-            UiKit.Fill(gearDetail);
-            if (focus == null)
+        void ShowGearSelection(bool upgraded=false)
+        {
+            bool rebuild=!gearDetail;
+            if(gearDetail){gearDetail.gameObject.SetActive(false);Destroy(gearDetail.gameObject);}
+            foreach(var pair in gearTiles){
+                var tile=pair.Value;
+                bool active=focus!=null && pair.Key==focus.uid;
+                tile.backing.color=active?SelectedPaper:GuildTheme.Tile;
+                tile.rim.color=active?GuildTheme.Amber:EquipmentCodex.TierColors[tile.item.tier];
+                float pad=active?2:1;
+                GearBox(tile.backing.rectTransform,pad,pad,82-pad*2,70-pad*2);
+            }
+            gearDetail=UiKit.Rect("ItemInspector",gearStage);UiKit.Fill(gearDetail);
+            var card=GearPanel(gearDetail,"ItemSummary",Paper,12,140,366,96,7);
+            if(enteringPage)GuildMotion.Row(card.rectTransform,1,PageDelay);
+            GearShortcut("EquippedSlots",0,"착용 슬롯",Print.Setting,ShowEquippedSlots,tab);
+            if(focus==null)
             {
-                if (upgradeButton) upgradeButton.gameObject.SetActive(false);
-                bool jewelry = tab == Page.Accessories;
-                int emptySlot = selectedSocket >= 0 ? selectedSocket : CurrentFilter;
-                string empty = jewelry ? "선택한 장신구 없음" : "선택한 무기 없음";
-                if (jewelry && emptySlot >= EquipmentCodex.WeaponSlots)
-                {
-                    CenterMark(gearDetail, emptySlot, 195, 142, 35).color = new Color(.84f, .87f, .87f, .64f);
-                    empty = EquipmentCodex.SlotNames[emptySlot] + " 미착용";
-                }
-                GearLabel(gearDetail, empty, 116, jewelry ? 169 : 144, 158, 37, 15, Cream, TextAnchor.MiddleCenter, true).name = "EmptySetting";
-                string hint = "보유 무기를 선택하세요";
-                if (jewelry) hint = profile.Gear.Any(item => EquipmentCodex.IsAccessory(item.id))
-                    ? "보관함에서 장신구를 선택하세요" : "1~5장을 클리어하면 장신구를 하나씩 얻습니다";
-                GearLabel(gearDetail, hint,
-                    25, 303, 340, 54, 14, LightInk, TextAnchor.MiddleCenter);
+                if(upgradeButton)upgradeButton.gameObject.SetActive(false);
+                GearLabel(card.transform,tab==Page.Accessories?"착용한 장신구가 없습니다":"선택한 무기가 없습니다",
+                    14,17,337,28,16,Ink,TextAnchor.MiddleLeft,true).name="EmptySetting";
+                string hint=tab==Page.Accessories && !profile.Gear.Any(g=>EquipmentCodex.IsAccessory(g.id))?
+                    "1~5장을 클리어하면 장신구를 얻습니다":"보관함에서 장착할 장비를 선택하세요";
+                GearLabel(card.transform,hint,14,48,337,29,13,TealInk);
                 return;
             }
 
-            var g = focus;
-            bool accessory = EquipmentCodex.IsAccessory(g.id);
-            ShowItemDetails(g, accessory);
-
-            bool locked = !accessory && g.tier < EquipmentCodex.SkillTier;
-            if(!accessory && inspectedWeaponUid!=g.uid)
-            {
-                inspectedWeaponUid=g.uid;
-                showingStarter=locked;
+            var g=focus;
+            var frame=GuildPostcardGraphic.Make("ItemGrade",card.transform,Print.Setting,EquipmentCodex.TierColors[g.tier]);
+            GearBox(frame.rectTransform,10,10,74,74);
+            var art=GearArt(card.transform,"SelectedItem",g,47,47,59);
+            GuildMotion.Enter(art.rectTransform,Vector2.up*7,.73f,PageDelay,.23f);
+            if(upgraded){
+                GuildGlint.Scatter(art.rectTransform,.06f);
+                GuildMotion.Pulse(frame.rectTransform,.115f);
             }
-            bool starter=!accessory && showingStarter;
-            BuildSkillIcon(g,starter);
-            string category = accessory ? "착용 보너스" : starter ? "기본 주문 · "+EquipmentCodex.SlotNames[EquipmentCodex.Slot(g.id)]+" 매치" : locked ? "희귀 등급에서 해금" : "정수 스킬";
-            if(!accessory && !starter && !locked && HeroWeave.All[EquipmentCodex.Prototype(g.id)].Period>1)
-                category+=" · 다음 라운드에도 충전 유지";
-            GearLabel(gearDetail, category, 70, 252, 162, 16, 10, LightInk).name = "SkillCategory";
-            var title = GearLabel(gearDetail, starter ? EquipmentCodex.SpellName(g.id) : EquipmentCodex.SkillName(g.id), 70, 264, 161, 24, 17, Brass, TextAnchor.MiddleLeft, true);
-            title.name = "SkillName";
-            FitLine(title, 322, 48, 22);
-            GearLabel(gearDetail, "Lv." + g.level, 232, 256, 45, 30, 13, LevelBlue, TextAnchor.MiddleRight, true).name = "ItemLevel";
+            if(!rebuild && gearTiles.TryGetValue(g.uid,out var selected))
+                GuildMotion.Pulse(selected.rect,.046f,0,.19f);
+            var itemName=GearLabel(card.transform,EquipmentCodex.Name(g.id)+(g.level>0?" +"+g.level:""),96,12,254,31,18,Ink,TextAnchor.MiddleLeft,true);
+            itemName.name="ItemName";FitLine(itemName,508,62,26);
+            GearPanel(card.transform,"Divider",MapRule,96,46,254,1);
+            if(EquipmentCodex.IsAccessory(g.id)){
+                var stats=UiKit.Rect("ItemStats",card.transform);
+                Anchor(stats,TopLeft,new Vector2(192,-134),new Vector2(310,48));
+                stats.pivot=new Vector2(0,.5f);
+                float end=PartyStat(stats,0,"Attack","GuildUI/Gear",EquipmentCodex.AttackStat(g),Ink);
+                PartyStat(stats,end+24,"Health","GuildUI/Gate",EquipmentCodex.HealthStat(g),Ink);
+            }
+            else {
+                int spell=RaidCodex.Starter(EquipmentCodex.Prototype(g.id));
+                var order=GearPanel(card.transform,"EquippedSpell",Color.clear,96,50,162,36);
+                GearImage(order.transform,"SpellIcon",SpellIllustration.Get(spell),0,4,27,27,true);
+                var label=GearLabel(order.transform,RaidCodex.SpellNames[spell],31,2,130,31,14,TealInk,TextAnchor.MiddleLeft,true);
+                FitLine(label,260,60,21);
+                Click(order,()=>OpenItemSkill(g,true));
+            }
+            GearShortcut("SkillDetails",1,"스킬 정보",Print.Guide,()=>OpenItemSkill(g,true));
+            GearShortcut("ItemStoryButton",2,g.locked?"잠금 관리":"장비 관리",Print.Cog,()=>OpenDesk(Desk.Equipment));
+            if(!profile.IsEquipped(g)){
+                var equip=GearPanel(card.transform,"EquipButton",Color.clear,266,53,85,31);
+                Click(equip,EquipFocusedItem).targetGraphic=GuildTheme.Inlay(equip.transform,Print.Selected);
+                GearLabel(equip.transform,"장착",0,0,85,31,13,GuildTheme.Amber,TextAnchor.MiddleCenter,true);
+            }
+            else GearLabel(card.transform,"착용 중",268,52,80,30,12,TealInk,TextAnchor.MiddleRight,true);
+            if(!rebuild)GuildMotion.Enter(itemName.rectTransform,Vector2.right*14,1,0,.17f,true);
             UpdateUpgradeButton();
-            if(starter)
+        }
+
+        void OpenItemSkill(GearItem g,bool starter)
+        {
+            bool accessory=EquipmentCodex.IsAccessory(g.id);
+            string title=accessory||!starter?EquipmentCodex.SkillName(g.id):EquipmentCodex.SpellName(g.id);
+            var panel=PlazaDialog(title,640);
+            if(!panel)return;
+            int hero=EquipmentCodex.Prototype(g.id);
+            var projected=profile.PreviewEquip(g);
+            int family=TownBook.Set(g.id);
+            var mint=new Color32(150,234,211,255);
+            void Label(string id,string value,float y,int size,Color tint,int height,bool bold=false)
             {
-                int hero=EquipmentCodex.Prototype(g.id);
-                int power=EquipmentCodex.SpellPower(g,false);
-                bool support=g.tier>=EquipmentCodex.SupportTier;
-                string rule=RaidCodex.SpellRule(RaidCodex.Starter(hero),power+(support && hero==18?20:0));
-                string passive=EquipmentCodex.SupportRule(g.id);
-                if(passive.Length>0)rule+="\n"+(support?"영웅 효과 · ":"영웅 등급 해금 · ")+passive;
-                ShowWeaponRule(rule);
+                var t=Text(panel,value,size,tint,new Vector2(0,y),TextAnchor.MiddleCenter,446);
+                t.name=id;if(bold)t.font=UiKit.SemiBold;
+                FitLine(t,446,height,18);
             }
-            else GearSkillRule(g);
-            if(!accessory)
-                GearAction(gearDetail,"SwitchWeaponSkill",starter ? "정수 스킬 보기  ›" : "기본 주문 보기  ›",24,362,168,24,
-                    ()=>{showingStarter=!showingStarter;ShowGearSelection();},true);
-            GearAction(gearDetail,"ItemStoryButton","장비 이야기  ›",accessory?24:198,362,accessory?342:168,24,()=>ShowItemStory(g),true);
+            if(accessory){
+                Exhibit(panel,"SkillIcon",WatermillArt.ItemIcon(g.id),0,170,104);
+                Label("ItemName",EquipmentCodex.Name(g.id),95,26,Cream,44,true);
+                Label("GearRule",$"공격력 +{EquipmentCodex.AttackStat(g)}     성문 체력 +{EquipmentCodex.HealthStat(g)}",50,22,mint,42,true);
+                var band=GuildPostcard.Plate(panel,"Comparison",0,-38,450,100,GuildPostcard.Night,.5f);
+                string Change(int from,int to)=>from==to?to.ToString():from+" → "+to;
+                void Stat(float x,string path,int from,int to){
+                    GuildPostcard.Badge(band,WatermillArt.Get("GuildUI/"+path),x,0,37).color=GuildPostcard.Warm;
+                    var value=Text(band,Change(from,to),24,to<from?new Color32(255,166,150,255):Cream,
+                        new Vector2(x+99,0),TextAnchor.MiddleCenter,154,new Vector2(0,.5f));
+                    value.font=UiKit.SemiBold;FitLine(value,154,44,19);
+                }
+                Stat(35,"Gear",profile.Attack(profile.Equipped),projected.attack);
+                Stat(254,"Gate",profile.StartingGateHealth,projected.health);
+                Label("SkillCategory",(profile.IsEquipped(g)?"착용 중":"장착 시")+"    ·    "+TownBook.Sets[family]+" 세트 "+projected.pieces+"개",-123,23,GuildPostcard.Warm,42,true);
+                Label("SetBonus","2개  체력 +2     ·     4개  "+BellCodex.Colors[family]+" 기본탄 +15%",-169,21,Cream,42);
+                return;
+            }
+
+            bool support=g.tier>=EquipmentCodex.SupportTier;
+            int spell=RaidCodex.Starter(hero),element=spell/10;
+            int cast=starter?spell:HeroWeave.Spell(hero);
+            int power=EquipmentCodex.SpellPower(g,!starter)+(starter?(support && hero==18?20:0):RaidCodex.EssenceBoost);
+            var example=new EffectStory(panel);
+            GuildPostcard.Pin(example.panel,0,155,624,158,.5f);
+            example.panel.localScale=Vector3.one*.725f;
+            example.Spell(SpellIllustration.Get(cast),cast,BellBattle.Percent(projected.attack,RaidCodex.HitPercent(cast,power)),!starter);
+            if(GuildSettings.Motion)StartCoroutine(RepeatExample(example));
+            string category=starter?"장착 시 자동 발동 · " + BellCodex.Colors[element] + " 매치":
+                g.tier<EquipmentCodex.SkillTier?"희귀 등급에서 해금":"장착 시 자동 발동 · 정수 생성";
+            Label("SkillCategory",category,63,23,mint,42,true);
+            string rule=(starter?"":HeroWeave.CreationRule(hero)+"\n")+RaidCodex.SpellLine(cast,power,!starter);
+            string rider=RaidCodex.SpellRider(cast,starter && support && hero==21);
+            if(rider.Length>0)rule+="\n"+rider;
+            string passive=EquipmentCodex.SupportRule(g.id);
+            if(support && hero==21)passive="턴당 한 번 최대 체력 2% 회복";
+            if(support && hero==18)passive="주문 계수 +20%p 적용됨";
+            if(starter && passive.Length>0)rule+="\n"+(support?"영웅 효과 · ":"영웅 등급 해금 · ")+passive;
+            Label("GearRule",rule,-37,22,Cream,153);
+            Button(panel,"SwitchWeaponSkill",starter?"정수 스킬 보기":"기본 주문 보기",PanelLight,
+                new Vector2(0,-163),new Vector2(318,62),24,()=>{ClosePlazaDialog();OpenItemSkill(g,!starter);});
+        }
+
+        static System.Collections.IEnumerator RepeatExample(EffectStory example)
+        {
+            float age=0;
+            while(example.panel && example.panel.gameObject.activeInHierarchy){
+                if(age<=1)example.Pose(Mathf.Min(1,age+.16f));
+                yield return null;
+                age=(age+Time.unscaledDeltaTime)%2.4f;
+            }
         }
 
         void ShowItemStory(GearItem gear)
@@ -290,29 +349,57 @@ namespace SevenBells
 
         void UpdateUpgradeButton()
         {
-            if (!upgradeButton)
+            if(!upgradeButton)
             {
-                var face = GearImage(gearStage, "UpgradeButton", null, 282, 253, 84, 37);
-                upgradeButton = Click(face, UpgradeSelected, tap: false);
-                upgradeButton.transition = Selectable.Transition.None;
-                upgradeLock = GearImage(face.transform, "Lock", GearSkin("lock"), 12, 12, 12, 12);
-                upgradeCaption = GearLabel(face.transform, "강화", 0, 1, 84, 34, 15, Cream, TextAnchor.MiddleCenter, true);
+                var face=GearPanel(gearStage,"UpgradeButton",Color.clear,52,512,286,46);
+                upgradeButton=Click(face,UpgradeSelected,tap:false);
+                if(enteringPage)GuildMotion.Row(face.rectTransform,3,PageDelay);
+                upgradeReady=GuildTheme.Inlay(face.transform,Print.Primary);
+                upgradeRoute=GuildTheme.Inlay(face.transform,Print.Slate);
+                upgradeCaption=GearLabel(face.transform,"",0,0,286,42,15,Cream,TextAnchor.MiddleCenter,true);
+                upgradeCosts=UiKit.Rect("UpgradeCost",face.transform);
+                UiKit.Fill(upgradeCosts);
+                GearImage(upgradeCosts,"Coin",ShopIcon("CoinStack"),116,10,22,22,true);
+                GearImage(upgradeCosts,"Stone",ShopIcon("SealStones"),194,10,22,22,true);
+                upgradeGold=GearLabel(upgradeCosts,"",142,0,49,42,14,GuildTheme.BrassInk,TextAnchor.MiddleLeft,true);
+                upgradeStone=GearLabel(upgradeCosts,"",220,0,44,42,14,GuildTheme.BrassInk,TextAnchor.MiddleLeft,true);
             }
-
-            bool ready = profile.CanUpgrade(focus);
-            upgradeButton.gameObject.SetActive(true);
+            bool max=focus.level>=EquipmentCodex.LevelCap(focus.tier);
+            bool ready=!max && profile.CanUpgrade(focus);
+            upgradeButton.gameObject.SetActive(true);upgradeButton.interactable=!max;
             upgradeButton.transform.SetAsLastSibling();
-            upgradeButton.interactable = ready;
-            upgradeButton.image.sprite = WatermillArt.Get(ready ? "enamel" : "slate");
-            upgradeButton.image.color = ready ? Color.white : new Color32(169, 176, 173, 255);
-            upgradeLock.gameObject.SetActive(!ready);
-            upgradeCaption.color = ready ? Cream : Muted;
-            GearBox(upgradeCaption.rectTransform, ready ? 0 : 7, 1, 84, 34);
+            upgradeReady.gameObject.SetActive(ready);upgradeRoute.gameObject.SetActive(!ready);
+            upgradeButton.targetGraphic=ready?upgradeReady:upgradeRoute;
+            upgradeCosts.gameObject.SetActive(ready);
+            GearBox(upgradeCaption.rectTransform,ready?14:0,0,ready?98:286,42);
+            upgradeCaption.color=ready?GuildTheme.BrassInk:Cream;
+            int gold=profile.UpgradePrice(focus.level),stones=EquipmentCodex.StoneCost(focus.level);
+            if (max) GuildIcons.Set(upgradeCaption,"최대 강화");
+            else if (ready){
+                GuildIcons.Set(upgradeCaption,"강화");
+                upgradeGold.text=gold.ToString();upgradeStone.text=stones.ToString();
+                FitLine(upgradeGold,98,84,20);FitLine(upgradeStone,88,84,20);
+            }
+            else {
+                int mode=profile.Gold<gold?1:2;
+                string need=mode==1?$"{GuildIcons.LowGold} {gold-profile.Gold:N0}":$"{GuildIcons.LowStones} {stones-profile.Stones:N0}";
+                string source=profile.HasDungeon(mode)?DungeonChallenge.Name(mode)+"  ›":DungeonChallenge.Name(mode)+" 잠김";
+                GuildIcons.Set(upgradeCaption,need+" 부족  ·  "+source);
+            }
         }
 
         void UpgradeSelected()
         {
+            if (focus == null || focus.level >= EquipmentCodex.LevelCap(focus.tier)) return;
+            if (!profile.CanUpgrade(focus))
+            {
+                if (leaving || overlay || MenuTileWipe.Playing) return;
+                int mode = profile.Gold < profile.UpgradePrice(focus.level) ? 1 : 2;
+                OpenDungeonShortcut(mode,focus);
+                return;
+            }
             if (!profile.Upgrade(focus)) return;
+            PlayJournal.Upgrade(focus.uid);
             GameSfx.Play("Interface/upgrade", .77f, priority: 123);
             RefreshWallet();
             foreach (var tile in gearTiles.Values) UpdateTile(tile);
@@ -325,23 +412,7 @@ namespace SevenBells
                     tile.rect.SetAsLastSibling();
                 }
             }
-            ShowGearSelection();
-        }
-
-        void ShowItemDetails(GearItem g, bool accessory)
-        {
-            GearArt(gearDetail, "SelectedItem", g, 195, 142, 44);
-            CenterMark(gearDetail, EquipmentCodex.Slot(g.id), 195, 170, 14);
-            var itemName = GearLabel(gearDetail, EquipmentCodex.Name(g.id), 109, 176, 172, 23, 18, Cream, TextAnchor.MiddleCenter, true);
-            itemName.name = "ItemName";
-            FitLine(itemName, 172 * GearPixels, 23 * GearPixels, 24);
-            float left = accessory ? 152 : 130;
-            GearPanel(gearDetail, "RarityBackground", NavyInk, left, 200, 32, 17, 4);
-            GearLabel(gearDetail, EquipmentCodex.TierNames[g.tier], left, 199, 32, 18, 11,
-                EquipmentCodex.TierColors[g.tier], TextAnchor.MiddleCenter, true).name = "Rarity";
-            string stat = accessory ? $"공격 +{EquipmentCodex.AttackStat(g)}  ·  체력 +{EquipmentCodex.HealthStat(g)}" : $"주문 계수 +{EquipmentCodex.SpellPower(g,false)}%p";
-            GearLabel(gearDetail,stat,left+36,199,115,18,11,LightInk).name="ItemBonus";
-            if (!profile.IsEquipped(g)) GearAction(gearDetail, "EquipButton", "장착", 169, 218, 52, 21, EquipFocusedItem, true, tap: false);
+            ShowGearSelection(true);
         }
 
         void EquipFocusedItem()
@@ -351,61 +422,19 @@ namespace SevenBells
             RebuildGear(true);
         }
 
-        void BuildSkillIcon(GearItem item,bool starter)
-        {
-            bool accessory = EquipmentCodex.IsAccessory(item.id);
-            int slot = EquipmentCodex.Slot(item.id);
-            var icon = accessory ? EquipmentIcon(item.id) : spellIcons[starter ? RaidCodex.Starter(EquipmentCodex.Prototype(item.id)) : slot * 10 + HeroWeave.All[EquipmentCodex.Prototype(item.id)].Form];
-            // Both the metal lip and the stencil use the same silhouette. The stencil clips the artwork only.
-            var bezel = GearPanel(gearDetail, "SkillFrame", new Color32(96, 77, 49, 255), 24, 252, 39, 39, 7);
-            var rim = GearPanel(bezel.transform, "BrassTrim", new Color32(230, 196, 132, 255), 0.8f, 0.8f, 37.4f, 37.4f, 6);
-            var seat = GearPanel(rim.transform, "Liner", NavyInk, 1.4f, 1.4f, 34.6f, 34.6f, 5);
-            var aperture = GearPanel(seat.transform, "SkillMask",
-                Color.Lerp(new Color32(23, 39, 51, 255), EquipmentCodex.SlotColors[slot], .18f),
-                .8f, .8f, 33, 33, 4);
-            aperture.gameObject.AddComponent<Mask>().showMaskGraphic = true;
-            const float artworkSize = 33;
-
-            GearImage(aperture.transform, "SkillIcon", icon, 0, 0, artworkSize, artworkSize, true);
-        }
-
-        void ShowWeaponRule(string rule)
-        {
-            var label=GearLabel(gearDetail,rule,25,293,340,67,13,LightInk,TextAnchor.UpperLeft);
-            label.name="GearRule";
-            label.horizontalOverflow=HorizontalWrapMode.Wrap;
-            label.resizeTextForBestFit=true;
-            label.resizeTextMinSize=20;
-            label.resizeTextMaxSize=26;
-        }
-
-        void GearSkillRule(GearItem g)
-        {
-            if (EquipmentCodex.IsAccessory(g.id))
-            {
-                var rule = $"공격력 +{EquipmentCodex.AttackStat(g)} · 성문 최대 체력 +{EquipmentCodex.HealthStat(g)}\n공격력이 오르면 기본탄, 무기 주문, 공격형 증강이 더 큰 피해를 줍니다.";
-                string rich = System.Text.RegularExpressions.Regex.Replace(rule, @"[+−]?\d+", "<color=#ffd197><b>$0</b></color>");
-                GearLabel(gearDetail, rich, 25, 296, 340, 62, 13, LightInk, TextAnchor.UpperLeft).name="GearRule";
-                return;
-            }
-
-            int hero=EquipmentCodex.Prototype(g.id);
-            ShowWeaponRule(HeroWeave.CreationRule(hero)+"\n정수를 깨면 "+HeroWeave.ImpactText(hero,EquipmentCodex.SpellPower(g,true)));
-        }
-
         void BuildInventory(List<GearItem> items)
         {
             bool jewelry = tab == Page.Accessories;
-            GearLabel(gearStage, jewelry ? "장신구 보관함" : "인벤토리", 21, 396, 107, 27, 16, ParchmentInk, TextAnchor.MiddleLeft, true);
-            GearLabel(gearStage, "보유 " + items.Count, jewelry ? 127 : 92, 398, 51, 24, 11, ParchmentInk);
-            GearAction(gearStage, "SortButton", GearSorts[gearSort] + " ▼", 302, 396, 67, 27, ToggleGearSort);
-            GearAction(gearStage, "AutoEquipButton", "자동 장착", 177, 396, 63, 27, () => {
+            GearLabel(gearStage, jewelry ? "장신구 보관함" : "인벤토리", 16, 248, 107, 27, 16, Cream, TextAnchor.MiddleLeft, true);
+            GearLabel(gearStage, "보유 " + items.Count, jewelry ? 119 : 88, 250, 51, 24, 11, Muted);
+            GearAction(gearStage, "SortButton", GearSorts[gearSort] + " ▼", 302, 248, 67, 27, ToggleGearSort);
+            GearAction(gearStage, "AutoEquipButton", "자동 장착", 177, 248, 63, 27, () => {
                 profile.AutoEquip(InGearFilter);
                 GameSfx.Play("Interface/equip", .71f, priority: 142);
                 RebuildGear(true);
             }, tap: false);
             int merge = ExpeditionProfile.CountMerges(items);
-            var fuse = GearAction(gearStage, "MergeButton", "합성" + (merge > 0 ? " " + merge : ""), 242, 396, 57, 27, () => {
+            var fuse = GearAction(gearStage, "MergeButton", "합성" + (merge > 0 ? " " + merge : ""), 242, 248, 57, 27, () => {
                 var made = profile.MergeAll(InGearFilter);
                 if (made.Count > 0)
                 {
@@ -414,16 +443,16 @@ namespace SevenBells
                 }
             }, tap: false);
             fuse.interactable = merge > 0;
-            if (merge == 0) fuse.GetComponentInChildren<Text>().color = new Color32(125, 115, 89, 255);
+            if (merge == 0) fuse.GetComponentInChildren<Text>().color = GuildTheme.Muted;
 
-            var rail = GearPanel(gearStage, "CategoryRail", new Color32(228, 210, 171, 255), 21, 425, 338, 26, 6);
+            var rail = GearPanel(gearStage, "CategoryRail", GuildTheme.Tile, 24, 280, 342, 29, 5);
             BuildCategoryFilter(rail.rectTransform, AllCategories, 0);
             int firstSlot = jewelry ? EquipmentCodex.WeaponSlots : 0;
             int count = jewelry ? EquipmentCodex.AccessorySlots : EquipmentCodex.WeaponSlots;
             for (int i = 0; i < count; i++) BuildCategoryFilter(rail.rectTransform, firstSlot + i, i + 1);
 
             var view = UiKit.Rect("InventoryViewport", gearStage);
-            GearBox(view, 21, 461, 339, 134);
+            GearBox(view, 21, 320, 348, InventoryHeight);
             var hit = view.gameObject.AddComponent<Image>();
             hit.color = Color.clear;
             view.gameObject.AddComponent<RectMask2D>();
@@ -432,21 +461,21 @@ namespace SevenBells
             gearScroll.movementType = ScrollRect.MovementType.Clamped;
             gearScroll.scrollSensitivity = 35;
             var inner = UiKit.Rect("InventoryContent", view);
-            float height = Mathf.Max(134, Mathf.CeilToInt(items.Count / 6f) * 57 - 4);
-            GearBox(inner, 0, 0, 339, height);
+            float height = Mathf.Max(InventoryHeight, Mathf.CeilToInt(items.Count / 4f) * 75 - 5);
+            GearBox(inner, 0, 0, 348, height);
             gearScroll.viewport = view;
             gearScroll.content = inner;
             for (int i = 0; i < items.Count; i++) BuildTile(inner, items[i], i);
             if (items.Count == 0)
             {
                 string category = CurrentFilter >= 0 ? EquipmentCodex.SlotNames[CurrentFilter] : tab == Page.Accessories ? "장신구" : "무기";
-                GearLabel(inner, category + " 보관함이 비어 있습니다", 0, 31, 339, 60, 13, TealInk, TextAnchor.MiddleCenter).name = "EmptyInventory";
+                GearLabel(inner, category + " 보관함이 비어 있습니다", 0, 31, 339, 60, 13, Muted, TextAnchor.MiddleCenter).name = "EmptyInventory";
             }
 
-            if (height > 134)
+            if (height > InventoryHeight)
             {
-                var track = GearPanel(gearStage, "ScrollTrack", new Color32(215, 198, 156, 255), 362, 461, 5, 134, 2);
-                var thumb = UiKit.Panel("ScrollThumb", track.transform, new Color32(166, 141, 92, 255), 4);
+                var track = GearPanel(gearStage, "ScrollTrack", GuildTheme.Tile, 373, 320, 3, InventoryHeight, 1);
+                var thumb = UiKit.Panel("ScrollThumb", track.transform, GuildTheme.Rule, 4);
                 UiKit.Fill(thumb.rectTransform);
                 track.raycastTarget = thumb.raycastTarget = true;
                 var bar = track.gameObject.AddComponent<Scrollbar>();
@@ -462,12 +491,11 @@ namespace SevenBells
         {
             bool active = CurrentFilter == slot;
             bool all = slot == AllCategories;
-            // Six equal-pitch columns line up with the six inventory tiles underneath.
             var hit = GearPanel(rail, all ? "AllFilter" : SocketKeys[slot] + "Filter", Color.clear, column * 57 - 2, -2, 57, 30);
-            if (column > 0) GearPanel(hit.transform, "Divider", new Color32(192, 170, 127, 255), 0, 8, 1, 14);
-            if (active) GearImage(hit.transform, "SelectedTab", WatermillArt.Get("enamel"), 2, 2, 53, 26);
+            if (column > 0) GearPanel(hit.transform, "Divider", GuildTheme.Rule, 0, 8, 1, 14);
+            if (active) GuildTheme.Inlay(hit.transform,Print.Selected,3);
             if (all)
-                GearLabel(hit.transform, "전체", 2, 2, 53, 26, 12, active ? Cream : ParchmentInk, TextAnchor.MiddleCenter, true);
+                GearLabel(hit.transform, "전체", 2, 2, 53, 26, 12, active ? GuildTheme.Amber : Muted, TextAnchor.MiddleCenter, true);
             else
                 CenterMark(hit.transform, slot, 28.5f, 15, 22);
             Click(hit, () => {
@@ -480,17 +508,18 @@ namespace SevenBells
 
         Button GearAction(Transform parent, string name, string label, float x, float y, float w, float h, UnityAction action, bool selected = false, bool tap = true)
         {
-            var face = GearPanel(parent, name, selected ? NavyInk : Color.clear, x, y, w, h, 5);
-            GearLabel(face.transform, label, 0, 0, w, h, 11, selected ? Cream : ParchmentInk, TextAnchor.MiddleCenter, selected);
+            var face = GearPanel(parent, name, selected ? GuildTheme.Tile : Color.clear, x, y, w, h, 5);
+            GearLabel(face.transform, label, 0, 0, w, h, 11, selected ? Cream : Muted, TextAnchor.MiddleCenter, selected);
             return Click(face, action, tap);
         }
 
         void ToggleGearSort()
         {
             if (sortMenu) { Destroy(sortMenu.gameObject); sortMenu = null; return; }
-            var skin = GearPanel(gearStage, "SortMenu", Paper, 285, 425, 83, 87, 6);
+            var skin = GearPanel(gearStage, "SortMenu", GuildTheme.Slate, 285, 276, 83, 87, 6);
             skin.raycastTarget = true;
             sortMenu = skin.rectTransform;
+            GuildMotion.Enter(sortMenu,Vector2.up*12,.96f,0,.17f,true);
             for (int i = 0; i < GearSorts.Length; i++)
             {
                 int sort = i;
@@ -502,70 +531,36 @@ namespace SevenBells
 
         void BuildTile(RectTransform inner, GearItem g, int index)
         {
-            const int size = 53;
+            const int size = 82;
             var edge = GearPanel(inner, "InventoryItem" + g.uid, EquipmentCodex.TierColors[g.tier],
-                0, 0, size, size, 6);
+                0, 0, size, 70, 6);
             PositionTile(edge.rectTransform, index);
-            var backing = GearPanel(edge.transform, "TileBacking", Paper, 2, 2, size - 4, size - 4, 5);
-            var tile = new InventoryTile { item = g, rect = edge.rectTransform, backing = backing };
+            var backing = GearPanel(edge.transform, "TileBacking", GuildTheme.Tile, 1, 1, size - 2, 68, 5);
+            var tile = new InventoryTile { item = g, rect = edge.rectTransform, backing = backing, rim = edge };
             gearTiles.Add(g.uid, tile);
-            GearArt(edge.transform, "ItemArt", g, size * .5f, 19.5f, 34);
+            var icon=GearArt(edge.transform, "ItemArt", g, size * .5f, 33, 52);
+            if(index<12 && (enteringPage || gearScrollPosition>.95f))
+                GuildMotion.Enter(icon.rectTransform,Vector2.down*8,.78f,PageDelay+index*.018f,.19f,true);
             if (profile.IsEquipped(g)) GearImage(edge.transform, "EquippedMark", GearSkin("equipped"), 1, 1, 14, 14);
-            tile.level = GearLabel(edge.transform, "", 21, 1, 29, 11, 8, Ink, TextAnchor.MiddleRight, true);
+            tile.level = GearLabel(edge.transform, "", 40, 51, 38, 16, 11, Cream, TextAnchor.MiddleRight, true);
             tile.level.name = "Level";
-            GearMeter(tile);
+            tile.upgradeMark=GuildPostcardGraphic.Make("CanUpgrade",edge.transform,Print.Upgrade);
+            GearBox(tile.upgradeMark.rectTransform,5,52,14,13);
             UpdateTile(tile);
             Click(edge, () => { focus = g; selectedSocket = -1; ShowGearSelection(); });
         }
 
         static void PositionTile(RectTransform rect, int index)
         {
-            GearBox(rect, index % 6 * 57, index / 6 * 57, 53, 53);
-        }
-
-        void GearMeter(InventoryTile tile)
-        {
-            var track = GearImage(tile.rect, "UpgradeProgress", GearSkin("upgradeTrack"), 2, 36, 49, 15);
-            var well = UiKit.Rect("FillArea", track.transform);
-            // The inset follows the inner lip of the painted brass frame.
-            GearBox(well, 1.85f, 2.55f, 45.3f, 10.05f);
-            var enamel = GearImage(well, "Enamel", GearSkin("upgradeEnamel"), 0, 0, 0, 0);
-            UiKit.Fill(enamel.rectTransform);
-            enamel.type = Image.Type.Filled;
-            enamel.fillMethod = Image.FillMethod.Horizontal;
-            enamel.fillOrigin = (int)Image.OriginHorizontal.Left;
-            tile.enamel = enamel;
-
-            var slider = track.gameObject.AddComponent<Slider>();
-            slider.transition = Selectable.Transition.None;
-            slider.navigation = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.None };
-            slider.interactable = false;
-            slider.fillRect = enamel.rectTransform;
-            slider.wholeNumbers = true;
-            tile.progress = slider;
-
-            // The slash descends below the digits in the game font. Leave room above the lower bevel.
-            var quantity = GearLabel(track.transform, "", 3, -1, 43, 15,
-                10, Cream, TextAnchor.MiddleCenter, true);
-            WatermillArt.Lettering(quantity);
-            FitLine(quantity, 43 * GearPixels, 15 * GearPixels, 10);
-            quantity.name = "Quantity";
-            tile.quantity = quantity;
+            GearBox(rect, index % 4 * 88, index / 4 * 75, 82, 70);
         }
 
         void UpdateTile(InventoryTile tile)
         {
-            var g = tile.item;
-            bool max = g.level >= EquipmentCodex.LevelCap(g.tier);
-            int stonesNeeded = EquipmentCodex.StoneCost(g.level), silverNeeded = EquipmentCodex.GoldCost(g.level);
-            bool showStones = (long)profile.Stones * silverNeeded <= (long)profile.Gold * stonesNeeded;
-            int have = showStones ? profile.Stones : profile.Gold, need = showStones ? stonesNeeded : silverNeeded;
-            tile.level.text = g.level > 0 ? "Lv." + g.level : "";
-            tile.enamel.color = max ? Brass : profile.CanUpgrade(g)
-                ? new Color32(57, 216, 172, 255) : new Color32(237, 166, 78, 255);
-            tile.progress.maxValue = need;
-            tile.progress.SetValueWithoutNotify(max ? need : have);
-            tile.quantity.text = max ? "MAX" : have + "/" + need;
+            var g=tile.item;
+            bool max=g.level>=EquipmentCodex.LevelCap(g.tier);
+            tile.level.text=max?"MAX":g.level>0?"+"+g.level:"";
+            tile.upgradeMark.enabled=!max && profile.CanUpgrade(g);
         }
     }
 }

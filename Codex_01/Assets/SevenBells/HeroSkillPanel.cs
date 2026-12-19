@@ -18,7 +18,7 @@ namespace SevenBells
 
         public void Bind(BellBattle next)
         {
-            if (battle != null) { battle.PresentHeroSkill = null; battle.PresentExtraImpact = null; }
+            if (battle != null) battle.PresentHeroSkill = null;
             if (lifetime != null)
             {
                 lifetime.Cancel();
@@ -32,8 +32,7 @@ namespace SevenBells
             if (battle != null)
             {
                 lifetime = new CancellationTokenSource();
-                battle.PresentHeroSkill = (source,target) => Play(source,target,false);
-                battle.PresentExtraImpact = (source,target) => Play(source,target,true);
+                battle.PresentHeroSkill = Play;
             }
         }
 
@@ -59,7 +58,7 @@ namespace SevenBells
             if(bannerAge>=bannerDuration)callout.Hide();
         }
 
-        async Task Play(int source,int cell,bool extra)
+        async Task Play(int source,int[] cells,bool extra,System.Func<int,Task> land)
         {
             var token = lifetime.Token;
             int item = battle.ActiveHero;
@@ -68,10 +67,11 @@ namespace SevenBells
             int element = RaidCodex.Element(item);
             var weapon=game.Profile.BattleWeapon(item);
             int gearId=weapon?.id ?? item;
-            var icon=game.progression.EquipmentIcon(gearId);
+            int spell=HeroWeave.Spell(item);
+            var icon=SpellIllustration.Get(spell);
             bannerAge=0;bannerDuration=extra?.32f:.85f;
             int power=weapon==null?0:EquipmentCodex.SpellPower(weapon,true);
-            int coefficient=RaidCodex.HitPercent(HeroWeave.All[item].Form,RaidCodex.EssenceBoost+power);
+            int coefficient=RaidCodex.HitPercent(spell,RaidCodex.EssenceBoost+power);
             c.Show(game.tiles[source].rectTransform,icon, EquipmentCodex.Name(gearId), EquipmentCodex.SkillName(item),
                 "정수 타격 · 공격력 "+coefficient+"%", EquipmentCodex.SlotColors[element], EquipmentCodex.TierColors[Mathf.Clamp(weapon?.tier ?? 0, 0, 4)]);
             if(game.watermill)game.watermill.Collecting(source,true);
@@ -84,7 +84,7 @@ namespace SevenBells
                     ReleaseHold();
                 }
                 // The caption finishes its own fade while the hit is resolved at contact.
-                await game.court.ReleaseHeroSpell(item,cell,token);
+                await game.court.ReleaseHeroSpell(item,cells,BellBattle.LaneForRune(source),token,land);
             }
             finally
             {

@@ -18,10 +18,10 @@ namespace SevenBells
 
     internal static class RewardedAds
     {
-        const string DayKey = "SevenBells.Ads.Day", CountKey = "SevenBells.Ads.Count.", PassKey = "SevenBells.Ads.Pass";
+        const string DayKey = "SevenBells.Ads.Day", CountKey = "SevenBells.Ads.Count.";
 
         // Views allowed per local calendar day, by placement. Tune here.
-        static readonly int[] DailyCaps = { 5, 3, 3, 2, 5, 2 };
+        static readonly int[] DailyCaps = { 0, 1, 0, 0, 1, 0 };
         // Shop supplies granted per view.
         internal const int ShopSilverAmount = 60, ShopSealsAmount = 3;
         // Gate health restored by a revive, as a percentage of the maximum, plus a ward.
@@ -33,33 +33,43 @@ namespace SevenBells
 #else
             null;
 #endif
+        internal static bool HasLiveProvider =>
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            Provider!=null && !(Provider is SimulatedAds);
+#else
+            Provider!=null;
+#endif
         // Raised after a reward is delivered, for analytics.
         internal static event Action<AdPlacement> Rewarded;
         static bool showing;
 
-        // An "ad-free pass" purchase would set this: rewards are then claimed without a video.
-        internal static bool AdFree
-        {
-            get => PlayerPrefs.GetInt(PassKey, 0) != 0;
-            set { PlayerPrefs.SetInt(PassKey, value ? 1 : 0); PlayerPrefs.Save(); }
-        }
+        // Set from the active profile on load or settlement. Never trust the old standalone pass flag.
+        internal static bool AdFree { get; set; }
 
-        static int Today => DateTime.Now.Year * 10000 + DateTime.Now.Month * 100 + DateTime.Now.Day;
-        static void RollDay()
+        static bool RollDay()
         {
-            if (PlayerPrefs.GetInt(DayKey, 0) == Today) return;
-            PlayerPrefs.SetInt(DayKey, Today);
+            var date = DateTime.Today;
+            int today = date.Year * 10000 + date.Month * 100 + date.Day;
+            int last=PlayerPrefs.GetInt(DayKey,0);
+            if(last>=today)return last==today;
+            PlayerPrefs.SetInt(DayKey, today);
             foreach (AdPlacement placement in Enum.GetValues(typeof(AdPlacement))) PlayerPrefs.DeleteKey(CountKey + placement);
             PlayerPrefs.Save();
+            return true;
         }
 
         internal static int Cap(AdPlacement placement) => DailyCaps[(int)placement];
         internal static int Remaining(AdPlacement placement)
         {
-            RollDay();
-            return Mathf.Max(0, Cap(placement) - PlayerPrefs.GetInt(CountKey + placement, 0));
+            if(!RollDay())return 0;
+            return Cap(placement)-Mathf.Clamp(PlayerPrefs.GetInt(CountKey + placement,0),0,Cap(placement));
         }
-        internal static bool Ready(AdPlacement placement) => AdFree || (Provider != null && Provider.IsReady(placement));
+        internal static bool Ready(AdPlacement placement)
+        {
+            if(AdFree)return true;
+            try { return Provider?.IsReady(placement)==true; }
+            catch(Exception){return false;}
+        }
         internal static bool Available(AdPlacement placement) => !showing && Remaining(placement) > 0 && Ready(placement);
 
         // "오늘 2/3" for a button caption.
@@ -72,18 +82,29 @@ namespace SevenBells
             if (!Available(placement)) { notRewarded?.Invoke(); return; }
             void Grant()
             {
-                PlayerPrefs.SetInt(CountKey + placement, PlayerPrefs.GetInt(CountKey + placement, 0) + 1);
+                int left=Remaining(placement);
+                if(left==0){notRewarded?.Invoke();return;}
+                PlayerPrefs.SetInt(CountKey + placement, Cap(placement)-left+1);
                 PlayerPrefs.Save();
                 reward?.Invoke();
                 Rewarded?.Invoke(placement);
             }
             if (AdFree) { Grant(); return; }
             showing = true;
-            Provider.Show(placement, earned =>
+            bool finished = false;
+            void Finish(bool earned)
             {
+                if (finished) return;
+                finished = true;
                 showing = false;
                 if (earned) Grant(); else notRewarded?.Invoke();
-            });
+            }
+            try { Provider.Show(placement, Finish); }
+            catch (Exception error) when (!finished)
+            {
+                Debug.LogWarning("보상형 광고를 열지 못했습니다. " + error.Message);
+                Finish(false);
+            }
         }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -107,6 +128,7 @@ namespace SevenBells
         {
             hp = Math.Max(1, ScaleHealth(RewardedAds.ReviveHealthPercent));
             shield = ScaleHealth(RewardedAds.ReviveWardPercent);
+            SettleEncounter();
         }
     }
 }

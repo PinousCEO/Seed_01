@@ -12,6 +12,7 @@ namespace SevenBells
         {
             public readonly List<Vector3> v = new List<Vector3>(), n = new List<Vector3>();
             public readonly List<Color> c = new List<Color>();
+            public readonly List<RangeInt> eyes=new();
             public readonly List<int> t = new List<int>();
         }
         static Color H(int hex) => new Color(((hex >> 16) & 255) / 255f, ((hex >> 8) & 255) / 255f, (hex & 255) / 255f, 0);
@@ -33,12 +34,27 @@ namespace SevenBells
                     if (!Creature.Build(b, species, out fromStudio)) return null;
                     break;
             }
-            return Finish(b,RaidCodex.Species[species]);
+            return Finish(b,RaidCodex.Species[species],fromStudio.MultiplyVector(Vector3.up).normalized);
         }
-        static Mesh Finish(B b,string name)
+        static Mesh Finish(B b,string name,Vector3 vertical=default)
         {
             var m = new Mesh { name = name, indexFormat = b.v.Count > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
             m.SetVertices(b.v); m.SetNormals(b.n); m.SetColors(b.c); m.SetTriangles(b.t, 0);
+            if(b.eyes.Count>0){
+                if(vertical.sqrMagnitude<.1f)vertical=Vector3.up;
+                var blink=new Vector3[b.v.Count];
+                foreach(var eye in b.eyes){
+                    float lower=float.MaxValue,upper=float.MinValue;
+                    for(int i=eye.start;i<eye.end;i++){
+                        float y=Vector3.Dot(b.v[i],vertical);
+                        lower=Mathf.Min(lower,y);upper=Mathf.Max(upper,y);
+                    }
+                    float centre=(lower+upper)*.5f;
+                    for(int i=eye.start;i<eye.end;i++)
+                        blink[i]=vertical*((centre-Vector3.Dot(b.v[i],vertical))*.92f);
+                }
+                m.AddBlendShapeFrame("Blink",100,blink,null,null);
+            }
             m.RecalculateBounds();
             return m;
         }
@@ -226,25 +242,27 @@ namespace SevenBells
         // 눈: 흰자, 검은 눈동자, 반짝이는 하이라이트
         static void Eye(B b, Vector3 at, float size, Vector3 look)
         {
+            int eye=b.v.Count;
             look.Normalize();
             var rot = Quaternion.LookRotation(look);
             Ellipsoid(b, at, Vector3.one * size, H(0xffffff), H(0xe6ecf2));
-            Ellipsoid(b, at + look * size * .6f, new Vector3(size * .56f, size * .62f, size * .45f), H(0x1b1420), H(0x1b1420), rot);
-            Ellipsoid(b, at + look * size * .98f + rot * new Vector3(-.3f, .32f, 0) * size, Vector3.one * size * .2f, H(0xffffff), H(0xffffff));
+            Ellipsoid(b, at + look * size * .6f, new Vector3(size * .64f, size * .70f, size * .50f), H(0x1b1420), H(0x1b1420), rot);
+            Ellipsoid(b, at + look * size * .98f + rot * new Vector3(-.22f, .28f, 0) * size, Vector3.one * size * .17f, H(0xffffff), H(0xffffff));
+            b.eyes.Add(new RangeInt(eye,b.v.Count-eye));
         }
         static void Tube(B b, Vector3[] p, float[] r, Color col)
         {
             var cols = new Color[p.Length]; for (int i = 0; i < cols.Length; i++) cols[i] = col;
             Tube(b, p, r, cols);
         }
-        static void Tube(B b, Vector3[] p, float[] r, Color[] col)
+        static void Tube(B b, Vector3[] p, float[] r, Color[] col, Vector3? referenceUp = null)
         {
             const int sides = 10;
             int start = b.v.Count;
             for (int i = 0; i < p.Length; i++)
             {
                 var tan = (p[Mathf.Min(i + 1, p.Length - 1)] - p[Mathf.Max(i - 1, 0)]).normalized;
-                var refUp = Mathf.Abs(Vector3.Dot(tan, Vector3.up)) > .9f ? Vector3.right : Vector3.up;
+                var refUp = referenceUp ?? (Mathf.Abs(Vector3.Dot(tan, Vector3.up)) > .9f ? Vector3.right : Vector3.up);
                 var side = Vector3.Cross(tan, refUp).normalized; var up = Vector3.Cross(side, tan);
                 for (int k = 0; k <= sides; k++)
                 {

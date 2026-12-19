@@ -11,7 +11,11 @@ namespace SevenBells
         readonly ILiteCollection<BsonDocument> entries;
         public EnemyJournal(string path)
         {
-            database = new LiteDatabase(path);
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+            database=new LiteDatabase(new ConnectionString{Filename=path,Connection=ConnectionType.Shared});
+#else
+            database=new LiteDatabase(path);
+#endif
             entries = database.GetCollection("first_encounters");
         }
         public static EnemyJournal Open() => new EnemyJournal(System.IO.Path.Combine(UnityEngine.Application.persistentDataPath,"sevenbells-bestiary.db"));

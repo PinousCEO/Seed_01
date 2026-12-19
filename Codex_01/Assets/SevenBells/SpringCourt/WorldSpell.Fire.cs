@@ -62,13 +62,27 @@ namespace SevenBells
             float s=size,w=size*(.36f+.64f*Smooth(t/.25f));
             switch(form){
                 case 0:
-                    FlameTongue(head-dir*1.0f*s,dir*1.10f*s,side,.145f*w,.08f*w,t*7);
-                    break;
                 case 1:
-                    for(int h=-1;h<=1;h+=2)
-                        Crescent(head+side*h*.16f*s,dir,side*h+Up*.32f,-2.08f+.63f*t,2.5f,
-                            .42f*s,.16f*w,Soot,Vermilion,Honey);
+                {
+                    // A round core, two trailing tongues and a small hot spot.
+                    // Limit tail length to the distance travelled at launch.
+                    float radius=w*(form==0?.265f:.225f);
+                    var front=head+Up*radius*.29f;
+                    var tail=FlightPoint(Mathf.Max(0,t-.17f),0);
+                    var v=front-tail;
+                    if(v.sqrMagnitude>.008f){
+                        FlameTongue(tail,v,side,radius*.76f,radius*.44f,t*10);
+                        FlameTongue(tail+v*.19f+side*radius*.92f,v*.77f,side,radius*.34f,-radius*.18f,t*12);
+                    }
+                    for(int k=0;k<7;k++){
+                        float a=k*Mathf.PI/7,b=(k+1)*Mathf.PI/7;
+                        g.Tube(front+Up*(Mathf.Cos(a)*radius),front+Up*(Mathf.Cos(b)*radius),
+                            Mathf.Sin(a)*radius,Mathf.Max(.001f,Mathf.Sin(b)*radius),k<2?Honey:Vermilion,k<3?Honey:Soot,12);
+                    }
+                    var sun=front+(Up*.46f-Forward*.57f-Right*.21f)*radius;
+                    g.Gem(sun-Up*radius*.59f,sun+Up*radius*.59f,radius*.55f,Honey,FrostWhite,.5f,1,10);
                     break;
+                }
                 case 3:
                     FlameTongue(head-d*.92f*s,d*1.05f*s,side,.28f*w,.12f*w,t*9);
                     break;
@@ -129,11 +143,15 @@ namespace SevenBells
             var p=Up*(.31f*s);
             switch(form)
             {
-                case 0: // A puncture continues through its target in one tapering stroke.
-                    var point=p+d*(1.55f*t*s);
-                    Brush(point-d*.93f*w,point+Up*.24f*w,point+d*.46f*w,side,.15f*w,Soot,Vermilion,Honey);
-                    for(int h=-1;h<=1;h+=2)
-                        Brush(p,p+(d*.3f+side*h*.12f+Up*.25f)*s,p+(d*.71f+side*h*.37f)*s,Up,.075f*w,Copper,Vermilion,Honey);
+                case 0:
+                    float reach=s*(.10f+.53f*(1-(1-t)*(1-t)));
+                    for(int i=0;i<5;i++){
+                        var radial=Rad(i*Tau/5+.48f);
+                        var basePoint=p+radial*reach*.44f;
+                        FlameTongue(basePoint,radial*reach*.61f+Up*(.33f+.21f*(i%2))*w,side,
+                            .095f*w,.064f*w,t*7+i);
+                    }
+                    g.Arc(p,Right,Forward,0,Tau,reach,.032f*w,Vermilion,Honey);
                     break;
                 case 1: // Two passing cuts, with the second edge catching up after the first.
                     for(int h=-1;h<=1;h+=2){

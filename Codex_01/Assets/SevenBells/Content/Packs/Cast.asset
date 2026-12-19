@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1890a677908a59345a9aa739f444dca8, type: 3}
+  m_Name: Cast
+  m_EditorClassIdentifier: Assembly-CSharp::SevenBells.ContentPack
+  paths:
+  - Watermill/Atelier/Companions
+  - Watermill/Atelier/FernRustle
+  - Watermill/Atelier/Forge
+  - Watermill/Atelier/HammerContact
+  - Watermill/Atelier/HarborCaustics
+  - Watermill/Atelier/HarborWaterMask
+  - Watermill/Atelier/MailHarbor
+  - Watermill/Atelier/MailOvertone
+  - Watermill/Atelier/ManorOrchard
+  - Watermill/Atelier/ManorResidents
+  - Watermill/Atelier/PaintedCutter
+  - Watermill/Atelier/Provisions
+  - Watermill/Atelier/Sealed
+  - Watermill/Atelier/SmithHammerGrip
+  - Watermill/Atelier/SummonForge
+  - Watermill/Atelier/SummonGrove
+  - Watermill/Atelier/Unseal
+  - Watermill/Atelier/WindMailSky
+  - Watermill/Atelier/WindVault
+  - Watermill/GearUI/aura
+  - Watermill/GearUI/equipped
+  - Watermill/GearUI/fade
+  - Watermill/GearUI/inventoryPanel
+  - Watermill/GearUI/jewelryWorkshop
+  - Watermill/GearUI/lock
+  - Watermill/GearUI/markBelt
+  - Watermill/GearUI/markBracelet
+  - Watermill/GearUI/markEarrings
+  - Watermill/GearUI/markFire
+  - Watermill/GearUI/markIce
+  - Watermill/GearUI/markLeaf
+  - Watermill/GearUI/markNecklace
+  - Watermill/GearUI/markRing
+  - Watermill/GearUI/markStorm
+  - Watermill/GearUI/markSun
+  - Watermill/GearUI/power
+  - Watermill/GearUI/skillPanel
+  - Watermill/GearUI/slot
+  - Watermill/GearUI/slotSelected
+  - Watermill/GearUI/upgradeEnamel
+  - Watermill/GearUI/upgradeTrack
+  - Watermill/Summons/Blacksmith
+  - Watermill/Summons/Friends
+  - Watermill/Summons/Goldsmith
+  - Watermill/Summons/Roost
+  - Watermill/Summons/Sleeve
+  - Watermill/Summons/Smith
+  - Watermill/Summons/Worktable
+  objects:
+  - {fileID: 21300000, guid: 0e5b7f0fd5194559bb107958c8478f31, type: 3}
+  - {fileID: 8300000, guid: 85af3500283949d18b2a1be32f683e87, type: 3}
+  - {fileID: 21300000, guid: f9893db8761e4439b4402cfa496553b5, type: 3}
+  - {fileID: 8300000, guid: 6768f24a224a4cea953a3eec80df994f, type: 3}
+  - {fileID: 2800000, guid: db5ae3203e2c4f15a22c6a19905e7ee3, type: 3}
+  - {fileID: 2800000, guid: 25e4d1faf7464664b080eca302df3c25, type: 3}
+  - {fileID: 21300000, guid: 277b3c6a76904d45bd1e6184075a844e, type: 3}
+  - {fileID: 8300000, guid: f86e3c724a1943858fb55c7362030328, type: 3}
+  - {fileID: 2800000, guid: c2eecdcb630f4acd8d2aefc174738acb, type: 3}
+  - {fileID: 2800000, guid: 1348746a5dd24b9ea0e538b9e5e6583a, type: 3}
+  - {fileID: 2800000, guid: c34d2501586d47d790f54f4b2d38ef15, type: 3}
+  - {fileID: 21300000, guid: bdf67ae7423047c98d51b077f750344c, type: 3}
+  - {fileID: 21300000, guid: a8ccb02b4f1a411b86b1d32452222f7f, type: 3}
+  - {fileID: 2800000, guid: d7ff259ad15046a9b44b3e877818de83, type: 3}
+  - {fileID: 21300000, guid: 8457a15bc1ca4b048f455c0c0c1c0973, type: 3}
+  - {fileID: 21300000, guid: 5fe2b0b6607f4132b84559eb9aa7ded5, type: 3}
+  - {fileID: 8300000, guid: 28725b69d9b26ca4da7e2b91fc5cac21, type: 3}
+  - {fileID: 21300000, guid: 96ec4f4e5dd64a39b1b05d987350a6b9, type: 3}
+  - {fileID: 21300000, guid: b10ba90ec6d04600a98ed0d3e7d3008b, type: 3}
+  - {fileID: 21300000, guid: 3874cd812b1f91342a5307796e0f78b9, type: 3}
+  - {fileID: 21300000, guid: c33bfe5d6bbe89a4db7bc75eff360f70, type: 3}
+  - {fileID: 21300000, guid: c867fa04d60a1014aba247bdb243da3b, type: 3}
+  - {fileID: 21300000, guid: 63fe2c4ce332e84438631c4a5945de63, type: 3}
+  - {fileID: 21300000, guid: 221f80dcba6b4e069cf68c05f445449b, type: 3}
+  - {fileID: 21300000, guid: bfcbed36d359cd9478d1adfc9e88af8a, type: 3}
+  - {fileID: 21300000, guid: 47600e9130ae4f7b89e82dcff9ee9434, type: 3}
+  - {fileID: 21300000, guid: 8ef62f9f3b18405da0713318b12186c7, type: 3}
+  - {fileID: 21300000, guid: ea70cd9d240e42088924e5785f0ec048, type: 3}
+  - {fileID: 21300000, guid: 3beb05f52e074e6a863a0aa081f6e7f1, type: 3}
+  - {fileID: 21300000, guid: 6db9185d3f814f51a3934325e7f7f61a, type: 3}
+  - {fileID: 21300000, guid: dbf86b9280f841049cb2adce9187d862, type: 3}
+  - {fileID: 21300000, guid: feda9951ac4342d4a6cfc3e2ce256cda, type: 3}
+  - {fileID: 21300000, guid: 5076a32281284b00a8e652fd9ab44de5, type: 3}
+  - {fileID: 21300000, guid: 4a3e6f646f9a4660875ff14ffb72abc4, type: 3}
+  - {fileID: 21300000, guid: e4d3c36e19984310b3a3846e0ef59325, type: 3}
+  - {fileID: 21300000, guid: c475eba5eef365c44bfac71da9c44ed8, type: 3}
+  - {fileID: 21300000, guid: 62ac5916b2243594493771f7a1ac411c, type: 3}
+  - {fileID: 21300000, guid: ca3752076534a6541ad79426ab9fd356, type: 3}
+  - {fileID: 21300000, guid: ebdce4c3d006c1743b5af1d0881bd058, type: 3}
+  - {fileID: 21300000, guid: 6ce20765c42e45dbaf68d6eb7a6b48e1, type: 3}
+  - {fileID: 21300000, guid: 69f06cca60d7424891f418ea867e7eee, type: 3}
+  - {fileID: 2800000, guid: 9aeea126e84e40e98a6b8a3b1564d0cd, type: 3}
+  - {fileID: 2800000, guid: 202fe23435294bab8285aa09af3d58d3, type: 3}
+  - {fileID: 2800000, guid: 806aea315af54e34b00d31c779dbe4ee, type: 3}
+  - {fileID: 2800000, guid: f166322e8ff04737ae3daa50123a6356, type: 3}
+  - {fileID: 2800000, guid: 4ed32b89149045168246a725c7d7ef68, type: 3}
+  - {fileID: 2800000, guid: 4453fc9c7eb84f429ebe375dd85c7cc7, type: 3}
+  - {fileID: 2800000, guid: 90106a3f9ec146768f036f3d80b104a1, type: 3}

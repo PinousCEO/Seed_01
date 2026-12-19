@@ -8,10 +8,13 @@ namespace SevenBells
     public struct Rune
     {
         public int color;
-        public bool coin, engraved, star, thread, essence;
+        internal RunePower power;
+        internal bool Powered => star || power!=RunePower.None;
+        public bool coin, engraved, star, thread, essence, glass;
         public int owner;
-        public bool Plain => !coin && !engraved && !star && !thread && !essence;
-        public Rune(int color) { this.color = color; owner=-1; coin = essence = engraved = star = thread = false; }
+        public bool Plain => !glass && !coin && !engraved && !star && !thread && !essence;
+        internal int MatchKey => coin || star ? -1 : glass ? 5 : color;
+        public Rune(int color) { this.color = color; owner=-1; power=RunePower.None; coin = essence = engraved = star = thread = glass = false; }
     }
 
     public sealed class RuneMatch
@@ -20,22 +23,36 @@ namespace SevenBells
         internal List<(int cell, Foe caster)> sealHits;
         internal AugmentMatchState? augmentState;
         public bool horizontal, vertical, wildcard;
+        internal bool glass, fromRotor;
+        internal RunePower prize;
+        internal int natural;
+        internal bool seeking, detonated;
+        internal int rotorAnchor=-1;
         public int origin, color;
         public bool Burst => horizontal && vertical && !wildcard;
     }
 
-    public sealed class RuneBoard
+    public sealed partial class RuneBoard
     {
         public const int Width = 6, Height = 5, Count = Width * Height;
         public readonly Rune[] runes = new Rune[Count];
         public readonly int[] fallDistance = new int[Count];
-        readonly System.Random random;
-        // Cells the player cannot pick up this turn. They still fall and still match.
+        internal System.Random random;
+        // Shadow seals restrict swaps. Frost also fixes the rune in its socket during gravity.
         public Func<int,bool> Sealed;
-        bool Held(int cell) => runes[cell].coin || (Sealed!=null && Sealed(cell));
-        public RuneBoard(System.Random random)
+        internal WorkshopBoard Workshop;
+        internal int IceLayers(int cell) => Workshop?.Frost[cell]??0;
+        internal bool Frozen(int cell) => IceLayers(cell)>0;
+        internal bool Rock(int cell) => Workshop!=null && Workshop.Rocks[cell]>0;
+        internal bool Fixed(int cell) => Frozen(cell) || Rock(cell);
+        int MatchKey(int cell) => Rock(cell)?-1:runes[cell].MatchKey;
+        bool Held(int cell) => Fixed(cell) || runes[cell].coin || (Sealed!=null && Sealed(cell));
+        internal bool CanSwap(int a,int b) => Adjacent(a,b) && !Held(a) && !Held(b);
+        internal bool ShiftsBead(int a,int b) => runes[a].glass != runes[b].glass;
+        public RuneBoard(System.Random random,bool expeditionOpening=true)
         {
             this.random=random;
+            if(!expeditionOpening){Fill();return;}
             // Leave a fire match and an ice match available on the opening board.
             do
             {
@@ -48,7 +65,25 @@ namespace SevenBells
         }
         public static bool Adjacent(int a, int b) => a >= 0 && b >= 0 && a < Count && b < Count &&
             Math.Abs(a % Width - b % Width) + Math.Abs(a / Width - b / Width) == 1;
-        public void Swap(int a, int b) { (runes[a], runes[b]) = (runes[b], runes[a]); }
+        public void Swap(int a, int b)
+        {
+            if(CanSwap(a,b)) Exchange(a,b);
+        }
+        void Exchange(int a,int b) => (runes[a],runes[b])=(runes[b],runes[a]);
+        internal static bool RotorFits(int anchor) => anchor>=0 && anchor<Count-Width && anchor%Width<Width-1;
+        internal static int[] RotorCells(int anchor) => new[]{anchor,anchor+Width,anchor+Width+1,anchor+1};
+        internal List<RuneMatch> Rotate(int anchor)
+        {
+            if(!RotorFits(anchor))throw new ArgumentOutOfRangeException(nameof(anchor));
+            var ring=RotorCells(anchor);
+            var last=runes[ring[3]];
+            for(int i=3;i>0;i--)runes[ring[i]]=runes[ring[i-1]];
+            runes[anchor]=last;
+            int star=Array.FindIndex(ring,i=>runes[i].star);
+            var matches=star<0?Matches():Matches(ring[star],ring[(star+1)%4]);
+            foreach(var m in matches){m.fromRotor=true;m.rotorAnchor=anchor;}
+            return matches;
+        }
         void Fill()
         {
             do
@@ -72,59 +107,101 @@ namespace SevenBells
                 for (int i = Count - 1; i > 0; i--)
                 {
                     int j = random.Next(i+1);
-                    if (!runes[i].coin && !runes[j].coin) Swap(i,j);
+                    if (!runes[i].coin && !runes[j].coin && !Fixed(i) && !Fixed(j)) Exchange(i,j);
                 }
                 if (!HasTriple() && HasMove()) return;
             }
-            // A star guarantees a legal swap even on a board packed with stored specials.
-            // Restore every original piece before granting it, preferring an ordinary socket.
             Array.Copy(original, runes, Count);
-            int slot = -1;
-            for (int i = 0; i < Count && slot < 0; i++) if (runes[i].Plain && !Held(i) && (i % Width < Width - 1 && !Held(i + 1) || i % Width > 0 && !Held(i - 1))) slot = i;
-            if (slot < 0) slot = Array.FindIndex(runes, r => r.Plain);
-            if (slot < 0) slot = Array.FindIndex(runes, r => !r.coin && !r.essence);
-            runes[Math.Max(0, slot)].star = true;
+            // Random permutations can run out on a board divided by shelves.
+            // Refill ordinary colours around the original fixed pieces first.
+            if(HasTriple())
+            {
+                for(int i=0;i<Count;i++)if(runes[i].Plain && !Held(i))runes[i].color=-1;
+                for(int i=0;i<Count;i++)
+                {
+                    if(runes[i].color!=-1)continue;
+                    int first=random.Next(5);
+                    for(int n=0;n<5;n++)
+                    {
+                        runes[i].color=(first+n)%5;
+                        if(!TripleAt(i))break;
+                    }
+                }
+                if(!HasTriple() && HasMove())return;
+            }
+            // A star guarantees a legal swap even on a board packed with stored specials.
+            int slot=-1;
+            for(int i=0;i<Count;i++)
+            {
+                if(!(CanSwap(i,i+1)||CanSwap(i,i-1)||CanSwap(i,i+Width)||CanSwap(i,i-Width)))continue;
+                if(runes[i].Plain){slot=i;break;}
+                if(slot<0 || (runes[slot].essence && !runes[i].essence))slot=i;
+            }
+            if(slot>=0)runes[slot].star=true;
         }
         public bool HasMove()
         {
+            // Every hub is legal at the ferry, including a setup turn without a match.
+            if(Workshop?.Route.Mode==WorkshopDungeon.Ferry)return true;
+            return TryFindSwap(out _,out _);
+        }
+        internal bool TryFindSwap(out int first,out int second)
+        {
+            first=second=-1;
+            if(Workshop?.Route.Mode==WorkshopDungeon.Ferry)return false;
             for (int a=0;a<Count;a++)
             {
                 if (Held(a)) continue;
-                if (a%Width<Width-1 && !Held(a+1) && MakesMatch(a,a+1)) return true;
-                if (a+Width<Count && !Held(a+Width) && MakesMatch(a,a+Width)) return true;
+                if (a%Width<Width-1 && CanSwap(a,a+1) && MakesMatch(a,a+1)) second=a+1;
+                else if (a+Width<Count && CanSwap(a,a+Width) && MakesMatch(a,a+Width)) second=a+Width;
+                else continue;
+                first=a;
+                return true;
             }
             return false;
         }
         bool MakesMatch(int a,int b)
         {
-            if (runes[a].star || runes[b].star) return true;
-            Swap(a,b);
-            bool matched=HasTriple();
-            Swap(a,b);
+            // A setup slide is legal at the lampworks, but it cannot by itself
+            // keep a board with no possible match out of the shuffle.
+            if (runes[a].star || runes[b].star || runes[a].Powered && runes[b].Powered) return true;
+            Exchange(a,b);
+            bool matched=HasTriple() || NewSquare(a,b)>=0 || NewSquare(b,a)>=0;
+            Exchange(a,b);
             return matched;
         }
         bool HasTriple()
         {
             for (int i=0;i<Count;i++)
             {
-                var rune=runes[i];
-                if (rune.star || rune.coin) continue;
-                if (i%Width>=2 && SameColor(i-1,rune.color) && SameColor(i-2,rune.color)) return true;
-                if (i>=2*Width && SameColor(i-Width,rune.color) && SameColor(i-2*Width,rune.color)) return true;
+                int key=MatchKey(i);
+                if (key<0) continue;
+                if (i%Width>=2 && MatchKey(i-1)==key && MatchKey(i-2)==key) return true;
+                if (i>=2*Width && MatchKey(i-Width)==key && MatchKey(i-2*Width)==key) return true;
             }
             return false;
         }
-        bool SameColor(int cell,int color) => !runes[cell].coin && !runes[cell].star && runes[cell].color==color;
+        bool TripleAt(int cell)
+        {
+            int key=MatchKey(cell);
+            for(int axis=0;axis<2;axis++)
+            {
+                int stride=axis==0?1:Width;
+                int offset=axis==0?cell%Width:cell/Width;
+                int length=axis==0?Width:Height;
+                for(int start=Math.Max(0,offset-2);start<=Math.Min(offset,length-3);start++)
+                {
+                    int a=cell+(start-offset)*stride;
+                    if(MatchKey(a)==key && MatchKey(a+stride)==key && MatchKey(a+2*stride)==key)return true;
+                }
+            }
+            return false;
+        }
         public List<RuneMatch> Matches(int dest = -1, int source = -1)
         {
-            if (Adjacent(dest, source) && (runes[dest].star || runes[source].star))
-            {
-                int star = runes[dest].star ? dest : source;
-                int color = runes[star == dest ? source : dest].color;
-                var m = new RuneMatch { wildcard=true, horizontal=true, origin=dest, color=color };
-                for (int i=0;i<Count;i++) if (!runes[i].coin && (i==star || runes[i].color==color)) m.cells.Add(i);
-                return new List<RuneMatch>{m};
-            }
+            bool swap=Adjacent(dest,source) && !Fixed(dest) && !Fixed(source);
+            if(swap && (runes[dest].star || runes[source].star || runes[dest].Powered && runes[source].Powered))
+                return Combine(dest,source);
             var groups = new List<RuneMatch>();
             for (int axis=0;axis<2;axis++)
             for (int line=0;line<(axis==0?Height:Width);line++)
@@ -134,9 +211,10 @@ namespace SevenBells
                 for (int p=0;p<length;)
                 {
                     int first=p++, i=start+first*step;
-                    while (p<length && !runes[i].coin && !runes[i].star && SameColor(start+p*step,runes[i].color)) p++;
+                    int key=MatchKey(i);
+                    while (p<length && key>=0 && MatchKey(start+p*step)==key) p++;
                     if (p-first<3) continue;
-                    var m=new RuneMatch{horizontal=axis==0,vertical=axis==1,color=runes[i].color};
+                    var m=new RuneMatch{horizontal=axis==0,vertical=axis==1,color=runes[i].color,glass=runes[i].glass};
                     for(int q=first;q<p;q++) m.cells.Add(start+q*step);
                     foreach(var other in groups.Where(g=>g.cells.Any(m.cells.Contains)).ToArray())
                     {
@@ -153,23 +231,41 @@ namespace SevenBells
                 if(m.Burst) m.origin=m.cells.First(c=>(c%Width>0 && m.cells.Contains(c-1) || c%Width<Width-1 && m.cells.Contains(c+1)) &&
                     (m.cells.Contains(c-Width)||m.cells.Contains(c+Width)));
             }
+            if(swap){AddSquare(groups,dest,source);AddSquare(groups,source,dest);}
+            if(groups.Count>0)Expand(groups);
             return groups;
         }
         public void Fall(HashSet<int> removed, int pin)
         {
             for(int col=0;col<Width;col++)
             {
-                var keep=new Queue<int>();
-                int spawnRow=Height;
-                for(int i=col;i<Count;i+=Width) if(i!=pin && !removed.Contains(i)) keep.Enqueue(i);
-                for(int i=col;i<Count;i+=Width)
+                int first=col;
+                for(int roof=col;roof<=Count+col;roof+=Width)
                 {
-                    if(i==pin){fallDistance[i]=0;continue;}
-                    if(keep.Count>0){
-                        int source=keep.Dequeue();runes[i]=runes[source];fallDistance[i]=(source-i)/Width;
-                    } else {
-                        runes[i]=new Rune(random.Next(5));fallDistance[i]=spawnRow++-i/Width;
-                    }
+                    if(roof<Count && !Fixed(roof))continue;
+                    FillSegment(first,roof,removed,pin);
+                    if(roof<Count)fallDistance[roof]=0;
+                    first=roof+Width;
+                }
+            }
+        }
+        void FillSegment(int first,int roof,HashSet<int> removed,int pin)
+        {
+            int source=first,spawnRow=Height;
+            for(int target=first;target<roof;target+=Width)
+            {
+                if(target==pin){fallDistance[target]=0;continue;}
+                while(source<roof && (source==pin || removed.Contains(source)))source+=Width;
+                if(source<roof)
+                {
+                    runes[target]=runes[source];fallDistance[target]=(source-target)/Width;
+                    source+=Width;
+                }
+                else
+                {
+                    runes[target]=new Rune(random.Next(5));
+                    // Below an ice shelf new runes appear in the empty sockets, never through the ice.
+                    fallDistance[target]=roof<Count?0:spawnRow++-target/Width;
                 }
             }
         }

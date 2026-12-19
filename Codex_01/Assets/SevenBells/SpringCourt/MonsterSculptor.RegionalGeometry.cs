@@ -182,11 +182,13 @@ namespace SevenBells
                         InsetEye(s,V(s*x,y,z),r,fierce);
                         continue;
                     }
-                    var p=V(s*x,y,z);var look=V(s*.36f,.14f,-1).normalized;
+                    int eye=mesh.v.Count;
+                    var p=V(s*x,y,z);var look=V(s*.09f,.22f,-1).normalized;
                     Oval(p.x,p.y,p.z,r,r*.97f,r*.88f,Ivory);
                     p+=look*(r*.70f);
                     Oval(p.x,p.y,p.z,r*.62f,r*.70f,r*.45f,Ink,0,-s*18);
                     Oval(p.x-r*.16f,p.y+r*.28f,p.z-r*.37f,r*.19f,r*.19f,r*.13f,0xFFFFFF);
+                    mesh.eyes.Add(new RangeInt(eye,mesh.v.Count-eye));
                     if(fierce)Stem(V(s*(x-.73f*r),y+r*.55f,z-r*.66f),V(s*(x+.76f*r),y+r*.97f,z-r*.45f),r*.23f,skin);
                 }
             }

@@ -87,6 +87,7 @@ namespace SevenBells
         // ---------- 공개 API ----------
         internal void HeraldBoss(Vector3 feet, Color tint, float radius,int region)
         {
+            if(Spells.Drawn){Spells.Art.Herald(feet,radius,Spells.Tile);return;}
             var origin=feet+Vector3.up*.08f;
             CastCrown(origin,tint,radius);
             if(region>0)
@@ -149,12 +150,14 @@ namespace SevenBells
 
         public void Guard(Vector3 at)
         {
+            if(Spells.Drawn){Spells.Art.Blocked(at,Spells.Tile);return;}
             var foot=at-Vector3.up*.36f;
             Spells.Cast(1,10,foot,foot,1.0f,0,0,true);
         }
 
         public void CastCrown(Vector3 origin, Color tint, float radius)
         {
+            if(Spells.Drawn){Spells.Art.Alarm(origin,radius,Spells.Tile);return;}
             // Foreshorten the expanding gold ring against the floor, then lift its six points.
             var rim=Spawn(Mode.Ground,ring,origin+Vector3.up*.05f,tint,.63f,radius*.7f,radius*2.6f);
             rim.fadeIn=.05f;
@@ -171,6 +174,7 @@ namespace SevenBells
 
         public void Defeat(Vector3 origin, int element, bool guardian)
         {
+            if(Spells.Drawn){Spells.Art.Defeated(origin,guardian,Spells.Tile);return;}
             float size=guardian?1.8f:1f;
             Color gold=new Color(1,.78f,.37f);
             Spawn(Mode.Ground,ring,origin+Vector3.up*.06f,gold,.53f,.42f*size,1.93f*size);

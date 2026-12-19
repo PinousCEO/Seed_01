@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Print = SevenBells.GuildPostcardGraphic.Print;
 
 namespace SevenBells
 {
@@ -11,31 +12,45 @@ namespace SevenBells
         [Header("Published documents (HTTPS)")]
         [SerializeField] string privacyPolicyUrl;
         [SerializeField] string termsOfServiceUrl;
-        AudioSource guildMusic, settingsSample;
+        AudioSource settingsSample;
         RectTransform settingsPage;
         GameObject settingsOpener;
 
         static readonly Vector2 Middle = new Vector2(.5f,.5f);
-        static readonly Color SettingsPaper = new Color32(255,234,192,255);
-        static readonly Color Patina = new Color32(27,99,91,255);
-        static readonly Color Bronze = new Color32(177,132,70,255);
+        const int PaperBodySize=24, PaperDetailSize=22;
+        const float SettingsFrameWidth=616, SettingsSideInset=46, SettingsVerticalInset=40;
+        const float SettingsTitleHeight=64, SettingsBodyTop=140, SettingsGap=20;
+        const float SoundHeight=136, MotionHeight=68, LanguageHeight=124, DocumentsHeight=180, GuestHeight=68, CloseHeight=84;
+        const float SettingsFrameHeight=SettingsBodyTop+SoundHeight+MotionHeight+LanguageHeight+DocumentsHeight
+            +GuestHeight+CloseHeight+5*SettingsGap+SettingsVerticalInset;
+        const float SettingsBodyWidth = SettingsFrameWidth - 2 * SettingsSideInset;
 
         void StartGuildAudio()
         {
-            guildMusic = GuildSettings.Source(gameObject);
-            guildMusic.clip = GuildSettings.Clip("GuildTheme");
-            guildMusic.loop = true;
-            guildMusic.volume = GuildSettings.Gain(SoundChannel.Music);
-            if (guildMusic.clip) guildMusic.Play();
             settingsSample = GuildSettings.Source(gameObject);
+        }
+
+        void BuildSettingsButton(RectTransform header)
+        {
+            var button=UiKit.Panel("SettingsButton",header,Color.clear,0);
+            Anchor(button.rectTransform,new Vector2(1,.5f),new Vector2(-36,0),new Vector2(84,86));
+            var bezel=GuildPostcardGraphic.Make("Bezel",button.transform,GuildPostcardGraphic.Print.SettingsBezel);
+            Anchor(bezel.rectTransform,Middle,Vector2.zero,Vector2.one*82);
+            var icon=GuildNavigationEmblem.Settings(button.transform);
+            Anchor(icon.rectTransform,Middle,Vector2.up,Vector2.one*54);
+            settingsOpener=button.gameObject;
+            // GuildPress already shows the tap. The shared canvas temporarily
+            // disables input during a tab change, without dimming the cog.
+            Click(button,ShowPlazaSettings).transition=Selectable.Transition.None;
         }
 
         void ShowPlazaSettings()
         {
-            if (overlay || leaving) return;
-            settingsOpener = pages.Find("SettingsButton")?.gameObject;
+            if (overlay || leaving || MenuTileWipe.Playing) return;
+            if (plazaTools && plazaTools.gameObject.activeSelf) ShowPlazaTools(false);
+            ClearExit();
             var shade = UiKit.Rect("SettingsOverlay",root).gameObject.AddComponent<Image>();
-            shade.color = new Color32(14,31,33,142);
+            shade.color = new Color32(15,38,38,196);
             overlay = shade.rectTransform;
             UiKit.Fill(overlay);
             shade.raycastTarget = true;
@@ -43,58 +58,104 @@ namespace SevenBells
             BuildGuildSettings(false);
         }
 
-        void BuildGuildSettings(bool focusLanguage)
+        void BuildGuildSettings(bool focusLanguage,bool focusMotion=false)
         {
             if (settingsPage)
             {
                 settingsPage.gameObject.SetActive(false);
                 Destroy(settingsPage.gameObject);
             }
-            settingsPage = Picture("GuildSettings",overlay,"Settings/GuildFrame").rectTransform;
-            Anchor(settingsPage,Middle,Vector2.zero,new Vector2(616,770));
-            SettingsLabel(settingsPage,"Title",GuildSettings.Copy("설정","Settings"),0,285,450,56,39,Cream);
-            var audioPanel = SettingPlate("AudioControls",settingsPage,0,127,524,169,SettingsPaper,Bronze,18);
+            settingsPage=GuildPostcardGraphic.Make("GuildSettings",overlay,Print.SettingsPaper).rectTransform;
+            Anchor(settingsPage,Middle,Vector2.zero,new Vector2(SettingsFrameWidth,SettingsFrameHeight));
+            var crest=GuildPostcardGraphic.Make("Crest",settingsPage,Print.SettingsBezel).rectTransform;
+            Anchor(crest,new Vector2(.5f,1),Vector2.zero,Vector2.one*82);
+            var gear=GuildNavigationEmblem.Settings(crest);
+            gear.name="SettingsCrest";
+            Anchor(gear.rectTransform,Middle,Vector2.up,Vector2.one*54);
+            float titleY=SettingsFrameHeight*.5f-SettingsVerticalInset-SettingsTitleHeight*.5f;
+            SettingsLabel(settingsPage,"Title",GuildSettings.Copy("설정","Settings"),0,titleY,SettingsBodyWidth,
+                SettingsTitleHeight,39,GuildPostcardGraphic.IvoryType);
+            var body=UiKit.Rect("SettingsBody",settingsPage);
+            UiKit.Place(body,Vector2.zero,Vector2.one,new Vector2(SettingsSideInset,SettingsVerticalInset),
+                new Vector2(-SettingsSideInset,-SettingsBodyTop));
+            var stack = body.gameObject.AddComponent<VerticalLayoutGroup>();
+            stack.spacing = SettingsGap;
+            stack.childAlignment = TextAnchor.MiddleCenter;
+            stack.childControlWidth = stack.childControlHeight = true;
+            stack.childForceExpandWidth = true;
+            stack.childForceExpandHeight = false;
+
+            var audioPanel = SettingsSection(body,"AudioControls",SoundHeight);
             AddVolumeRow(audioPanel,SoundChannel.Music,"배경음악","Music",36);
             AddVolumeRow(audioPanel,SoundChannel.Effects,"효과음","Effects",-36);
-            SectionTitle("LanguageHeading",GuildSettings.Copy("설정창 언어","Settings language"),-21);
-            var korean = LanguageButton(false,-121);
-            var english = LanguageButton(true,121);
-            SectionTitle("DocumentsHeading",GuildSettings.Copy("안내","Information"),-150);
-            DocumentRow("PrivacyPolicy",GuildSettings.Copy("개인정보 처리방침","Privacy policy"),privacyPolicyUrl,-201);
-            DocumentRow("TermsOfService",GuildSettings.Copy("이용약관","Terms of service"),termsOfServiceUrl,-262);
-            var close = SettingAction("CloseButton",0,-333,185,53,GuildSettings.Copy("닫기","Close"),true,CloseGuildSettings);
+            var motion=SettingsSection(body,"Motion",MotionHeight);
+            var motionIcon=GuildPostcardGraphic.Make("Icon",motion,Print.MotionBadge);
+            Anchor(motionIcon.rectTransform,Middle,new Vector2(-SettingsBodyWidth*.5f+24,0),new Vector2(47,40));
+            SettingsLabel(motion,"MotionTitle",GuildSettings.Copy("UI 애니메이션","UI motion"),-46,0,310,60,
+                PaperBodySize,GuildPostcardGraphic.WalnutInk,TextAnchor.MiddleLeft);
+            bool motionOn=GuildSettings.Motion;
+            var motionButton=SettingAction(motion,"ToggleMotion",SettingsBodyWidth*.5f-78,0,156,62,
+                motionOn?GuildSettings.Copy("켜짐","On"):GuildSettings.Copy("꺼짐","Off"),
+                motionOn?Print.SwitchOn:Print.SwitchOff,()=>{
+                    GuildSettings.Motion=!GuildSettings.Motion;
+                    BuildGuildSettings(false,true);
+                });
+            var thumb=GuildPostcardGraphic.Make("SwitchKnob",motionButton.transform,Print.BrassKnob);
+            Anchor(thumb.rectTransform,Middle,new Vector2(motionOn?47:-47,0),Vector2.one*46);
+            var languages=SettingsSection(body,"Languages",LanguageHeight);
+            SectionTitle(languages,"LanguageHeading",GuildSettings.Copy("설정창 언어","Settings language"),42);
+            var korean = LanguageButton(languages,false);
+            var english = LanguageButton(languages,true);
+            var documents = SettingsSection(body,"Documents",DocumentsHeight);
+            SectionTitle(documents,"DocumentsHeading",GuildSettings.Copy("안내","Information"),70);
+            DocumentRow(documents,"PrivacyPolicy",GuildSettings.Copy("개인정보 처리방침","Privacy policy"),privacyPolicyUrl,16);
+            DocumentRow(documents,"TermsOfService",GuildSettings.Copy("이용약관","Terms of service"),termsOfServiceUrl,-56);
+            var line=UiKit.Panel("DocumentRule",documents,new Color32(178,105,39,104),0);
+            Anchor(line.rectTransform,Middle,new Vector2(0,-20),new Vector2(SettingsBodyWidth,1.5f));
+            var account=SettingsSection(body,"GuestAccount",GuestHeight);
+            SettingsLabel(account,"Guest",GuildSettings.Copy("이 기기의 게스트","Device guest")+"  ·  "+GuestSession.ShortId,
+                -100,0,324,60,PaperDetailSize,GuildPostcardGraphic.WalnutInk,TextAnchor.MiddleLeft);
+            SettingAction(account,"ReturnToTitle",SettingsBodyWidth*.5f-90,0,180,60,GuildSettings.Copy("로그아웃","Sign out"),Print.Choice,()=>{
+                if(leaving || !Application.CanStreamedLevelBeLoaded("Entry"))return;
+                leaving=true;
+                GuestSession.SignOut();
+                UnityEngine.SceneManagement.SceneManager.LoadScene("Entry");
+            });
+            var footer=SettingsSection(body,"Footer",CloseHeight);
+            var close=SettingAction(footer,"CloseButton",0,0,SettingsBodyWidth,CloseHeight,
+                GuildSettings.Copy("닫기","Close"),Print.Dismiss,CloseGuildSettings);
+            if(!focusLanguage && !focusMotion)GuildMotion.Open(overlay,settingsPage);
+            if(focusMotion)GuildMotion.Pulse((RectTransform)motionButton.transform,.07f);
             if (EventSystem.current)
-                EventSystem.current.SetSelectedGameObject(focusLanguage ? (GuildSettings.English ? english : korean).gameObject : close.gameObject);
+                EventSystem.current.SetSelectedGameObject(focusMotion?motionButton.gameObject:focusLanguage ? (GuildSettings.English ? english : korean).gameObject : close.gameObject);
         }
 
-        void SectionTitle(string name,string caption,float y)
+        static RectTransform SettingsSection(RectTransform body,string name,float height)
         {
-            for(int side=-1;side<=1;side+=2)
-            {
-                var line=UiKit.Panel(side<0?"LeftRule":"RightRule",settingsPage,Bronze,1);
-                Anchor(line.rectTransform,Middle,new Vector2(side*177,y),new Vector2(125,2));
-            }
-            SettingsLabel(settingsPage,name,caption,0,y,220,42,25,ParchmentInk);
+            var section=UiKit.Rect(name,body);
+            var layout=section.gameObject.AddComponent<LayoutElement>();
+            layout.minHeight=layout.preferredHeight=height;
+            return section;
         }
 
-        Button LanguageButton(bool english,float x)
+        void SectionTitle(RectTransform group,string name,string caption,float y)
         {
-            return SettingAction(english?"EnglishButton":"KoreanButton",x,-82,223,60,
-                english?"English":"한국어",english==GuildSettings.English,() => {
+            var title=SettingsLabel(group,name,caption,0,y,SettingsBodyWidth,44,28,GuildPostcardGraphic.Tide,TextAnchor.MiddleLeft);
+            float gap=title.preferredWidth+18, width=SettingsBodyWidth-gap;
+            var rule=GuildPostcardGraphic.Make("Filigree",group,Print.SettingsRule);
+            Anchor(rule.rectTransform,Middle,new Vector2(gap*.5f,y),new Vector2(width,16));
+        }
+
+        Button LanguageButton(RectTransform group,bool english)
+        {
+            const float gap=16, width=(SettingsBodyWidth-gap)*.5f;
+            float x=(width+gap)*.5f*(english?1:-1);
+            return SettingAction(group,english?"EnglishButton":"KoreanButton",x,-24,width,66,
+                english?"English":"한국어",english==GuildSettings.English?Print.ChoiceActive:Print.Choice,() => {
                     if (GuildSettings.English==english) return;
                     GuildSettings.SetEnglish(english);
                     BuildGuildSettings(true);
                 });
-        }
-
-        static RectTransform SettingPlate(string name,Transform parent,float x,float y,float w,float h,
-            Color surface,Color trim,int radius)
-        {
-            var rim=UiKit.Panel(name,parent,trim,radius).rectTransform;
-            Anchor(rim,Middle,new Vector2(x,y),new Vector2(w,h));
-            var inside=UiKit.Panel("Surface",rim,surface,radius-2);
-            UiKit.Fill(inside.rectTransform,2);
-            return rim;
         }
 
         Text SettingsLabel(Transform parent,string name,string copy,float x,float y,float w,float h,
@@ -102,80 +163,103 @@ namespace SevenBells
         {
             var label=UiKit.Label(name,parent,font,size,color,align);
             Anchor(label.rectTransform,Middle,new Vector2(x,y),new Vector2(w,h));
+            label.alignByGeometry=true;
             label.text=copy;
-            FitLine(label,w,h,Mathf.Max(14,size-4));
             return label;
         }
 
-        Button SettingAction(string name,float x,float y,float w,float h,string caption,bool accent,UnityAction action)
+        Button SettingAction(RectTransform group,string name,float x,float y,float w,float h,string caption,Print finish,UnityAction action)
         {
-            var plate=SettingPlate(name,settingsPage,x,y,w,h,accent?Patina:SettingsPaper,Bronze,22);
-            var hit=plate.Find("Surface").GetComponent<Image>();
-            SettingsLabel(plate,"Caption",caption,0,0,w-14,h,25,accent?Cream:ParchmentInk);
-            var button=plate.gameObject.AddComponent<Button>();
-            hit.raycastTarget=true;button.targetGraphic=hit;button.onClick.AddListener(action);
+            var hit=UiKit.Panel(name,group,Color.clear,0);
+            Anchor(hit.rectTransform,Middle,new Vector2(x,y),new Vector2(w,h));
+            var face=GuildTheme.Inlay(hit.transform,finish);
+            bool toggle=finish==Print.SwitchOn || finish==Print.SwitchOff;
+            float offset=toggle?(finish==Print.SwitchOn?-21:21):0;
+            var label=SettingsLabel(hit.transform,"Caption",caption,offset,0,toggle?82:w-24,h,finish==Print.Dismiss?32:PaperBodySize,
+                finish==Print.Choice?GuildPostcardGraphic.WalnutInk:GuildPostcardGraphic.IvoryType);
+            if(finish==Print.Dismiss)GuildTheme.CloseLettering(label);
+            var button=Click(hit,action);
+            button.targetGraphic=face;
             return button;
         }
+
 
         void AddVolumeRow(RectTransform group,SoundChannel channel,string ko,string en,float y)
         {
             var row=UiKit.Rect(channel+"Row",group);
-            Anchor(row,Middle,new Vector2(0,y),new Vector2(504,64));
+            Anchor(row,Middle,new Vector2(0,y),new Vector2(SettingsBodyWidth,64));
             var glyph=Picture("Icon",row,"Settings/"+channel);
-            Anchor(glyph.rectTransform,Middle,new Vector2(-222,0),new Vector2(49,43));
-            SettingsLabel(row,"Name",GuildSettings.Copy(ko,en),-140,0,102,50,23,ParchmentInk,TextAnchor.MiddleLeft);
-            SettingPlate("ValueWell",row,211,0,77,42,new Color32(248,222,175,255),new Color32(216,183,129,255),13);
-            var percent=SettingsLabel(row,"Percentage","",212,0,72,46,23,TealInk);
+            Anchor(glyph.rectTransform,Middle,new Vector2(-SettingsBodyWidth*.5f+24,0),new Vector2(48,43));
+            glyph.preserveAspect=true;
+            SettingsLabel(row,"Name",GuildSettings.Copy(ko,en),-145,0,112,50,PaperBodySize,GuildPostcardGraphic.WalnutInk,TextAnchor.MiddleLeft);
+            var percent=SettingsLabel(row,"Percentage","",SettingsBodyWidth*.5f-36,0,72,46,PaperBodySize,GuildPostcardGraphic.Tide,TextAnchor.MiddleRight);
             var hit=UiKit.Rect(channel+"Slider",row).gameObject.AddComponent<Image>();
             hit.color=Color.clear;
-            Anchor(hit.rectTransform,Middle,new Vector2(41,0),new Vector2(248,62));
+            UiKit.Place(hit.rectTransform,new Vector2(0,.5f),new Vector2(1,.5f),new Vector2(165,-32),new Vector2(-79,32));
             var slider=hit.gameObject.AddComponent<SettingsVolumeSlider>();
             slider.minValue=0;slider.maxValue=100;slider.wholeNumbers=true;
-            var track=UiKit.Panel("Track",hit.transform,new Color32(177,150,110,255),7);
-            UiKit.Place(track.rectTransform,new Vector2(0,.5f),new Vector2(1,.5f),new Vector2(12,-7),new Vector2(-12,7));
-            var fill=UiKit.Panel("Fill",track.transform,Patina,6);
-            UiKit.Fill(fill.rectTransform);
-            slider.fillRect=fill.rectTransform;
+            const float radius=19;
+            // The centre of the jewel and the end of the fill share the same travel span.
+            var rim=UiKit.Panel("Channel",hit.transform,new Color32(147,83,33,255),11);
+            UiKit.Place(rim.rectTransform,new Vector2(0,.5f),new Vector2(1,.5f),new Vector2(radius-8,-10),new Vector2(8-radius,10));
+            var track=UiKit.Panel("Track",rim.transform,new Color32(225,179,105,255),9);
+            UiKit.Fill(track.rectTransform,2);
             var travel=UiKit.Rect("HandleArea",hit.transform);
-            UiKit.Place(travel,Vector2.zero,Vector2.one,new Vector2(12,0),new Vector2(-12,0));
-            var handle=UiKit.Panel("BrassHandle",travel,Bronze,13);
-            handle.rectTransform.sizeDelta=new Vector2(27,0);
-            handle.rectTransform.offsetMin=new Vector2(-13.5f,16);
-            handle.rectTransform.offsetMax=new Vector2(13.5f,-16);
-            var highlight=UiKit.Panel("Highlight",handle.transform,new Color32(255,213,128,255),10);
-            UiKit.Fill(highlight.rectTransform,3);
+            UiKit.Place(travel,Vector2.zero,Vector2.one,new Vector2(radius,0),new Vector2(-radius,0));
+            var run=UiKit.Rect("FillArea",travel);
+            UiKit.Place(run,new Vector2(0,.5f),new Vector2(1,.5f),new Vector2(0,-8),new Vector2(0,8));
+            var fill=UiKit.Panel("Fill",run,new Color32(20,134,128,255),8);
+            UiKit.Fill(fill.rectTransform);
+            fill.rectTransform.offsetMin=Vector2.left*6;
+            var sheen=UiKit.Panel("Shine",fill.transform,new Color32(141,242,201,165),2);
+            UiKit.Place(sheen.rectTransform,new Vector2(0,1),Vector2.one,new Vector2(5,-6),new Vector2(0,-2));
+            slider.fillRect=fill.rectTransform;
+            var handle=GuildPostcardGraphic.Make("BrassHandle",travel,Print.BrassKnob);
+            handle.rectTransform.offsetMin=new Vector2(-radius,32-radius);
+            handle.rectTransform.offsetMax=new Vector2(radius,radius-32);
             slider.handleRect=handle.rectTransform;slider.targetGraphic=handle;
+            slider.transition=Selectable.Transition.None;
             int value=GuildSettings.Percent(channel);
             slider.SetValueWithoutNotify(value);percent.text=value+"%";
             slider.onValueChanged.AddListener(v => {
                 int level=Mathf.RoundToInt(v);
                 GuildSettings.SetPercent(channel,level);percent.text=level+"%";
-                if(channel==SoundChannel.Music) guildMusic.volume=GuildSettings.Gain(channel);
-                else if(settingsSample.isPlaying) settingsSample.Stop();
+                if(channel==SoundChannel.Effects && settingsSample.isPlaying) settingsSample.Stop();
             });
             slider.Finished=() => {
+                GuildMotion.Pulse(glyph.rectTransform,.14f);
                 PlayerPrefs.Save();
                 if(channel==SoundChannel.Effects)
                 {
                     settingsSample.Stop();
                     settingsSample.volume=GuildSettings.Gain(channel);
-                    settingsSample.clip=Resources.Load<AudioClip>("TabTransitions/PaperSweep");
+                    settingsSample.clip=GameContent.Load<AudioClip>("TabTransitions/PaperSweep");
                     if(settingsSample.clip && settingsSample.volume>0)settingsSample.Play();
                 }
             };
         }
 
-        void DocumentRow(string name,string caption,string address,float y)
+        void DocumentRow(RectTransform group,string name,string caption,string address,float y)
         {
             bool published=Uri.TryCreate(address,UriKind.Absolute,out var url) && url.Scheme==Uri.UriSchemeHttps && !string.IsNullOrEmpty(url.Host);
-            var plate=SettingPlate(name,settingsPage,0,y,524,55,SettingsPaper,Bronze,12);
-            SettingsLabel(plate,"Name",caption,-63,0,332,47,23,published?ParchmentInk:new Color32(97,84,62,255),TextAnchor.MiddleLeft);
-            SettingsLabel(plate,"Status",published?"›":GuildSettings.Copy("게시 준비 중","Coming soon"),177,0,130,44,
-                published?30:18,published?TealInk:new Color32(105,85,58,255),TextAnchor.MiddleRight);
+            var face=UiKit.Panel(name,group,published?Color.white:Color.clear,8);
+            var plate=face.rectTransform;
+            Anchor(plate,Middle,new Vector2(0,y),new Vector2(SettingsBodyWidth,64));
+            const float statusWidth=144, gap=16;
+            float nameWidth=SettingsBodyWidth-gap-statusWidth;
+            SettingsLabel(plate,"Name",caption,(nameWidth-SettingsBodyWidth)*.5f,0,nameWidth,48,PaperBodySize,
+                GuildPostcardGraphic.WalnutInk,TextAnchor.MiddleLeft);
+            SettingsLabel(plate,"Status",published?"›":GuildSettings.Copy("게시 준비 중","Coming soon"),(SettingsBodyWidth-statusWidth)*.5f,0,statusWidth,48,
+                published?30:PaperDetailSize,published?GuildPostcardGraphic.Tide:new Color32(132,80,40,255),TextAnchor.MiddleRight);
             var button=plate.gameObject.AddComponent<Button>();
-            var face=plate.Find("Surface").GetComponent<Image>();
+            GuildPress.Bind(button);
             button.targetGraphic=face;face.raycastTarget=published;button.interactable=published;
-            var colors=button.colors;colors.disabledColor=Color.white;button.colors=colors;
+            var colors=button.colors;
+            colors.normalColor=colors.disabledColor=Color.clear;
+            colors.highlightedColor=colors.selectedColor=new Color32(50,102,82,28);
+            colors.pressedColor=new Color32(50,102,82,50);
+            face.canvasRenderer.SetColor(Color.clear);
+            button.colors=colors;
             if(published)button.onClick.AddListener(()=>Application.OpenURL(url.AbsoluteUri));
         }
 
@@ -184,7 +268,7 @@ namespace SevenBells
             settingsSample.Stop();
             PlayerPrefs.Save();
             settingsPage=null;
-            ClosePlazaDialog();
+            DismissPlaza();
             if(EventSystem.current && settingsOpener) EventSystem.current.SetSelectedGameObject(settingsOpener);
         }
 

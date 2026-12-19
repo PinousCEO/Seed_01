@@ -1,0 +1,317 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: SevenBells Cast
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: SevenBells Cast
+  m_GUID: 7dfa99047ac07054b804a9a67893885d
+  m_SerializeEntries:
+  - m_GUID: 0e5b7f0fd5194559bb107958c8478f31
+    m_Address: Watermill/Atelier/Companions
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1348746a5dd24b9ea0e538b9e5e6583a
+    m_Address: Watermill/Atelier/ManorResidents
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 202fe23435294bab8285aa09af3d58d3
+    m_Address: Watermill/Summons/Friends
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 221f80dcba6b4e069cf68c05f445449b
+    m_Address: Watermill/GearUI/jewelryWorkshop
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 25e4d1faf7464664b080eca302df3c25
+    m_Address: Watermill/Atelier/HarborWaterMask
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 277b3c6a76904d45bd1e6184075a844e
+    m_Address: Watermill/Atelier/MailHarbor
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 28725b69d9b26ca4da7e2b91fc5cac21
+    m_Address: Watermill/Atelier/Unseal
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3874cd812b1f91342a5307796e0f78b9
+    m_Address: Watermill/GearUI/aura
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3beb05f52e074e6a863a0aa081f6e7f1
+    m_Address: Watermill/GearUI/markFire
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4453fc9c7eb84f429ebe375dd85c7cc7
+    m_Address: Watermill/Summons/Smith
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 47600e9130ae4f7b89e82dcff9ee9434
+    m_Address: Watermill/GearUI/markBelt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4a3e6f646f9a4660875ff14ffb72abc4
+    m_Address: Watermill/GearUI/markStorm
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4ed32b89149045168246a725c7d7ef68
+    m_Address: Watermill/Summons/Sleeve
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5076a32281284b00a8e652fd9ab44de5
+    m_Address: Watermill/GearUI/markRing
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5fe2b0b6607f4132b84559eb9aa7ded5
+    m_Address: Watermill/Atelier/SummonGrove
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 62ac5916b2243594493771f7a1ac411c
+    m_Address: Watermill/GearUI/skillPanel
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 63fe2c4ce332e84438631c4a5945de63
+    m_Address: Watermill/GearUI/inventoryPanel
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6768f24a224a4cea953a3eec80df994f
+    m_Address: Watermill/Atelier/HammerContact
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 69f06cca60d7424891f418ea867e7eee
+    m_Address: Watermill/GearUI/upgradeTrack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6ce20765c42e45dbaf68d6eb7a6b48e1
+    m_Address: Watermill/GearUI/upgradeEnamel
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6db9185d3f814f51a3934325e7f7f61a
+    m_Address: Watermill/GearUI/markIce
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 806aea315af54e34b00d31c779dbe4ee
+    m_Address: Watermill/Summons/Goldsmith
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8457a15bc1ca4b048f455c0c0c1c0973
+    m_Address: Watermill/Atelier/SummonForge
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 85af3500283949d18b2a1be32f683e87
+    m_Address: Watermill/Atelier/FernRustle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8ef62f9f3b18405da0713318b12186c7
+    m_Address: Watermill/GearUI/markBracelet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 90106a3f9ec146768f036f3d80b104a1
+    m_Address: Watermill/Summons/Worktable
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 96ec4f4e5dd64a39b1b05d987350a6b9
+    m_Address: Watermill/Atelier/WindMailSky
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9aeea126e84e40e98a6b8a3b1564d0cd
+    m_Address: Watermill/Summons/Blacksmith
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a8ccb02b4f1a411b86b1d32452222f7f
+    m_Address: Watermill/Atelier/Sealed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b10ba90ec6d04600a98ed0d3e7d3008b
+    m_Address: Watermill/Atelier/WindVault
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bdf67ae7423047c98d51b077f750344c
+    m_Address: Watermill/Atelier/Provisions
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bfcbed36d359cd9478d1adfc9e88af8a
+    m_Address: Watermill/GearUI/lock
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2eecdcb630f4acd8d2aefc174738acb
+    m_Address: Watermill/Atelier/ManorOrchard
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c33bfe5d6bbe89a4db7bc75eff360f70
+    m_Address: Watermill/GearUI/equipped
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c34d2501586d47d790f54f4b2d38ef15
+    m_Address: Watermill/Atelier/PaintedCutter
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c475eba5eef365c44bfac71da9c44ed8
+    m_Address: Watermill/GearUI/power
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c867fa04d60a1014aba247bdb243da3b
+    m_Address: Watermill/GearUI/fade
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca3752076534a6541ad79426ab9fd356
+    m_Address: Watermill/GearUI/slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d7ff259ad15046a9b44b3e877818de83
+    m_Address: Watermill/Atelier/SmithHammerGrip
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: db5ae3203e2c4f15a22c6a19905e7ee3
+    m_Address: Watermill/Atelier/HarborCaustics
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dbf86b9280f841049cb2adce9187d862
+    m_Address: Watermill/GearUI/markLeaf
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e4d3c36e19984310b3a3846e0ef59325
+    m_Address: Watermill/GearUI/markSun
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ea70cd9d240e42088924e5785f0ec048
+    m_Address: Watermill/GearUI/markEarrings
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ebdce4c3d006c1743b5af1d0881bd058
+    m_Address: Watermill/GearUI/slotSelected
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f166322e8ff04737ae3daa50123a6356
+    m_Address: Watermill/Summons/Roost
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f86e3c724a1943858fb55c7362030328
+    m_Address: Watermill/Atelier/MailOvertone
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f8ba18d6a1e4602418aee56b9ae17161
+    m_Address: pack/Cast
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f9893db8761e4439b4402cfa496553b5
+    m_Address: Watermill/Atelier/Forge
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: feda9951ac4342d4a6cfc3e2ce256cda
+    m_Address: Watermill/GearUI/markNecklace
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: c063cecb6436d03419081f2f654a0e9e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 1bffa29faa87b3a44a8b112ca0023e04, type: 2}
+    - {fileID: 11400000, guid: 819b4d5d9381f644b8ce7d6cf5568cfb, type: 2}

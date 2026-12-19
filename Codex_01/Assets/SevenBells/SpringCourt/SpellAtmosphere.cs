@@ -13,7 +13,7 @@ namespace SevenBells
         public SpellAtmosphere()
         {
             const int side=48;
-            var source=Resources.Load<TextAsset>("Expedition/SpellTurbulence");
+            var source=GameContent.Load<TextAsset>("Expedition/SpellTurbulence");
             noise=new Texture3D(side,side,side,TextureFormat.RG16,false) {
                 name="Periodic spell turbulence", wrapMode=TextureWrapMode.Repeat, filterMode=FilterMode.Bilinear
             };

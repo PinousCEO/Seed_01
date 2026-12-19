@@ -77,7 +77,7 @@ namespace SevenBells
                 var vel=(-dir*(.38f+.53f*NextGrain())+side*SignedGrain()*.56f+Up*.28f)*size;
                 switch(element){
                     case 0:
-                        Speck(Layer.Vapour,at,vel,.46f*power,.26f,palette.body);
+                        if(i==0)Speck(Layer.Vapour,at,vel,.24f*power,.13f,palette.body);
                         Speck(Layer.Glint,at,vel+Up*.86f,.10f*power,.25f,palette.edge);break;
                     case 1:
                         Speck(Layer.Fragment,at,vel+side*sign*.43f,.28f*power,.33f,palette.body);

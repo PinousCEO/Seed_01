@@ -1,0 +1,373 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: SevenBells MenuAudio
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: SevenBells MenuAudio
+  m_GUID: 93de3393796fb5d458dd872b645a375e
+  m_SerializeEntries:
+  - m_GUID: 0343657d35135b47b20136bc5d1a3970
+    m_Address: Audio/SFX/Guild/harvest
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 08676b2bc9625daa981e2a91a386bf93
+    m_Address: Audio/SFX/Guild/evolve
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 092b158681785eb68367af62157982b5
+    m_Address: Audio/SFX/Guild/leaf
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20c78098dd9a5a96ab5343378a6cef35
+    m_Address: Audio/SFX/Guild/chain
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 250cb5983e6e5a6ab6d0905d197b8448
+    m_Address: Audio/SFX/Guild/improve
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2b855d07f20a5c1aa6584ae197809092
+    m_Address: Audio/SFX/Guild/crystal_open
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2cda4ae89c3a5de29e757172d8e06fec
+    m_Address: Audio/SFX/Guild/train
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2ff581d9db2c53039aaa95179924fe63
+    m_Address: Audio/SFX/Guild/sail
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 31fdd9833da9586a8a6aa5c9430ac8ea
+    m_Address: Audio/SFX/Guild/claim
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 45c4740dee6b571bb43c8ea01b772d84
+    m_Address: Audio/SFX/Guild/build
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4edb76e98fe650b880418ea0727545f2
+    m_Address: Audio/SFX/Guild/latch
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 57bebb55611756bd818113b517257ff1
+    m_Address: Audio/SFX/Guild/wind
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5cd37cf5a5f15a709c4feadaf74d99c9
+    m_Address: Audio/SFX/Interface/receipt_single
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 612bc14febdf58ba8eb486335ef55464
+    m_Address: Audio/SFX/Guild/cut
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 636ce550c8af6714a9ece0fc89ca1205
+    m_Address: pack/MenuAudio
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 69d21721b81b5c598283eef70f6c9d50
+    m_Address: Audio/SFX/Guild/research
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6b4c9db662bc549f8d3a32dd68b69463
+    m_Address: Audio/SFX/Guild/chart
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6eb043c69bab5576a37135842bd0bb79
+    m_Address: Audio/SFX/Guild/coin
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6f122891ee085256a3fb865fe94809cc
+    m_Address: Audio/SFX/Guild/shell
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 792cf2630bbd5cbea3b7094c9ac1a83a
+    m_Address: Audio/SFX/Interface/purchase
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7b2dbd39c71b5973b65b437532e1d47a
+    m_Address: Audio/SFX/Interface/equip
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7cb6e2a50ad65cd98909bd4f4ba95a6b
+    m_Address: Audio/SFX/Guild/sweep
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7e31dae25c2d534ebb3909be1fd499dd
+    m_Address: Audio/SFX/Guild/pause
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 803743a633c65cc585d90f660fe9a55f
+    m_Address: Audio/SFX/Interface/close
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 818640eaff705f748b1544c9d5527317
+    m_Address: Audio/SFX/Guild/prism_open
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 81fe34ca93775b34bcd4cedabdcb6174
+    m_Address: Audio/SFX/Interface/receipt_bundle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 872d753028ca5a0aa4cfb834d76739eb
+    m_Address: Audio/SFX/Interface/tap
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8a5417b9cb9e545a8382c66daee56398
+    m_Address: Audio/SFX/Guild/prism_rise
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8bbf73335b5754599174009bc49380c5
+    m_Address: Audio/SFX/Guild/revive
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 991adb51d43358018e6a4386971f622f
+    m_Address: Audio/SFX/Guild/orbit_rise
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f399b5493515d468e208fe4d35fffbd
+    m_Address: Audio/SFX/Guild/fanfare
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f3a92c619055fd391a2c1af95eb8cbc
+    m_Address: Audio/SFX/Guild/pet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a0ae3454d7e35843ad8a06cd725819ad
+    m_Address: Audio/SFX/Guild/resume
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aab15d9037d65b45a560df2218e40c7d
+    m_Address: Audio/SFX/Guild/stamp
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: acf4f63012615afea86a99a082fb5546
+    m_Address: Audio/SFX/Guild/stone
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ae38ac0fcdf7525e8db427c3c0bf5c26
+    m_Address: Audio/SFX/Interface/fuse
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b657c94c5ef2547a9d4fc53a0f93b04f
+    m_Address: Audio/SFX/Interface/upgrade
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bc4841b63a9a5df8877fa6a5d88ef68e
+    m_Address: Audio/SFX/Guild/parcel
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c5049302f7ee529586d624b491afd9fb
+    m_Address: Audio/SFX/Guild/stage
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c897f02afc2f5665a0e0cb00b4fff7c1
+    m_Address: Audio/SFX/Guild/crystal_rise
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d086ebee7bc052d5b36dbda6e3ff5dc7
+    m_Address: Audio/SFX/Guild/orbit_open
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d1b2cc38530a51e8bffe2e0a71122743
+    m_Address: Audio/SFX/Guild/lamp
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d41b6f635a6c5348995ddf01990eada8
+    m_Address: Audio/SFX/Guild/deal
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d60811f70ad55eddbfb0a9b13a935dd3
+    m_Address: Audio/SFX/Guild/water
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d890b16d26c4589f99f6ddd1cd061942
+    m_Address: Audio/SFX/Guild/engrave
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dc3c908d254a56ce957bfd0ce67d691e
+    m_Address: Audio/SFX/Guild/thaw
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e5bbb3bdbbda5297b616875a4b8bd90d
+    m_Address: Audio/SFX/Guild/depart
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ee7500cb4f5554b3935db5ab159413a6
+    m_Address: Audio/SFX/Guild/trade
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ff1891cef6405eeabcd65406b0d11eca
+    m_Address: Audio/SFX/Guild/freeze
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ff78f90ad9de5d19ab71b7609c6777fe
+    m_Address: Audio/SFX/Guild/bloom
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: c063cecb6436d03419081f2f654a0e9e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 71bb47c7bbc731643b748525549fefaa, type: 2}
+    - {fileID: 11400000, guid: 2526aa2bf2819c546becfefabb38bd33, type: 2}

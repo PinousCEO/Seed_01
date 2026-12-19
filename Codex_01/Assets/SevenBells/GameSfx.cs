@@ -24,12 +24,60 @@ namespace SevenBells
         static GameSfx Bank => bank ? bank : bank = new GameObject("Game sound effects").AddComponent<GameSfx>();
 
         internal static void Warm(string key) => Bank.LoadClip(key);
+        internal static AudioClip Clip(string key) => Bank.LoadClip(key);
+
+        // The installed desktop player can also pick up the new short PCM sounds
+        // before its Resources archive is rebuilt. Only the bank owns these clips.
+#if (UNITY_STANDALONE || UNITY_STANDALONE_WIN) && !UNITY_EDITOR
+        readonly List<AudioClip> localClips = new();
+
+        AudioClip DesktopEffect(string key)
+        {
+            if (!key.StartsWith("Guild/", System.StringComparison.Ordinal)) return null;
+            string name = key.Substring(6);
+            if (name != System.IO.Path.GetFileName(name)) return null;
+            string path = System.IO.Path.Combine(Application.streamingAssetsPath, "GuildSFX", name + ".wav");
+            if (!System.IO.File.Exists(path)) return null;
+            try
+            {
+                // Exact format produced by Tools/Audio/bake_guild.py, mono S16LE.
+                using var file = System.IO.File.OpenRead(path);
+                if (file.Length <= 44 || file.Length > 262144 || file.Length % 2 != 0) return null;
+                using var reader = new System.IO.BinaryReader(file);
+                if (reader.ReadUInt32() != 0x46464952 || reader.ReadInt32() != file.Length - 8 ||
+                    reader.ReadUInt32() != 0x45564157 || reader.ReadUInt32() != 0x20746d66 ||
+                    reader.ReadInt32() != 16 || reader.ReadInt16() != 1 || reader.ReadInt16() != 1 ||
+                    reader.ReadInt32() != 32000 || reader.ReadInt32() != 64000 ||
+                    reader.ReadInt16() != 2 || reader.ReadInt16() != 16 ||
+                    reader.ReadUInt32() != 0x61746164 || reader.ReadInt32() != file.Length - 44) return null;
+                var samples = new float[(file.Length - 44) / 2];
+                for (int i=0; i<samples.Length; ++i) samples[i] = reader.ReadInt16() / 32768f;
+                var clip = AudioClip.Create(name, samples.Length, 1, 32000, false);
+                if (!clip.SetData(samples, 0)) { Destroy(clip); return null; }
+                localClips.Add(clip);
+                return clip;
+            }
+            catch (System.Exception e) when (e is System.IO.IOException || e is System.UnauthorizedAccessException)
+            {
+                Debug.LogWarning("Cannot load " + key + " " + e.Message);
+                return null;
+            }
+        }
+
+        void OnDestroy()
+        {
+            foreach (var clip in localClips) if (clip) Destroy(clip);
+        }
+#endif
 
         AudioClip LoadClip(string key)
         {
             if (!clips.TryGetValue(key, out var clip))
             {
-                clip = Resources.Load<AudioClip>(Folder + key);
+                clip = GameContent.Load<AudioClip>(Folder + key);
+#if (UNITY_STANDALONE || UNITY_STANDALONE_WIN) && !UNITY_EDITOR
+                if (!clip) clip = DesktopEffect(key);
+#endif
                 clips.Add(key, clip);
                 if (!clip) Debug.LogWarning("Missing sound effect: " + key, this);
             }

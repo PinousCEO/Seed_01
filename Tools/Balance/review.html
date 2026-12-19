@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Seven Bells · 전투 검수표</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#233443;--muted:#556775;--line:#d3dde2;--berry:#893e54;--river:#206979;--sun:#f6d88c}
+body{margin:0;background:#f1f5f6;color:var(--ink);font:15px/1.55 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none;padding:0}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #00a1cb;outline-offset:2px}
+[hidden]{display:none!important}
+header{background:var(--ink);color:white}
+nav,main{max-width:1190px;padding:0 30px;margin:auto}
+nav,nav strong,.controls,.options,.title,.choice,.row,.stat{display:flex;align-items:center}
+nav{gap:25px}
+nav strong{gap:10px;font:bold 22px Georgia,serif;letter-spacing:-.4px;margin-right:auto}
+nav img{width:33px;image-rendering:pixelated}
+nav button{height:64px;border-bottom:4px solid transparent;padding:4px 2px 0;font-weight:bold;color:#c9d6df}
+nav button[aria-pressed=true]{border-color:var(--sun);color:#fff4cd}
+main{padding-bottom:40px}
+h1,h2,p{margin:0}
+h1{font-size:30px;letter-spacing:-1.7px;line-height:1.35}
+h2{font-size:20px;letter-spacing:-.9px}
+p,.muted{color:var(--muted)}
+.title{justify-content:space-between;gap:18px;margin:32px 0 23px}
+.title p{margin-top:6px}
+.controls{gap:19px;align-items:end;flex-wrap:wrap}
+label,.options span{display:block;font-size:13px;font-weight:bold}
+label select{display:block}
+#phone{display:none}
+select,.choice{margin-top:6px;border:1px solid #becdd4;background:#fff;border-radius:8px;padding:3px;height:41px}
+select{min-width:110px;padding:4px 10px}
+.choice button{border-radius:5px;padding:0 14px;line-height:33px;font-weight:bold;font-size:14px}
+.choice button[aria-pressed=true]{background:var(--ink);color:white}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:24px;align-items:start}
+.map,.paper{background:white;box-shadow:0 2px 6px #182e4009;border:1px solid var(--line);border-radius:14px}
+.map{padding:16px 20px 18px}
+.options{justify-content:space-between;gap:10px;margin:0 0 8px}
+.options .choice{margin:0;background:#eef3f5;border:0;height:38px}
+.options .choice button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 3px #18334529}
+.head,.line{display:grid;grid-template-columns:143px repeat(10, minmax(0,1fr));gap:4px;align-items:stretch;margin-bottom:4px}
+.head{font-size:13px;color:var(--muted);text-align:center;padding:5px 0}
+.head span:first-child{text-align:left}
+.cell{background:var(--cell);border-radius:5px;min-height:42px;position:relative;font:bold 17px/1 Bahnschrift,"Segoe UI",sans-serif}
+.cell:hover{box-shadow:inset 0 0 0 2px #142b4099}
+.cell[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+.cell[aria-pressed=true]:after{content:'';position:absolute;right:3px;top:3px;width:6px;height:6px;background:#fff6ca;transform:rotate(45deg);box-shadow:0 0 0 1px #293748}
+.name{display:flex;align-items:center;font-weight:bold;font-size:14px;letter-spacing:-.5px}
+.name small{font-size:12px;color:var(--muted);margin-left:auto;margin-right:5px}
+.cont{justify-content:end;border-left:2px solid #d4dbdf;margin-left:5px}
+.legend{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);margin-top:16px}
+.shade{width:99px;height:11px;border-radius:3px;display:flex;overflow:hidden}
+.shade i{flex:1}
+.legend span:last-child{margin-left:auto}
+.paper{overflow:hidden}
+#art{display:block;width:100%;aspect-ratio:2.55;object-fit:cover;object-position:100% center}
+.info{padding:17px 20px 19px}
+.info>p{font-size:14px;margin:4px 0 14px}
+.row{font-size:14px;gap:10px;line-height:34px;color:var(--muted)}
+.row.on{font-weight:bold;color:var(--ink)}
+.track{flex:1;display:block;background:#e9eef0;height:9px;border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;background:#94adb7}
+.on i{background:var(--river)}
+.row b{min-width:43px;text-align:right}
+.stat{justify-content:space-between;padding:13px 0 0;margin-top:12px;border-top:1px solid var(--line);font-size:14px}
+.stat strong{font-size:16px;color:var(--berry)}
+.info .focus{padding:12px 0 0;margin:12px 0 0;border-top:1px solid var(--line)}
+.note{margin:18px 0;max-width:80ch;font-size:14px}
+#local .paper{padding:25px;max-width:830px}
+#local p{margin:10px 0 17px}
+input{max-width:100%}
+input::file-selector-button{color:#fff;background:var(--river);border-radius:7px;cursor:pointer;border:0;padding:10px 14px;margin-right:12px}
+table{width:100%;border-collapse:collapse;text-align:right}
+td,th{padding:10px 0;border-bottom:1px solid var(--line)}
+th{text-align:left}
+@media(max-width:990px){
+.layout{grid-template-columns:1fr}.layout .paper{display:grid;grid-template-columns:34% auto}
+#art{height:100%;min-height:210px;object-position:75% center}.title{flex-wrap:wrap}
+}
+@media(max-width:660px){
+nav,main{padding-inline:13px}
+nav{gap:12px}nav button{font-size:13px;height:56px}nav strong{font-size:17px;gap:6px}nav img{width:26px}
+.title{margin:22px 0 16px;gap:12px}.title p{font-size:13px}h1{font-size:24px}
+.controls{gap:9px}.choice button{font-size:13px;padding:0 9px}select{min-width:82px}
+.map{padding:12px 8px}.head,.line{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.head{font-size:12px;margin-bottom:0}.head span:first-child,.head em{display:none}
+#phone{display:block;position:sticky;top:4px;z-index:3;font-size:13px;line-height:1.5;padding:6px 9px;background:var(--ink);color:white;border-radius:5px}
+#phone b{color:#ffe29a}
+.name{grid-column:1/-1;font-size:13px;margin:3px 0 0;line-height:23px}.cont{border:0}.name small{margin:0 0 0 10px}
+.cell{font-size:14px;min-height:33px}.cell[aria-pressed=true]:after{width:4px;height:4px}
+.options{flex-wrap:wrap}.legend{flex-wrap:wrap;margin-top:12px;font-size:12px}.legend span:last-child{margin-left:0}
+.layout{gap:13px}.layout .paper{display:block}#art{min-height:0;height:auto}#local .paper{padding:17px}
+}
+.head em{font-style:normal}
+@media(max-width:360px){.cell{font-size:12px}.stat strong{font-size:14px}}
+.trip-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:17px 0}
+.trip-grid button{padding:9px 1px;line-height:1.35;border-radius:7px;border:2px solid transparent;position:relative}
+.trip-grid small,.trip-grid b{display:block}
+.trip-grid button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+#paths .paper{padding:18px 22px}
+#paths h2{margin:10px 0 4px}
+#courseRead{display:block;font-size:16px;margin:12px 0 6px;color:var(--berry);font-weight:bold}
+@media(max-width:660px){#paths .paper{padding:12px}.trip-grid{grid-template-columns:repeat(5,minmax(0,1fr))}#paths .options{flex-direction:column;align-items:stretch;gap:12px}}
+@media(max-width:475px){nav strong{font-size:0;gap:0}nav button{font-size:13px}nav{gap:10px}}
+.spots{display:flex;flex-wrap:wrap;gap:6px 10px;margin:14px 0 0}.spots button{padding:9px 13px;background:#f3eee3;border:1px solid #d9c7a4;border-radius:8px;font-weight:700;font-size:13px;line-height:1.5;text-align:left;color:#533c2f;word-break:keep-all}.spots button:hover{background:#fff8e1}
+#growth .paper{padding:20px 25px}
+#growRead{display:block;min-height:2em;color:var(--berry);font-weight:bold;font-size:16px}
+#growCards button b{font-size:17px}
+@media(max-width:660px){#growth .paper{padding:12px}#growth .options{align-items:stretch;flex-direction:column;gap:10px}nav{gap:10px}nav strong{font-size:0;gap:0}nav button{font-size:12px}}
+@media(max-width:360px){nav strong{display:none}nav{justify-content:space-between;gap:4px}}
+</style>
+<header><nav><strong><img src="__COMPASS__" alt="">Seven Bells</strong><button aria-pressed="true" id="openGrowth">성장 곡선</button><button aria-pressed="false" id="openMap">던전 검수표</button><button aria-pressed="false" id="openRoad">원정과 탑</button><button aria-pressed="false" id="openLog">내 기록</button></nav></header>
+<main>
+<section id="growth">
+<div class="title"><div><h1>진행도별 전투 난이도</h1>
+<p>원정 20장, 성장 던전 100단계, 나선탑 100층을 각 100판씩 진행했습니다. 정예 경로는 장마다 40판을 추가로 진행했습니다.</p></div></div>
+<div class="paper">
+<div class="options"><select aria-label="도전 선택" id="growMode"></select>
+<div class="choice" id="growMetric"><button>승리 수</button><button>중앙 턴</button><button>최장 턴</button></div></div>
+<div class="trip-grid" id="growCards"></div>
+<output id="growRead" aria-live="polite"></output>
+<div class="spots" id="growSpots"></div>
+<p class="note" id="growNote"></p></div>
+<p class="note">첫 돌파 장신구와 기본 무기, 펫 1마리를 사용하고 진도에 맞춰 장비·시설·연구 레벨을 지정했습니다. 자동 조작은 보이는 퍼즐 목표를 우선합니다. 실제 유저 승률이나 장비 획득 속도를 예측할 수는 없습니다. 중앙 턴은 소요 턴을 정렬했을 때 가운데 두 판 중 긴 쪽입니다.</p>
+</section>
+<section id="balance" hidden>
+<div class="title">
+<div><h1>던전 100단계 전투 기록</h1><p>각 칸은 같은 조건에서 시작판을 바꿔 가며 자동으로 진행한 100판의 결과입니다.</p></div>
+<div class="controls">
+<label>출발 지역<select id="region"><option value="1">1지역</option><option value="6">6지역</option><option value="20" selected>20지역</option></select></label>
+<div style="font-size:13px;font-weight:bold">장비<div class="choice" role="group" aria-label="장비" id="gear"><button>입문</button><button>중간</button><button>고성장</button></div></div>
+</div></div>
+<div class="layout">
+<div class="map">
+<div class="options"><div class="choice" id="measure"><button>승리 수</button><button>중앙 턴</button><button>최장 턴</button></div><span id="unit"></span></div>
+<output id="phone"></output>
+<div id="matrix"></div>
+<div class="legend"><span id="from"></span><div class="shade" id="shade"></div><span id="to"></span><span>칸을 선택하면 장비별 결과를 비교할 수 있어요.</span></div>
+</div>
+<aside class="paper"><img id="art" alt=""><section class="info" aria-live="polite" id="detail"></section></aside>
+</div>
+<div class="spots" id="dungeonSpots"></div>
+<p class="note" id="kit"></p>
+<p class="note">출발 지역 세 곳과 장비 세 종류를 조합한 9만 판을 검사했습니다. 같은 장비와 시작판에서는 출발 지역을 바꿔도 던전의 난이도가 같습니다. 자동 조작은 투사체를 순서대로 처리하므로 동시 타격 시 실제 전투와 차이가 날 수 있습니다.</p>
+</section>
+<section id="paths" hidden>
+<div class="title"><div><h1>원정과 나선탑 4,800판</h1>
+<p>아래 숫자는 조건별 30판 중 승리한 횟수입니다. 칸을 누르면 턴 수와 장비를 확인할 수 있습니다.</p></div></div>
+<div class="paper">
+<div class="options"><div class="choice" id="kind"><button>원정 20장</button><button>나선탑 100층</button></div>
+<div class="choice" id="pack" aria-label="원정 장비"><button>입문</button><button>중간</button><button>고성장</button></div></div>
+<output id="courseRead" aria-live="polite"></output>
+<div class="trip-grid" id="cells"></div>
+<div class="spots" id="tripSpots"></div>
+<p class="note" id="assumptions"></p></div>
+<p class="note">원정은 갈림길마다 안전한 길을 골랐습니다. 탑은 층마다 시작판을 고정하고 비슷한 수의 우선순위를 바꿨습니다. 0승이더라도 사람이 깨지 못한다는 뜻은 아닙니다.</p>
+</section>
+<section id="local" hidden>
+<div class="title"><h1>내 플레이 기록</h1></div>
+<div class="paper"><h2>기기에서 기록 열기</h2><p>조합 수첩의 기록 탭에서 내보낸 SevenBells-Play.csv를 선택하세요. 파일은 이 창에서만 읽고 전송하거나 따로 저장하지 않습니다.</p>
+<input id="file" aria-label="플레이 기록 CSV" type="file" accept=".csv"><p id="notice" role="status"></p><section id="summary"></section></div>
+</section>
+</main>
+<script>
+'use strict';
+const data=__STAGES__, art=__ART__;
+const get=id=>document.getElementById(id);
+const names=['금화금고','각인의 시련','침묵의 종탑','강돌 석공소','서리등 온실','반딧불 유리공방','물냉이 정원','바람개비 나루'];
+const tasks=['금화 아래 보석을 비워 바닥으로 내리기','각인을 새기고 다음 매치에서 사용하기','사슬 옆을 맞추고 보스 방에서 종 울리기','금빛 홈이 보이는 쪽부터 바위 깨기','얼음 두 칸을 녹여 구근 피우기','유리구슬을 합쳐 등불 켜기','젖은 칸에서 꽃밭까지 물길 잇기','회전축을 눌러 물빛 열에서 돛 펼치기'];
+const labels=['입문','중간','고성장'], kit=['신규 원정 장비','장신구 3개, 희귀 장비 레벨 5','장신구 5개, 전설 장비 레벨 20'];
+const bands=['#903f57','#cb7881','#f1b59e','#f8dac2','#e1e9e6','#afd8d0','#7dbeba','#478e94','#2d717e','#205264'];
+let tier=2,metric=0,chosen=59;
+function rows(){return data.filter(r=>r[0]===Number(get('region').value))}
+function press(box,active){[...get(box).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(active===i)))}
+function select(index){
+ chosen=index;
+ const list=rows(), r=list[index], [ch,m,s]=r, [wins,median,max]=r.slice(3+tier*3);
+ if(get('art').dataset.mode!==String(m)){get('art').src=art[m-1];get('art').dataset.mode=m}
+ get('phone').innerHTML='<b>'+names[m-1]+' '+s+'단계</b>　'+wins+'승 '+(100-wins)+'패<br>중앙 '+median+'턴　최장 '+max+'턴';
+ get('detail').innerHTML='<h2>'+names[m-1]+' '+s+'단계</h2><p>'+tasks[m-1]+'</p>'+
+    labels.map((name,i)=>'<div class="row '+(i===tier?'on':'')+'"><span>'+name+'</span><span class="track"><i style="width:'+r[3+i*3]+'%"></i></span><b>'+r[3+i*3]+'승</b></div>').join('')+
+    '<div class="stat">'+ch+'지역 '+labels[tier]+' 장비<strong>'+wins+'승 '+(100-wins)+'패</strong></div>'+
+    '<div class="stat">100판 기준<strong>중앙 '+median+'턴 &nbsp; 최장 '+max+'턴</strong></div>'+
+    '<p class="focus">'+(s===1?'첫 단계입니다. 같은 열의 다른 던전과 비교해 보세요.':compare(wins-list[index-1][3+tier*3]))+'</p>';
+ document.querySelectorAll('.cell').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+}
+function compare(delta){return delta===0?'직전 단계와 승리 수가 같습니다.':'직전 단계보다 '+Math.abs(delta)+'판 '+(delta>0?'더':'덜')+' 이겼습니다.'}
+function highlight(id,list,col,describe,sameGroup,choose) {
+ const panel=get(id);panel.replaceChildren();
+ let lowest=0, losses=0, steep=-1;
+ const ceiling=Math.max(...list.map(row=>row[col]));
+ for(let i=1;i<list.length;i++){
+   if(list[i][col]<list[lowest][col])lowest=i;
+   const drop=list[i-1][col]-list[i][col];
+   if(sameGroup(list[i-1],list[i])&&drop>losses){steep=i;losses=drop}
+ }
+ function link(i,text){
+   const b=document.createElement("button");b.type="button";b.textContent=text+"  ↗";
+   b.onclick=()=>{choose(i);const selected=document.querySelector(id==='tripSpots'?'#courseRead':id==='growSpots'?'#growCards [aria-pressed=true]':'#matrix .cell[aria-pressed=true]');selected.scrollIntoView({block:'nearest'})};
+   panel.append(b);
+ }
+ if(list[lowest][col]<ceiling)link(lowest,'최소 승리 · '+describe(list[lowest])+' · '+list[lowest][col]+'승');
+ if(steep>0)link(steep,'최대 하락 · '+describe(list[steep])+' · '+list[steep-1][col]+'승 → '+list[steep][col]+'승');
+}
+function render(){
+ press('gear',tier);press('measure',metric);
+ get('unit').textContent=metric?'승패를 포함한 소요 턴':'100판 중 승리 수';
+ get('kit').textContent=labels[tier]+' 조건은 '+kit[tier]+'입니다. 출발 지역만 바꿨으며 후반 지역의 장 해금 보너스와 종탑 맹세는 제외했습니다.';
+ const list=rows(), slot=3+tier*3+metric, limit=metric?Math.ceil(Math.max(...list.map(r=>r[slot]))/10)*10:100;
+ get('from').textContent=metric?'0턴':'0승';get('to').textContent=limit+(metric?'턴':'승');
+ const colors=metric?bands.slice().reverse():bands;
+ get('shade').innerHTML=colors.map(c=>'<i style="background:'+c+'"></i>').join('');
+ let html='<div class="head"><span>던전</span>'+Array.from({length:10},(_,i)=>'<span>'+(i+1)+'<em>단계</em></span>').join('')+'</div>';
+ for(let i=0;i<list.length;i++){
+    const r=list[i], m=r[1],stage=r[2],v=r[slot],n=Math.min(9,Math.floor(v*10/limit));
+    if(i%10===0)html+='<div class="line"><div class="name '+(stage>1?'cont':'')+'">'+(stage===1?names[m-1]:'종탑')+(m===3?'<small>'+stage+'~'+(stage+9)+'단계</small>':'')+'</div>';
+    const desc=names[m-1]+' '+stage+'단계, '+['승리','중앙 턴','최장 턴'][metric]+' '+v;
+    const fg=[0,8,9].includes(metric?9-n:n)?'white':'#102330';
+    html+='<button class="cell" data-i="'+i+'" title="'+desc+'" aria-label="'+desc+'" style="--cell:'+colors[n]+';color:'+fg+'">'+v+'</button>';
+    if(i%10===9)html+='</div>';
+ }
+ get('matrix').innerHTML=html;
+ select(chosen);
+ highlight('dungeonSpots',list,3+tier*3,r=>names[r[1]-1]+' '+r[2]+'단계',(a,b)=>a[1]===b[1],select);
+}
+get('matrix').onclick=e=>{if(e.target.classList.contains('cell'))select(+e.target.dataset.i)};
+get('matrix').onkeydown=e=>{
+ const by=({ArrowLeft:-1,ArrowRight:1,ArrowUp:-10,ArrowDown:10})[e.key];
+ if(!by||!e.target.classList.contains('cell'))return;
+ e.preventDefault();select(Math.max(0,Math.min(99,Number(e.target.dataset.i)+by)));
+ document.querySelectorAll('.cell')[chosen].focus();
+};
+get('region').onchange=render;
+[...get('gear').children].forEach((b,i)=>b.onclick=()=>{tier=i;render()});
+[...get('measure').children].forEach((b,i)=>b.onclick=()=>{metric=i;render()});
+const growth=__PROGRESS__;
+const courses={story:'원정 · 안전한 길',elite:'원정 · 정예 도전',tower:'나선탑'};
+for(const mode of Object.keys(growth))get('growMode').add(new Option(courses[mode]||names[+mode.slice(1)-1],mode));
+let growMetric=0, growPick=0;
+function drawGrowth(){
+ const key=get('growMode').value, data=growth[key], unit=key==='tower'?'층':key.startsWith('d')?'단계':'장';
+ const slot=growMetric+5, span=growMetric?Math.max(...data.map(r=>r[slot])):data[0][4];
+ const box=get('growCards');box.replaceChildren();press('growMetric',growMetric);
+ function read(i){
+   growPick=i;press('growCards',i);
+   const [n,cleared,atk,hp,runs,wins,mid,max]=data[i];
+   get('growRead').textContent=n+unit+'　'+wins+'승 '+(runs-wins)+'패　·　중앙 '+mid+'턴　·　최장 '+max+'턴';
+   const base=cleared?cleared+'장 돌파 기준':'신규 원정 기준';
+   get('growNote').textContent=base+'　공격력 '+atk+'　성문 체력 '+hp+(key==='tower'?'　·　고정 시작판, 수 선택 순서 변경':'');
+ }
+ data.forEach((r,i)=>{
+   const b=document.createElement('button'), value=r[slot], band=Math.min(9,Math.floor(10*value/span));
+   const shade=growMetric?9-band:band;
+   b.style.background=bands[shade];b.style.color=shade<2||shade>6?'white':'var(--ink)';
+   b.innerHTML='<small>'+r[0]+unit+'</small><b>'+value+(growMetric?'턴':'승')+'</b>';
+   b.onclick=()=>read(i);box.append(b);
+ });
+ read(growPick);
+ highlight('growSpots',data,5,r=>r[0]+unit,()=>true,read);
+}
+get('growMode').onchange=()=>{growPick=0;drawGrowth()};
+[...get('growMetric').children].forEach((b,i)=>b.onclick=()=>{growMetric=i;drawGrowth()});
+drawGrowth();
+const paths=__TRIPS__, nav={openGrowth:'growth',openMap:'balance',openRoad:'paths',openLog:'local'};
+let tower=0, pack=0, focus=0;
+function drawTrip(){
+ const visible=tower?paths.slice(60):paths.slice(0,60).filter(item=>item[1]===pack);
+ press('kind',tower);press('pack',pack);get('pack').hidden=!!tower;
+ const box=get('cells');box.replaceChildren();
+ const unit=tower?'층':'장';
+ function read(i){
+   const [level,loadout,wins,avg,longest]=visible[i];focus=i;
+   press('cells',i);
+   get('courseRead').textContent=level+unit+' · '+labels[loadout]+' 장비 · '+wins+'승 '+(30-wins)+'패 · 평균 '+avg+'턴 · 최장 '+longest+'턴';
+ }
+ visible.forEach(([level,loadout,wins],i)=>{
+   const b=document.createElement('button'),scale=Math.min(9,Math.floor(wins/3));
+   b.style.background=bands[scale];b.style.color=scale<2||scale>6?'white':'var(--ink)';
+   b.innerHTML='<small>'+level+unit+'</small><b>'+wins+'승</b>';
+   b.onclick=()=>read(i);box.append(b);
+ });
+ get('assumptions').textContent=tower?'1~5층은 입문, 6~30층은 중간, 31~100층은 고성장 장비로 진행했습니다. 6층과 31층에서 장비가 바뀝니다.':kit[pack]+' 기준입니다. 세 가지 장비로 같은 장을 각각 30번 진행했습니다.';
+ read(Math.min(focus,visible.length-1));
+ highlight('tripSpots',visible,2,r=>r[0]+unit,(a,b)=>a[1]===b[1],read);
+}
+[...get('kind').children].forEach((b,i)=>b.onclick=()=>{tower=i;focus=0;drawTrip()});
+[...get('pack').children].forEach((b,i)=>b.onclick=()=>{pack=i;drawTrip()});
+for(const id of Object.keys(nav))get(id).onclick=()=>{
+ for(const [key,section] of Object.entries(nav)){
+    get(section).hidden=id!==key;get(key).setAttribute('aria-pressed',String(id===key));
+ }
+ if(id==='openRoad')drawTrip();
+ if(id==='openMap')render();
+};
+render();
+function totals(input){
+ const lines=input.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+ const base='day,starts,wins,losses,abandoned,campaign,round3,retry60,hints,followed,shortages,upgrades,ordersReady,ordersClaimed,goldIn,goldOut,stonesIn,stonesOut,keysIn,keysOut';
+ const slots=lines[0].split(',').length===40?10:13;
+ const keys=(base+Array.from({length:slots},(_,i)=>',start'+i+',win'+i).join('')).split(',');
+ if(lines.shift()!==keys.join(',')||!lines.length||lines.length>28)throw Error();
+ const acc=Object.fromEntries(keys.slice(1).map(k=>[k,0])),dates=[];
+ for(const line of lines){
+   const values=line.split(','), day=values.shift();
+   if(!/^\d{4}-\d\d-\d\d$/.test(day)||new Date(day).toISOString().slice(0,10)!==day||day<=dates[dates.length-1]||values.length!==keys.length-1)throw Error();
+   dates.push(day);
+   values.forEach((v,i)=>{
+      const k=keys[i+1];if(!/^\d+$/.test(v)||!Number.isSafeInteger(acc[k]+=Number(v)))throw Error();
+   });
+ }
+ const span=(Date.parse(dates.at(-1))-Date.parse(dates[0]))/86400000;
+ if(span>27)throw Error();
+ const row=(a,b)=>'<tr><th>'+a+'</th><td>'+b+'</td></tr>';
+ const ratio=(a,b)=>a+' / '+b+(b>0&&a<=b?' ('+(100*a/b).toFixed(1)+'%)':'');
+ const checkDay=n=>span<n?'기록 기간 부족':dates.includes(new Date(Date.parse(dates[0])+n*86400000).toISOString().slice(0,10))?'활동 기록 있음':'활동 기록 없음';
+ let out=row('기록일',dates.length+'일')+row('첫 기록 다음 날',checkDay(1))+row('첫 기록 7일 뒤',checkDay(7))+
+    row('승리 / 패배 / 중단',[acc.wins,acc.losses,acc.abandoned].join(' / '))+
+    row('원정 3라운드 돌파 / 시작',ratio(acc.round3,acc.campaign))+row('60초 내 재도전 / 패배',ratio(acc.retry60,acc.losses))+
+    row('추천 수 사용 / 힌트',ratio(acc.followed,acc.hints))+row('같은 장비 강화 / 재료 부족',ratio(acc.upgrades,acc.shortages))+
+    row('의뢰 보상 수령 / 달성',ratio(acc.ordersClaimed,acc.ordersReady))+
+    row('금화 / 각인석 / 열쇠 순증',[acc.goldIn-acc.goldOut,acc.stonesIn-acc.stonesOut,acc.keysIn-acc.keysOut].join(' / '));
+ out+='<tr><th>콘텐츠</th><td>승리 / 시작</td></tr>';
+ ['원정',...names,'주말 퍼즐','나선탑','주간 수호자','오늘의 보물길'].slice(0,slots).forEach((name,i)=>out+=row(name,ratio(acc['win'+i],acc['start'+i])));
+ return {text:dates[0]+' ~ '+dates.at(-1),html:'<table>'+out+'</table><p>이 파일에 남은 첫 기록을 기준으로 계산합니다. 기기 한 대의 합계이며 자정이나 기록 기간을 걸친 시도는 시작과 결과가 다르게 집계될 수 있어요.</p>'};
+}
+let serial=0;
+get('file').onchange=async e=>{
+ const stamp=++serial,file=e.target.files[0];
+ get('notice').textContent='';get('summary').replaceChildren();
+ if(!file)return;
+ try{
+   if(file.size>65536)throw Error();
+   const summary=totals(await file.text());if(stamp!==serial)return;
+   get('notice').textContent=summary.text;
+   get('summary').innerHTML=summary.html;
+ }catch{if(stamp===serial)get('notice').textContent='이 기록을 읽을 수 없습니다. 조합 수첩에서 내보낸 CSV인지 확인해 주세요.'}
+};
+</script>
+</html>

@@ -13,11 +13,12 @@ namespace SevenBells
         readonly Transform parent;
         int lastSchool=-1;
         internal SpellParticleEmitter(Transform parent,SpellParticleArt art){this.parent=parent;this.art=art;}
-        internal void Begin(int school)
+        internal void Begin(int school,bool impactsOnly=false)
         {
             if(lastSchool==school)return;
             for(int i=0;i<systems.Length;i++){
                 var layer=(Layer)i;
+                if(impactsOnly && layer!=Layer.Glint && layer!=Layer.Fragment)continue;
                 if(layer==Layer.Arc && school!=2){
                     if(systems[i])systems[i].gameObject.SetActive(false);
                     continue;
@@ -27,6 +28,7 @@ namespace SevenBells
                     obj.transform.SetParent(parent,false);
                     systems[i]=obj.AddComponent<ParticleSystem>();renderers[i]=obj.GetComponent<ParticleSystemRenderer>();
                     Initialise(systems[i],renderers[i],layer);
+                    if(impactsOnly){var main=systems[i].main;main.maxParticles=192;}
                 }
                 else if(!systems[i].gameObject.activeSelf)systems[i].gameObject.SetActive(true);
                 Configure(systems[i],renderers[i],school,layer);

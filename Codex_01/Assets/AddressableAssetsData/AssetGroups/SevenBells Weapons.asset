@@ -1,0 +1,1823 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: SevenBells Weapons
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: SevenBells Weapons
+  m_GUID: cbbb10a9600a918489d89f5e2b1cbe6a
+  m_SerializeEntries:
+  - m_GUID: 002ee7bd09d358489ac58a96322f138d
+    m_Address: Watermill/GearIcons/gear_264
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0096efcd0cf6533796a80059702f5f9a
+    m_Address: Watermill/GearIcons/gear_027
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 015ccf0edea557b3a5f8b3bdd9b4e13e
+    m_Address: Watermill/GearIcons/gear_093
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 02872fe20a0a505d8333f878e1983c8c
+    m_Address: Watermill/GearIcons/gear_018
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 052a7465bc14537cbadcd2c373ff0aee
+    m_Address: Watermill/GearIcons/gear_202
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 054ae4b1ee4c500b9310c10db392008c
+    m_Address: Watermill/GearIcons/gear_259
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0596121b73eb5f8e92aae4e254a6e414
+    m_Address: Watermill/GearIcons/gear_214
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 05e62c4dfb745ddea6ed1288f5515d71
+    m_Address: Watermill/GearIcons/gear_171
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 065c4b0dd3c05ac284c00ca5f83839e9
+    m_Address: Watermill/GearIcons/gear_294
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 06610402a6ee5c11beb4ab7bc5fb2013
+    m_Address: Watermill/GearIcons/gear_173
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 067e15aba6245a8581208e4b88c4cb6e
+    m_Address: Watermill/GearIcons/gear_036
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0880c86a28c456078c48eb16cea1b7a3
+    m_Address: Watermill/GearIcons/gear_055
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 08db53a163965e83adfb24b2ca9cbd27
+    m_Address: Watermill/GearIcons/gear_101
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 09ac91b375e05b60982f22870f84de93
+    m_Address: Watermill/GearIcons/gear_256
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0a6a5dbee5445bfcaa24a0ad2a3e6166
+    m_Address: Watermill/GearIcons/gear_199
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0abf77b2f5a55abf8d0e0657a6d47860
+    m_Address: Watermill/GearIcons/gear_172
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0afc2f304e4e5d3781e20da1ce7b16fe
+    m_Address: Watermill/GearIcons/gear_200
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0cadbe65f65f5f4082278d168b72c63f
+    m_Address: Watermill/GearIcons/gear_041
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0cafd19f216255c0b076fa937230dd78
+    m_Address: Watermill/GearIcons/gear_234
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0e4e78d835085e0d9865e20d0bc65d97
+    m_Address: Watermill/GearIcons/gear_170
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0e8c992639775ea4970cf4d829441e09
+    m_Address: Watermill/GearIcons/gear_140
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 11543dfd1b9656d586c33c519f1219f5
+    m_Address: Watermill/GearIcons/gear_248
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 11f031ddf2795d53bcc3ed8cfb084d10
+    m_Address: Watermill/GearIcons/gear_269
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1220df10e42a56309ee8cb8ba6c0c6d0
+    m_Address: Watermill/GearIcons/gear_028
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 142db8778255570ea110d2042217d8f1
+    m_Address: Watermill/GearIcons/gear_138
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 14b1f5ebe03752829119fe257d8702f4
+    m_Address: Watermill/GearIcons/gear_211
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 15ec60c0991f56ca968bd6c13215bcfb
+    m_Address: Watermill/GearIcons/gear_020
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 18aecd4c8d4a5bcdb46b04490df49b00
+    m_Address: Watermill/GearIcons/gear_176
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1b08a2905d3b59c68de0e28dee4e0bc2
+    m_Address: Watermill/GearIcons/gear_050
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1b467451d1d951039f42a27fb586de95
+    m_Address: Watermill/GearIcons/gear_007
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ca526f2c4885173bff4ece64bf1d20e
+    m_Address: Watermill/GearIcons/gear_098
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1e04caf0245b5f70be7e82b454085def
+    m_Address: Watermill/GearIcons/gear_057
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1f228bb570675a32a37fcf0d07cc5981
+    m_Address: Watermill/GearIcons/gear_186
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1f81bdb999e753a5a071d70145614569
+    m_Address: Watermill/GearIcons/gear_030
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 23062ad26d845a7cbf09f5106671c0d3
+    m_Address: Watermill/GearIcons/gear_069
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 235f4a0543875e42bb5ec1598c60b2f5
+    m_Address: Watermill/GearIcons/gear_229
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 251d381454ea5bedb8915176ba5532e3
+    m_Address: Watermill/GearIcons/gear_175
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 25f54daa977957bf8196243f1952315d
+    m_Address: Watermill/GearIcons/gear_082
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 262186601ff951409a4bccb7dbe8f12a
+    m_Address: Watermill/GearIcons/gear_157
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 275fed3d61de5508b5719b1eb645222d
+    m_Address: Watermill/GearIcons/gear_166
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2956bc8fce76558ab95d0fe5dfebfbc4
+    m_Address: Watermill/GearIcons/gear_013
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 29f1305450b45021af9b1963ca2e7db2
+    m_Address: Watermill/GearIcons/gear_286
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2b02348501f65bddbfb36f2c91568a7d
+    m_Address: Watermill/GearIcons/gear_297
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2b5aac49719d5ea4b0a580b242b91d01
+    m_Address: Watermill/GearIcons/gear_215
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2c8c5bce23c0538386f655cee2c7b3fe
+    m_Address: Watermill/GearIcons/gear_097
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2c8e1edbbfbb5dd1a2ad4a419063cd73
+    m_Address: Watermill/GearIcons/gear_058
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2e2e2774f1615dbca2d4f0c6a2faca73
+    m_Address: Watermill/GearIcons/gear_243
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2f0f42ea4b415b5fae9bf4d36d1feb32
+    m_Address: Watermill/GearIcons/gear_066
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2f92b6367c0556068df57d6c62f94cca
+    m_Address: Watermill/GearIcons/gear_040
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2fd4b452bb9c5b95958efe9703609b32
+    m_Address: Watermill/GearIcons/gear_102
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 30e835e7dbaf56339df463eb8128ca78
+    m_Address: Watermill/GearIcons/gear_137
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 310d093596535f92a41024fe6ee12b5c
+    m_Address: Watermill/GearIcons/gear_131
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 318acb98ae03563999f82bf80dc7d3f4
+    m_Address: Watermill/GearIcons/gear_085
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 32f1862d94385528890bf1910b4e6dda
+    m_Address: Watermill/GearIcons/gear_212
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 330829fb54a652bb9b3dd9f6caab44da
+    m_Address: Watermill/GearIcons/gear_021
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 337ed4adac6d591cab9f10c75dc6bc19
+    m_Address: Watermill/GearIcons/gear_277
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 33e70662ebae506cbf5cab67975ed5eb
+    m_Address: Watermill/GearIcons/gear_053
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 36650f62b695547f812344074380e697
+    m_Address: Watermill/GearIcons/gear_190
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 38456076724f5e00945e48d9b8d78710
+    m_Address: Watermill/GearIcons/gear_064
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3909cd96da785c8c8bb810108141a02b
+    m_Address: Watermill/GearIcons/gear_084
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 39379578bc275cc882dd6bd0196665bf
+    m_Address: Watermill/GearIcons/gear_201
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3b104b2251e65e7cb0fd650c366712a6
+    m_Address: Watermill/GearIcons/gear_232
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c1104e129be513eaac0088e0d4a4f21
+    m_Address: Watermill/GearIcons/gear_042
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c286282c9395b658a99d40d8f04cb3f
+    m_Address: Watermill/GearIcons/gear_207
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3cb42e56a5635411a88ad48f648f1094
+    m_Address: Watermill/GearIcons/gear_265
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3ceafc05217e5678b2e7e6cc679dfeaf
+    m_Address: Watermill/GearIcons/gear_054
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3d83c211bd1e500e83a1c3f8c1d19ee5
+    m_Address: Watermill/GearIcons/gear_192
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3dff096935b85c1ba2616b654948037d
+    m_Address: Watermill/GearIcons/gear_000
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 412fcf8e520c5fdf9b2370c2fa7236e8
+    m_Address: Watermill/GearIcons/gear_132
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4134d2c2075c550fb7e15565e37744f4
+    m_Address: Watermill/GearIcons/gear_001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4197c4f1db6055b7aaf5befc2985c0cd
+    m_Address: Watermill/GearIcons/gear_216
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 41e85d728f125d46a7c78e4945e67536
+    m_Address: Watermill/GearIcons/gear_128
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 42e287908afd585d8882113da96f1e73
+    m_Address: Watermill/GearIcons/gear_249
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 447a4c176b995154abf62641c85d3b01
+    m_Address: Watermill/GearIcons/gear_121
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 453403a2b7ba55609632f6323d69cde5
+    m_Address: Watermill/GearIcons/gear_080
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 45707837a6585720ad4159748903e1cc
+    m_Address: Watermill/GearIcons/gear_272
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 45a8fccf7eef596880ac75b58a87ea60
+    m_Address: Watermill/GearIcons/gear_016
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 469d0639c8305cc7a0882ff519211b87
+    m_Address: Watermill/GearIcons/gear_144
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 47c9c9171704522e878549468b036d40
+    m_Address: Watermill/GearIcons/gear_244
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 498d5cdd75375dc589cff466525c2b63
+    m_Address: Watermill/GearIcons/gear_122
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 49a1e767c84256beb3286b2f5c6f1ac7
+    m_Address: Watermill/GearIcons/gear_074
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4aa025fffa005277a06172951fe7254d
+    m_Address: Watermill/GearIcons/gear_181
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4b27a06deaf3554a802b181381792eda
+    m_Address: Watermill/GearIcons/gear_120
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4be88785e1dd566a977ad48b210c4b50
+    m_Address: Watermill/GearIcons/gear_271
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4c63062595c15e108d7fbdcadbf107eb
+    m_Address: Watermill/GearIcons/gear_169
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4d384a4bff815210a4ac8ce89fc75b0e
+    m_Address: Watermill/GearIcons/gear_067
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4dd7dc14886d579f95d8672068538d32
+    m_Address: Watermill/GearIcons/gear_032
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4e484b7d2a145eb5bad1f1ff8136b4ad
+    m_Address: Watermill/GearIcons/gear_117
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4fc84f55acda568f9d2489cc774033fb
+    m_Address: Watermill/GearIcons/gear_208
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50cc0f02c5435f72bc04205bc29fb611
+    m_Address: Watermill/GearIcons/gear_299
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50d11d53d9d157d2b46c59811eada286
+    m_Address: Watermill/GearIcons/gear_274
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 515d14a828df55c38853274af25dea80
+    m_Address: Watermill/GearIcons/gear_183
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 517bd77fb22754e781ec858e4426ee4d
+    m_Address: Watermill/GearIcons/gear_135
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5355af8cf17554848eb59d9eafd7bc52
+    m_Address: Watermill/GearIcons/gear_252
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 54856dae32815973b303ec017cd92053
+    m_Address: Watermill/GearIcons/gear_086
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 55ac60ea84535694af6289a4f9ef9ca0
+    m_Address: Watermill/GearIcons/gear_285
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 568b5b3010b85d80bde41b87adae043a
+    m_Address: Watermill/GearIcons/gear_177
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 57951fd5201154829067f00c2e168caa
+    m_Address: Watermill/GearIcons/gear_105
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b36f2a02a055b188ea2faa55e4dc2f2
+    m_Address: Watermill/GearIcons/gear_290
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b3c3af201ae59a38fe02127438c6071
+    m_Address: Watermill/GearIcons/gear_072
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b84ff21cb1e5f69b1f64ed992f0d3b8
+    m_Address: Watermill/GearIcons/gear_198
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5bcab686ceb65417b4fce8260a29fe99
+    m_Address: Watermill/GearIcons/gear_188
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5bffb4d6ffb95a03ab4ab2faf03e8a35
+    m_Address: Watermill/GearIcons/gear_037
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d9713d1fbca547d83b8fcde58c05997
+    m_Address: Watermill/GearIcons/gear_099
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5e9071cc801f53f2adb48427b0a1d014
+    m_Address: Watermill/GearIcons/gear_174
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 60291ce7875352ddb94edf87fc58f0fb
+    m_Address: Watermill/GearIcons/gear_288
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6087282c2229503d929edb98704beef0
+    m_Address: Watermill/GearIcons/gear_270
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 611154757d76534cbefb59ecc20bf3d6
+    m_Address: Watermill/GearIcons/gear_111
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 63caa88544ed590396ed2bcb5a8d4784
+    m_Address: Watermill/GearIcons/gear_279
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6434c548f3f554f5b245c57ab3ec5a40
+    m_Address: Watermill/GearIcons/gear_139
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 64bae19c546c522a83b88b52d225383c
+    m_Address: Watermill/GearIcons/gear_073
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 655cab356ccb5b6b94e1bc8f68544582
+    m_Address: Watermill/GearIcons/gear_004
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 663f4e3ca6de595187f023cfff4cc5c5
+    m_Address: Watermill/GearIcons/gear_298
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 677d309d8c7f5683bf5c786111c8d722
+    m_Address: Watermill/GearIcons/gear_238
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 68a112e3bba9536d86aa590e4e391d42
+    m_Address: Watermill/GearIcons/gear_185
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 693f1a2e48685006adc865ea76c8a5b0
+    m_Address: Watermill/GearIcons/gear_068
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6994ec430fdc5e90af9a20c05f17c963
+    m_Address: Watermill/GearIcons/gear_276
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 69dd4c7ea9c55519802f76f83c75b1fb
+    m_Address: Watermill/GearIcons/gear_187
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6aa545ba4cc85c2baccbc2d4a5b20605
+    m_Address: Watermill/GearIcons/gear_038
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6af9d493ae8851998feafb130a18b542
+    m_Address: Watermill/GearIcons/gear_108
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6b949526c38a5ea99bebbb7ef1740c21
+    m_Address: Watermill/GearIcons/gear_148
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c2405f2a6815223a87258b5765ea49b
+    m_Address: Watermill/GearIcons/gear_267
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6d208bdf0b555a1c955846fd635cf251
+    m_Address: Watermill/GearIcons/gear_237
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6d5b2cd1fa03515bb34a2258c834965a
+    m_Address: Watermill/GearIcons/gear_266
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6e4182e4a74f52a2b2bc916dfafc5353
+    m_Address: Watermill/GearIcons/gear_228
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6ed93349be1b5dfaa2c1113b20f35ba2
+    m_Address: Watermill/GearIcons/gear_112
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6fa7214b2d9c5b1296511729c17b8f7d
+    m_Address: Watermill/GearIcons/gear_063
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 709c75fdb3e659ffaa057935fefa348b
+    m_Address: Watermill/GearIcons/gear_088
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 70e175af0d86502b8151184bd7bc682e
+    m_Address: Watermill/GearIcons/gear_281
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 70e2a5dcd29855baa7eddeca2c947a5b
+    m_Address: Watermill/GearIcons/gear_246
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 72c915a7e68756ee9f677ea6a46d4e16
+    m_Address: Watermill/GearIcons/gear_104
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 745552b031165586b3a8326633ee60cf
+    m_Address: Watermill/GearIcons/gear_191
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7469af6556bd58d4b7f89bcd05b4d235
+    m_Address: Watermill/GearIcons/gear_014
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 74d2295f177d542783de6a02985aa1ef
+    m_Address: Watermill/GearIcons/gear_226
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 764e8b5d70405c01bf0dbabe030430ef
+    m_Address: Watermill/GearIcons/gear_179
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 76d46439f85159d097334cc21d4b8796
+    m_Address: Watermill/GearIcons/gear_178
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 76fbd67a5d0b59a4bca8be8569c08c15
+    m_Address: Watermill/GearIcons/gear_124
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 778003fbbf2a56bab1c1075b1890db91
+    m_Address: Watermill/GearIcons/gear_017
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7799912c3f87500a81376ac2985f5d46
+    m_Address: Watermill/GearIcons/gear_116
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 780de278de91594a951389dbe5ebcd2e
+    m_Address: Watermill/GearIcons/gear_065
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 78287ac2615a5b8cb7201b238fb50ff8
+    m_Address: Watermill/GearIcons/gear_046
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7933a6b5f57c572bb4d2517f65b47b5a
+    m_Address: Watermill/GearIcons/gear_247
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 798b0bc249275e898480d85ad0f06aae
+    m_Address: Watermill/GearIcons/gear_164
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7ae1d5de9e315454be7e7791bfee5276
+    m_Address: Watermill/GearIcons/gear_260
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d397edc3f9758f6977460b7092d56a1
+    m_Address: Watermill/GearIcons/gear_250
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d777d50ea6e5ec7b9966b0932d65f9b
+    m_Address: Watermill/GearIcons/gear_231
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7f5ecae71c9a5337a86b1249b0d4eeb7
+    m_Address: Watermill/GearIcons/gear_034
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 80049ec1777b538c9071b2ae17a1049d
+    m_Address: Watermill/GearIcons/gear_217
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 80fca49d953f52819597eec2bab4f3dd
+    m_Address: Watermill/GearIcons/gear_051
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 81bed42ad819582cacc827542fb46afc
+    m_Address: Watermill/GearIcons/gear_222
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 82ed500982aa586c866212ede0a709cf
+    m_Address: Watermill/GearIcons/gear_106
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8480570b45955d4d93535b1a1c625f6c
+    m_Address: Watermill/GearIcons/gear_258
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 84de723d48b85eafb90ad2582d1666e4
+    m_Address: Watermill/GearIcons/gear_182
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 856d4ab1d7cf5195a669f908e3176e39
+    m_Address: Watermill/GearIcons/gear_119
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 86122840eb9b505ea62745dbee8adf54
+    m_Address: Watermill/GearIcons/gear_130
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 869e9259cd7e5e6987d849e65494fc30
+    m_Address: Watermill/GearIcons/gear_012
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 87b4a337e03e51f9a937ff1ded8eed1f
+    m_Address: Watermill/GearIcons/gear_134
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 87dabc4c7b2c51e792bc5be2f11a0ec3
+    m_Address: Watermill/GearIcons/gear_195
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 880021111e195a1da60ee521f0cbffff
+    m_Address: Watermill/GearIcons/gear_155
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 888f871c10455f659f7f8232c069894f
+    m_Address: Watermill/GearIcons/gear_149
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 896e44e1f37d534fa35f79e55ea3ae2c
+    m_Address: Watermill/GearIcons/gear_189
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 899b118ed0325235bf1cac046a4fb319
+    m_Address: Watermill/GearIcons/gear_147
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8cca2296db725c18a845684e7dff072e
+    m_Address: Watermill/GearIcons/gear_151
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8cf8eb735a5b5f9ea1357832ec1abad9
+    m_Address: Watermill/GearIcons/gear_006
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8ee3bf89607d5d719f6c3fae975df737
+    m_Address: Watermill/GearIcons/gear_203
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8fdc69912c785871aff21d55c283e6e4
+    m_Address: Watermill/GearIcons/gear_289
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9031a6e75558564681f2ce28377c07ee
+    m_Address: Watermill/GearIcons/gear_253
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 90b924dc1f195b39b4a19f743db178df
+    m_Address: Watermill/GearIcons/gear_221
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 91675a74f6985239b7aca61e6b469b66
+    m_Address: Watermill/GearIcons/gear_091
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 91ad563d8be85ef8bb16fb9aa4ad9700
+    m_Address: Watermill/GearIcons/gear_045
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 921f822ddd9458488057a34fb5886997
+    m_Address: Watermill/GearIcons/gear_115
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 92ce1b2d2fb252168eaaf0ebe900c978
+    m_Address: Watermill/GearIcons/gear_061
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 92e384e82bb9569dae1020dd6c92cc61
+    m_Address: Watermill/GearIcons/gear_079
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 939e64f179f25b10b61429b3da82cd7b
+    m_Address: Watermill/GearIcons/gear_197
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 94fd171fe50c54b08256d5ec0036ae68
+    m_Address: Watermill/GearIcons/gear_233
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 951ac6be9a5151258f5e1c9001f4af94
+    m_Address: Watermill/GearIcons/gear_162
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 953412fc7fd35e86bb926510ed53665a
+    m_Address: Watermill/GearIcons/gear_150
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9576afac2e9d5478b9e627941ac53e09
+    m_Address: Watermill/GearIcons/gear_167
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9732dbbfa7a65827a499148d5b1353b3
+    m_Address: Watermill/GearIcons/gear_282
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 973959416f1b518bb30a88aa9526fce1
+    m_Address: Watermill/GearIcons/gear_087
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 975ae1f41d4c5d82ad3f73ff775e1b22
+    m_Address: Watermill/GearIcons/gear_075
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9768304c5e4e5e5b89bdf5c50aa0e67a
+    m_Address: Watermill/GearIcons/gear_295
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 979150faee26573098299aab29d4a36d
+    m_Address: Watermill/GearIcons/gear_076
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 979daf4bac035abda4293a9516b3e700
+    m_Address: Watermill/GearIcons/gear_090
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 97c0221e5f1e5df6ae556de797f3ba73
+    m_Address: Watermill/GearIcons/gear_268
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 988535899cac5fa59f661ad26b5c65c1
+    m_Address: Watermill/GearIcons/gear_163
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9a0c80fea7245ccb80ca3ff3a4e892c4
+    m_Address: Watermill/GearIcons/gear_213
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9a88e9edd11a5580bb90105970659cb9
+    m_Address: Watermill/GearIcons/gear_023
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9b4424c57653557ba44272d261a90804
+    m_Address: Watermill/GearIcons/gear_287
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c0237267ad45c228fe8895e52b11aca
+    m_Address: Watermill/GearIcons/gear_033
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9e688919e83653d5a17716242c1fc667
+    m_Address: Watermill/GearIcons/gear_251
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ff553b5d834510796a0f8125d3190f6
+    m_Address: Watermill/GearIcons/gear_143
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a16f0f6eafa45c48a3115c04c469c610
+    m_Address: Watermill/GearIcons/gear_159
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a23d546006435ccaadb5b916d5ce6ba7
+    m_Address: Watermill/GearIcons/gear_180
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a36cdb08d6cc574fb2a068dea741f16b
+    m_Address: Watermill/GearIcons/gear_230
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a6d599b5c7c852f98195d791179645b6
+    m_Address: Watermill/GearIcons/gear_209
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a716bc69fe2d52e0bf9d1a708b34f0af
+    m_Address: Watermill/GearIcons/gear_015
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a750858be6b35a42b50299aa29dbe608
+    m_Address: Watermill/GearIcons/gear_219
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a8694ea0b5fe51aeb6380403ea2f2f98
+    m_Address: Watermill/GearIcons/gear_107
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a872e3f3d72c59b2bd0b898466b22a64
+    m_Address: Watermill/GearIcons/gear_240
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a87bbe87357a5b6cbc841b4678c285b2
+    m_Address: Watermill/GearIcons/gear_255
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa906479c85b58628e970bcfb5ff173f
+    m_Address: Watermill/GearIcons/gear_096
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aaa78f2250b653b0a68fab0203678add
+    m_Address: Watermill/GearIcons/gear_133
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aaed4462a5ce5de7856bbfea0a7178d6
+    m_Address: Watermill/GearIcons/gear_100
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ab7c1078105756529b2fe557d4aa965f
+    m_Address: Watermill/GearIcons/gear_141
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: acd82f196f57533185c8bad7bedeb795
+    m_Address: Watermill/GearIcons/gear_293
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad3812153ff858288ca476cabf8e04b2
+    m_Address: Watermill/GearIcons/gear_011
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ae9a32a7be645a36888cc0abd9fc75a8
+    m_Address: Watermill/GearIcons/gear_056
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: af5f9e1ec552536c8fff7048df0430a4
+    m_Address: Watermill/GearIcons/gear_103
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: afc660034c7f53f0b9d42ad1227d4254
+    m_Address: Watermill/GearIcons/gear_031
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b029a9f328b9593fb14147deede44eda
+    m_Address: Watermill/GearIcons/gear_194
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b03847122ca95779a4b01ca285327b36
+    m_Address: Watermill/GearIcons/gear_218
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b0de656892ae5c04b19bbebdfaedfe64
+    m_Address: Watermill/GearIcons/gear_161
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b0fce61067c25890a3c0c81de6189a52
+    m_Address: Watermill/GearIcons/gear_223
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b256691331d354089ba74f82e214556c
+    m_Address: Watermill/GearIcons/gear_224
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b2c13464b1fc561dbd9d720b4c08cd71
+    m_Address: Watermill/GearIcons/gear_095
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b2d7bb980b1659e2936152df043b98ec
+    m_Address: Watermill/GearIcons/gear_113
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b3d7d0b0a4f95b78aca665ae5956660a
+    m_Address: Watermill/GearIcons/gear_262
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b3e54e19a0875c408f1d90535b34731d
+    m_Address: Watermill/GearIcons/gear_089
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b516ca4637325d38ab7137d2f238eb64
+    m_Address: Watermill/GearIcons/gear_019
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b5884fd62a2c59848eb7f336597f67b1
+    m_Address: Watermill/GearIcons/gear_284
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b675d77eb7765c65a215ab322d5d7353
+    m_Address: Watermill/GearIcons/gear_291
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b7f9ca9982e05fe1a77a3398e1288a2c
+    m_Address: Watermill/GearIcons/gear_241
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b7ffd8101114535ba92a490f21f489ae
+    m_Address: Watermill/GearIcons/gear_118
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b861f09030da51f5b9a50398ac49a198
+    m_Address: Watermill/GearIcons/gear_002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b98c4ebcaca950f79314bff820739e15
+    m_Address: Watermill/GearIcons/gear_154
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b9930849b4755a78846766bcabe1295b
+    m_Address: Watermill/GearIcons/gear_283
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ba2c6d94181e58c683b164edf8c88758
+    m_Address: Watermill/GearIcons/gear_070
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: baca00353b215ef29f70e48120f3ebc2
+    m_Address: Watermill/GearIcons/gear_160
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bbbb959ead8851c0b6ae910e3c33f296
+    m_Address: Watermill/GearIcons/gear_059
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bc2e0eef837e56c6bc9c5b16cd57be30
+    m_Address: Watermill/GearIcons/gear_136
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bc8b5b3174d35efe87e5a065964341d9
+    m_Address: Watermill/GearIcons/gear_196
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bd18f258f6f654f2a193bc05e1e4b4eb
+    m_Address: Watermill/GearIcons/gear_044
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be2c7439336a55cdad6e5e6568f0a959
+    m_Address: Watermill/GearIcons/gear_114
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be4ccb87bc5f58448759aa04a1cfe4e1
+    m_Address: Watermill/GearIcons/gear_153
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be68c4bbfc4956fd905a6c6306101838
+    m_Address: Watermill/GearIcons/gear_123
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bec77c49db2459b28b4c8ff1c61a4c33
+    m_Address: Watermill/GearIcons/gear_022
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bfc0457dda2551038a1bbee83d68fcf5
+    m_Address: Watermill/GearIcons/gear_210
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c11e6393339c5a18a5defc04b268ba61
+    m_Address: Watermill/GearIcons/gear_047
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c15afc32764f54cc9457c49ebf882eaf
+    m_Address: Watermill/GearIcons/gear_152
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c281ca0801c65e5ab6d663eee9dd6d54
+    m_Address: Watermill/GearIcons/gear_184
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c37d7ce43dc75ee9b60ee928c04958ac
+    m_Address: Watermill/GearIcons/gear_245
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c444c1e605c85456a8fa3f424c1a85e1
+    m_Address: Watermill/GearIcons/gear_275
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c66dfef4b824566f9aa33eb649563e1a
+    m_Address: Watermill/GearIcons/gear_005
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c849e6a932ab594a915dce7264da1669
+    m_Address: Watermill/GearIcons/gear_026
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c898804b1ff55ed48168367034bcecc6
+    m_Address: Watermill/GearIcons/gear_126
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c8c16b00fff355998f0a6e9f99509709
+    m_Address: Watermill/GearIcons/gear_280
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb2091c812a157a18392f5aa90cba6fc
+    m_Address: Watermill/GearIcons/gear_029
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb2b081aac3658a2bfb7f120d2ba8d30
+    m_Address: Watermill/GearIcons/gear_220
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc3d5093287655278a7a4e61bfbedf04
+    m_Address: Watermill/GearIcons/gear_110
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc3e5432716952c5a6500d42ea6241de
+    m_Address: Watermill/GearIcons/gear_205
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc87570139ce51d399322ffa7b20f3d1
+    m_Address: Watermill/GearIcons/gear_081
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ccafa337f3d55056b6507add83eebffb
+    m_Address: Watermill/GearIcons/gear_278
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd5923c0ed125819817596afd316b2f0
+    m_Address: Watermill/GearIcons/gear_257
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d0199e8183cb555384ed9dfa92dc8282
+    m_Address: Watermill/GearIcons/gear_263
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d087187d3dd25f2e94afde01e17a9e3a
+    m_Address: Watermill/GearIcons/gear_003
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d090fb5cc9095f979ab8d6066611ed3f
+    m_Address: Watermill/GearIcons/gear_077
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d0ae603ea06458db837c80ddd698cabc
+    m_Address: Watermill/GearIcons/gear_236
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d1722a54f6445650bd02a8e57da3353e
+    m_Address: Watermill/GearIcons/gear_168
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d2355fbebe575b99a18c61b4d8553b30
+    m_Address: Watermill/GearIcons/gear_039
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d2626ac508f05e2b8ee1a58f039ebade
+    m_Address: Watermill/GearIcons/gear_024
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d402489120595402b7d00a5be6e2e983
+    m_Address: Watermill/GearIcons/gear_142
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d58b4565efee59f9b8ea847972bd2915
+    m_Address: Watermill/GearIcons/gear_261
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d87e64ee30355c43bf77ee8150c44e99
+    m_Address: Watermill/GearIcons/gear_296
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dcd22f2d422f506cbd87d2e60d7091ef
+    m_Address: Watermill/GearIcons/gear_235
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e09718913fbe5a738b39b4c5a58d8f42
+    m_Address: Watermill/GearIcons/gear_227
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e0cd1a70a30653acb50befa025ec0a83
+    m_Address: Watermill/GearIcons/gear_206
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e339c8ae4e005547a7050e0e552999bf
+    m_Address: Watermill/GearIcons/gear_165
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e388a5896a375ca79dc6a7c1048a4b46
+    m_Address: Watermill/GearIcons/gear_193
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e4973968102654409e848a9ce1f8670a
+    m_Address: Watermill/GearIcons/gear_109
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e4d69d719a905eec8b62b26f5d5f566b
+    m_Address: Watermill/GearIcons/gear_127
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e590daa4b61b5b49be6fb2a1b8a3a949
+    m_Address: Watermill/GearIcons/gear_035
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e6455172fc2b53fe945e589a7487f1b2
+    m_Address: Watermill/GearIcons/gear_125
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e649f4763bc55c358bedd1ed2edd8716
+    m_Address: Watermill/GearIcons/gear_071
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e787b99329c15bf182cd9a2c316920c7
+    m_Address: Watermill/GearIcons/gear_239
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e7ae9ea4dad25ebcaf18b3ee74933e56
+    m_Address: Watermill/GearIcons/gear_025
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e8e962ee08935e91a833e8fd42ba310e
+    m_Address: Watermill/GearIcons/gear_242
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e9be5f5a433b5003bcf62fae13184759
+    m_Address: Watermill/GearIcons/gear_083
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ea0cc7a43b6553b7a3a1aa22c5945dfb
+    m_Address: Watermill/GearIcons/gear_225
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ebeb8acf293656e6aba2b6384d9c0aa3
+    m_Address: Watermill/GearIcons/gear_010
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ee14173bae4d5dcb8ac9cabe90701363
+    m_Address: Watermill/GearIcons/gear_254
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: efac03a85d1d56418621d76b24609058
+    m_Address: Watermill/GearIcons/gear_049
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f0204770762f5789ae3d708883bd5aaf
+    m_Address: Watermill/GearIcons/gear_060
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f1344d070b81526ab6aa19e672133f89
+    m_Address: Watermill/GearIcons/gear_092
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f20fd0dabcda55d3a1556e11e225da5f
+    m_Address: Watermill/GearIcons/gear_008
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f3b62f1edd375ccb93fe2d2ceef0af36
+    m_Address: Watermill/GearIcons/gear_156
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f5f0ee2f96b85bd18400e6ffa6f80b41
+    m_Address: Watermill/GearIcons/gear_204
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f678bbc49d1f5f5fa649294cc90a214e
+    m_Address: Watermill/GearIcons/gear_094
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f844f6b9a86f50b49d9ae5fc78ec5c04
+    m_Address: Watermill/GearIcons/gear_009
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f86316cccfc858cfb1c5896afdd89f0b
+    m_Address: Watermill/GearIcons/gear_052
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f86a67ab60ba5250adbb3bd8fce1f8cc
+    m_Address: Watermill/GearIcons/gear_078
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f8890e38f1b4598da39a7a78d0647412
+    m_Address: Watermill/GearIcons/gear_158
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f898798a55bc5cf99de1665ffe3824ef
+    m_Address: Watermill/GearIcons/gear_145
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fa260fe1a4585e93ab31800ef687df76
+    m_Address: Watermill/GearIcons/gear_273
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fb2010f1d4d95c6b9aa2d2d1e6d326c0
+    m_Address: Watermill/GearIcons/gear_062
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fb83ea0d7cf75466bdf98d2632fb543f
+    m_Address: Watermill/GearIcons/gear_292
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fd81a6b0ca485641a41cf599ef42ec03
+    m_Address: Watermill/GearIcons/gear_043
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe580b703ca9530a9ec1dcce9f77e385
+    m_Address: Watermill/GearIcons/gear_146
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe844acda6c25717b474cf9ae1db3984
+    m_Address: Watermill/GearIcons/gear_048
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe9ef0ee74675f87a07b4324053896a6
+    m_Address: Watermill/GearIcons/gear_129
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: c063cecb6436d03419081f2f654a0e9e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 7b9281c4403ac6b44aaeb048e4b690dc, type: 2}
+    - {fileID: 11400000, guid: 1b9d892ffbc031a4d9e0290fd75e7a3b, type: 2}

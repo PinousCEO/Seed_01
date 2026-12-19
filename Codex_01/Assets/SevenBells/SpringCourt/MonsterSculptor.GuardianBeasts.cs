@@ -113,6 +113,8 @@ namespace SevenBells
                 Oval(0,.960f,-.325f,.066f,.035f,.037f,0x513533);
                 Curl(skin,Knot(-.23f,.726f,-.019f,.122f),Knot(-.36f,.63f,-.085f,.117f),Knot(-.424f,.525f,-.111f,.081f));
                 Curl(skin,Knot(.224f,.735f,-.03f,.123f),Knot(.376f,.757f,-.10f,.11f),Knot(.481f,.962f,-.135f,.098f));
+                Oval(-.424f,.523f,-.124f,.094f,.105f,.084f,skin,0,0,-12);
+                Oval(-.423f,.517f,-.199f,.053f,.058f,.023f,0xDC9960);
                 Oval(.482f,1.001f,-.15f,.107f,.146f,.074f,skin,0,0,-15);
                 Oval(.483f,1.00f,-.218f,.055f,.068f,.019f,0xDC9960);
                 var neck=V(0,.774f,-.03f);
@@ -128,7 +130,7 @@ namespace SevenBells
                         var p=V(s*(.27f+.055f*i),.755f-.03f*i,-.018f);
                         Disc(p,Vector3.up,.095f-i*.008f,.065f,0xC87E2B,0xF5BE55);
                         Oval(p.x,.712f-i*.04f,p.z-.049f,.036f,.075f,.033f,0xEDAF43);}
-                    var paw=s>0?V(.485f,.966f,-.190f):V(-.426f,.529f,-.138f);
+                    var paw=s>0?V(.485f,.966f,-.190f):V(-.426f,.496f,-.138f);
                     for(int i=-1;i<=1;i++)Horn(paw+V(i*.041f,0,0),paw+V(i*.044f,-.047f,-.065f),paw+V(i*.047f,-.095f,-.066f),.019f,Ivory);
                 }
 

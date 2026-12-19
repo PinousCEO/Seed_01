@@ -45,7 +45,7 @@ namespace SevenBells
             DrawInk(printArea,LightningInk.Layer.Silhouette,new Color32(31,46,66,255));
             printArea.gameObject.AddComponent<Mask>().showMaskGraphic=true;
             var page=ComicBox(printArea,"HandInkedFlash",0,0,519,144).gameObject.AddComponent<RawImage>();
-            page.texture=Resources.Load<Texture2D>("Watermill/Atelier/SparkPanel");page.raycastTarget=false;
+            page.texture=GameContent.Load<Texture2D>("Watermill/Atelier/SparkPanel");page.raycastTarget=false;
             arc=DrawInk(ComicBox(printArea,"ForkedArc",0,0,519,144),LightningInk.Layer.Discharge,Color.white);
             petFace=ComicBox(printArea,"Portrait",-126,0,135,135).gameObject.AddComponent<Image>();
             petFace.preserveAspect=true;petFace.raycastTarget=false;

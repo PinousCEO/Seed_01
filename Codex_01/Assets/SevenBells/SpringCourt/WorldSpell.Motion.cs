@@ -36,11 +36,11 @@ namespace SevenBells
             // point as the head instead of being replaced with an unrelated impact pose.
             if(travel>0 && elapsed<.135f && !(element==2 && form==5))
                 ApproachTrail();
-            if(elapsed>=0 && element!=0)
+            if(elapsed>=0 && (element!=0 || form<2))
             {
                 float t=Unit(elapsed/AfterTime);
                 FirstContact(t);
-                FieldResponse(t);
+                if(element!=0)FieldResponse(t);
             }
         }
 
@@ -79,6 +79,14 @@ namespace SevenBells
             var p=Up*.065f*size;
             switch(element)
             {
+                case 0:
+                    for(int h=0;h<6;h++){
+                        var dir=Rad(h*Mathf.PI/3+.32f);
+                        var foot=p+dir*.08f*size;
+                        Beam(foot,foot+(dir+Up*(.27f+.32f*(h%2)))*size*(.42f+t),.07f*energy,
+                            Vector3.Cross(Up,dir),new Color32(255,221,121,232));
+                    }
+                    break;
                 case 1:
                     // Broken facets carry momentum away from the nose of the incoming crystal.
                     for(int i=-1;i<=1;i+=2){

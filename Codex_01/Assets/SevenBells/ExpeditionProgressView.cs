@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -25,14 +26,17 @@ namespace SevenBells
         public Button inspectAugments;
         public Text level, experience, reached;
         Text selectionHint;
+        Text draftTitle;
         RectTransform masthead, receipt;
         CanvasGroup mastheadInk;
         ComicAcquisitionBurst burst;
         Image backdrop;
         Vector2 pickedOrigin;
-        static readonly Color32 BackdropColor = new Color32(17,36,37,136);
-        const float CardHeight = 184f, NoteHeight = 46f, ExtraHeight = 36f, Gutter = 6f;
-        public const float AcquisitionDuration = 1.12f;
+        static readonly Color32 BackdropColor = new Color32(24,32,42,170);
+        const float CardHeight = 184f, NoteHeight = 46f, ExtraHeight = 36f, Gutter = 11f;
+        public const float AcquisitionDuration = 1.74f;
+        EffectStory example;
+        internal bool ShowingPick=>modal.activeSelf && acquiredIndex>=0 && transitionAge<AcquisitionDuration;
         float transitionAge;
         public GameObject modal;
         public Card[] cards;
@@ -45,7 +49,9 @@ namespace SevenBells
         List<int> showing;
         SevenBellsGame game;
         BellBattle battle;
-        bool accepting, firstDraft;
+        bool accepting, firstDraft, expandedRules;
+        Text detailsCaption;
+        string[] originalEffects,shortEffects;
         int incoming, deliveredXP, shownXP, shownLevel;
         bool filling;
         readonly Stack<RectTransform> spareShards = new Stack<RectTransform>();
@@ -54,10 +60,12 @@ namespace SevenBells
         public void Initialize(SevenBellsGame owner)
         {
             game=owner;
+            GuildPress.Bind(inspectAugments);
             inspectAugments.onClick.AddListener(OpenAugments);
             for(int i=0;i<cards.Length;i++)
             {
                 int index=i;
+                GuildPress.Bind(cards[i].button,cards[i].relic.rectTransform);
                 cards[i].button.onClick.AddListener(()=>game.Choose(index));
             }
         }
@@ -70,19 +78,30 @@ namespace SevenBells
             if(!masthead.TryGetComponent(out mastheadInk))mastheadInk=masthead.gameObject.AddComponent<CanvasGroup>();
             masthead.GetComponent<AugmentCardFace>().enabled=false;
             ComicAugmentArt.Add(masthead,"CaptionInk",ComicAugmentArt.Shape.Title);
-            masthead.localRotation=Quaternion.Euler(0,0,1.5f);
+            masthead.localRotation=Quaternion.identity;
             foreach(Transform child in sheet)
                 if(child.name=="ReliquaryLining" || child.name=="Trim" || child.name=="EndCap" || child.name=="GateCrest")
                     child.gameObject.SetActive(false);
             selectionMark.gameObject.SetActive(false);
 
-            var ink=new Color32(36,55,49,255);
-            var title=sheet.Find("Title").GetComponent<Text>();
-            title.transform.SetParent(masthead,false);
+            var ink=GuildTheme.Ink;
+            draftTitle=sheet.Find("Title").GetComponent<Text>();
+            draftTitle.transform.SetParent(masthead,false);
             reached.transform.SetParent(masthead,false);
-            title.text="증강 선택";
-            Format(title,0,-9,380,57,42,ink,TextAnchor.MiddleLeft);
-            Format(reached,0,28,376,27,18,ink,TextAnchor.MiddleLeft);
+            Format(draftTitle,-82,-9,380,57,40,GuildTheme.White,TextAnchor.MiddleLeft);
+            Format(reached,-82,28,376,29,21,GuildPostcard.Warm,TextAnchor.MiddleLeft);
+            originalEffects=new string[cards.Length];shortEffects=new string[cards.Length];
+            var toggle=UiKit.Rect("Details",masthead);
+            Place(toggle,227,0,134,76);
+            detailsCaption=UiKit.Label("More",toggle,UiKit.SemiBold,26,GuildPostcard.Warm,TextAnchor.MiddleCenter);
+            UiKit.Fill(detailsCaption.rectTransform);
+            GuildPostcard.Press(toggle,"ToggleDraftInfo",()=>{
+                if(!accepting || showing==null)return;
+                EndDeal();
+                expandedRules=!expandedRules;
+                ArrangeOffers();
+                for(int i=0;i<showing.Count;i++)GuildMotion.Row(cards[i].limit.rectTransform,i);
+            });
 
             selectionHint=sheet.Find("SelectionHint").GetComponent<Text>();
             Format(selectionHint,0,0,630,46,22,WatermillArt.Cream,TextAnchor.MiddleCenter);
@@ -96,23 +115,32 @@ namespace SevenBells
                 var card=cards[i];
                 card.frame.transform.Find("ContrastShade").gameObject.SetActive(false);
                 card.frame.enabled=false;
-                card.comic=ComicAugmentArt.Add(card.frame.transform,"PanelInk",ComicAugmentArt.Shape.Strip,i);
+                card.comic=ComicAugmentArt.Add(card.frame.transform,"PanelInk",ComicAugmentArt.Shape.Strip);
                 card.comic.raycastTarget=true;
                 card.button.targetGraphic=card.comic;
                 card.button.transition=Selectable.Transition.None;
                 card.relic.preserveAspect=true;
                 card.relic.raycastTarget=false;
                 Format(card.title,0,0,368,53,35,ink,TextAnchor.MiddleLeft);
-                Format(card.rule,0,0,368,36,21,ink,TextAnchor.MiddleLeft);
-                Format(card.limit,0,0,368,85,21,ink,TextAnchor.MiddleLeft);
-                Format(card.school,0,0,368,25,16,new Color32(47,83,64,255),TextAnchor.MiddleLeft);
+                Format(card.rule,0,0,368,36,22,GuildPostcard.Jade,TextAnchor.MiddleLeft);
+                Format(card.limit,0,0,368,85,23,ink,TextAnchor.MiddleLeft);
+                Format(card.school,0,0,368,25,18,GuildPostcard.Jade,TextAnchor.MiddleLeft);
+                card.title.fontStyle=card.rule.fontStyle=FontStyle.Bold;
+                card.limit.supportRichText=true;
             }
             burst=ComicAcquisitionBurst.Add(cards[0].frame.rectTransform);
+            example=new EffectStory(sheet);
+            var skip=GuildPostcard.Press(example.panel,"FinishExample",()=>{
+                if(transitionAge>=.53f && !game.hud.IsPaused)
+                    transitionAge=Mathf.Max(transitionAge,AcquisitionDuration*.9f);
+            });
+            example.panel.GetComponent<CanvasGroup>().blocksRaycasts=true;
+            skip.navigation=new Navigation{mode=Navigation.Mode.None};
             receipt=(RectTransform)new GameObject("AcquiredStamp",typeof(RectTransform)).transform;
             receipt.SetParent(sheet,false);
             ComicAugmentArt.Add(receipt,"StampInk",ComicAugmentArt.Shape.Title);
             confirmLabel.transform.SetParent(receipt,false);
-            Format(confirmLabel,-5,2,115,52,34,ink,TextAnchor.MiddleCenter);
+            Format(confirmLabel,-5,2,115,52,34,GuildTheme.White,TextAnchor.MiddleCenter);
             confirmLabel.text="획득";
             receipt.gameObject.SetActive(false);
         }
@@ -234,21 +262,25 @@ namespace SevenBells
             filling=false;
         }
 
-        public void ShowCards(int earnedLevel,List<int> offers)
+        public void ShowCards(int earnedLevel,List<int> offers,int[] previous=null)
         {
+            EndDeal();
             game.gemFx.PlayCue(CombatCue.Level);
-            firstDraft=battle.AugmentProgress==0 && battle.cards.Count==0;
+            GameSfx.Play("Guild/deal",.42f,priority:155);
+            firstDraft=battle.FirstDraft;
+            draftTitle.text="증강 선택";
             reached.text=(firstDraft?"첫 레벨업":"레벨업")+"  ·  Lv. "+earnedLevel;
             modal.SetActive(true);
             modal.transform.SetAsLastSibling();
             showing=offers;
             acquiredIndex=-1;
             burst.Hide();
+            example.Off();
             receipt.gameObject.SetActive(false);
             backdrop.color=BackdropColor;
             mastheadInk.alpha=1;
             selectionHint.gameObject.SetActive(true);
-            float stackHeight=(offers.Count-1)*Gutter;
+            if(previous==null)expandedRules=false;
             for(int i=0;i<cards.Length;i++)
             {
                 var card=cards[i];
@@ -269,19 +301,56 @@ namespace SevenBells
                     string chapter=battle.AugmentProgress+"장 해금";
                     card.school.text=card.school.text.Length==0?chapter:chapter+"  ·  "+card.school.text;
                 }
-                card.school.gameObject.SetActive(card.school.text.Length>0);
-                stackHeight+=RestHeight(card);
+                originalEffects[i]=Emphasize(card.limit.text);
+                shortEffects[i]=Emphasize(BriefEffect(id,card.limit.text));
+                string tag=firstDraft?"":battle.BuildNote(id);
+                card.comic.RewardTint(tag.Length>0);
+                if(tag.Length>0)card.school.text=card.school.text.Length==0?tag:card.school.text+"\n"+tag;
+
                 card.opacity.alpha=1;
                 card.opacity.blocksRaycasts=true;
                 card.button.interactable=true;
             }
             accepting=true;
-            selectionHint.text="카드를 탭하면 바로 획득합니다";
-            sheet.sizeDelta=new Vector2(688,stackHeight+ExtraHeight+172);
+            selectionHint.text="";
+            ArrangeOffers();
+            if(previous==null)GuildMotion.Enter(masthead,Vector2.up*18,.92f,0,.23f,true);
+            for(int i=0;i<offers.Count;i++){
+                if(previous!=null && previous[i]==offers[i])continue;
+                GuildMotion.Enter(cards[i].frame.rectTransform,Vector2.right*25,.962f,.045f+i*.048f,.23f,true);
+                GuildMotion.Enter(cards[i].relic.rectTransform,Vector2.zero,.69f,.105f+i*.048f,.27f);
+            }
+            if(draftTools)GuildMotion.Row(draftTools,3,.065f);
+        }
+
+        // Fast picks and rerolls must give the acquisition animator the authored resting pose.
+        void EndDeal()
+        {
+            GuildMotion.Stop(masthead);
+            foreach(var card in cards){
+                GuildMotion.Stop(card.frame.rectTransform);
+                GuildMotion.Stop(card.relic.rectTransform);
+                GuildMotion.Stop(card.limit.rectTransform);
+            }
+        }
+
+        void ArrangeOffers()
+        {
+            var offers=showing;
+            detailsCaption.text=expandedRules?"접기  ▲":"상세  ▼";
+            float stackHeight=(offers.Count-1)*Gutter;
+            for(int i=0;i<offers.Count;i++){
+                var card=cards[i];
+                card.limit.text=expandedRules?originalEffects[i]:shortEffects[i];
+                card.school.gameObject.SetActive(expandedRules && card.school.text.Length>0);
+                stackHeight+=RestHeight(card);
+            }
+            bool tools=!game.RankedRun && battle.CanReplace(offers);
+            sheet.sizeDelta=new Vector2(688,stackHeight+ExtraHeight+(tools?318:172));
             FitSheet();
             float halfStack=(stackHeight+ExtraHeight)*.5f;
-            Place(masthead,-88,halfStack+34,470,105);
-            Place(selectionHint.rectTransform,0,-halfStack-50,630,46);
+            Place(masthead,0,halfStack+36,635,105);
+            Place(selectionHint.rectTransform,0,-halfStack-36,630,46);
             float y=stackHeight*.5f-25;
             for(int i=0;i<offers.Count;i++)
             {
@@ -290,9 +359,25 @@ namespace SevenBells
                 LayoutCard(card,y-height*.5f,0);
                 y-=height+Gutter;
             }
+            DraftActions(tools,-halfStack-92);
         }
 
-        static float RestHeight(Card card) => CardHeight+(card.school.text.Length>0?NoteHeight:0);
+        static string Emphasize(string effect)
+        {
+            // All descriptions here are local, plain-text combat rules. Keep units with their values.
+            if(string.IsNullOrEmpty(effect) || effect.IndexOf('<')>=0)return effect;
+            var result=new System.Text.StringBuilder(effect.Length+48);
+            for(int i=0;i<effect.Length;){
+                if(!char.IsDigit(effect[i])){result.Append(effect[i++]);continue;}
+                result.Append("<b><color=#8A3046>");
+                while(i<effect.Length && (char.IsDigit(effect[i]) || effect[i]=='.'))result.Append(effect[i++]);
+                if(i<effect.Length && "%발턴개회칸".Contains(effect[i]))result.Append(effect[i++]);
+                result.Append("</color></b>");
+            }
+            return result.ToString();
+        }
+
+        static float RestHeight(Card card) => CardHeight+(card.school.gameObject.activeSelf?NoteHeight:0);
 
         static void LayoutCard(Card card,float centerY,float expansion)
         {
@@ -301,9 +386,9 @@ namespace SevenBells
             card.comic.SetSelection(expansion);
             float iconSize=135+35*expansion;
             Place(card.relic.rectTransform,-209-5*expansion,1,iconSize,iconSize);
-            float x=99+6*expansion, width=393+14*expansion, top=height*.5f-12;
-            Place(card.title.rectTransform,x,top-26,width,52);
-            Place(card.rule.rectTransform,x,top-69,width,33);
+            float x=99+6*expansion, width=400+14*expansion, top=height*.5f-12;
+            Place(card.title.rectTransform,x-34,top-26,width-68,52);
+            Place(card.rule.rectTransform,x-32,top-69,width-64,33);
             Place(card.limit.rectTransform,x,top-120,width,69);
             if(card.school.gameObject.activeSelf)
                 Place(card.school.rectTransform,x,top-177,width,45);
@@ -321,18 +406,22 @@ namespace SevenBells
             int partner=BellCodex.PartnerOf(id);
             string name=BellCodex.Names[evolution];
             return battle.cards.Contains(partner)
-                ? name+" 2/2  ·  획득 시 진화 후보 개방"
-                : name+" 1/2  ·  남은 재료 "+BellCodex.Names[partner];
+                ? name+" 2/2  ·  진화 후보 개방"
+                : name+" 1/2  ·  필요  "+BellCodex.Names[partner];
         }
 
         public bool SelectCard(int index)
         {
             if(!accepting || showing==null || index<0 || index>=showing.Count)return false;
             accepting=false;
+            EndDeal();
             acquiredIndex=index;
             transitionAge=0;
-            attackBeforePick=showing[index]==BellCodex.Sharpen?battle.AttackPower:-1;
+            var choice=showing[index];
+            example.Choice(battle,choice,cards[index].relic.sprite);
+            attackBeforePick=choice==BellCodex.Sharpen?battle.AttackPower:-1;
             selectionHint.gameObject.SetActive(false);
+            ClearTools();
             for(int i=0;i<showing.Count;i++)
             {
                 cards[i].button.interactable=false;
@@ -346,9 +435,9 @@ namespace SevenBells
             burst.rectTransform.SetAsLastSibling();
             receipt.SetParent(picked,false);
             receipt.SetAsLastSibling();
-            int id=showing[index];
-            if(BellCodex.Augments[id].Trigger==AugmentTrigger.Passive)
-                ExpeditionSkillSounds.AcquireStat(id);
+            example.panel.SetAsLastSibling();
+            if(BellCodex.Augments[choice].Trigger==AugmentTrigger.Passive)
+                ExpeditionSkillSounds.AcquireStat(choice);
             else game.gemFx.PlayCue(CombatCue.Discover);
             PlayAcquisitionFrame(0);
             return true;
@@ -358,6 +447,7 @@ namespace SevenBells
 
         void PlayAcquisitionFrame(float t)
         {
+            if(!GuildSettings.Motion && t<1)t=.72f;
             var picked=cards[acquiredIndex];
             float others=1-Ease(.025f,.36f,t);
             for(int i=0;i<showing.Count;i++)
@@ -369,7 +459,7 @@ namespace SevenBells
             float expansion=Ease(.045f,.25f,t)+.24f*punch;
             float travel=Ease(.10f,.49f,t);
             float exit=Ease(.84f,1f,t);
-            float center=Mathf.Lerp(pickedOrigin.y,-12f,travel)+22f*exit;
+            float center=Mathf.Lerp(pickedOrigin.y,72f,travel)+22f*exit;
             LayoutCard(picked,center,expansion);
             float press=Mathf.Sin(Mathf.PI*Mathf.Clamp01(t/.09f));
             var face=picked.frame.rectTransform;
@@ -377,7 +467,10 @@ namespace SevenBells
             face.localRotation=Quaternion.Euler(0,0,-2.4f*punch);
             picked.relic.rectTransform.localRotation=Quaternion.Euler(0,0,6f*punch);
             picked.opacity.alpha=1-exit;
-            burst.Show(t);
+            if(GuildSettings.Motion)burst.Show(t);else burst.Hide();
+            Place(example.panel,0,center-face.rect.height*.5f-89-10f*(1-travel),624,158);
+            example.Pose(Mathf.InverseLerp(.29f,.90f,t));
+            example.panel.GetComponent<CanvasGroup>().alpha*=1-exit;
 
             // The ticket follows the chosen strip and stamps down after the first burst.
             if(t>=.34f)

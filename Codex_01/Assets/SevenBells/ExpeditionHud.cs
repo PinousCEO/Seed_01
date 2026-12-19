@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace SevenBells
 {
-    public sealed class ExpeditionHud : MonoBehaviour
+    public sealed partial class ExpeditionHud : MonoBehaviour
     {
         public RectTransform safeContent;
         [SerializeField] RectTransform header, battleControls, puzzleTray, traySeam, runeBoard;
@@ -16,7 +16,7 @@ namespace SevenBells
         SevenBellsGame game;
         Canvas canvas;
         bool paused, previousAudioPause;
-        float previousScale,pauseAge;
+        float previousScale;
         bool combatHeld;
         float scaleBeforeHold;
         Rect lastSafeArea;
@@ -27,9 +27,34 @@ namespace SevenBells
         float lastTopInset;
         float columnPitch;
         Text attackGain;
+        RectTransform weakLane;
+        // Align the bonus with the puzzle column that earns it, even after a safe area change.
+        void UpdateLaneBonus()
+        {
+            var b=game.Battle;
+            bool active=b!=null && b.MovingHeart && b.HeartLane>=0 && game.ReadyForMove
+                && !paused && !combatHeld && game.message.enabled && string.IsNullOrEmpty(game.message.text) && attackGainTime<=0;
+            if(!active){
+                if(weakLane && weakLane.gameObject.activeSelf)weakLane.gameObject.SetActive(false);
+                return;
+            }
+            if(!weakLane){
+                weakLane=GuildPostcard.Plate(battleControls,"WeakLane",0,0,80,37,GuildPostcard.Warm,.5f);
+                var text=UiKit.Label("Bonus",weakLane,UiKit.SemiBold,22,GuildPostcard.Night,TextAnchor.MiddleCenter,FontStyle.Bold);
+                text.text="+75%";UiKit.Fill(text.rectTransform);
+            }
+            if(!weakLane.gameObject.activeSelf)weakLane.gameObject.SetActive(true);
+            float x=(b.HeartLane-(BellBattle.Columns-1)*.5f)*columnPitch;
+            float width=Mathf.Min(78,columnPitch*.91f);
+            weakLane.sizeDelta=new Vector2(width,36);
+            float left=battleControls.rect.xMin+.29f*battleControls.rect.width+(game.threadButton.gameObject.activeSelf?97:3);
+            float right=battleControls.rect.xMax-157;
+            weakLane.anchoredPosition=new Vector2(x,x-width*.5f<left || x+width*.5f>right?-29:0);
+        }
         float attackGainTime;
         const float AttackNoticeDuration=1.15f;
         internal float HeaderDepth => header.rect.height - header.anchoredPosition.y;
+        internal RectTransform PuzzleTray => puzzleTray;
 
         internal float FitBoards(float projectedTileAspect)
         {
@@ -124,27 +149,46 @@ namespace SevenBells
         {
             game=owner;
             canvas=owner.GetComponent<Canvas>();
+            BattleSkin.StyleHeader(owner,header);
             traySeam.gameObject.SetActive(false);
+            // The shipped scene still serializes the old pause panel and its children.
             menu.SetActive(false);
-            ledger.Initialize(owner);
+            menu=UiKit.Rect("PauseMenu",safeContent).gameObject;
+            UiKit.Fill((RectTransform)menu.transform);
+            menu.SetActive(false);
+            GuildPress.Bind(pause);
+            GuildPress.Bind(owner.threadButton);
             pause.onClick.AddListener(Pause);
-            resume.onClick.AddListener(Resume);
-            sound.onClick.AddListener(ToggleSound);
             var sample = game.gemFx.chime;
             sample.mute = GuildSettings.EffectsMuted;
             sample.ignoreListenerPause = true;
-            sample.clip = Resources.Load<AudioClip>("Audio/SFX/Interface/tap");
-            RefreshSound();
+            sample.clip = GameContent.Load<AudioClip>("Audio/SFX/Interface/tap");
             FitSafeArea();
         }
 
+        int lastHudTurn=-1,lastHudRoom=-1;
         public void BattleStatus(BellBattle battle,int turn,bool canPause)
         {
             battleControls.gameObject.SetActive(!game.Finished);
-            chapter.text=$"라운드 {battle.room} / {battle.RoundLimit}  ·  "+battle.EncounterName;
-            game.roomTitle.text=battle.Location;
+            chapter.color=WatermillArt.Gold;
+            chapter.text=battle.Timed?$"{Mathf.Max(0,20-battle.ExpeditionTurn)}턴 남음   ·   {battle.Points:N0} 피해":
+                battle.TripMode==Trip.Tower?BellBattle.Trials[battle.Rule]:
+                $"{battle.room}/{battle.RoundLimit}"+(battle.Dungeon>0?"   "+battle.RoomProgress:"")+
+                (battle.Warning>0?"   ! "+battle.NextPressure+"턴":"");
+            game.roomTitle.text=game.Excursion?game.TripTitle:game.Festival.Active
+                ? (game.Festival.Ranked?"주말 도전":"연습")+"  ·  누적 "+battle.ExpeditionTurn+"턴"
+                : battle.Location;
             turnBadge.SetActive(true);
             game.gate.text=turn+"턴";
+            if(lastHudRoom!=battle.room){
+                lastHudRoom=battle.room;
+                GuildMotion.Enter(chapter.rectTransform,Vector2.down*7,1,0,.22f,true);
+                GuildMotion.Enter(game.roomTitle.rectTransform,Vector2.left*10,1,0,.21f,true);
+            }
+            if(lastHudTurn!=turn){
+                lastHudTurn=turn;
+                GuildMotion.Pulse(game.gate.rectTransform,.085f,0,.22f);
+            }
             pause.gameObject.SetActive(canPause);
             battleRail.SetActive(!game.Finished);
         }
@@ -159,32 +203,31 @@ namespace SevenBells
         {
             if(paused || !game.CanPause || game.archive.IsOpen)return;
             CancelBoardInput();
-            paused=true;pauseAge=0;ledger.Hide();
+            paused=true;
             previousScale=Time.timeScale;
             previousAudioPause=AudioListener.pause;
             Time.timeScale=0;
             AudioListener.pause=true;
-            var b=game.Battle;
-            menuLocation.text=game.roomTitle.text+"   /   "+game.gate.text;
-            story.text=b.RoundStory;
-            menuObjective.text=chapter.text+"\n"+b.Objective;
-            foreach(var face in squadFaces)face.enabled=false;
-            for(int i=0;i<b.Party.Length;i++)
+            var source=game.gemFx.chime;
+            float gain=GuildSettings.Gain(SoundChannel.Effects);
+            if(gain>0 && !previousAudioPause)
             {
-                int itemId=game.Profile.BattleWeapon(b.Party[i])?.id ?? b.Party[i];
-                squadFaces[i].enabled=true;
-                squadFaces[i].sprite=game.progression.EquipmentIcon(itemId);
+                var cue=GameSfx.Clip("Guild/pause");
+                source.volume=.48f*gain;
+                if(cue)source.PlayOneShot(cue);
             }
-            heroWeave.text="공격력 "+b.AttackPower+"   ·   HP "+b.hp+" / "+b.HealthLimit+"   ·   증강 "+b.cards.Count;
             menu.transform.SetAsLastSibling();
             menu.SetActive(true);
+            ShowPauseCard();
         }
 
         public void Resume()
         {
             if(!paused || game.archive.IsOpen)return;
             RestoreClock();
+            GameSfx.Play("Guild/resume",.45f,priority:150);
             menu.SetActive(false);
+            ClearPauseCards();
         }
 
         void RestoreClock()
@@ -207,7 +250,13 @@ namespace SevenBells
             }
             RefreshSound();
         }
-        void RefreshSound(){soundLabel.text=game.gemFx.chime.mute?"효과음  꺼짐":"효과음  켜짐";}
+        void RefreshSound()
+        {
+            bool mute=game.gemFx.chime.mute;
+            soundLabel.text=mute?"효과음 꺼짐":"효과음 켜짐";
+            soundLabel.color=mute?GuildPostcard.Wine:GuildPostcard.Jade;
+            sound.GetComponentInChildren<GuildPostcardGraphic>().Mark(mute?0:1);
+        }
 
         void FitSafeArea()
         {
@@ -236,24 +285,30 @@ namespace SevenBells
         void Update()
         {
             FitSafeArea();
-            UpdateAttackGain();
-            if(paused && menu.transform.childCount>0){
-                pauseAge=Mathf.Min(1,pauseAge+Time.unscaledDeltaTime/.20f);
-                float scale=Mathf.Min(1f,Mathf.Min((safeContent.rect.width-16)/580f,(safeContent.rect.height-20)/740f));
-                var page=ledger.sheet.activeSelf?ledger.sheet.transform:menu.transform.GetChild(0);
-                page.localScale=Vector3.one*scale*Mathf.Lerp(.93f,1,Mathf.SmoothStep(0,1,pauseAge));
-            }
             if (UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame != true) return;
-            if(paused && ledger.sheet.activeSelf)ledger.Hide();
-            else if(game.archive.IsOpen)game.archive.Close();
+            if(game.archive.IsOpen)game.archive.Close();
+            else if(paused && page)BackToPause();
             else if(paused)Resume();
             else Pause();
         }
+        // The board chooses its chain / transmutation caption during Update.
+        // Settle the shared HUD space afterwards, irrespective of script order.
+        void LateUpdate()
+        {
+            if(!game)return;
+            UpdateAttackGain();
+            UpdateLaneBonus();
+            UpdateEffects();
+        }
         void OnApplicationPause(bool background){if(background && game)Pause();}
+        // A scene can unload during a pick, a fork or an essence cast before
+        // its coroutine releases the combat clock. Time.timeScale spans scenes.
+        void OnDestroy()=>HoldCombat(false);
+
         void OnDisable()
         {
             if(attackGain){attackGain.enabled=false;attackGainTime=0;game.message.canvasRenderer.SetAlpha(1);}
-            if(paused){RestoreClock();menu.SetActive(false);}
+            if(paused){RestoreClock();menu.SetActive(false);ClearPauseCards();}
         }
     }
 }

@@ -1,0 +1,251 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: SevenBells Terrain
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: SevenBells Terrain
+  m_GUID: 3e1ba7e5220e67a439f4e440ecba7f34
+  m_SerializeEntries:
+  - m_GUID: 032e5e6831a640bd86524c07d4736bd9
+    m_Address: Watermill/Regions/opal-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 10b916061b9c42278d36c5ab34431274
+    m_Address: Watermill/Regions/lantern-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 12b40411576b4244b3f592c8d2c2787b
+    m_Address: Watermill/Regions/silk-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 15036c877b2a447586ca548e216a6400
+    m_Address: Watermill/Regions/dune-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 166e4cf045d541209e9720a14d0b1afc
+    m_Address: Watermill/Regions/apple-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1aa5cc4dc53148f3acab94bef2097361
+    m_Address: Watermill/Regions/frost-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1c766d59490048e8b1e222e7c66c9897
+    m_Address: Watermill/Regions/ink-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2c458ba103184fc88495b5e3a3355d14
+    m_Address: Watermill/Regions/rail-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2ce7f3469c7840baa6d0f35a5fecda71
+    m_Address: Watermill/Regions/caravan-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3281384833724bf3886ed858f039b3e5
+    m_Address: Watermill/Regions/opera-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 332b421e9998447bb9979ab1389a0e4b
+    m_Address: Watermill/Regions/kiln-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 496f3b4648b4420d9016495ebe037818
+    m_Address: Watermill/Regions/hive-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5795248282a94ff18725ac24051a864c
+    m_Address: Watermill/Regions/root-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6ca4435664a34b0895acb85d2c5b1171
+    m_Address: Watermill/Regions/dune-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 720607efe9d2400a91b2d86cd4e1024d
+    m_Address: Watermill/Regions/silk-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 72ca469d85354a8bbeef120fa00932cd
+    m_Address: Watermill/Regions/apple-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 72dc855bfc0a42a1b834c9857b157681
+    m_Address: Watermill/Regions/clock-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 89265a0605394e41bea3646f0cebc5f8
+    m_Address: Watermill/Regions/lantern-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8ddce161cb814d39a077a58b9a14f13e
+    m_Address: Watermill/Regions/ink-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 987719e58ebf48bb907faa08428ae97f
+    m_Address: Watermill/Regions/moon-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 98b8906769b440f18a6c74905b039821
+    m_Address: Watermill/Regions/root-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c12054bb7fc452bb0ebb7675f0dd13f
+    m_Address: Watermill/Regions/eclipse-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9daad02322dd4a279d1542bd733cf250
+    m_Address: Watermill/Regions/reef-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a4b560a9323e450f84bf9af9378465f4
+    m_Address: Watermill/Regions/glass-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a8953c678b854f87bad13f1ccf1074ba
+    m_Address: Watermill/Regions/reef-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a9a1bb58516c4e73ae69df7fdaebee76
+    m_Address: Watermill/Regions/moon-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: adae47664ce54d19ac1d3a2f1394bf6f
+    m_Address: Watermill/Regions/kiln-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bad57582cd0a4fe087f4f93145b78cc6
+    m_Address: Watermill/Regions/rail-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: becbb6c279ee4192af5e06a60264237b
+    m_Address: Watermill/Regions/mill-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cae281349dbc4490956ecb987ed4c4b0
+    m_Address: Watermill/Regions/eclipse-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d056ece7088f438b86ebdd24f6a200e4
+    m_Address: Watermill/Regions/glass-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dbf16f1c4dc6421fadca22a7bfec8928
+    m_Address: Watermill/Regions/frost-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dedfef93eeb047b1a16ef96b0f23d714
+    m_Address: Watermill/Regions/clock-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e56fa9f169924e2894b2cce663c62ad5
+    m_Address: Watermill/Regions/hive-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e66d7408c8f44e9e8f5c11ac98e15ba4
+    m_Address: Watermill/Regions/opera-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f022083dd6b0413aa226ce67490d23f8
+    m_Address: Watermill/Regions/opal-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fb877479e23642e1ab766a12c6425087
+    m_Address: Watermill/Regions/mill-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fd5c944edff44e9bb7b290e86acc6a9f
+    m_Address: Watermill/Regions/caravan-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-loadout
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: c063cecb6436d03419081f2f654a0e9e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 2c26b449e0d2b6c4fa93954b5d0ff0e9, type: 2}
+    - {fileID: 11400000, guid: f4dd5ba16e9a9c14a9ceaf6a741bb45c, type: 2}

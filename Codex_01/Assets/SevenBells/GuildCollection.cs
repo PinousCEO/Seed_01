@@ -18,6 +18,7 @@ namespace SevenBells
         public int id, grade, species, period, power;
         public bool reserve;
         public string name, skill, effect;
+        internal GuildPet Copy()=>(GuildPet)MemberwiseClone();
         public string AssistCaption => effect switch
         {
             "Lead" => $"선두 적에게 공격력 {power}% 피해",
@@ -95,12 +96,19 @@ namespace SevenBells
         static GuildPet[] BuildPetPool(int grade) => Data.pets.Where(x=>!x.reserve && x.grade==grade).ToArray();
 
         static Sprite[] portraits;
+        internal static void ReleasePortraits()
+        {
+            if(portraits==null)return;
+            foreach(var portrait in portraits)if(portrait)UnityEngine.Object.Destroy(portrait);
+            portraits=null;
+        }
+
         public static Sprite Portrait(int id)
         {
             portraits ??= new Sprite[Data.pets.Length];
             if (!portraits[id])
             {
-                var atlas=Resources.Load<Texture2D>("PetPortraits");
+                var atlas=GameContent.Load<Texture2D>("PetPortraits");
                 int size=atlas.width/6;
                 portraits[id]=Sprite.Create(atlas,new Rect(id%6*size,atlas.height-(id/6+1)*size,size,size),
                     Vector2.one*.5f,100,0,SpriteMeshType.FullRect);

@@ -10808,6 +10808,7 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 3011ce527dfb4f59a622c2182007af41, type: 3}
   - {fileID: 2800000, guid: d0904e7eebe8468580ab2d8eed349da8, type: 3}
   elementalBreaks: {fileID: 2800000, guid: a37526e610e05618a1d9fef268a95dd6, type: 3}
+  matchChime: {fileID: 8300000, guid: 421456ac49e4dcd4eaee48039f635695, type: 3}
   sounds:
   - {fileID: 8300000, guid: 0b415ab7c7d55be391e695f273fb6bc9, type: 3}
   - {fileID: 8300000, guid: 708d61ffa6c2579d965dbdb5c1970928, type: 3}
@@ -23233,6 +23234,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d50de3daf04c0a43a1f5aeb43a2de1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SevenBells.Battlefield3D
+  fieldPost: {fileID: 595807531}
   court: {fileID: 1137591064}
   solid: {fileID: 2100000, guid: ccded9bc927af8f419fac67d11fd773d, type: 2}
   grass: {fileID: 2100000, guid: 41d3779a69743424b9e95d3393ca9af2, type: 2}

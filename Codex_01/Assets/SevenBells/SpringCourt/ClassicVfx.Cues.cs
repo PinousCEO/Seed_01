@@ -14,6 +14,7 @@ namespace SevenBells
             switch(cue){
                 case BattleCue.Shot:case BattleCue.Dart:return .24f;
                 case BattleCue.Meteor:return .34f;
+                case BattleCue.EmberScatter:return .38f;
                 case BattleCue.Slash:case BattleCue.Sweep:case BattleCue.ExtraHit:case BattleCue.Arc:return .12f;
                 case BattleCue.Toll:return .3f;
                 case BattleCue.Drain:return .16f;
@@ -54,8 +55,13 @@ namespace SevenBells
         {
             needsTick=true;
             PrepareIce();
+            if(cue==BattleCue.EmberScatter){
+                ScatterEmber(from,ground,u,ContactTime(cue));
+                return;
+            }
             if(look>0 && !sustain && PetCue(look-1,cue,from,ground,u))return;
-            if(GearArt(cue,from,ground,u,sustain))return;
+            if(spellAir!=null && PlainArt(cue,from,ground,u,sustain))return;
+            if(GearArt(cue,from,ground,u,sustain,look==BellBattle.BottleLook))return;
             float T=ContactTime(cue);
             var to=ground+U*(.28f*u);
             switch(cue){
@@ -67,7 +73,11 @@ namespace SevenBells
                     Motes(ground+U*.3f*u,14,1.2f*u,.09f*u,.9f,HealLight,HealGreen,0,.25f,U*.9f*u,2);
                     break;
                 case BattleCue.Ward:
-                    ShieldArt(Sticker.Shield,ground,u,2.0f,HolyWhite,C(120,170,240));
+                    var ward=ground+U*(.82f*u);
+                    Stick(Sticker.Shield,ward,1.21f*u,0,.76f,.15f,.28f,U*(.24f*u));
+                    Glow(ward,.6f*u,2.4f*u,.56f,MirrorBlue,0);
+                    Motes(ward,21,.92f*u,.146f*u,.74f,HolyWhite,MirrorBlue,.02f,.28f,U*(1.8f*u),3);
+                    Ring(ground,.57f*u,2.3f*u,.49f,MirrorBlue,0);
                     break;
                 case BattleCue.Buff:
                     for(int i=0;i<5;i++){

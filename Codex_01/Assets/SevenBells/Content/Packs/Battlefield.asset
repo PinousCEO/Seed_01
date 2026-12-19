@@ -1,0 +1,136 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1890a677908a59345a9aa739f444dca8, type: 3}
+  m_Name: Battlefield
+  m_EditorClassIdentifier: Assembly-CSharp::SevenBells.ContentPack
+  paths:
+  - Expedition/BellDim
+  - Expedition/BellLit
+  - Expedition/ClassicVfxAtlas
+  - Expedition/ClassicVfxNoise
+  - Expedition/Contract
+  - Expedition/PetStickers
+  - Expedition/RuneSeal
+  - Expedition/SpellTurbulence
+  - Watermill/Dungeons/belfry
+  - Watermill/Dungeons/ferry
+  - Watermill/Dungeons/frost-bench
+  - Watermill/Dungeons/frost
+  - Watermill/Dungeons/garden
+  - Watermill/Dungeons/glass
+  - Watermill/Dungeons/quarry-solid
+  - Watermill/Dungeons/quarry-split
+  - Watermill/Dungeons/quarry
+  - Watermill/Dungeons/trial
+  - Watermill/Dungeons/vault
+  - Watermill/Regions/coat-bronze
+  - Watermill/Regions/coat-clay
+  - Watermill/Regions/coat-feather
+  - Watermill/Regions/coat-frostfur
+  - Watermill/Regions/coat-honeyfur
+  - Watermill/Regions/coat-leather
+  - Watermill/Regions/coat-nacre
+  - Watermill/Regions/coat-nightscale
+  - Watermill/Regions/coat-opal
+  - Watermill/Regions/vault-workbench
+  - Watermill/VaultGuard0
+  - Watermill/VaultGuard1
+  - Watermill/VaultGuard2
+  - Watermill/VaultGuard3
+  - Watermill/VaultGuard4
+  - Watermill/Workshops/bulbs-bed
+  - Watermill/Workshops/bulbs-court
+  - 'Watermill/Workshops/bulbs-guard0[bulbs-guard0_0]'
+  - 'Watermill/Workshops/bulbs-guard1[bulbs-guard1_0]'
+  - 'Watermill/Workshops/bulbs-guard3[bulbs-guard3_0]'
+  - Watermill/Workshops/cress-bed
+  - Watermill/Workshops/cress-court
+  - 'Watermill/Workshops/cress-guard0[cress-guard0_0]'
+  - 'Watermill/Workshops/cress-guard1[cress-guard1_0]'
+  - 'Watermill/Workshops/cress-guard3[cress-guard3_0]'
+  - Watermill/Workshops/glass-bed
+  - Watermill/Workshops/glass-court
+  - 'Watermill/Workshops/glass-guard0[glass-guard0_0]'
+  - 'Watermill/Workshops/glass-guard1[glass-guard1_0]'
+  - 'Watermill/Workshops/glass-guard3[glass-guard3_0]'
+  - Watermill/Workshops/sluice-bed
+  - Watermill/Workshops/sluice-court
+  - 'Watermill/Workshops/sluice-guard0[sluice-guard0_0]'
+  - 'Watermill/Workshops/sluice-guard1[sluice-guard1_0]'
+  - 'Watermill/Workshops/sluice-guard3[sluice-guard3_0]'
+  - Watermill/Workshops/wind-bed
+  - Watermill/Workshops/wind-court
+  - 'Watermill/Workshops/wind-guard0[wind-guard0_0]'
+  - 'Watermill/Workshops/wind-guard1[wind-guard1_0]'
+  - 'Watermill/Workshops/wind-guard3[wind-guard3_0]'
+  - Watermill/reliefs
+  objects:
+  - {fileID: 4900000, guid: 8a8b31da4cd7016489ce61ff2379b36a, type: 3}
+  - {fileID: 4900000, guid: f1b06584f6e309d4f87b3d2446a99734, type: 3}
+  - {fileID: 4900000, guid: 00f0de6624792b14da19ea471ab3775a, type: 3}
+  - {fileID: 4900000, guid: 3a00638b76323cd47bfc8e73d310bf21, type: 3}
+  - {fileID: 8300000, guid: a6f9b27134b44ce481c46944c81c505c, type: 3}
+  - {fileID: 4900000, guid: 3dd9b2488187482eb0c159065c25d524, type: 3}
+  - {fileID: 4900000, guid: ab8c38173bdcb27459334dc76caa3a2b, type: 3}
+  - {fileID: 4900000, guid: a79fe1281ef24f2aa429215832fbccf6, type: 3}
+  - {fileID: 2800000, guid: 2c80973bf1ad4a6290b9c8808c476370, type: 3}
+  - {fileID: 2800000, guid: 03930ce020ee46e4b1adeee53a5c8452, type: 3}
+  - {fileID: 2800000, guid: a3f3db7f757b4924b0a9f4ee4497f8c2, type: 3}
+  - {fileID: 2800000, guid: 99a394f2d7da4d4aa8db49de60274ffe, type: 3}
+  - {fileID: 2800000, guid: 1fa78947dbc24ff79497df5fb088ad69, type: 3}
+  - {fileID: 2800000, guid: cbdfb532f1ee414b8854def57e53213b, type: 3}
+  - {fileID: 21300000, guid: da5ebd9b47ee492caa3ff025b533f853, type: 3}
+  - {fileID: 21300000, guid: fb3a94b4189e488d90a84eb0c4bf888a, type: 3}
+  - {fileID: 2800000, guid: d2346cbbede24f63adc8fa367e70c97d, type: 3}
+  - {fileID: 2800000, guid: 6d3574988086491e9d37e71605bae4c8, type: 3}
+  - {fileID: 2800000, guid: d8aa0cffe98b4160b7fb15115d570f7a, type: 3}
+  - {fileID: 2800000, guid: 1613314c0a764d8f8e6766ec6d605b32, type: 3}
+  - {fileID: 2800000, guid: af1f0b2136d94baa945617100f5aaef2, type: 3}
+  - {fileID: 2800000, guid: dcbb69be46bc4dcbb0d2de880d40baef, type: 3}
+  - {fileID: 2800000, guid: c8f4ad6a392b4168aa7aa2fe5119afcc, type: 3}
+  - {fileID: 2800000, guid: e4df4831c5584cbb979f7705cdeb2b86, type: 3}
+  - {fileID: 2800000, guid: 42355cec6a914782b483d6d3845335a7, type: 3}
+  - {fileID: 2800000, guid: 99082cf5a89649d6bbde036b39086d9c, type: 3}
+  - {fileID: 2800000, guid: ef926fdcc636450f9b70ad956d1db376, type: 3}
+  - {fileID: 2800000, guid: 54df2f56021b418694b58641763abf26, type: 3}
+  - {fileID: 2800000, guid: 4e44370f23e84cdd98a7a176c966cb19, type: 3}
+  - {fileID: 2800000, guid: 496971103b4d4eb1a1a4f041f520e09f, type: 3}
+  - {fileID: 2800000, guid: 8dca2340680640c499f8202cdbc5ae67, type: 3}
+  - {fileID: 2800000, guid: e98422b9b5b147acbd6f07c90c33d334, type: 3}
+  - {fileID: 2800000, guid: 6cc2d87e26c44877b6d9cc7896af3e51, type: 3}
+  - {fileID: 2800000, guid: cd894bf3fee04a0aa4cfebf57a93f601, type: 3}
+  - {fileID: 2800000, guid: 2e24dd7393d245d0a13b28787b63279a, type: 3}
+  - {fileID: 2800000, guid: a64ea4d486c14108badac5641242f617, type: 3}
+  - {fileID: 6564319306388496302, guid: 054f3c3aa38d1cb46bab012e585579d2, type: 3}
+  - {fileID: 8702930810167821186, guid: d506a5c0d37838e429af24fe72a29821, type: 3}
+  - {fileID: 6557053578771415418, guid: 13bd7b352c1251742aac8f19e27b24d8, type: 3}
+  - {fileID: 2800000, guid: 10d376d0769d477597a57021064dafb0, type: 3}
+  - {fileID: 2800000, guid: 13ee92e118c8496e955117b2d64fa95b, type: 3}
+  - {fileID: -160629009121603911, guid: 4d3517f1b8ce85546944a32afa2f2a7a, type: 3}
+  - {fileID: 8537548541071094951, guid: 89970b5b464ae9448a5dfb54511dacdd, type: 3}
+  - {fileID: 7797565404415794951, guid: 2c30d40bfc4ceae4b87debc51cc4790f, type: 3}
+  - {fileID: 2800000, guid: a3a92901ab204ee2836ef21b92deae18, type: 3}
+  - {fileID: 2800000, guid: 5c5d11cc2e9f4b829641e351962fe402, type: 3}
+  - {fileID: 3708351647627416119, guid: a2a8673e2f41cb342b9e081170029742, type: 3}
+  - {fileID: 6609077370505182730, guid: 0d55296d705f75b4f9fa7aae9b4c5113, type: 3}
+  - {fileID: -5213157245562994415, guid: 8b5b64a4d36ff7845b50163079e5508a, type: 3}
+  - {fileID: 2800000, guid: 907e03c6778842c39ee868bba81e6fd2, type: 3}
+  - {fileID: 2800000, guid: 989db755193e46c38f7a4a958fbedec2, type: 3}
+  - {fileID: -7430384746434987991, guid: 15218fbb6d8e5da4ea0488ae88247145, type: 3}
+  - {fileID: -4251950408938239909, guid: 0c0ecf1b4aa79d347a0feb0d285cd589, type: 3}
+  - {fileID: -2725160316214067559, guid: d82652683e086d64791d774574017378, type: 3}
+  - {fileID: 2800000, guid: 673823a124754bc686d1a90c8019d601, type: 3}
+  - {fileID: 2800000, guid: 123c15f45b4f483cb02fdcdd74aa309e, type: 3}
+  - {fileID: -7195634411713505346, guid: 6e9413f567c3b97499540cc5352eb7aa, type: 3}
+  - {fileID: 1357972403721049479, guid: 95a90cbf7e3cfe945b842441fafff70f, type: 3}
+  - {fileID: 8211414790025843700, guid: 0191353093fcfc046bd41882f681f302, type: 3}
+  - {fileID: 4900000, guid: 5844052e3ed23f547bd07b300a7321c9, type: 3}

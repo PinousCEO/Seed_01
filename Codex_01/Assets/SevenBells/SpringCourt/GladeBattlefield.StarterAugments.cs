@@ -93,6 +93,7 @@ namespace SevenBells
                 cast.target+=(CellPoint(opposite)-CellPoint(cast.cell))*.5f;
             }
             FillAugmentFootprint(cast,cells);
+            Vfx.Spells.Art?.Augment(id,element,cast.origin,cast.target,cast.footprint,detail,cast.contact,cast.size);
             int serial=cast.serial;
             while(cast.active && cast.serial==serial && (cast.age<cast.contact || game.hud.IsPaused))
                 await Awaitable.NextFrameAsync(token);
@@ -104,13 +105,17 @@ namespace SevenBells
             foreach(var cast in augmentCasts)
                 if(cast.active && cast.id==65 && cast.cell==cell && (newest==null || cast.age<newest.age))
                     newest=cast;
-            if(newest!=null)newest.detail=1;
+            if(newest==null || newest.detail!=0)return;
+            newest.detail=1;
+            Vfx.Spells.Art?.Hearts(newest.target,newest.origin,newest.size);
         }
 
         void DrawStarterAugments()
         {
             if(augmentInk==null || game.hud.IsPaused || Time.deltaTime<=0)return;
             bool drawing=false;
+            // Drawn art is laid out once, when the attack is cast; only its clock runs here.
+            bool drawn=vfx && vfx.Spells.Drawn;
             foreach(var cast in augmentCasts)
             {
                 if(!cast.active)continue;
@@ -118,6 +123,7 @@ namespace SevenBells
                 // Even on a long frame keep one rendered frame at contact before applying damage.
                 cast.age=cast.age<cast.contact ? Mathf.Min(cast.contact,next) : next;
                 if(cast.age>cast.life){cast.active=false;continue;}
+                if(drawn)continue;
                 if(!drawing){augmentInk.Begin(lens);drawing=true;}
                 StarterAugmentAttacks.Draw(augmentInk,cast.id,cast.element,cast.origin,cast.target,cast.footprint,
                     cast.detail,cast.age,cast.contact,cast.life,cast.size);

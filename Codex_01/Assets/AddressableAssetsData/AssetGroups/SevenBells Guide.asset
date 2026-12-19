@@ -1,0 +1,863 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: SevenBells Guide
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: SevenBells Guide
+  m_GUID: 7a04add12ca64194893be1961ba6ca19
+  m_SerializeEntries:
+  - m_GUID: 03b3bf474f0d5ba0b791f15e52c72d2d
+    m_Address: Watermill/AugmentIcons/augment_070
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0469ac7544f45a0aa06dc08afcacad43
+    m_Address: Watermill/AugmentIcons/augment_083
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 049f7d85e551553dba23d92458bc56c9
+    m_Address: Watermill/AugmentIcons/augment_096
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 04efbfb89d0c12d47aa1467939c524a0
+    m_Address: Watermill/GuardianPortraits/moon
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0913958885bb5dd59921f9590fa280a9
+    m_Address: Watermill/AugmentIcons/augment_082
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0c5e7d041d23d9843b04d40d556f0ac1
+    m_Address: Watermill/GuardianPortraits/ink
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0ecccdb3655e5ef29097cad20cdc7c77
+    m_Address: Watermill/AugmentIcons/augment_100
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 100e79230caf5093b9b088c5f096861c
+    m_Address: Watermill/AugmentIcons/augment_071
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 11e1879638c05e68aa66626d986661e1
+    m_Address: Watermill/AugmentIcons/augment_086
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 12170616da1e5d5ca03ba0d58a2f7e80
+    m_Address: Watermill/AugmentIcons/augment_003
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 19b8daba555b55fdbbdd7e1312be4485
+    m_Address: Watermill/AugmentIcons/augment_057
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1b66d661848855eca48fed1cc7386ca9
+    m_Address: Watermill/AugmentIcons/augment_052
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ccfda2d9ce559359c8aa893d7e4d381
+    m_Address: Watermill/AugmentIcons/augment_055
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ebdc07b45e555fabe7671c4859ccc0a
+    m_Address: Watermill/AugmentIcons/augment_074
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1f3bec536ad552808aed3ca048fa6e2c
+    m_Address: Watermill/AugmentIcons/augment_042
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 200a34c19ea4531fa6ed0e142e8121cb
+    m_Address: Watermill/AugmentIcons/augment_079
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 223cae06db0a5c719d54d510f95a57ea
+    m_Address: Watermill/AugmentIcons/augment_020
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 23555910d14f5ee3ab150a2b9c574144
+    m_Address: Watermill/AugmentIcons/augment_040
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 247f2d5aaf0e5fcd98cdaa28a39949c5
+    m_Address: Watermill/AugmentIcons/augment_095
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 25eea023839a5c829cd148139ea4ad5a
+    m_Address: Watermill/AugmentIcons/augment_075
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 279a3bea508558ffb70ca833b33f5923
+    m_Address: Watermill/AugmentIcons/augment_027
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2b385be0f98ce844ba869f0b79b4040c
+    m_Address: Watermill/GuardianPortraits/clock
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2ddc96ae53e95ee1b49fb2c352360ca7
+    m_Address: Watermill/AugmentIcons/augment_029
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 330536eebba395042903eef87a172b5c
+    m_Address: Watermill/GuardianPortraits/opal
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3aa9d5a4d6bd5f85807917c37c746d19
+    m_Address: Watermill/AugmentIcons/augment_077
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3ad6d4736d6b5da5bc920e1eb763ab00
+    m_Address: Watermill/AugmentIcons/augment_018
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3be1227d4d565c45a4f31da959c230cc
+    m_Address: Watermill/AugmentIcons/augment_034
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3d832b6c40215ba4bb8e1a40a4616c03
+    m_Address: Watermill/AugmentIcons/augment_073
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3e0f95f1b88202a409eae84c0dbfbc13
+    m_Address: Watermill/GuardianPortraits/apple
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f887b40669e5c398e58ecc3c44da6c8
+    m_Address: Watermill/AugmentIcons/augment_008
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 402682f212d15a73a4a4e375324b1cfc
+    m_Address: Watermill/AugmentIcons/augment_039
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4125b11e388c5376bcc37c48aed9cd8f
+    m_Address: Watermill/AugmentIcons/augment_009
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 48fe8469ce9b5f6b87049d377cdda592
+    m_Address: Watermill/AugmentIcons/augment_021
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 491957dcf2d92f148b220363f896eca7
+    m_Address: Watermill/GuardianPortraits/kiln
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4a412ccc697658f6a006e1d4f48e5aea
+    m_Address: Watermill/AugmentIcons/augment_102
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4b2c962ba1bf5f9cbd7454fca2baf3d7
+    m_Address: Watermill/AugmentIcons/augment_022
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4c42630ee23b5a5a9966fd95ab682cf5
+    m_Address: Watermill/AugmentIcons/augment_028
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4d0f25f7259e55269dbd42a5e04882fe
+    m_Address: Watermill/AugmentIcons/augment_085
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50fea753ffab5415b53d4156645eed20
+    m_Address: Watermill/AugmentIcons/augment_041
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5930e0e66eb551a29f8ba02cb5c80447
+    m_Address: Watermill/AugmentIcons/augment_062
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 63f2351202965ad8a7ebc38aa225dd34
+    m_Address: Watermill/AugmentIcons/augment_056
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 64b7eaed739f595682c5a714e81bee06
+    m_Address: Watermill/AugmentIcons/augment_036
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 68d4b518ad8653718ca7a398dc970d06
+    m_Address: Watermill/AugmentIcons/augment_007
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a0758449a7a31e41a1bc314c9b06314
+    m_Address: Watermill/GuardianPortraits/frost
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6d6e27b22e8d58028692c40462000631
+    m_Address: Watermill/AugmentIcons/augment_017
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6eff80e7083459469f792ea7242c6de4
+    m_Address: Watermill/AugmentIcons/augment_063
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 70587e19410e875499109d73cd8cd1b3
+    m_Address: Watermill/GuardianPortraits/rail
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 71c3a144e70e5793a8c40e79100390bf
+    m_Address: Watermill/AugmentIcons/augment_067
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 783219b82945595e89d5caf633da563f
+    m_Address: Watermill/AugmentIcons/augment_072
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7ae7e7c961b956ecbc901cf1d58940f6
+    m_Address: Watermill/AugmentIcons/augment_019
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7bdb832d55725372a60e4a7f249b3e0e
+    m_Address: Watermill/AugmentIcons/augment_016
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c38f503502a506795449b0868751761
+    m_Address: Watermill/AugmentIcons/augment_097
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7dc5805c468b57c3989f0ef61a033b59
+    m_Address: Watermill/AugmentIcons/augment_064
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 80418b2b15af5d4a86d0931481574f70
+    m_Address: Watermill/AugmentIcons/augment_010
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 804359bba14b5094af98df43307b338e
+    m_Address: Watermill/AugmentIcons/augment_066
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 821b80da625b538c8b890916dbb5792b
+    m_Address: Watermill/AugmentIcons/augment_068
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 844f3cf093595d04abd9fcc140438b5f
+    m_Address: Watermill/GuardianPortraits/dune
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 866ff578f80f52c3bc7ccc532612571d
+    m_Address: Watermill/AugmentIcons/augment_054
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 88408d362e2754038c452add88eac908
+    m_Address: Watermill/AugmentIcons/augment_091
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 88aa36b2ad74307409582042510c5f9d
+    m_Address: Watermill/GuardianPortraits/root
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 896c2fd637ae57cfbc658ef94401bbfa
+    m_Address: Watermill/AugmentIcons/augment_024
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 89cc9dd7413453f5a85a528876b6c9c6
+    m_Address: Watermill/AugmentIcons/augment_004
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8bf1ea35d1235f0b9efdd01345a03f6b
+    m_Address: Watermill/AugmentIcons/augment_048
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8d430da195a458f4b7280089f2355cd3
+    m_Address: Watermill/AugmentIcons/augment_059
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8eba16e5e3895b5ab992905a1fc658d4
+    m_Address: Watermill/AugmentIcons/augment_012
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 907eef25f8cc55e2b5bdb8266b317f30
+    m_Address: Watermill/AugmentIcons/augment_090
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 918333e57820599c8377e0d6fca9dc17
+    m_Address: Watermill/AugmentIcons/augment_088
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 972a585a9315094489602c7021e885b1
+    m_Address: Watermill/GuardianPortraits/silk
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9a41d7658d38747419bd39c1ffd2360e
+    m_Address: Watermill/GuardianPortraits/caravan
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9bc5d1c6511d8424fa78dd17b337ff39
+    m_Address: Watermill/GuardianPortraits/hive
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c664e6ab39d5f30a4ece1d85f13411e
+    m_Address: Watermill/AugmentIcons/augment_025
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9dc008f9acc75922874a4f356c35e2c2
+    m_Address: Watermill/AugmentIcons/augment_053
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9fed5e1c4006e21449a179459bbbc555
+    m_Address: Watermill/GuardianPortraits/glass
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a0c5a3da53885230ac092746437fecbc
+    m_Address: Watermill/AugmentIcons/augment_035
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a1a82b09300c54f18133b9cc44437e12
+    m_Address: Watermill/AugmentIcons/augment_089
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a27f1372b6a153b4a0b05f4467ba7b85
+    m_Address: Watermill/AugmentIcons/augment_013
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa790ecd516856a9ae660a7e107541dd
+    m_Address: Watermill/AugmentIcons/augment_026
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ab4d4e1720505561be16493d33d3bed5
+    m_Address: Watermill/AugmentIcons/augment_043
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aebca39cbccb50c9a9a3b81026607a0a
+    m_Address: Watermill/AugmentIcons/augment_014
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: afab71cf79ef5b17b0a1585f584c8055
+    m_Address: Watermill/AugmentIcons/augment_101
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b05698ea515050ed9487386ada4b3b31
+    m_Address: Watermill/AugmentIcons/augment_049
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b2b4a990e8715bb7b010531d5fc4e69d
+    m_Address: Watermill/AugmentIcons/augment_065
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b2b9b43007f854c5b4beb2bfcc55478b
+    m_Address: Watermill/AugmentIcons/augment_044
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b4e1e7586fc3566e8480b508baa7d3ea
+    m_Address: Watermill/AugmentIcons/augment_050
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b5b490c11259563db4e6ea0ef2417649
+    m_Address: Watermill/AugmentIcons/augment_084
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b712ff1229b15a92a016e7707f08d16e
+    m_Address: Watermill/AugmentIcons/augment_011
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ba733fac9fec43741b9e83b61b8640ae
+    m_Address: pack/Guide
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bf5579e348455416b080e711d0ed66c0
+    m_Address: Watermill/AugmentIcons/augment_023
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c0f316585b5b5ab68cbccc49ea33fbc5
+    m_Address: Watermill/AugmentIcons/augment_069
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2624df0e8987f844b305998ad26c3b8
+    m_Address: Watermill/GuardianPortraits/lantern
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2fe65f84f392e74a97f1bced6359597
+    m_Address: Watermill/GuardianPortraits/mill
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c3df6b1551d350ccbb3f925adda162cb
+    m_Address: Watermill/AugmentIcons/augment_094
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c577ae5d19965441a14b24ad80092264
+    m_Address: Watermill/AugmentIcons/augment_093
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c6bba6fb4f845fc591b22d8860b1d7ca
+    m_Address: Watermill/AugmentIcons/augment_087
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c7f0f4792ca553ca8e51686fe46a6fe5
+    m_Address: Watermill/AugmentIcons/augment_061
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cabc98de68965f3daa7e2df5c6d1edbd
+    m_Address: Watermill/AugmentIcons/augment_002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb81c314837459a9bc1e2cb5c64571ec
+    m_Address: Watermill/AugmentIcons/augment_030
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc6b160a49a05ea29172350195faf0ce
+    m_Address: Watermill/AugmentIcons/augment_015
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd00eb9283605c22a768d0cbc4ad4b1d
+    m_Address: Watermill/AugmentIcons/augment_080
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ceb6badc099c57d9818a19daecb93cfb
+    m_Address: Watermill/AugmentIcons/augment_001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d16296c8e2cd5355998cf35d3363e8c0
+    m_Address: Watermill/AugmentIcons/augment_058
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dd275df8c0055f8eac6e89cdd2863c40
+    m_Address: Watermill/AugmentIcons/augment_037
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e3e22abe7b8a5310a34dddecc64b0797
+    m_Address: Watermill/AugmentIcons/augment_006
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e4f70b570e38e3b44b027e4be5d1ba74
+    m_Address: Watermill/GuardianPortraits/eclipse
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e50c53de2f465f44a7669b9a8cf7e0ed
+    m_Address: Watermill/AugmentIcons/augment_076
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e7583157c3d7534a9fbd652b1c2a83ce
+    m_Address: Watermill/AugmentIcons/augment_092
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e832cdbe2c86547b96190744c6b4079b
+    m_Address: Watermill/AugmentIcons/augment_005
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ea6ec4b776895b5dbe79c36144ba2425
+    m_Address: Watermill/AugmentIcons/augment_045
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eadaa7928d88590fbe4cd1747d430f58
+    m_Address: Watermill/AugmentIcons/augment_047
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eceb2c9f2fd15142896cf91b0a2e4f1a
+    m_Address: Watermill/AugmentIcons/augment_038
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: edb29b95fba75a63b1ed7887bd6f8f9b
+    m_Address: Watermill/AugmentIcons/augment_078
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f03c9855090b54da98a1ab0fb4a55594
+    m_Address: Watermill/AugmentIcons/augment_051
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f3e7137ecee351188455c995c22eff86
+    m_Address: Watermill/AugmentIcons/augment_032
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f5667e25e36d91346b4bb4cbcd91e5df
+    m_Address: Watermill/GuardianPortraits/opera
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f59fc5416af65b38a0460ea78ced58ca
+    m_Address: Watermill/AugmentIcons/augment_081
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f6c7ded0004c5b12aa6038884a71d74e
+    m_Address: Watermill/AugmentIcons/augment_033
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f73655bb70eca7642860083013d8f1d8
+    m_Address: Watermill/GuardianPortraits/reef
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f8e471addbb858a4bd05002ed112c916
+    m_Address: Watermill/AugmentIcons/augment_046
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fdc4724a0f445837afbd05cd8cdff744
+    m_Address: Watermill/AugmentIcons/augment_060
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ff2607963aa65bfb86b4a5b52c20d48d
+    m_Address: Watermill/AugmentIcons/augment_031
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: c063cecb6436d03419081f2f654a0e9e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 9bd7e0e62c3378247a0655ff4057d194, type: 2}
+    - {fileID: 11400000, guid: 2a0eb2489fe4a56459baf303007c5201, type: 2}

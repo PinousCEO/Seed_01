@@ -1,0 +1,1192 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: SevenBells Guild
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: SevenBells Guild
+  m_GUID: 17e56d52de0a1874baf9139ae69f6be8
+  m_SerializeEntries:
+  - m_GUID: 007159e87fe447989bfd1ae8d2400970
+    m_Address: Watermill/Settings/Music
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 00f03cc1d3f98a646b5c93a718a8069f
+    m_Address: pack/Guild
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 01343fcc983747359900e10311cc48f4
+    m_Address: Watermill/GuildUI/belfry
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 02116d711845f6b4a9de651fcea11e64
+    m_Address: Watermill/gear54
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 061de36370f3f2d449ff3db345a74be4
+    m_Address: Watermill/gear6
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 080b130f01a3d824d96b7f761d7f118f
+    m_Address: Watermill/gear24
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0a5a954d57ef4bd0b147a8485b9557ae
+    m_Address: Watermill/GuildUI/PetGarden
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0b67a1acee2fb764f8c1ab21d58d3e81
+    m_Address: Watermill/bookmark
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0ef37c79c042d6546bd682dfeb472efb
+    m_Address: Watermill/gear42
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0f55e72326a547f7b810234e302facdd
+    m_Address: Watermill/GuildUI/Forge
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 103cf3bc62384f9489af7fbd78eb5d9f
+    m_Address: Watermill/gear1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1091e4eeed25d9b48b38dbb57d961239
+    m_Address: Watermill/gear50
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 147a14bce2963c94191706aea8a2f3ec
+    m_Address: Watermill/gear5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 15497475d66d4f12b0bba993ca9f9828
+    m_Address: Watermill/Summons/Nest
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1658430605e74eec9d07262e0b71cead
+    m_Address: Watermill/GuildUI/Plaza
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1a96fac745a341c418e44a6e536ada85
+    m_Address: Watermill/Plaza/guide
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1c1e11013bc157a0b6bb8216c040ec33
+    m_Address: Watermill/GuildUI/MillBearing
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1f7225b66483c934e8f9432523f595c6
+    m_Address: Watermill/gear37
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20514eb7701f4e81b594fb4d359e942f
+    m_Address: Watermill/Plaza/pets
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20b81b353f8940e78006628c807c1a14
+    m_Address: Watermill/GuildUI/Jewelry
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 260d1a5a1c1142cebc0c29b699db57b8
+    m_Address: Watermill/DungeonBanners/engraving
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 26424fe008d14e34f84c81a72e08a295
+    m_Address: Watermill/sluice
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 291f64570a0f41b7bd3cf3c9082e1548
+    m_Address: Watermill/GuildUI/ferry
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2b247a5c9afb41749dd3583bba63b5e8
+    m_Address: Watermill/DungeonPostcards/garden
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2d919d99337646ca9203ea6fc9646697
+    m_Address: Watermill/DungeonPostcards/vault
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2ec1d185da9745b8b1f6188f24265b89
+    m_Address: Watermill/DungeonPostcards/engraving
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2f4082d6609d43e1842d5baa10570f29
+    m_Address: Watermill/DungeonBanners/lampworks
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3104f0164cdd1aa49b612adea413d423
+    m_Address: Watermill/gear41
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 31b9ea7271de4231815ce07792f6e8c3
+    m_Address: Watermill/GuildUI/Coin
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3393a1e41c6d74446a34b18663d2981f
+    m_Address: Watermill/gear8
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 34a64acaf44545b40811b3fdf4292b49
+    m_Address: Watermill/Plaza/ranking
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 366dae3970ea8bf42a12644483acee3c
+    m_Address: Watermill/gear46
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 38f978a978da51b4693cd796661f384c
+    m_Address: Watermill/workshop
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 397dbe8b99b05cd98e4c1278b2c6fcdb
+    m_Address: Watermill/GuildUI/SupplyPass
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3a80a77bd0ce34e429bce39658ed0377
+    m_Address: Watermill/gear11
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3bb4e5b1004c44349bda6ac0e3dc0aa2
+    m_Address: Watermill/gear45
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3dcda11efdfdadc418ff85c6322f28e4
+    m_Address: Watermill/gear20
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3e8cfb4941774abfbd03a05c751a2bb4
+    m_Address: Watermill/Plaza/accessories
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 40db8f24ab1c37a4b84416b61fbb4711
+    m_Address: Watermill/gear31
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 414ff528dacbd55499b40db4d3fd20ea
+    m_Address: Watermill/market
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 462eda872d0d450458664362dbf11ed4
+    m_Address: Watermill/journal
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4718a48d78274be09300a76d7c8d3572
+    m_Address: Watermill/augment_comic_missile
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 482a822c48204e04943550cef4aba8bb
+    m_Address: Watermill/GuildUI/Shop
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 489dadd1cbc5ac84384e4d2d6f75426f
+    m_Address: Watermill/gear38
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4a713411d51c45e194213bb0863f6194
+    m_Address: Watermill/augment_toon_missile
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4d52972284314b2f81f284d8d607ce70
+    m_Address: Watermill/GuildUI/GuildEmblems
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4fb2bf12e8bd42b3babf955a666a170b
+    m_Address: Watermill/GuildUI/Gate
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 509daa4b835d7ad4dbf430c86d0b5cbd
+    m_Address: Watermill/gear39
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 53c4da79eda82b04498fdb073ab2de39
+    m_Address: Watermill/specimen4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5487e8e81240e174ba1cf4814983d7f9
+    m_Address: Watermill/gear30
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 560c9fe3e18d424ca648c1d433297dfb
+    m_Address: Watermill/DungeonPostcards/glasshouse
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5730e6e98d946d94585f70822efc655e
+    m_Address: Watermill/star
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 588a451c848cca149952eb5a444f5483
+    m_Address: Watermill/home
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 58bc6376a089aea42a2e7d2ff02e71a3
+    m_Address: Watermill/slate
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5adbb2164fbf487385b555cefb650b70
+    m_Address: Watermill/GuildUI/engraving
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5af4c1e5606ec27449e84101b5d2518d
+    m_Address: Watermill/gear32
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5c6ae60d74a544ca96547a7643fe0b90
+    m_Address: Watermill/GuildUI/vault
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d33ca61f12d577b855b4dadd98588fc
+    m_Address: Watermill/GuildUI/LinenDock
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d9a3e1ccab34686a43b923e7bbf406b
+    m_Address: Watermill/GuildUI/ShopPouch
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5dd970951baa6344eadd76acb68c79af
+    m_Address: Watermill/gear47
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5e98c21cb4274ef89ea14e6a5649df1d
+    m_Address: Watermill/DungeonPostcards/album
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 600ae0c56aeafb64a86fc478b8197e1d
+    m_Address: Watermill/gear15
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6805fe539e0c0c64c8d6335b3d160bc3
+    m_Address: Watermill/gear33
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 688bb42ddfc4d114088aacac6ad99232
+    m_Address: Watermill/gear49
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a8baee1b7e9414ba230649c77d52083
+    m_Address: Watermill/Plaza/guideFrame
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6b193b69376b4ad42b51146af6dd08ff
+    m_Address: Watermill/gear14
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6beb4cad713483148931a65bd81c3827
+    m_Address: Watermill/gear12
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6eb97a78a931f9144a129c0492bc48ff
+    m_Address: Watermill/pennant
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 72c6c4592bbb4ab5ae4606506041b1bc
+    m_Address: Watermill/DungeonBanners/ferry
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 72ece28412660ed4d8fb3858cd853b9c
+    m_Address: Watermill/Plaza/settings
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 756068628f054d049b891d4a24bb7bf4
+    m_Address: Watermill/Plaza/courtyard
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 78bfdabbdc7d4ee5973b620810931638
+    m_Address: Watermill/GuildUI/stoneworks
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7962e9d9c3ff4ec584112187d2239bd5
+    m_Address: Watermill/GuildUI/Paw
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 797d32d6f2915271a1351e92c5fce608
+    m_Address: Watermill/GuildUI/CoinStack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7aaab66e3edf93d4c964e422ab1f45ed
+    m_Address: Watermill/gear23
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7b3761877f6043d4aba40aac3c2433e7
+    m_Address: Watermill/leaf
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d2ecbe748dc5dea8852a8bb95383c46
+    m_Address: Watermill/GuildUI/SealStones
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7da7de67167922a4ea3dc0ba6bee9300
+    m_Address: Watermill/gear19
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7db8132971534ddfa4ff9b828977cc39
+    m_Address: Watermill/Atelier/SparkPanel
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7e954d6a8e50493092cf984649666432
+    m_Address: Watermill/GuildUI/ShopKey
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7fc0b3bf568015041a0d1776ea96e3ca
+    m_Address: Watermill/gear44
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 82f8e946d52498c4d90211cce0303c9f
+    m_Address: Watermill/gear22
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 852bcf4fb0bad1e4e95707d4ea5e80ce
+    m_Address: Watermill/gear34
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 853c356759d94068876c619965aa641b
+    m_Address: Watermill/Summons/Smithy
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 85fe080447caf184b906f0b276b2bfb6
+    m_Address: Watermill/gear21
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 865ade480981d4f4f85cbfed7165468a
+    m_Address: Watermill/Plaza/depart
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8816e7e41ec557342a0b3637238a5c1c
+    m_Address: Watermill/Plaza/routeNote
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8ce206e381932f442936bc5dfcef919a
+    m_Address: Watermill/gear10
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 914374721508431dada0ece74f46ba6c
+    m_Address: Watermill/GuildUI/Compass
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 93dd93624ecb7dc41bebd76e7ff958a0
+    m_Address: Watermill/Plaza/shop
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 94a71ada4667d7d45b47b43a41051255
+    m_Address: Watermill/gear51
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 968e98de33fb443aafcf5d89b01c3d9e
+    m_Address: Watermill/DungeonPostcards/belfry
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 988b8ff4a94a46fbbef95e777b9a339f
+    m_Address: Watermill/augment_comic_health
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9d0985d703b75134e8a0e27c2ac2ff08
+    m_Address: Watermill/gear17
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f7d028257cb8ab4e9d8d98249bae567
+    m_Address: Watermill/gear16
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a0163f9a984d41779cd1aa992d405627
+    m_Address: Watermill/DungeonPostcards/lampworks
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a13ea15a625c309459319027d95a0b0f
+    m_Address: Watermill/gear35
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a2d201ef96584004bbfe2980457c332d
+    m_Address: Watermill/DungeonPostcards/stoneworks
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a7666bd885ed75f4fa4c959dc9fd10f7
+    m_Address: Watermill/treasury
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a7a6fd6f1e3f2bc41aaad9aa653cd782
+    m_Address: Watermill/enamel
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a92d3e45d0ef64d41948b09693cd96f8
+    m_Address: Watermill/brass
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a98da4d3a3b57a847988624f4feb9de3
+    m_Address: Watermill/gear52
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad36e766d9528f04097fb0f788c17945
+    m_Address: Watermill/silver
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ae11c210bd744856821ce553d85a07e4
+    m_Address: Watermill/DungeonPostcards/ferry
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aefafc75c6e389046891a4feb7c11563
+    m_Address: Watermill/specimen3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b67727afb1d05ea47a9f0ade5125080e
+    m_Address: Watermill/specimen2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b786670fa0094607b5dfab1ab142062c
+    m_Address: Watermill/DungeonPostcards/admit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b89e374db55ef584d9aa113b0b40655d
+    m_Address: Watermill/sun
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ba8238f42b734979a37769e57a73efdc
+    m_Address: Watermill/DungeonBanners/vault
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bab3d4f02ded599ebca6adc209e0b319
+    m_Address: Watermill/GuildUI/MillSign
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be7e9c35f9ce570459b602af7c01650c
+    m_Address: Watermill/gear3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bf06c51c5bc2475f90f25ee6d5eb645e
+    m_Address: Watermill/augment_toon_health
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c18cdcde4a2147b1b09131c13ab41eb5
+    m_Address: Watermill/augment_missile
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c6acc4a0536056f79de41123ec47d531
+    m_Address: Watermill/GuildUI/PlazaFlow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c713067b11f0e5043b476d0cdd860de5
+    m_Address: Watermill/stone
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c7202dc24c1c4e547a4685abf974d3b7
+    m_Address: Watermill/specimen0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c792289bf6df4b0a96ed0fca14f1ce0d
+    m_Address: Watermill/Summons/Bench
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c7c4cfee0019483ebc7fe74ace34b6d3
+    m_Address: Watermill/augment_toon_attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c9c20a93061e3604ca56291f26e57712
+    m_Address: Watermill/gear53
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cad13084ce0f45da8b9ea5554c14a7e2
+    m_Address: Watermill/GuildUI/ShopChest
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cae22ebc00712044aac73057e9605693
+    m_Address: Watermill/Plaza/supplies
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ce828ea74f722334a8aedcdba3abad1d
+    m_Address: Watermill/gear40
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cf05c518c03143f29d2430ac92f5d715
+    m_Address: PetPortraits
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d05657dfd468ec242bf545573e0a388c
+    m_Address: Watermill/gear26
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d20c57ef9ffd4432a6fd064a1afc4eee
+    m_Address: Watermill/GuildUI/Crystal
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d452df8cb6df4356a5e4367024e0c2ef
+    m_Address: Watermill/DungeonBanners/belfry
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d4ff7b4dd58d28440a6857c9a7072879
+    m_Address: Watermill/key
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d50189142e9348c6bdce9b7252f1dfff
+    m_Address: Watermill/GuildUI/glasshouse
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d6453fff42b37dd4cb67d2a94524cf84
+    m_Address: Watermill/gear13
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d6d014c36f86b4543b397c4c6a1fe204
+    m_Address: Watermill/gear2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d8e9381b202c59144ac280ffcb6f844b
+    m_Address: Watermill/fire
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dab333ba479b51ab83482e228d472067
+    m_Address: Watermill/GuildUI/Millwheel
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dc75c1e6c6dc887478e8e1494f9802d0
+    m_Address: Watermill/storm
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dd8ff3ff764d8884f994d8ebb83f2fdf
+    m_Address: Watermill/Plaza/summon
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: df28ce4c87004de181f9390f6c7d9263
+    m_Address: Watermill/GuildUI/Gear
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: df722bbc7fbc4ad0b119b84136c9e54c
+    m_Address: Watermill/GuildUI/Market
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dfb5b97e96c84bbbb43a6a00e4f8102b
+    m_Address: Watermill/DungeonBanners/garden
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e22e2b14f924b77498d9ee3305b1bf35
+    m_Address: Watermill/Plaza/header
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e3bb079863503794aaec8f97a716958e
+    m_Address: Watermill/gear27
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e4580792504acaa4b8f994ce23e58fb5
+    m_Address: Watermill/gear4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e660bdf1c2c89c443a607dc7261142d6
+    m_Address: Watermill/gear0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e6bee1e5871b4db087f3cadc9a45e9eb
+    m_Address: Watermill/GuildUI/Training
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e6f4ce965c76b874abde7cc1f1e584ab
+    m_Address: Watermill/specimen1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e7864d100d95438a880cc125a390227c
+    m_Address: Watermill/Settings/Effects
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e8278a2fba3ef804a9c76bdbe8b7df18
+    m_Address: Watermill/gear29
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e8820a1272678f84398e4b50fc26720f
+    m_Address: Watermill/Plaza/gear
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e9b46c6e71f6a39459f4aa268695be0c
+    m_Address: Watermill/Plaza/dock
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eadfcf3426153934b9668db4a561e9da
+    m_Address: Watermill/gear7
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb1076db44704993b072db90ad85b4c4
+    m_Address: Watermill/augment_comic_attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb932df4c206910438453fbb6df67271
+    m_Address: Watermill/gear36
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ecacdfd921da03048ab30afe1c7c9419
+    m_Address: Watermill/Settings/GuildTheme
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ecefb5c27fd84c3586ae235e58d2792c
+    m_Address: Watermill/DungeonBanners/glasshouse
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: edd7d419c9e113f4c833a5feeb935513
+    m_Address: Watermill/Plaza/dungeon
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f11a70b2604f440babde58a879c058d9
+    m_Address: Watermill/GuildUI/lampworks
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f3928d4a5e804324b6b615ba338f61ff
+    m_Address: Watermill/GuildUI/garden
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f7eb2e9c0d3f5a24aa4cadeaa57784b8
+    m_Address: Watermill/dungeon
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f829a9030eb84c91bd6fb5c9ae2d3a47
+    m_Address: Watermill/DungeonBanners/stoneworks
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f8afd7970cd37fb4582c63594c3d5079
+    m_Address: Watermill/gear25
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f9821b54b1267084b86a5e6c772b0bbc
+    m_Address: Watermill/ice
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f992307c002345d8b6fd2b035650e638
+    m_Address: Watermill/GuildUI/Jeweler
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f9daa7f617c6c1a4e9a9d1f9b7b262b5
+    m_Address: Watermill/Plaza/expedition
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fa94413963d6f404db7d0d5e7b813794
+    m_Address: Watermill/gear9
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fb5f3fc8d2987ee4084332dcd9c494d4
+    m_Address: Watermill/gear48
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: feab8aca2fb0fd445a0069095d39e1ce
+    m_Address: Watermill/gear18
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fed1f60faf4d83c4bb700abd57f2fbe4
+    m_Address: Watermill/gear43
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ffe991a0a79545f3af7b5fcf50bb75cf
+    m_Address: Watermill/GuildUI/Key
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ffff392626a3c494ea5639ba824c629b
+    m_Address: Watermill/gear28
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: c063cecb6436d03419081f2f654a0e9e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: bf4abdad982052042ab49bb74a768b82, type: 2}
+    - {fileID: 11400000, guid: 0fcf4a8263485d545ab8983f0582de3a, type: 2}

@@ -17,13 +17,13 @@ namespace SevenBells
         public void Open()
         {
             opened = Time.unscaledTime;
-            texture = Resources.Load<Texture2D>(Art + "MailHarbor");
+            texture = GameContent.Load<Texture2D>(Art + "MailHarbor");
             water = new Material(Resources.Load<Shader>(Art + "HarborWater"));
             material = water;
-            water.SetTexture("_Upper", Resources.Load<Texture2D>(Art + "WindVault"));
-            water.SetTexture("_WaterMask", Resources.Load<Texture2D>(Art + "HarborWaterMask"));
-            water.SetTexture("_Detail", Resources.Load<Texture2D>(Art + "HarborCaustics"));
-            var ship = Resources.Load<Texture2D>(Art + "PaintedCutter");
+            water.SetTexture("_Upper", GameContent.Load<Texture2D>(Art + "WindVault"));
+            water.SetTexture("_WaterMask", GameContent.Load<Texture2D>(Art + "HarborWaterMask"));
+            water.SetTexture("_Detail", GameContent.Load<Texture2D>(Art + "HarborCaustics"));
+            var ship = GameContent.Load<Texture2D>(Art + "PaintedCutter");
             cutterAspect = (float)ship.width / ship.height;
             water.SetTexture("_Cutter", ship);
             raycastTarget = false;

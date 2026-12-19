@@ -16,10 +16,11 @@ namespace SevenBells
             static readonly int[] Accent={0,0xF58E4D,0xAFBDE4,0xDDA76D,0xC6E8F1,0xA2C079,0xF2C273,0xCB9298,0xF2BF54,0xE69878,0xFFCA7E,0xCAB7DD,0xC77C69,0xE8B75E,0xDB8B73,0xDAD1A6,0xC193B5,0x99D0CB,0xD399B4,0xAEB8E9};
             static Color C(int rgb)=>new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,255);
             static Vector2 P(float x,float y)=>new Vector2(x,y);
-            public RegionalBed(int id)
+            public RegionalBed(int id,WorkshopDungeon site=null)
             {
                 region=id;
-                ground=C(Ground[id]);stone=C(Face[id]);metal=C(Trim[id]);accent=C(Accent[id]);light=Color.Lerp(stone,metal,.45f);
+                (int shade,int face,int rim,int inlay)=site?.Materials ?? (Ground[id],Face[id],Trim[id],Accent[id]);
+                ground=C(shade);stone=C(face);metal=C(rim);accent=C(inlay);light=Color.Lerp(stone,metal,.45f);
             }
             public Color BaseColor=>ground;
             static Color Mix(Color a,Color b,float t)=>Color.Lerp(a,b,t);
@@ -89,22 +90,27 @@ namespace SevenBells
 
             // Continuous relief sampled by the regional surface shader. The narrow
             // upper and lower banks leave room for the first and last rows of runes.
-            public Mesh Terrain(float width, float height)
+            public Mesh Terrain(float width, float height,Texture art)
             {
+                Rect crop=WatermillArt.Cover(art,width/height,.62f,.5f);
                 const int columns=72, rows=48;
                 var bed=new Surface();
                 for(int row=0;row<=rows;row++)
                 {
                     float v=(float)row/rows;
-                    float y=v < .12f ? Mathf.Lerp(-height*.5f,-2.40f,v/.12f)
-                        : v > .88f ? Mathf.Lerp(2.40f,height*.5f,(v-.88f)/.12f)
-                        : Mathf.Lerp(-2.40f,2.40f,(v-.12f)/.76f);
+                    // Keep painted parapets outside the grid even when the UI has a taller margin.
+                    float y=v < .125f ? Mathf.Lerp(-height*.5f,-2.48f,v/.125f)
+                        : v > .875f ? Mathf.Lerp(2.48f,height*.5f,(v-.875f)/.125f)
+                        : Mathf.Lerp(-2.48f,2.48f,(v-.125f)/.75f);
                     for(int col=0;col<=columns;col++)
                     {
                         float u=(float)col/columns;
                         float edge=Mathf.Min(Mathf.Min(u,1-u),Mathf.Min(v,1-v));
                         float bank=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.045f,.18f,edge));
-                        int i=bed.Point(new Vector3((u-.5f)*width,y,1.06f-bank*.27f),new Vector2(u,v),Color.white);
+                        Vector2 uv=region==9
+                            ? new Vector2(crop.x+crop.width*u,crop.y+crop.height*(y/height+.5f))
+                            : new Vector2(u,v);
+                        int i=bed.Point(new Vector3((u-.5f)*width,y,1.06f-bank*.27f),uv,Color.white);
                         if(col>0 && row>0)bed.Quad(i-columns-2,i-columns-1,i,i-1);
                     }
                 }
@@ -140,6 +146,7 @@ namespace SevenBells
             public Mesh Rack()
             {
                 s=new Surface();
+                if(region==9)return TidalRack();
                 Color shadow=Mix(ground,Color.black,.24f);
                 Color rim=Mix(stone,metal,.58f);
                 Bar(P(-3.06f,-2.46f),P(3.06f,-2.46f),.105f,.49f,rim);
@@ -188,11 +195,6 @@ namespace SevenBells
                             case 8:
                                 Disc(p,.51f,.48f,6,.74f,metal);
                                 Disc(p,.455f,.435f,6,.71f,top);break;
-                            case 9:
-                                for(int k=-2;k<=2;k++){
-                                    var v=P(Mathf.Sin(k*.37f),Mathf.Cos(k*.37f));
-                                    Leaf(p+v*.09f,.81f,.121f,90-k*21,.81f-.012f*Mathf.Abs(k),Mix(top,light,.08f*(k+2)));}
-                                break;
                             case 19:
                                 Tile(p,.95f,.95f,.77f,top,.12f);
                                 var star=p+P(even?.34f:-.34f,.33f);
@@ -201,6 +203,36 @@ namespace SevenBells
                         }
                     }
                 return s.Finish("Puzzle Inlay");
+            }
+
+            Mesh TidalRack()
+            {
+                // A single shallow pool with pearl pegs and individual lengths of line.
+                // The rune positions and pick bounds are independent of all decoration.
+                var deep=C(0x186E78);var sea=C(0x42B8AB);var sand=C(0xD6BC8C);
+                var shade=C(0x415A56);var sunlight=C(0xFAE4B2);
+                for(int y=0;y<5;y++)for(int x=0;x<6;x++){
+                    var p=P(x-2.5f,y-2);
+                    Color color=Mix(deep,sea,.39f+.079f*y+.09f*Mathf.Sin(x*.8f+y*.93f));
+                    Tile(p,1.015f,1.015f,.85f,color,.012f);
+                }
+                for(int x=0;x<7;x++)for(int y=0;y<6;y++){
+                    var p=P(x-3,y-2.5f);
+                    void Joint(Vector2 step,bool bank){
+                        float width=bank?.121f:.031f;
+                        Bar(p,p+step,width+.025f,.69f,shade);
+                        Bar(p,p+step,width,.61f,bank?sand:Mix(sand,sea,.41f));
+                        if(bank)Bar(p+P(-.03f,.034f),p+step+P(-.03f,.034f),.024f,.57f,sunlight);
+                    }
+                    if(x<6)Joint(Vector2.right,y==0||y==5);
+                    if(y<5)Joint(Vector2.up,x==0||x==6);
+                    bool border=x==0||x==6||y==0||y==5;
+                    float r=border?.09f:.042f;
+                    Disc(p,r,r,10,.50f,shade);
+                    Disc(p+P(-.006f,.01f),r*.80f,r*.8f,10,.46f,sand);
+                    Disc(p+P(-.017f,.02f),r*.36f,r*.36f,8,.42f,sunlight);
+                }
+                return s.Finish("Lighthouse tide pool");
             }
 
             public Mesh Mount()
@@ -216,6 +248,9 @@ namespace SevenBells
                 float[] radii={.37f,.43f,.455f,.452f,.408f,.364f,.339f};
                 float[] depths={.17f,.13f,.058f,.008f,-.055f,-.082f,-.067f};
                 Color[] tones={ground,stone,Mix(metal,stone,.49f),metal,Mix(metal,Color.white,.27f),accent,Mix(stone,ground,.41f)};
+                if(region==9){
+                    tones=new[]{C(0x18404A),C(0x245B63),C(0xAC8255),C(0xB88754),C(0xF2CE89),C(0xCA955B),C(0x356B66)};
+                }
                 for(int ring=0;ring<radii.Length;ring++)
                     for(int j=0;j<count;j++)
                     {
@@ -238,6 +273,7 @@ namespace SevenBells
                 int center=s.Point(new Vector3(0,0,-.064f),Vector2.zero,stone);
                 for(int j=0;j<count;j++)s.Tri(center,6*count+j,6*count+(j+1)%count);
                 int fasteners=gear?4:3;
+                if(region==9)fasteners=0;
                 for(int j=0;j<fasteners;j++)
                 {
                     float angle=(j+.26f)*Mathf.PI*2/fasteners;

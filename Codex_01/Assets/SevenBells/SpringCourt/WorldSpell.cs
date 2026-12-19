@@ -19,9 +19,17 @@ namespace SevenBells
         static readonly int Radiance=Shader.PropertyToID("_SBSpellRadiance");
 
         readonly ClassicVfx classic;
+        // Spells, gem bolts and wards are drawn art whenever the spell sheet is there.
+        // Without it they keep the modelled look below.
+        internal readonly bool Drawn;
+        // The width of one battlefield tile, which is the measure for drawn art.
+        internal float Tile=1;
+        // An extra school for bolts thrown by monsters; drawn art only.
+        internal const int Foe=5;
         public WorldSpellBank(Transform parent,int layer,Camera lens)
         {
-            classic=new ClassicVfx(parent,layer,lens);
+            classic=new ClassicVfx(parent,layer,lens,particleArt);
+            Drawn=classic.SpellArt;
             this.parent=parent;
             this.layer=layer;
             atmosphere=new SpellAtmosphere();
@@ -34,6 +42,7 @@ namespace SevenBells
         WorldSpell Take(int element,int form,float size)
         {
             var spell=spare.Count>0?spare.Pop():new WorldSpell(parent,layer,material,geometry,lightGeometry,glow,wash,atmosphere,particleArt);
+            spell.Art=Drawn?classic:null;spell.Tile=Tile;
             spell.Begin(element,form,size);
             active.Add(spell);
             return spell;
@@ -43,17 +52,21 @@ namespace SevenBells
         public WorldSpell Cast(int element,int form,Vector3 start,Vector3 end,float size,float delay,float travel,bool primary)
         {
             var spell=Take(element,form,size);
-            if(ClassicVfx.Handles(element,form)){
-                // ClassicVfx draws these casts while the pooled spell tracks contact time.
-                spell.ScheduleSilent(start,end,delay,travel,primary);
-                classic.Play(element,form,start,end,size,delay,travel,primary);
-                return spell;
-            }
             spell.Schedule(start,end,delay,travel,primary);
+            if(Drawn)classic.Spell(element,form,start,end,size,delay,travel,primary,Tile);
             return spell;
         }
 
         internal void Cue(BattleCue cue,Vector3 from,Vector3 ground,float tile,bool sustain=false,int look=0) => classic.Cue(cue,from,ground,tile,sustain,look);
+        // The drawn pictures, or null without the spell sheet.
+        internal ClassicVfx Art => Drawn?classic:null;
+        // Keeps time for drawn art that is not a spell of its own: it lands after `travel` seconds.
+        internal WorldSpell Timer(Vector3 at,float travel)
+        {
+            var spell=Take(0,-1,0);
+            spell.Schedule(at,at,0,travel,true);
+            return spell;
+        }
 
         public void Release(WorldSpell spell)
         {
@@ -135,6 +148,9 @@ namespace SevenBells
         readonly SpellGeometry lightGeometry;
         internal uint CastNumber {get;private set;}
         internal bool Landed(uint number)=>number!=CastNumber || !scheduled || age>=travel;
+        // Set when the spell is drawn art. This object then only keeps the moment of contact.
+        internal ClassicVfx Art;
+        internal float Tile=1;
         Mesh wakeMesh;
         GameObject wakeObject;
 
@@ -165,36 +181,47 @@ namespace SevenBells
 
         public void Begin(int school,int pattern,float strength)
         {
-            element=school;form=pattern;size=strength;ClearMedium();
+            element=school;form=pattern;size=strength;
+            if(Art!=null){
+                unchecked {CastNumber++;}
+                scheduled=false;scored=false;primary=true;Brightness=0;age=0;root.gameObject.SetActive(false);
+                return;
+            }
+            ClearMedium();
             surfaceStyle.SetFloat(PaintedSchool,school==1 && !CutIce?0:school+1);
             surface.SetPropertyBlock(surfaceStyle);
             unchecked {CastNumber++;}
             if(wakeObject)wakeObject.SetActive(false);
-            silent=false;scheduled=false;scored=false;primary=true;Brightness=0;age=0;mesh.Clear();root.gameObject.SetActive(true);
+            scheduled=false;scored=false;primary=true;Brightness=0;age=0;mesh.Clear();root.gameObject.SetActive(true);
         }
         public void Schedule(Vector3 start,Vector3 end,float delay,float flight,bool first)
         {
             root.position=end;from=start-end;primary=first;age=-delay;travel=flight;scheduled=true;
+            if(Art!=null)return;
             ArmParticles();
             if(HasWake) PrepareWake();
             if(age>=0){if(scored)ScoreBetween(-.0001f,age);Draw();}
         }
-        bool silent;
-        public void ScheduleSilent(Vector3 start,Vector3 end,float delay,float flight,bool first)
-        {
-            root.position=end;from=start-end;primary=first;age=-delay;travel=flight;scheduled=true;silent=true;
-        }
         public void Volley(Vector3 start,Vector3 end,float t,float spread)
         {
-            root.position=end;from=start-end;
-            g.Clear();Moving(Unit(t),spread);g.Upload(mesh);
+            if(Art!=null){Art.Missile(element,start,end,t,spread,size,Tile);return;}
+            root.position=end;
+            var direction=(end-start).normalized;
+            var side=Vector3.Cross(Up,direction).normalized;
+            var tip=Vector3.Lerp(start-end,Vector3.zero,t)+side*(Mathf.Sin(Mathf.PI*t)*spread);
+            g.Clear();
+            float r=size*(.047f+.022f*Mathf.Sin(Mathf.PI*t));
+            var tail=tip-direction*Mathf.Min((end-start).magnitude*t,.44f*size);
+            g.Tube(tail,tip,r*.09f,r*.78f,Mid,Lit);
+            g.Gem(tip-direction*r,tip+direction*r,r,Lit,FrostWhite,.48f);
+            g.Upload(mesh);
         }
         public bool Tick(float dt)
         {
             if(!scheduled)return false;
+            if(Art!=null){age+=dt;return age>=travel;}
             float before=age;
             age+=dt;
-            if(silent)return age>=travel+.05f;
             bool fading=false;
             if(scored){
                 fading=particles.Advance(dt);
@@ -211,7 +238,7 @@ namespace SevenBells
             return true;
         }
         float AfterTime=>Meteor?.88f:Stormbolt?.55f:element switch{0=>.53f,1=>.72f,2=>.34f,3=>.77f,_=>.65f};
-        public void Hide(){if(scored || Meteor)particles?.Clear();scored=false;scheduled=false;root.gameObject.SetActive(false);}
+        public void Hide(){if(Art==null && (scored || Meteor))particles?.Clear();scored=false;scheduled=false;root.gameObject.SetActive(false);}
         public void Dispose(){Object.Destroy(mesh);if(wakeMesh)Object.Destroy(wakeMesh);}
 
         void Draw()
@@ -257,7 +284,7 @@ namespace SevenBells
                 var lean= form==6?Vector3.zero:side*(form==2?-.65f:.53f);
                 return (Up*height+lean)*size*(1-plunge*plunge);
             }
-            if(form==4) return (Up*(.38f*size)+from*.12f)*(1-t);
+            if(form==4)return from*(1-t)+Up*(.62f*bow*size);
             if(form==7)line+=Up*(.76f*bow);
             if(form==1 || form==5)line+=side*(bow*(primary?.65f:-.55f)*size);
             if(element==0)line+=Up*((form<0?.50f:1.22f)*bow*size);
@@ -290,8 +317,8 @@ namespace SevenBells
             {
                 var side=Vector3.Cross(Up,dir).normalized;
                 if(side.sqrMagnitude<.01f)side=Right;
-                for(int sign=-1;sign<=1;sign+=2)
-                    TwinEdge(head+side*(sign*.26f*scale),Quaternion.AngleAxis(sign*22*(1-t),Up)*dir,scale,sign,t);
+                int sign=primary?1:-1;
+                TwinEdge(head,dir,scale,sign,t);
                 return;
             }
             switch(element)
@@ -310,6 +337,7 @@ namespace SevenBells
             if(t>=1)return;
             Illuminate(Up*.16f*size,(primary?1.4f:.63f)*(1-Smooth(t/.68f)));
             if(form==10){Ward(t);return;}
+            if(!primary && form!=5 && form!=0){Echo(t);return;}
             if(element==0){
                 if(form<0)Echo(t);
                 else FireImpact(t);

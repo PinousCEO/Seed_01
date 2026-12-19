@@ -36,7 +36,15 @@ Shader "SevenBells/Regional Court"
                 half ndl=saturate(dot(n,sun.direction));
                 half shadow=lerp(.56,1,sun.shadowAttenuation);
                 half3 surface=i.tint;
-                if(i.tile.x < -1.5)
+                if(i.tile.x < -2.5)
+                {
+                    // The craft dungeons continue onto the rune tray below.
+                    float2 edge=min(i.uv,1-i.uv);
+                    half3 pigment=SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,saturate(i.uv)).rgb;
+                    surface=lerp(i.tint*.7,pigment,smoothstep(-.055,0,min(edge.x,edge.y)));
+                    return half4(surface*shadow+SpellBounce(i.ws,surface),1);
+                }
+                else if(i.tile.x < -1.5)
                     surface*=.74; // retaining wall and mortar
                 else if(i.tile.x < -.5)
                 {

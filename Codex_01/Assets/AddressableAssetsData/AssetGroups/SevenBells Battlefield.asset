@@ -1,0 +1,389 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: SevenBells Battlefield
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: SevenBells Battlefield
+  m_GUID: c25602bf059890b4a90791a4fade82f2
+  m_SerializeEntries:
+  - m_GUID: 00f0de6624792b14da19ea471ab3775a
+    m_Address: Expedition/ClassicVfxAtlas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0191353093fcfc046bd41882f681f302
+    m_Address: Watermill/Workshops/wind-guard3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 03930ce020ee46e4b1adeee53a5c8452
+    m_Address: Watermill/Dungeons/ferry
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 054f3c3aa38d1cb46bab012e585579d2
+    m_Address: Watermill/Workshops/bulbs-guard0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0c0ecf1b4aa79d347a0feb0d285cd589
+    m_Address: Watermill/Workshops/sluice-guard1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0d55296d705f75b4f9fa7aae9b4c5113
+    m_Address: Watermill/Workshops/glass-guard1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 10d376d0769d477597a57021064dafb0
+    m_Address: Watermill/Workshops/cress-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 123c15f45b4f483cb02fdcdd74aa309e
+    m_Address: Watermill/Workshops/wind-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 13bd7b352c1251742aac8f19e27b24d8
+    m_Address: Watermill/Workshops/bulbs-guard3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 13ee92e118c8496e955117b2d64fa95b
+    m_Address: Watermill/Workshops/cress-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 15218fbb6d8e5da4ea0488ae88247145
+    m_Address: Watermill/Workshops/sluice-guard0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1613314c0a764d8f8e6766ec6d605b32
+    m_Address: Watermill/Regions/coat-bronze
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1fa78947dbc24ff79497df5fb088ad69
+    m_Address: Watermill/Dungeons/garden
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2c30d40bfc4ceae4b87debc51cc4790f
+    m_Address: Watermill/Workshops/cress-guard3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2c80973bf1ad4a6290b9c8808c476370
+    m_Address: Watermill/Dungeons/belfry
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2e24dd7393d245d0a13b28787b63279a
+    m_Address: Watermill/Workshops/bulbs-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3a00638b76323cd47bfc8e73d310bf21
+    m_Address: Expedition/ClassicVfxNoise
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3dd9b2488187482eb0c159065c25d524
+    m_Address: Expedition/PetStickers
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 42355cec6a914782b483d6d3845335a7
+    m_Address: Watermill/Regions/coat-leather
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 496971103b4d4eb1a1a4f041f520e09f
+    m_Address: Watermill/VaultGuard0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4d3517f1b8ce85546944a32afa2f2a7a
+    m_Address: Watermill/Workshops/cress-guard0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4e44370f23e84cdd98a7a176c966cb19
+    m_Address: Watermill/Regions/vault-workbench
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 54df2f56021b418694b58641763abf26
+    m_Address: Watermill/Regions/coat-opal
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5844052e3ed23f547bd07b300a7321c9
+    m_Address: Watermill/reliefs
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5c5d11cc2e9f4b829641e351962fe402
+    m_Address: Watermill/Workshops/glass-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 673823a124754bc686d1a90c8019d601
+    m_Address: Watermill/Workshops/wind-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6cc2d87e26c44877b6d9cc7896af3e51
+    m_Address: Watermill/VaultGuard3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6d3574988086491e9d37e71605bae4c8
+    m_Address: Watermill/Dungeons/trial
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6e9413f567c3b97499540cc5352eb7aa
+    m_Address: Watermill/Workshops/wind-guard0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 89970b5b464ae9448a5dfb54511dacdd
+    m_Address: Watermill/Workshops/cress-guard1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8a8b31da4cd7016489ce61ff2379b36a
+    m_Address: Expedition/BellDim
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8b5b64a4d36ff7845b50163079e5508a
+    m_Address: Watermill/Workshops/glass-guard3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8dca2340680640c499f8202cdbc5ae67
+    m_Address: Watermill/VaultGuard1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 907e03c6778842c39ee868bba81e6fd2
+    m_Address: Watermill/Workshops/sluice-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 95a90cbf7e3cfe945b842441fafff70f
+    m_Address: Watermill/Workshops/wind-guard1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 989db755193e46c38f7a4a958fbedec2
+    m_Address: Watermill/Workshops/sluice-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 99082cf5a89649d6bbde036b39086d9c
+    m_Address: Watermill/Regions/coat-nacre
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 99a394f2d7da4d4aa8db49de60274ffe
+    m_Address: Watermill/Dungeons/frost
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a2a8673e2f41cb342b9e081170029742
+    m_Address: Watermill/Workshops/glass-guard0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a3a92901ab204ee2836ef21b92deae18
+    m_Address: Watermill/Workshops/glass-bed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a3f3db7f757b4924b0a9f4ee4497f8c2
+    m_Address: Watermill/Dungeons/frost-bench
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a64ea4d486c14108badac5641242f617
+    m_Address: Watermill/Workshops/bulbs-court
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a6f9b27134b44ce481c46944c81c505c
+    m_Address: Expedition/Contract
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a79fe1281ef24f2aa429215832fbccf6
+    m_Address: Expedition/SpellTurbulence
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ab8c38173bdcb27459334dc76caa3a2b
+    m_Address: Expedition/RuneSeal
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: af1f0b2136d94baa945617100f5aaef2
+    m_Address: Watermill/Regions/coat-clay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c8f4ad6a392b4168aa7aa2fe5119afcc
+    m_Address: Watermill/Regions/coat-frostfur
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cbdfb532f1ee414b8854def57e53213b
+    m_Address: Watermill/Dungeons/glass
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd894bf3fee04a0aa4cfebf57a93f601
+    m_Address: Watermill/VaultGuard4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d2346cbbede24f63adc8fa367e70c97d
+    m_Address: Watermill/Dungeons/quarry
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d506a5c0d37838e429af24fe72a29821
+    m_Address: Watermill/Workshops/bulbs-guard1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d82652683e086d64791d774574017378
+    m_Address: Watermill/Workshops/sluice-guard3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d8aa0cffe98b4160b7fb15115d570f7a
+    m_Address: Watermill/Dungeons/vault
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: da5ebd9b47ee492caa3ff025b533f853
+    m_Address: Watermill/Dungeons/quarry-solid
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dcbb69be46bc4dcbb0d2de880d40baef
+    m_Address: Watermill/Regions/coat-feather
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e4df4831c5584cbb979f7705cdeb2b86
+    m_Address: Watermill/Regions/coat-honeyfur
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e98422b9b5b147acbd6f07c90c33d334
+    m_Address: Watermill/VaultGuard2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ef926fdcc636450f9b70ad956d1db376
+    m_Address: Watermill/Regions/coat-nightscale
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f1b06584f6e309d4f87b3d2446a99734
+    m_Address: Expedition/BellLit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: facd061cfd9b85243a264cdcf8472b71
+    m_Address: pack/Battlefield
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fb3a94b4189e488d90a84eb0c4bf888a
+    m_Address: Watermill/Dungeons/quarry-split
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: c063cecb6436d03419081f2f654a0e9e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 5021fc3b188540e409b29b99b7a610f1, type: 2}
+    - {fileID: 11400000, guid: ff915eb2586d0ee4c90c3349b88613fc, type: 2}

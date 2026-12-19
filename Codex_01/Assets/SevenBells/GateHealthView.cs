@@ -54,13 +54,18 @@ namespace SevenBells
             if(shownHp!=hp)
             {
                 if(hp<shownHp && healthGainTime>0){healthGainTime=0;DrawHealthGain();}
+                if(shownHp>=0)GuildMotion.Pulse(value.rectTransform,hp>shownHp?.09f:.065f,0,.225f);
                 shownHp=hp;
                 value.text=hp+" / "+capacity;
                 float ratio=(float)hp/capacity;
                 Width(fill,ratio);
                 if(ratio>trailValue){trailValue=ratio;Width(trail,ratio);}
             }
-            if(shownShield!=shield){shownShield=shield;shieldValue.text="보호막 "+shield;Layout();}
+            if(shownShield!=shield){
+                bool raised=shownShield>=0 && shield>shownShield;
+                shownShield=shield;shieldValue.text="보호막 "+shield;Layout();
+                if(raised)GuildMotion.Pulse(shieldValue.rectTransform,.11f);
+            }
         }
 
         void Layout()

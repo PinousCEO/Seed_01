@@ -59,6 +59,34 @@ namespace SevenBells
             return s.Finish("코르크 부표 · 황동 테");
         }
 
+        public static Mesh FireflyBead()
+        {
+            var surface=new Surface();
+            Color teal=new Color32(37,117,119,255), mint=new Color32(127,227,198,255);
+            Color glint=new Color32(239,255,214,255), amber=new Color32(255,186,77,255);
+            void Dome(Vector2 center,float radius,float depth,Color rim,Color core)
+            {
+                const int n=18;
+                int tip=surface.Point(new Vector3(center.x,center.y,depth-.13f),Vector2.zero,core);
+                for(int ring=1;ring<=3;ring++){
+                    float r=ring/3f;
+                    for(int j=0;j<n;j++){
+                        float a=j*2*Mathf.PI/n;
+                        var dir=new Vector2(Mathf.Cos(a),Mathf.Sin(a));
+                        var p=center+radius*r*dir;
+                        Color c=Color.Lerp(core,rim,r*(.84f+.16f*(dir.x-dir.y)));
+                        int v=surface.Point(new Vector3(p.x,p.y,depth-.13f*(1-r*r)),Vector2.zero,c);
+                        int next=j==n-1?v-n+1:v+1;
+                        if(ring==1)surface.Tri(tip,v,next);else surface.Quad(v-n,v,next,next-n);
+                    }
+                }
+            }
+            Dome(Vector2.zero,.43f,.02f,teal,mint);
+            Dome(new Vector2(.025f,-.035f),.15f,-.125f,amber,glint);
+            Dome(new Vector2(-.17f,.18f),.062f,-.11f,mint,glint);
+            return surface.Finish("Handblown firefly bead");
+        }
+
         // Pierced gold coin. Stepped rims and the fluted edge catch the board's upper-left light.
         public static Mesh VaultCoin()
         {

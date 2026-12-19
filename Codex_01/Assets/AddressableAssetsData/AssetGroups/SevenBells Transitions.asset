@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: SevenBells Transitions
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: SevenBells Transitions
+  m_GUID: 403e1699b4f1cec4497899ce40b8d006
+  m_SerializeEntries:
+  - m_GUID: 03dc8ad47ed385445b7c89adfd579ce2
+    m_Address: TabTransitions/SummonTiming
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0a22949df64d4324cb556770e6ab3487
+    m_Address: TabTransitions/WatermillTiming
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1803fc0a447f4244b90568d265bd8595
+    m_Address: TabTransitions/ChartTiming
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4334d8a8c09cb29499cfa1479352b778
+    m_Address: TabTransitions/PaperSweep
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5260ce1ee2c1e444abaa765ee6a2a7f9
+    m_Address: pack/Transitions
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5deb11024badb0d43a895e1cd37a93ad
+    m_Address: TabTransitions/CompassTiming
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 73209bd2bc899cf4b80fc97fab36edb8
+    m_Address: TabTransitions/Compass
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7a72e93f515800e4f8e069a2c1915fcf
+    m_Address: TabTransitions/Watermill
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 88b1c9d7a6b1dea4f84a52aab1eb40de
+    m_Address: TabTransitions/SluiceTiming
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 975d79478537ee64a90d12d9c2f12656
+    m_Address: TabTransitions/MarketTiming
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b09ed6631e1a9f449acb63a57a5ed858
+    m_Address: TabTransitions/Summon
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c48dfb6e5868cd54b81622a653a1d821
+    m_Address: TabTransitions/Chart
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d6a2463e418d4ec488b6e289fb2908a6
+    m_Address: TabTransitions/ForgeTiming
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ebc03c223352ad345b2e35eeb7e3f8c8
+    m_Address: TabTransitions/Sluice
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f472011e350ad0047969c1c3af199e36
+    m_Address: TabTransitions/Forge
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fc82b51af4523c849bd137f2fc40c53c
+    m_Address: TabTransitions/Market
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: c063cecb6436d03419081f2f654a0e9e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 92a3d62dd5359ff4aad392bff50b38a9, type: 2}
+    - {fileID: 11400000, guid: d9b0b45e1e9c4d94ea90ca19a725c6ff, type: 2}

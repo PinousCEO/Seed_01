@@ -1,0 +1,100 @@
+using System;
+using System.Linq;
+using UnityEngine;
+
+namespace SevenBells
+{
+    static class CollectionProgressCheck
+    {
+        static void Check(bool ok,string reason)
+        {
+            if(!ok)throw new InvalidOperationException(reason);
+        }
+
+        internal static void Run()
+        {
+            RewardCheck.UseMemorySave();
+            var previous=UnityEngine.Random.Seeded;
+            UnityEngine.Random.Seeded=new System.Random(731);
+            try { CheckGearAndWishes();CheckPets(); }
+            finally { UnityEngine.Random.Seeded=previous; }
+            Console.WriteLine("PASS equipment, preserved outfit slots, summon pools, wish selection, pets and route access");
+        }
+
+        static void CheckGearAndWishes()
+        {
+            var p=ExpeditionProfile.FromJson("");
+            var weapon=p.InSlot(0);
+            p.CompleteGate(2,false);
+            string before=JsonUtility.ToJson(p);
+            p.ToggleLock(weapon);
+            Check(!p.Preset(0,true) && !p.Upgrade(weapon) && !p.Unequip(0),"gear before 1-3");
+            Check(JsonUtility.ToJson(p)==before,"locked gear changed inventory or wallet");
+            p.CompleteGate(3,false);
+            Check(p.Upgrade(weapon),"weapon at 1-3");
+            int slot=EquipmentCodex.WeaponSlots;
+            // A partial outfit edit must neither overwrite nor equip a hidden slot.
+            p.Town.outfit[slot]=int.MaxValue;
+            Check(p.Preset(0,true) && p.Town.outfit[slot]==int.MaxValue,"hidden preset overwritten");
+            Check(p.Unequip(0) && p.Preset(0,false) && p.InSlot(0)==weapon && p.InSlot(slot)==null,"weapon-only preset");
+            p.CompleteGate(4,false);
+            Check(!p.Trade(p.Town.day) && !p.Improve(TownBook.Plaza),"town before 1-5");
+            p.CompleteGate(5,false);
+            Check(p.Trade(p.Town.day) && p.Improve(TownBook.Plaza),"town at 1-5");
+
+            int jewelry=ExpeditionProfile.FirstClearAccessory(0);
+            p.CompleteGate(11,false);
+            p.Town.draws=50;
+            p.Town.chosen=weapon.id+1;
+            before=JsonUtility.ToJson(p);
+            p.Wish(1);
+            Check(p.ClaimWish()==null && p.OpenChest(1,false).Count==0,"summons before 1-12");
+            Check(JsonUtility.ToJson(p)==before,"early summon spent keys or pity progress");
+            p.CompleteGate(12,false);
+            Check(p.ClaimWish()?.id==weapon.id && p.ClaimWish()==null,"weapon wish at 1-12");
+            p.Award(ExpeditionProfile.BundleKeys);
+            int keys=p.Keys;
+            var mixed=p.OpenChest(ExpeditionProfile.BundleDraws);
+            Check(mixed.Count==ExpeditionProfile.BundleDraws && mixed.All(g=>!EquipmentCodex.IsAccessory(g.id))
+                && p.Keys==keys-ExpeditionProfile.BundleKeys,"legacy chest bypassed accessory gate");
+            p.CompleteGate(19,false);
+            p.Town.draws=100;
+            p.Wish(jewelry);
+            Check(p.Town.chosen==weapon.id+1,"premature accessory selection");
+            p.Town.chosen=jewelry+1;
+            before=JsonUtility.ToJson(p);
+            Check(p.ClaimWish()==null && p.OpenChest(1,true).Count==0,"accessories before 1-20");
+            Check(JsonUtility.ToJson(p)==before,"early accessory claim changed state");
+            Check(p.CompleteGate(20,true),"first chapter clear");
+            var first=p.InSlot(slot);
+            Check(first?.id==jewelry && p.Preset(0,true) && p.Town.outfit[slot]==first.uid,"accessory preset at 1-20");
+            Check(p.Unequip(slot) && p.Preset(0,false) && p.InSlot(slot)==first,"restore accessory");
+            Check(p.ClaimWish()?.id==jewelry && p.ClaimWish()==null,"accessory wish at 1-20");
+            Check(EquipmentCodex.IsAccessory(p.OpenChest(1,true).Single().id),"accessory draw at 1-20");
+        }
+
+        static void CheckPets()
+        {
+            var p=ExpeditionProfile.FromJson("");
+            p.CompleteGate(20,true);
+            p.SelectRegion(1);
+            p.CompleteGate(4,false);
+            p.Town.guest=2;
+            p.Town.guestDay=p.Town.day;
+            string before=JsonUtility.ToJson(p);
+            Check(p.Pets.Contains(0) && p.PartyPets(0).Length==0 && p.TravelTeam(0).Length==0,"starter or guest active before 2-5");
+            Check(!p.AssignPet(0,-1,0) && !p.TrainPet(0) && p.OpenPets(1).Count==0,"pet actions before 2-5");
+            Check(JsonUtility.ToJson(p)==before,"locked pet action changed keys, stones or formation");
+            p.CompleteGate(5,false);
+            int stones=p.Stones,cost=p.TrainingCost(0),keys=p.Keys;
+            Check(p.PartyPets(0).Single()==0 && p.TrainPet(0) && p.Stones==stones-cost,"pet training at 2-5");
+            Check(p.OpenPets(1).Count==1 && p.Keys==keys-1,"pet draw at 2-5");
+            Check(p.AssignPet(1,-1,0) && !p.AssignPet(WorkshopDungeon.Lockyard,-1,0),"pet route gate");
+            p.UseDefaultPets(1);
+            p=ExpeditionProfile.Load();
+            Check(p.PartyPets(1).Single()==0 && p.Town.Rank(0)==1,"saved pet team and training");
+            p.CompleteGate(10,false);
+            Check(p.AssignPet(WorkshopDungeon.Lockyard,-1,0),"quarry formation at 2-10");
+        }
+    }
+}

@@ -16,9 +16,10 @@ namespace SevenBells
             PetActivations.Clear();
             if(expeditionTurn==lastPetTurn || hp<=0)return;
             lastPetTurn=expeditionTurn;
-            foreach(var pet in companions)
+            for(int slot=0;slot<companions.Length;slot++)
             {
-                if(expeditionTurn%pet.period!=0)continue;
+                var pet=companions[slot];
+                if(expeditionTurn<=slot || (expeditionTurn-slot)%pet.period!=0)continue;
                 var living=foes.OrderBy(f=>f.y).ThenBy(f=>f.x).ToArray();
                 var lead=living.FirstOrDefault();
                 int power=pet.power;
@@ -91,7 +92,7 @@ namespace SevenBells
                         await Cue(BattleCue.Trap,walker.Cell-Columns);
                         break;
                     case "StarFire":
-                        fire[lead.Cell]=Math.Max(fire[lead.Cell],power);
+                        LightFloor(lead.Cell,power);
                         await Cue(BattleCue.FireFloor,lead.Cell);
                         break;
                     case "MeteorDive":

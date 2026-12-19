@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: be36522dd0514c619d1f8f0094e3d8aa
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Seven Bells Map Titles
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 1a7bc9d2380249558be7d421df50ea1d, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

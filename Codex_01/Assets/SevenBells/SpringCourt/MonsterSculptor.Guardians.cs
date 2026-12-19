@@ -91,7 +91,7 @@ namespace SevenBells
 
             void InsetEye(int side,Vector3 anchor,float r,bool fierce)
             {
-                var look=V(side*.43f,.23f,-1).normalized;
+                var look=V(side*.09f,.21f,-1).normalized;
                 var centre=anchor+look*r*.27f;
                 Eye(mesh,centre,r*1.24f,look);
                 if(fierce){

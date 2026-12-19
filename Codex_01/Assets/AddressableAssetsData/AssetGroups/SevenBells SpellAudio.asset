@@ -1,0 +1,1229 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: SevenBells SpellAudio
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: SevenBells SpellAudio
+  m_GUID: 9893cccfd960f3f4d9e9638f17417aab
+  m_SerializeEntries:
+  - m_GUID: 00e5288acbcf5e96978f87eaeaeeec92
+    m_Address: Audio/SFX/Spells/essence_cast_00
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 03a75916c037560693e8557708d5dbcf
+    m_Address: Audio/SFX/Spells/essence_cast_13
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 03c3809d79bd5375aeac70cc5c1142c1
+    m_Address: Audio/SFX/Spells/essence_hit_48
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 045c482d8e65521ab4e3376306c31a47
+    m_Address: Audio/SFX/Spells/essence_hit_26
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 086ecfffa1dd5aafaab136171d2f0f80
+    m_Address: Audio/SFX/Spells/hit_41
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 08cc3ba0614d5909a77e75a25272c6c0
+    m_Address: Audio/SFX/Spells/hit_14
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 09087d289dc0517fa80334fcc92348b5
+    m_Address: Audio/SFX/Spells/hit_40
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0979bb6689c05d959e874b87f46d0019
+    m_Address: Audio/SFX/Spells/essence_cast_30
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 09dd66d705d65314865457dabd24e48b
+    m_Address: Audio/SFX/Spells/hit_05
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0ce2b40badcc592eb13271beca66cf67
+    m_Address: Audio/SFX/Spells/essence_hit_07
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0d2219f080985f16a84b60fc809c935f
+    m_Address: Audio/SFX/Spells/essence_hit_43
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0e900c15b41952af8dd8052713834085
+    m_Address: Audio/SFX/Spells/cast_35
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0f1b023d167b576caa86c290ea3d8359
+    m_Address: Audio/SFX/Spells/essence_cast_49
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0faebc65b68b5859a868bf3f23df4acd
+    m_Address: Audio/SFX/Spells/hit_19
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 114741b6f8355e37a2b01153c4fc8cb2
+    m_Address: Audio/SFX/Spells/cast_15
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 115a8a1a335c5ad8b29d6072b4ce518b
+    m_Address: Audio/SFX/Spells/hit_29
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 12292d46a00f5b64b757dfa39387b0c3
+    m_Address: Audio/SFX/Spells/hit_38
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 18639505d0be568c8efc23c193325c38
+    m_Address: Audio/SFX/Spells/cast_20
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1b83c28b1f0757dab31badd759613eff
+    m_Address: Audio/SFX/Spells/essence_cast_12
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1d23f53ababb55ca8d344999651a3fea
+    m_Address: Audio/SFX/Spells/essence_hit_39
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1dcec1bb47215c4bac58a4ea7238a4e3
+    m_Address: Audio/SFX/Spells/cast_08
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ea11e00f5035b92933b7f7e4d0fcc1c
+    m_Address: Audio/SFX/Spells/essence_cast_02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1f3e987cc9b15908ac47d683094cec57
+    m_Address: Audio/SFX/Spells/essence_hit_08
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1f63a950cb90591ebaff2971776b11e7
+    m_Address: Audio/SFX/Spells/cast_18
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2023292f9b0f5f8a85f4eaad2e3aea74
+    m_Address: Audio/SFX/Spells/essence_hit_27
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20264ecaf9fd5188af03fb346f3c9722
+    m_Address: Audio/SFX/Spells/hit_02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20c4a20ec75d5f5e97c173dce4058989
+    m_Address: Audio/SFX/Spells/essence_hit_49
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2174f8ea07885db398df25701aab90a1
+    m_Address: Audio/SFX/Spells/essence_cast_18
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 27faaf42c8d2568387a349f5d8f82600
+    m_Address: Audio/SFX/Spells/hit_07
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 28061263d4555148aebbeeabc2128ddf
+    m_Address: Audio/SFX/Spells/hit_17
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2922db2247955492a66b68c677eba821
+    m_Address: Audio/SFX/Spells/cast_12
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2a2ebdba7cd0592c93091b3f32e75fca
+    m_Address: Audio/SFX/Spells/cast_25
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2a3ecb3650855a678db489f739642b2e
+    m_Address: Audio/SFX/Spells/cast_29
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2df33280dbb75c219938312929ebab95
+    m_Address: Audio/SFX/Spells/essence_cast_40
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2e2dfc6426035483a567b3a42b71b212
+    m_Address: Audio/SFX/Spells/hit_20
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2f041770f69f5fedb8d31405d4e16920
+    m_Address: Audio/SFX/Spells/essence_hit_11
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2f3eb3baadd8542d8ee17f7ed3fcfef8
+    m_Address: Audio/SFX/Spells/cast_00
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3017ca3c5abc588e99246e0a0f1f45f0
+    m_Address: Audio/SFX/Spells/essence_cast_37
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 302b773a8d045ee5875e5827c10f16fd
+    m_Address: Audio/SFX/Spells/essence_hit_42
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 306e1ddf0a9a5b188348e78c899bdc4b
+    m_Address: Audio/SFX/Spells/essence_cast_47
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 316588c1777e5f578793b2a40398518c
+    m_Address: Audio/SFX/Spells/cast_31
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 32666ed5d19b575cae17c58c5d6c5890
+    m_Address: Audio/SFX/Spells/essence_hit_14
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 32920466c1a95069a4b45eb3f0f784e9
+    m_Address: Audio/SFX/Spells/essence_cast_24
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 33cfabbdf061546db63209834f74ec9a
+    m_Address: Audio/SFX/Spells/essence_cast_28
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3433ca6c33ed56259d67bde427e69620
+    m_Address: Audio/SFX/Spells/cast_14
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3498831988d45f7e9457013e6f6d536d
+    m_Address: Audio/SFX/Spells/cast_26
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 35abbef1f9255520b37c9c0606da799e
+    m_Address: Audio/SFX/Spells/essence_cast_48
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 36974504f7705ab0a7054db89c527314
+    m_Address: Audio/SFX/Spells/essence_cast_04
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 37a24d657d215a33bae7d1f0cd3cf693
+    m_Address: Audio/SFX/Spells/cast_06
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 39a18806e2e151da860b4b9eb652e264
+    m_Address: Audio/SFX/Spells/hit_44
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3d3487db8ae05ec09935d6fd35a0a959
+    m_Address: Audio/SFX/Spells/hit_37
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3e76cece434854c291d543389a8b3464
+    m_Address: Audio/SFX/Spells/hit_21
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 40e855fb27ea55d4a80e4898e6dde6ef
+    m_Address: Audio/SFX/Spells/hit_36
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 41a755d8f7ab561e9e523bf48068a6fc
+    m_Address: Audio/SFX/Spells/essence_cast_32
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 439fa51fb7b555209c81c5c88e5b4eeb
+    m_Address: Audio/SFX/Spells/cast_49
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 452f194009eb50268822d9c5e1463a75
+    m_Address: Audio/SFX/Spells/cast_11
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 45b7de9b26795bde91365561258747f7
+    m_Address: Audio/SFX/Spells/essence_hit_10
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4618ae06cad8516aaa4a4d196cba153c
+    m_Address: Audio/SFX/Spells/essence_cast_43
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4682dc19aa155fcd996749e84ed12782
+    m_Address: Audio/SFX/Spells/cast_10
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 46d9af46c62755b89bf6ed9d3924c188
+    m_Address: Audio/SFX/Spells/essence_cast_07
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 47bfc2ac25f35ae3b1ca4b26e48f62d8
+    m_Address: Audio/SFX/Spells/cast_19
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 47c25b0d68c751e0b18d617124fff03e
+    m_Address: Audio/SFX/Spells/hit_15
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 47ce924ebf4a5eebb5f017d9ed94220c
+    m_Address: Audio/SFX/Spells/essence_cast_35
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4807ce95d7fd5ef29ba3b5a3323c0d94
+    m_Address: Audio/SFX/Spells/cast_38
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 488a447fc8fa54479ad0d2e1f0a3c95d
+    m_Address: Audio/SFX/Spells/hit_28
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4dfd5ff99a405783a00d4f4291606aaa
+    m_Address: Audio/SFX/Spells/essence_hit_05
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50717ff882e75c21b08e97961509313b
+    m_Address: Audio/SFX/Spells/cast_40
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 533e8adefd965fcba304989916fbae5f
+    m_Address: Audio/SFX/Spells/essence_hit_46
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 537311af1f585eceb51aa08cca7a8ec9
+    m_Address: Audio/SFX/Spells/essence_hit_19
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 54006bb4ce23524e86579aff48e2c755
+    m_Address: Audio/SFX/Spells/essence_hit_29
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 55fd6dca3553537ab1ecbb454add4239
+    m_Address: Audio/SFX/Spells/cast_43
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 580d013f29de5309863a174ca87b612c
+    m_Address: Audio/SFX/Spells/essence_cast_31
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 58261293c1af53858506ddae6dbe890a
+    m_Address: Audio/SFX/Spells/essence_cast_10
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 58293f26dc4b5a14a07568dc7031f650
+    m_Address: Audio/SFX/Spells/hit_08
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5831e32464a455cc9c41043afe5756e5
+    m_Address: Audio/SFX/Spells/cast_41
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d132a2d67625b369b3be1633889a0ea
+    m_Address: Audio/SFX/Spells/hit_34
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5f6fe9bb362155a5b1f7163c245fb18c
+    m_Address: Audio/SFX/Spells/essence_hit_44
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6103a26eef4e50f6a475a185664f34ed
+    m_Address: Audio/SFX/Spells/hit_10
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 61533f0c2f7e546bb241e082e7c74582
+    m_Address: Audio/SFX/Spells/cast_21
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6155c0a565b859aeaca2ab116d13734a
+    m_Address: Audio/SFX/Spells/essence_hit_02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 61a367823b3951a59c02b55880da58bf
+    m_Address: Audio/SFX/Spells/essence_cast_08
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 62954b640929522d9117c7ef5acc0d9c
+    m_Address: Audio/SFX/Spells/essence_hit_18
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6329f529c324577bbc1dde6cff532802
+    m_Address: Audio/SFX/Spells/cast_01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6360a32af2d851179f46b4d74a3ecf79
+    m_Address: Audio/SFX/Spells/hit_43
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 64d40da9984c52d0b18d56d6912259ad
+    m_Address: Audio/SFX/Spells/cast_24
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 669b41f9c07755c5921e1085990407b8
+    m_Address: Audio/SFX/Spells/essence_cast_22
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 67bfc9d759375144b18e235b400ef8e1
+    m_Address: Audio/SFX/Spells/hit_00
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 68a9f758781a506fae4e3f8279888a0e
+    m_Address: Audio/SFX/Spells/essence_cast_15
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6e96e27ae90d570290649000dfdb006c
+    m_Address: Audio/SFX/Spells/essence_hit_04
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 70b77f98c41d5bc2ac3eb42da0acf874
+    m_Address: Audio/SFX/Spells/essence_hit_31
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 70dc719cbe365950988d2aedb9f607e7
+    m_Address: Audio/SFX/Spells/essence_hit_33
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 716f81d0b3c55cbb8a659e4ba82283b5
+    m_Address: Audio/SFX/Spells/essence_cast_42
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7279f61891af560c802592cf92dab4b4
+    m_Address: Audio/SFX/Spells/cast_44
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 740be9b0cbaf55dd85b9bb83f094a04d
+    m_Address: Audio/SFX/Spells/essence_hit_01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 75aae6cd5f2455f889f88254fe7fa0ba
+    m_Address: Audio/SFX/Spells/essence_cast_39
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7629184a6bed507998a396d6f6b31d00
+    m_Address: Audio/SFX/Spells/essence_hit_30
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 76e9079022895fa5a80597d5df5d1b50
+    m_Address: Audio/SFX/Spells/hit_30
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 77c45fc6139753d7b5a6287d45e28050
+    m_Address: Audio/SFX/Spells/essence_cast_09
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 77ef1c66617656acbb0c593db80597ed
+    m_Address: Audio/SFX/Spells/essence_cast_14
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 79730eb30fc1501eb3c044edbcd2ac85
+    m_Address: Audio/SFX/Spells/hit_32
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7adc15a7b33c598391a04d3753ed4eab
+    m_Address: Audio/SFX/Spells/cast_07
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7cdf8d41540e56ec8e98044410d8b0d1
+    m_Address: Audio/SFX/Spells/hit_27
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d39e5453fca5bc59cf9ec1939f02509
+    m_Address: Audio/SFX/Spells/essence_hit_15
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7e16dbc232b85f02b1084821aceb9193
+    m_Address: Audio/SFX/Spells/hit_11
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7f1f15b9af175c95809a7731afdd286e
+    m_Address: Audio/SFX/Spells/hit_39
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8105fe09b8c759d9a5a2452afbd474d1
+    m_Address: Audio/SFX/Spells/essence_cast_29
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 812a84c14ead571a829c7dd70ff5fade
+    m_Address: Audio/SFX/Spells/essence_cast_17
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8197d6b44b5150db8fc0496e8f3c1a66
+    m_Address: Audio/SFX/Spells/cast_45
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 83c62126bf935daba2f708e737a65184
+    m_Address: Audio/SFX/Spells/essence_hit_38
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 85cd9f2217c95de3b2cff087b95b8a7e
+    m_Address: Audio/SFX/Spells/hit_04
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 85ed607408a053578f2c2df97f9aef48
+    m_Address: Audio/SFX/Spells/essence_cast_38
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 861cd6e1730b544da976af69bad4b2f5
+    m_Address: Audio/SFX/Spells/essence_cast_05
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8698888603fc5a24b70fea215a004ad5
+    m_Address: Audio/SFX/Spells/essence_hit_24
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 86a1a95fee8053d69af714ecc7830654
+    m_Address: Audio/SFX/Spells/cast_04
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 885faff2ff3f5d2b9ff263a1c63cd81d
+    m_Address: Audio/SFX/Spells/essence_hit_03
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 88b3f3b3acb15e91a5b682ee51a3fbec
+    m_Address: Audio/SFX/Spells/hit_06
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 89153360715d54238d63f0e722a1d2f7
+    m_Address: Audio/SFX/Spells/cast_47
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8928066f593b5e08ba48c4ff3d47610b
+    m_Address: Audio/SFX/Spells/essence_hit_37
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 89670c684ac45afbbaa36e1d389c8183
+    m_Address: Audio/SFX/Spells/essence_hit_17
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8a13b69263f15b92a78759e2215106d1
+    m_Address: Audio/SFX/Spells/cast_36
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8a79d0be4fe651a38e45acd14698b563
+    m_Address: Audio/SFX/Spells/essence_cast_01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8adf9ec9d1b0559fbe30f2d3475b952a
+    m_Address: Audio/SFX/Spells/essence_hit_22
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8c7fe639eb3c59038f7361e6f0911c35
+    m_Address: Audio/SFX/Spells/hit_18
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8e9a1f99cc1050648284c4974065851f
+    m_Address: Audio/SFX/Spells/essence_hit_20
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8f7f37e594c45a929ee1582362666dc4
+    m_Address: Audio/SFX/Spells/hit_25
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8fd6d21bae045a279ab32d4bd4931227
+    m_Address: Audio/SFX/Spells/hit_03
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 913546593ca858e6a60381530abe5763
+    m_Address: Audio/SFX/Spells/essence_cast_23
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9210ad9a744057a18df2122b6dc5c0e3
+    m_Address: Audio/SFX/Spells/essence_cast_41
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 939566131367578898e25cdabb59da79
+    m_Address: Audio/SFX/Spells/hit_01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 946e5af5e67c5bfbadd92f7a6d3f68ad
+    m_Address: Audio/SFX/Spells/hit_13
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 98325cd897fe585293bea2cbf633f03d
+    m_Address: Audio/SFX/Spells/essence_hit_34
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9941ebd87e175d2e91e9f99ad48e52dd
+    m_Address: Audio/SFX/Spells/hit_49
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 99a047e806d05c5390998d0958676b02
+    m_Address: Audio/SFX/Spells/essence_cast_19
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 99e804aea46051ea805eb176e5c690f9
+    m_Address: Audio/SFX/Spells/essence_cast_03
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9a8e2f30a7da5b81bd8b153f3a302a4f
+    m_Address: Audio/SFX/Spells/cast_37
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9bd5fcd69b0951ca909842556b67a519
+    m_Address: Audio/SFX/Spells/hit_23
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c4f1a2d171f50ef9694b4d548d7a9ee
+    m_Address: Audio/SFX/Spells/essence_hit_21
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c6f2416d8a65d21ab807e2f8f826fbb
+    m_Address: Audio/SFX/Spells/cast_23
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9cc241f1293d58cb886c7dc414468078
+    m_Address: Audio/SFX/Spells/cast_48
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a0748c42093c5c2caecf0a00fa57bbe6
+    m_Address: Audio/SFX/Spells/essence_cast_20
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a474b09484a45a068b81f646fdb920d6
+    m_Address: Audio/SFX/Spells/essence_cast_33
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a5287cabdc215d8ba69f394bd9e2d2fe
+    m_Address: Audio/SFX/Spells/essence_hit_00
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a53af12bafc952e1bf082b7b8cbd2484
+    m_Address: Audio/SFX/Spells/essence_hit_41
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a829c968e610542ebb62aaf4e70248ff
+    m_Address: Audio/SFX/Spells/essence_cast_46
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa447a0b3a9f544b95eebdbd8b6939ce
+    m_Address: Audio/SFX/Spells/hit_33
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ab86c9bf3ed658e78adcfb92da4cd45c
+    m_Address: Audio/SFX/Spells/cast_27
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: abbd32ffb7fe5757a2595cc5033340c7
+    m_Address: Audio/SFX/Spells/essence_hit_45
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ac7b6446712a55408f30680352d8317a
+    m_Address: Audio/SFX/Spells/essence_cast_25
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad1d927b7d965c2b842284ff94cab9f1
+    m_Address: Audio/SFX/Spells/cast_13
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ae20e7ba08515ec7b2c69a86866c29a2
+    m_Address: Audio/SFX/Spells/essence_hit_36
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b03d42edf5245d8ebdc5a3629c4fd9fd
+    m_Address: Audio/SFX/Spells/essence_cast_26
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b17f03043ef352c68abde02592b79ebc
+    m_Address: Audio/SFX/Spells/hit_46
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b22831451b7453dc887d5ff1d3a2e994
+    m_Address: Audio/SFX/Spells/hit_48
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b338711c7e735de39d08cbbd16a64765
+    m_Address: Audio/SFX/Spells/cast_03
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b82d3f64bac55edd9a25a9db1d675ab7
+    m_Address: Audio/SFX/Spells/essence_hit_25
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b95f74a7a1b955e29271b00efc6d79ef
+    m_Address: Audio/SFX/Spells/essence_cast_16
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c0c7a289dee855f98c227518c5c0b2b7
+    m_Address: Audio/SFX/Spells/hit_47
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c1e9007fd1875c5d83a45364e181a3d6
+    m_Address: Audio/SFX/Spells/essence_hit_06
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c38edacb287551d3888338c8008365d9
+    m_Address: Audio/SFX/Spells/essence_hit_35
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c3d37c65de5d5401a435ac7b47424249
+    m_Address: Audio/SFX/Spells/essence_cast_11
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c53433fbb0c355a8bf384097cc5a790d
+    m_Address: Audio/SFX/Spells/essence_cast_06
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c5a24a222c8355a19afd2e87f3bb7a39
+    m_Address: Audio/SFX/Spells/cast_22
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c66e6cb8da16562f8ec2fa3484db726f
+    m_Address: Audio/SFX/Spells/cast_39
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c76f595b3b095e5da8735b3c22c1709c
+    m_Address: Audio/SFX/Spells/essence_hit_13
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c7a89204ebda5930835451cdad7eb022
+    m_Address: Audio/SFX/Spells/hit_45
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c80db808d7e755b6b590e3fae50a5f75
+    m_Address: Audio/SFX/Spells/essence_cast_21
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c9d4b20515215674bc86909217d994bd
+    m_Address: Audio/SFX/Spells/cast_16
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca3fe75b9b7b528e8b7b2a6e9f86452a
+    m_Address: Audio/SFX/Spells/essence_hit_32
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc501ab0b7f9595c99aa74275543f703
+    m_Address: Audio/SFX/Spells/essence_hit_12
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd6a4c90022054246a2cbf9f164f1784
+    m_Address: pack/SpellAudio
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ce5c9f6428245de6b48aa0a4b900cac6
+    m_Address: Audio/SFX/Spells/cast_05
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ce6a528417cc54c4ab5552b5dff623a7
+    m_Address: Audio/SFX/Spells/hit_22
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d0eb0812c32a59e8969749ef676acd1c
+    m_Address: Audio/SFX/Spells/essence_cast_34
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d31c992973c5543991d94d4ea0672fec
+    m_Address: Audio/SFX/Spells/hit_42
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d8f022a85a485dccbc5b62acb81c1a3e
+    m_Address: Audio/SFX/Spells/cast_46
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dcce7bdbd14f5a9c9ea0ce49e0b4059e
+    m_Address: Audio/SFX/Spells/cast_33
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: deb7903e461e5440a286abfb4ee3ef59
+    m_Address: Audio/SFX/Spells/hit_16
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: deef378ccaa8591c8f1c3866e9905de7
+    m_Address: Audio/SFX/Spells/hit_09
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e3611575ac5a5bc2959038b97ce41fd3
+    m_Address: Audio/SFX/Spells/cast_28
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e41bc46bfe215866afc3a04444386bb1
+    m_Address: Audio/SFX/Spells/cast_30
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e70260fbdd89597e9baff4d70cd0aceb
+    m_Address: Audio/SFX/Spells/cast_09
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e8a57fe4abdd545cb8aebcf8c9906f52
+    m_Address: Audio/SFX/Spells/cast_34
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e9e8bd0f735c53f5b0d52d96c86dc8d5
+    m_Address: Audio/SFX/Spells/hit_24
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ea9f0ad923db58049cca30523293d596
+    m_Address: Audio/SFX/Spells/hit_35
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eafb1525f8b05a098782d8a15936d805
+    m_Address: Audio/SFX/Spells/essence_cast_45
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb1569b0765f564ba3d0db2879b918bc
+    m_Address: Audio/SFX/Spells/essence_cast_44
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ed90d753f50d5e9b8e6340e7ec3ab6dd
+    m_Address: Audio/SFX/Spells/cast_42
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eece0d2a29495fcab6e8420fd00c8a7c
+    m_Address: Audio/SFX/Spells/hit_26
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f163d2945cdf582aa96b9a1173258299
+    m_Address: Audio/SFX/Spells/essence_hit_23
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f17fc9ac957154498d20bd51066ffb1a
+    m_Address: Audio/SFX/Spells/essence_cast_36
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f2b6f4fa6ca0512ea293ef3f308d7f74
+    m_Address: Audio/SFX/Spells/essence_hit_28
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f32a63e684185719adccbf5981e70ab9
+    m_Address: Audio/SFX/Spells/essence_hit_40
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f535dc506ab352969e2b34f47d382ac2
+    m_Address: Audio/SFX/Spells/essence_hit_16
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f72c78e0b8c1554898ebc83b063bbba3
+    m_Address: Audio/SFX/Spells/cast_32
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f9d4c4a5d81a52c8b4c6d8d91122cf5b
+    m_Address: Audio/SFX/Spells/essence_hit_47
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f9e60c24012d5fe2b8874c7412f07f96
+    m_Address: Audio/SFX/Spells/cast_02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fb21d7c29a9b56e0884768517db06340
+    m_Address: Audio/SFX/Spells/hit_12
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fba8b9748430531e9848691cdd3faa78
+    m_Address: Audio/SFX/Spells/cast_17
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fcfeff1d9bc955628a0d2cc841314f71
+    m_Address: Audio/SFX/Spells/hit_31
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fd6600373a5956b8925f1cc9f5fbf36b
+    m_Address: Audio/SFX/Spells/essence_cast_27
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fdfcac6273b65a6aad2f0dfb3140cadb
+    m_Address: Audio/SFX/Spells/essence_hit_09
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: c063cecb6436d03419081f2f654a0e9e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 563e3c7cfc5ce8f4d90a9346e38918c1, type: 2}
+    - {fileID: 11400000, guid: 6abd7cb9f594f684282b68275d52a28f, type: 2}

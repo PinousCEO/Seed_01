@@ -114,7 +114,7 @@ namespace SevenBells
                     for(int k=0;k<8;k++)bounds.Encapsulate(mat.MultiplyPoint3x4(rest.center+Vector3.Scale(rest.extents,
                         new Vector3((k&1)==0?-1:1,(k&2)==0?-1:1,(k&4)==0?-1:1))));
                 }
-                if(!heralded && age>=(guardian?.52f:.23f)){
+                if(!heralded && age>=.54f){
                     heralded=true;
                     Vfx.HeraldBoss(FoePoint(actor.foe),tint,Mathf.Max(bounds.extents.x,bounds.extents.z),guardian?battle.Region:0);
                 }

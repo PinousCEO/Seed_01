@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1890a677908a59345a9aa739f444dca8, type: 3}
+  m_Name: Transitions
+  m_EditorClassIdentifier: Assembly-CSharp::SevenBells.ContentPack
+  paths:
+  - TabTransitions/Chart
+  - TabTransitions/ChartTiming
+  - TabTransitions/Compass
+  - TabTransitions/CompassTiming
+  - TabTransitions/Forge
+  - TabTransitions/ForgeTiming
+  - TabTransitions/Market
+  - TabTransitions/MarketTiming
+  - TabTransitions/PaperSweep
+  - TabTransitions/Sluice
+  - TabTransitions/SluiceTiming
+  - TabTransitions/Summon
+  - TabTransitions/SummonTiming
+  - TabTransitions/Watermill
+  - TabTransitions/WatermillTiming
+  objects:
+  - {fileID: 4900000, guid: c48dfb6e5868cd54b81622a653a1d821, type: 3}
+  - {fileID: 4900000, guid: 1803fc0a447f4244b90568d265bd8595, type: 3}
+  - {fileID: 4900000, guid: 73209bd2bc899cf4b80fc97fab36edb8, type: 3}
+  - {fileID: 4900000, guid: 5deb11024badb0d43a895e1cd37a93ad, type: 3}
+  - {fileID: 4900000, guid: f472011e350ad0047969c1c3af199e36, type: 3}
+  - {fileID: 4900000, guid: d6a2463e418d4ec488b6e289fb2908a6, type: 3}
+  - {fileID: 4900000, guid: fc82b51af4523c849bd137f2fc40c53c, type: 3}
+  - {fileID: 4900000, guid: 975d79478537ee64a90d12d9c2f12656, type: 3}
+  - {fileID: 8300000, guid: 4334d8a8c09cb29499cfa1479352b778, type: 3}
+  - {fileID: 4900000, guid: ebc03c223352ad345b2e35eeb7e3f8c8, type: 3}
+  - {fileID: 4900000, guid: 88b1c9d7a6b1dea4f84a52aab1eb40de, type: 3}
+  - {fileID: 4900000, guid: b09ed6631e1a9f449acb63a57a5ed858, type: 3}
+  - {fileID: 4900000, guid: 03dc8ad47ed385445b7c89adfd579ce2, type: 3}
+  - {fileID: 4900000, guid: 7a72e93f515800e4f8e069a2c1915fcf, type: 3}
+  - {fileID: 4900000, guid: 0a22949df64d4324cb556770e6ab3487, type: 3}

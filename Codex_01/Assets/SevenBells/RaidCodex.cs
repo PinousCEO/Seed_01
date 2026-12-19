@@ -83,6 +83,11 @@ namespace SevenBells
         static readonly int[] ExperienceByRole={2,3,4,12,5};
         public static int ExperienceFor(int species) => ExperienceByRole[species%5];
         public static int Breach(int id) => (BreachPower[id%5]*(36+id/5)+6)/12;
+        // After chapter five the first-clear accessories cover every slot.
+        // Ease back when the second sentinel and shorter approaches take over.
+        static readonly int[] breachPercent={100,105,110,115,128,145,158,186,196,202,186,199,203,188,201,205,207,192,194,195};
+        internal static int CampaignBreach(int id,bool leader)=>
+            BellBattle.Percent(Breach(id),breachPercent[id/5]+(leader?id/5*2:0));
         public static int Armor(int id) => id%5==4?2:TraitFor(id)==6||TraitFor(id)==3?1:0;
         public static int Health(int id,int room) => (id%5==3?3:5)*(BaseHealth[id%5]+room+Math.Max(0,room-4)+(id/5%3)+(id%5==3?room*2:0));
         public static int Period(int id) => 3+(id/5+id%5)%2;
@@ -94,7 +99,7 @@ namespace SevenBells
             "전진 중 같은 행에 아군이 있으면 한 번 그 아군에게 방어도 +1.","3번째 줄에 들어오면 한 번 최대 체력의 2%를 회복합니다."};
         static readonly string[] Roles={"앞칸이 비면 한 칸 전진합니다.","주기마다 돌파 공격력의 50%로 성문을 쏩니다.","주기마다 남은 지원병 한 마리를 앞당겨 부릅니다.","첫 줄을 돌파하면 후열로 돌아가 다시 진군합니다.","주기마다 다른 아군 하나에 방어도 2를 줍니다."};
         public static string Behavior(int id) => Roles[id%5]+" "+Traits[TraitFor(id)];
-        public static string CombatStats(int id) => "약점 "+BellCodex.Colors[Weakness(id)]+" · 돌파 "+Breach(id)+" 피해"+(Armor(id)>0?" · 방어도 "+Armor(id)+" (피해 1당 1 소모)":"");
+        public static string CombatStats(int id) => "약점 "+BellCodex.Colors[Weakness(id)]+" · 원정 돌파 "+CampaignBreach(id,id%5==3)+" 피해"+(Armor(id)>0?" · 방어도 "+Armor(id):"");
         public static string Ability(int id) => Behavior(id)+"\n"+CombatStats(id);
         public static readonly string[] StageNames={"물안개 초소","두 갈래 길","신호 봉화","갑주의 문","갈라진 성벽","마지막 교량","종루의 주인"};
         public static readonly int[] Reserves={2,3,4,6,7,8,0};
@@ -103,34 +108,153 @@ namespace SevenBells
             new[]{4,0,-1,2,1,-1},new[]{0,1,2,-1,4,0},new[]{4,1,2,0,2,1},new[]{0,4,-1,3,-1,4}};
         public static string Brief(int room) => new[]{"첫 줄에 선 적은 다음 전진 때 돌파합니다.","성문을 노리는 사수를 먼저 처치하세요.","소환수를 끊어 후열 지원을 늦추세요.","방어도를 벗긴 뒤 약점 속성으로 공격하세요.","빈 열을 확인하고 전방에 주문을 모으세요.","지원병이 매 턴 보충됩니다. 앞줄을 확보하세요.","우두머리를 처치하세요. 돌파를 허용하면 후열에서 다시 옵니다."}[room-1];
 
+        // A spell is element*10 + slot. No slot means the same thing in two schools: fire blasts and
+        // leaves burning ground, ice delays and pushes, lightning chains, nature poisons, traps and
+        // drains, light shields, heals and judges.
         public static readonly string[] SpellNames={
-            "파이어볼","쌍둥이 화염탄","메테오","화염 방사","화염 폭발","연쇄 화염","불기둥","화염 방벽","불바다","인페르노",
-            "아이스 볼트","쌍둥이 얼음창","얼음 가시","얼음 창","서리 폭발","연쇄 빙결","빙하 강타","얼음 방벽","눈사태","블리자드",
-            "라이트닝 볼트","쌍둥이 전격","천둥 강타","전격 관통","전기 폭발","체인 라이트닝","낙뢰","전기 방벽","뇌우","썬더스톰",
-            "독침","쌍둥이 독침","뿌리 강타","가시 덩굴","포자 폭발","연쇄 덩굴","독 구름","가시 방벽","꽃잎 폭풍","자연의 분노",
-            "빛의 화살","쌍둥이 빛화살","심판의 빛","빛의 창","빛의 폭발","연쇄 섬광","천벌","신성 보호막","빛의 파도","홀리 노바"};
-        static readonly int[] HitPercents={70,95,185,105,110,90,155,90,115,85};
-        static readonly string[] Targets={"첫 적","가까운 두 적","체력이 가장 높은 적","명중 지점과 같은 세로줄의 모든 적","대상과 상하좌우 적","가까운 세 적","가장 앞선 적","가장 앞선 적","명중 지점과 같은 가로줄의 모든 적","모든 적"};
+            "파이어볼","화염병","메테오","화염 방사","화염 폭발","번지는 불","불기둥","불의 장막","불바다","인페르노",
+            "아이스 볼트","얼음 족쇄","얼음 감옥","얼음 창","서리 고리","고드름 낙하","빙하 강타","빙벽","눈사태","블리자드",
+            "라이트닝 볼트","갈래 번개","과부하","전도","낙뢰","체인 라이트닝","축전","감전","연쇄 폭풍","썬더스톰",
+            "독침","가시 덫","생명 흡수","기생 씨앗","포자 폭발","맹독","독 구름","가시 울타리","꽃잎 폭풍","자연의 분노",
+            "빛의 화살","치유의 빛","심판의 빛","낙인","응징의 빛","단죄","빛의 검","신성 보호막","축복","홀리 노바"};
+        static readonly int[] HitPercents={
+            70,140,150,105,110,140,155, 75,100, 85,
+            70, 95,165,115, 70, 85,155, 75,115, 65,
+            70, 80,185, 80, 40, 90,130, 90, 45, 38,
+            62,125,150, 60,110,155,110, 90, 65, 70,
+            70,100,185,105,110,145,155, 90,100, 75};
+        public const int EssenceBoost=50, EssenceShots=2;
+        public const int GlacierBonus=50, FreezeTurns=2;
+        public const int BoltCount=3, ChainLength=5, ChainStep=10, ChargeStep=45, ChargeLimit=4, StunTurns=2, StormBounces=4, StormBolts=2, StormTurns=2;
+        public const int VenomBonus=45, VenomTurns=3, PetalCount=5, WrathStep=30, WrathLimit=4, LeechPercent=25;
+        public const int MendPercent=3, BrandTurns=3, RetributionStep=12, BlessPercent=15;
+        public static int HitPercent(int id,int power=0) => HitPercents[id]+power;
+        // The second number of a spell that has two: a splash, a spreading burn, a seed's bloom.
+        public static int SidePercent(int id,int power=0) =>
+            BellBattle.Percent(HitPercent(id,power),id switch {2=>40,21=>55,33=>120,_=>100});
         public static readonly string[] Riders={"명중한 적에게 2턴 화상 (턴당 공격력 "+BellBattle.StatusPercent+"%, 재명중 시 지속 시간 갱신)","첫 적의 다음 이동 1회 지연","다른 적 하나에게 공격력 40% 추가 타격","첫 적에게 2턴 중독 (턴당 공격력 "+BellBattle.StatusPercent+"%)","최대 체력 2%만큼 보호막"};
-        public const int EssenceBoost=50;
-        public static int HitPercent(int form,int power=0) => HitPercents[form]+power;
-        public static string HitRule(int form,int power=0) => Targets[form]+"에게 공격력 "+HitPercent(form,power)+"% 피해"+(form==7?" · 최대 체력 5%만큼 보호막":"");
-        public static string SpellRule(int id) => SpellRule(id,0);
-        public static string SpellRule(int id,int power)
+        static readonly string Floor=" 불바닥 (턴당 공격력 "+BellBattle.StatusPercent+"%)", Snare=" (밟으면 이동 1회 지연 및 2턴 중독)";
+        // {m} the spell's percent, {s} its second percent, {b} the percent with its bonus.
+        static readonly string[] Bodies={
+            "각 탄은 무작위 적에게 공격력 {m}% 피해",
+            "첫 적에게 공격력 {m}% 직격 피해와 2턴 화상(재명중 시 갱신) · 직격 칸을 제외한 주변 1칸(대각선 포함)에서 서로 다른 3칸을 무작위로 골라 3턴 불바닥 생성 · 화상과 불바닥은 각각 턴당 공격력 "+BellBattle.StatusPercent+"% 피해",
+            "적이 가장 많이 모인 곳에 떨어져 중심의 적에게 공격력 {m}%, 주변 8칸의 적에게 {s}% 피해",
+            "첫 적과 바로 뒷줄 부채꼴 범위의 적에게 공격력 {m}% 피해",
+            "첫 적과 상하좌우 적에게 공격력 {m}% 피해",
+            "첫 적에게 공격력 {m}% 피해 · 불이 번져 모든 적에게 2턴 화상 (턴당 공격력 "+BellBattle.StatusPercent+"%)",
+            "첫 적에게 공격력 {m}% 피해 · 그 칸에 3턴"+Floor,
+            "맨 앞줄의 모든 적에게 공격력 {m}% 피해 · 그 줄 전체에 3턴"+Floor,
+            "첫 적과 주변 8칸의 적에게 공격력 {m}% 피해 · 그 9칸에 2턴"+Floor,
+            "모든 적에게 공격력 {m}% 피해",
+
+            "각 탄은 성문에 가장 가까운 적에게 공격력 {m}% 피해",
+            "가장 앞선 두 적에게 공격력 {m}% 피해 · 두 적 모두 다음 이동 1회 지연",
+            "첫 적에게 공격력 {m}% 피해 · "+FreezeTurns+"턴 빙결 (이동과 행동 정지, 우두머리와 지원병은 1턴)",
+            "첫 적과 같은 세로줄의 모든 적에게 공격력 {m}% 피해",
+            "앞쪽 두 줄의 모든 적에게 공격력 {m}% 피해",
+            "세로줄마다 맨 앞의 적에게 공격력 {m}% 피해",
+            "가장 앞선 적에게 공격력 {m}% 피해 · 이미 발이 묶인 적이면 {b}%",
+            "맨 앞줄의 모든 적에게 공격력 {m}% 피해 · 뒤가 비면 한 칸 밀어냄 (우두머리·지원병 제외)",
+            "첫 적과 같은 세로줄의 모든 적에게 공격력 {m}% 피해 · 뒤가 비면 한 칸 밀어냄 (우두머리·지원병 제외)",
+            "모든 적에게 공격력 {m}% 피해 · 앞선 세 적의 다음 이동 1회 지연",
+
+            "첫 탄은 명중한 적, 다음 탄부터는 가장 가까운 다른 적으로 튀며 공격력 {m}% 피해",
+            "첫 적에게 공격력 {m}%, 두 갈래는 가까운 다른 적에게 {s}%씩 (대상이 부족하면 살아남은 첫 적에게)",
+            "첫 적의 방어도를 모두 벗기고 공격력 {m}% 피해",
+            "첫 적과 같은 가로줄·세로줄의 모든 적에게 공격력 {m}% 피해",
+            "무작위 적에게 벼락 "+BoltCount+"회. 회당 공격력 {m}% 피해",
+            "첫 적부터 가까운 적으로 "+ChainLength+"마리까지 연쇄. 공격력 {m}%에서 튈 때마다 "+ChainStep+"%p 감소",
+            "첫 적에게 공격력 {m}% 피해 · 이번 턴 낙하 연쇄 1회마다 +"+ChargeStep+"%p (최대 +"+ChargeStep*ChargeLimit+"%p)",
+            "행동이 가장 임박한 사수·소환수·지원병에게 (없으면 선두에게) 공격력 {m}% 피해 · 행동을 "+StunTurns+"턴 늦춤",
+            "번개가 적들 사이를 최대 "+StormBounces+"번 튐. 회당 공격력 {m}% 피해 (한 마리만 남으면 1회 더 타격)",
+            "무작위 벼락 "+StormBolts+"회 (같은 적도 가능) · 회당 공격력 {m}% 피해 · 이번 턴과 다음 턴 끝에도 "+StormBolts+"회씩",
+
+            "모든 탄이 명중한 적에게 몰려 공격력 {m}% 피해 · 탄마다 중독 +1턴",
+            "첫 적에게 공격력 {m}% 피해 · 그 앞 빈칸에 덫 설치"+Snare,
+            "첫 적에게 공격력 {m}% 피해 · 준 피해의 "+LeechPercent+"%만큼 성문 회복",
+            "첫 적에게 공격력 {m}% 피해와 씨앗. 다음 턴 끝에 발아해 숙주와 가까운 두 적에게 {s}% 피해 · 숙주가 먼저 쓰러지면 가장 가까운 적에게 옮겨감",
+            "첫 적에게 공격력 {m}% 피해 · 첫 적과 주변 8칸의 적에게 2턴 중독",
+            "첫 적에게 공격력 {m}% 피해 (이미 중독된 적이면 {b}%) · 중독 +"+VenomTurns+"턴",
+            "맨 뒷줄의 모든 적에게 공격력 {m}% 피해 · 2턴 중독",
+            "가장 앞선 적에게 공격력 {m}% 피해 · 성문 앞줄의 빈칸마다 덫 설치"+Snare,
+            "중독되지 않은 적부터 "+PetalCount+"마리에게 공격력 {m}% 피해 · 2턴 중독",
+            "모든 적에게 공격력 {m}% 피해 · 남은 중독 1턴당 +"+WrathStep+"%p (최대 +"+WrathStep*WrathLimit+"%p) · 2턴 중독",
+
+            "각 탄은 체력이 가장 낮은 적에게 공격력 {m}% 피해",
+            "첫 적에게 공격력 {m}% 피해 · 성문 최대 체력의 "+MendPercent+"% 회복",
+            "체력이 가장 높은 적에게 공격력 {m}% 피해",
+            "첫 적에게 공격력 {m}% 피해 · "+BrandTurns+"턴 표식 (표식이 있는 적은 속성 공격으로 받는 피해 +20%)",
+            "가장 앞선 적에게 공격력 {m}% 피해 · 성문이 잃은 체력 10%마다 +"+RetributionStep+"%p",
+            "체력이 절반 이하인 모든 적에게 공격력 {m}% 피해. 그런 적이 없으면 가장 약해진 적 하나에게",
+            "가장 앞선 적에게 공격력 {m}% 피해 · 쓰러뜨리고 남은 피해는 다음 적에게 이어짐",
+            "가장 앞선 적에게 공격력 {m}% 피해 · 최대 체력 7%만큼 보호막",
+            "첫 적에게 공격력 {m}% 피해 · 다음 턴까지 공격력 +"+BlessPercent+"%",
+            "모든 적에게 공격력 {m}% 피해 · 최대 체력 2%에 맞힌 적 하나당 1%를 더한 보호막"};
+        // Compact battle list and equipment card copy. A second line can replace the school rider.
+        static readonly string[] Lines={
+            "무작위 적 · 발당 {m}%","첫 적 직격 {m}% · 화상 2턴 (턴당 "+BellBattle.StatusPercent+"%)\n주변 1칸 내 무작위 3칸에 3턴 불바닥","밀집 지점 {m}% · 주변 8칸 {s}%","첫 적과 바로 뒷줄 부채꼴 · {m}% 피해","첫 적과 상하좌우 · {m}% 피해",
+            "첫 적 {m}% · 모든 적에게 화상 2턴","첫 적 {m}% · 그 칸에 3턴 불바닥","맨 앞줄 {m}% · 줄 전체 3턴 불바닥","주변 9칸 {m}% · 2턴 불바닥","모든 적 · {m}% 피해",
+
+            "성문에 가장 가까운 적 · 발당 {m}%","선두 두 적 {m}% · 둘 다 이동 지연","첫 적 {m}% · "+FreezeTurns+"턴 빙결","첫 적의 세로줄 전체 · {m}% 피해","앞쪽 두 줄 · {m}% 피해",
+            "세로줄마다 맨 앞 적 · {m}% 피해","선두 {m}% · 발 묶인 적이면 {b}%","맨 앞줄 {m}% · 한 칸 밀어냄","첫 적의 세로줄 {m}% · 한 칸 밀어냄","모든 적 {m}% · 앞선 세 적 이동 지연",
+
+            "가까운 적으로 튀는 연쇄 · 발당 {m}%","첫 적 {m}% · 두 갈래 {s}%씩 (없으면 첫 적에게)","첫 적 방어도 제거 · {m}% 피해","첫 적의 가로줄·세로줄 전체 · {m}% 피해","무작위 벼락 "+BoltCount+"회 · 회당 {m}%",
+            ChainLength+"연쇄 · {m}%에서 "+ChainStep+"%p씩 감소","첫 적 {m}% · 낙하 연쇄마다 +"+ChargeStep+"%p","행동 임박한 적 {m}% · 행동 "+StunTurns+"턴 지연","적 사이를 "+StormBounces+"번 튐 · 회당 {m}%","벼락 2회 {m}% · 이번·다음 턴 끝에도 2회씩",
+
+            "한 적에게 집중 · 발당 {m}% · 중독 +1턴","첫 적 {m}% · 그 앞에 덫 설치","첫 적 {m}% · 준 피해의 "+LeechPercent+"% 회복","첫 적 {m}% · 다음 턴 끝 발아, 가까운 둘까지 {s}%","첫 적 {m}% · 주변 8칸까지 2턴 중독",
+            "첫 적 {m}% (중독 시 {b}%) · 중독 +"+VenomTurns+"턴","맨 뒷줄 {m}% · 2턴 중독","선두 {m}% · 성문 앞줄 빈칸에 덫","적 "+PetalCount+"마리 {m}% · 2턴 중독","모든 적 {m}% · 중독 1턴당 +"+WrathStep+"%p",
+
+            "체력이 가장 낮은 적 · 발당 {m}%","첫 적 {m}% · 최대 체력 "+MendPercent+"% 회복","최고 체력 적 · {m}% 피해","첫 적 {m}% · "+BrandTurns+"턴 표식 (속성 피해 +20%)","선두 {m}% · 잃은 체력 10%마다 +"+RetributionStep+"%p",
+            "체력 절반 이하 전부 (없으면 잔여 비율 최저 1명) · {m}%","선두 {m}% · 남는 피해 이월","선두 {m}% · 최대 체력 7% 보호막","첫 적 {m}% · 다음 턴까지 공격력 +"+BlessPercent+"%","모든 적 {m}% · 보호막 2% + 적 하나당 1%"};
+        // Whom the example on the equipment card shows being hit, and where on its 3x3 field.
+        // Bit i is tile (i%3, i/3); the bottom row is the one nearest the gate.
+        static readonly string[] Aims={
+            "무작위","불바닥 예시\n중심 외 무작위 3칸","밀집 지점","부채꼴","십자 범위","화상 전염","불기둥","맨 앞줄","주변 9칸","전체 공격",
+            "선두 집중","선두 두 적","빙결","세로 관통","앞쪽 두 줄","줄마다 선두","선두 강타","앞줄 밀어내기","세로줄 밀어내기","전체와 지연",
+            "연쇄 도약","세 갈래","방어 파괴","가로·세로 관통","무작위 벼락","연쇄","연쇄 충전","행동 지연","튕기는 번개","머무는 먹구름",
+            "집중과 중독","덫 설치","흡수","씨앗","주변 중독","중독 누적","맨 뒷줄","성문 앞 덫","여러 적 중독","중독 비례",
+            "최저 체력","회복","최고 체력","표식","역경 강화","약해진 적 전부","선두와 이월","선두와 보호막","공격력 강화","전체와 보호막"};
+        // Only the centre takes the bottle's direct hit. Show three example fires separately.
+        internal const int BottleFloorExample=(1<<0)|(1<<5)|(1<<7);
+        static readonly int[] Masks={
+            0x10a,0x010,0x1ff,0x03a,0x0ba,0x1ff,0x010,0x007,0x1ff,0x1ff,
+            0x002,0x003,0x010,0x092,0x03f,0x10a,0x002,0x007,0x092,0x1ff,
+            0x01a,0x02a,0x010,0x0ba,0x10a,0x155,0x010,0x080,0x145,0x10a,
+            0x010,0x012,0x010,0x0ba,0x1ff,0x010,0x1c0,0x007,0x155,0x1ff,
+            0x002,0x010,0x010,0x010,0x002,0x111,0x012,0x002,0x010,0x1ff};
+        static string Fill(string text,int id,int power)
         {
-            int form=id%10,element=id/10;
-            string basic=form==0
-                ? BellCodex.Colors[element]+" 보석을 깨면 보석당 1발. 각 탄은 무작위 적에게 공격력 "+HitPercent(form,power)+"% 피해"
-                : BellCodex.Colors[element]+" 보석을 맞출 때마다 "+HitRule(form,power);
-            return basic+" · "+Riders[element];
+            int hit=HitPercent(id,power);
+            return text.Replace("{m}",hit.ToString()).Replace("{s}",SidePercent(id,power).ToString())
+                .Replace("{b}",(hit+(id==16?GlacierBonus:id==35?VenomBonus:0)).ToString());
         }
+        // Spells whose own text already says what their school adds to every cast.
+        static bool RiderInBody(int id) => id is 1 or 5 or 11 or 12 or 19 or 34 or 36 or 38 or 39 or 47 or 49;
+        public static string ShortRider(int element,bool strongerPoison=false)=>element switch {
+            0=>"화상 2턴 · 턴당 "+BellBattle.StatusPercent+"%", 1=>"첫 적 이동 1회 지연", 2=>"다른 적 1마리 추가 40%",
+            3=>(strongerPoison?"중독 3턴 · 턴당 ":"중독 2턴 · 턴당 ")+BellBattle.StatusPercent+"%", _=>"최대 체력의 2% 보호막"
+        };
+        // The school's extra in one line, or nothing when the spell's own line covers it.
+        public static string SpellRider(int id,bool strongerPoison=false) =>
+            RiderInBody(id) && !strongerPoison ? "" : ShortRider(id/10,strongerPoison);
+        // What one cast does. An essence casts the same spell; a starting spell cast that way is a short volley.
+        public static string SpellBody(int id,int power=0,bool essence=false) =>
+            (essence && id%10==0?EssenceShots+"발. ":"")+Fill(Bodies[id],id,power)+(RiderInBody(id)?"":" · "+Riders[id/10]);
+        public static string SpellLine(int id,int power=0,bool essence=false) =>
+            (id%10!=0?"":essence?EssenceShots+"발 · ":"보석당 1발 · ")+Fill(Lines[id],id,power);
+        public static string SpellAim(int id) => Aims[id];
+        public static int SpellMask(int id) => Masks[id];
+        public static string SpellRule(int id) => SpellRule(id,0);
+        public static string SpellRule(int id,int power) =>
+            BellCodex.Colors[id/10]+(id%10==0?" 보석을 깨면 보석당 1발. ":" 보석을 맞출 때마다 ")+SpellBody(id,power);
         public static readonly string[] NewHeroes={"유성장인 마라","빙해제독 오르반","뇌종사 키라","녹음약사 유안","향로사 아델","은침검사 렌","적사무 라심","빙각사 이사","폭풍전령 테오","녹각지기 로완","등불기사 아몬","천구사 베가","탄광장 헤다","빙해잠수부 네리","뇌금연주자 소율","장미독사 자라","성문지기 에단","환경사 미라","가마지기 단","설응사 프레야","뇌항사 사일","균사현자 오도","성시계사 유라","성도사 로엔",
             "화약사 보라","유리직공 엘리","뇌봉지기 타룬","우산검객 린","서기관 노아",
             "등대수 리브","설종사 카야","천둥무희 유리","과수원장 토마","해무녀 소라",
             "화륜수 레나","빙서가 이안","낙뢰판관 메브","수련사 루타","유리왕자 하온",
             "화산도예가 라바","서리재봉 피오","전보사 니콜","양치기 디아","별길지기 시온"};
         public static int Element(int hero) => hero>=30?(hero-30)%5:hero%6==5?(hero/6+1)%5:hero%6;
-        // Indexed by permanent weapon prototype. Each element has one weapon for every spell.
+        // Indexed by permanent weapon prototype: the slot of its spell within its school.
+        // Each school has one weapon for every one of its ten spells.
         static readonly int[] StarterForms={0,0,0,0,0,5,2,1,1,4,4,3,1,2,2,3,3,2,6,4,5,6,7,1,4,8,8,5,2,3,5,7,4,7,5,9,6,7,1,6,8,9,6,8,9,7,3,9,9,8};
         static readonly string[] PassiveRules={
             "기본 주문 피해 계수 +20%p","첫 적 뒤 한 칸에 공격력 60% 피해","첫 적과 가까운 다른 적에게 공격력 45% 피해",

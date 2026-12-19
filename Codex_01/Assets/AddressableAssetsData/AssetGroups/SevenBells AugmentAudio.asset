@@ -1,0 +1,803 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: SevenBells AugmentAudio
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: SevenBells AugmentAudio
+  m_GUID: bf280d3538e927645bfce7588fca9d74
+  m_SerializeEntries:
+  - m_GUID: 0208e00828415d189afa7cc823afb38e
+    m_Address: Audio/SFX/Augments/augment_072
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 02b2079810515815a28636861f0063da
+    m_Address: Audio/SFX/Augments/augment_057
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 03bebdfc45235b14b4475f4bb750aeeb
+    m_Address: Audio/SFX/Augments/augment_036
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 03fca300717754f683ac46965ede9a7c
+    m_Address: Audio/SFX/Augments/contact_054
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0400100870af541da9f22de54c3add10
+    m_Address: Audio/SFX/Augments/augment_100
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 045bb77cfdf7576dae31d1c94fb01e7b
+    m_Address: Audio/SFX/Augments/augment_096
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0565eb80b17c555885875430537d70e8
+    m_Address: Audio/SFX/Augments/augment_067
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 099044bf23a9519492aec866cf89e03d
+    m_Address: Audio/SFX/Augments/augment_048
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0af3115092065feeac1a016782dd899e
+    m_Address: Audio/SFX/Augments/augment_044
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0ba0277e8f725c07b720f47c1e6fae6c
+    m_Address: Audio/SFX/Augments/augment_033
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0c34238b91f055a8acff11e441c26122
+    m_Address: Audio/SFX/Augments/augment_045
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0fdaff9f9a645e488abd4006fefce818
+    m_Address: Audio/SFX/Augments/augment_054
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 151e8c0c891e5821a978e89bc148e679
+    m_Address: Audio/SFX/Augments/augment_084
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 16d0161978a6548da6ede58ecfa8f123
+    m_Address: Audio/SFX/Augments/augment_080
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1a71097a5050500bab2199c6126959e1
+    m_Address: Audio/SFX/Augments/augment_030
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1b9bd29fed3a5aaea770497302a8be84
+    m_Address: Audio/SFX/Augments/augment_039
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 23c20dfe28655039bfdfab7b72e36279
+    m_Address: Audio/SFX/Augments/augment_097
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 24c06fa90b2966e4db01d64eb17bc3db
+    m_Address: pack/AugmentAudio
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2ccc38ccb7085f4387b779fa04194393
+    m_Address: Audio/SFX/Augments/contact_072
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2e332dfce1d35831bfe2f5734a73a450
+    m_Address: Audio/SFX/Augments/contact_024
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3211475dad9156a6b5cc87db8eb7d179
+    m_Address: Audio/SFX/Augments/augment_092
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 365a16e30893546f811569005d03662d
+    m_Address: Audio/SFX/Augments/augment_003
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 370f213403b955f3b7a580f26cffb2b3
+    m_Address: Audio/SFX/Augments/contact_006
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 371810abf6955debb78ff0d98378fbe0
+    m_Address: Audio/SFX/Augments/augment_017
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 37649289e38755a0a945f1eab0dce849
+    m_Address: Audio/SFX/Augments/augment_076
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3a286d6a54e955faa6e8087dbbea35e9
+    m_Address: Audio/SFX/Augments/contact_023
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3ac4d4a36ce351edbc1725db79540db3
+    m_Address: Audio/SFX/Augments/augment_058
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f569022114a52a4874c32d1f76e2226
+    m_Address: Audio/SFX/Augments/augment_049
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3fd2f50c186250548ede9c9b9eaeb89d
+    m_Address: Audio/SFX/Augments/augment_034
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 40240542a9f0590783fa6e2f44a307d8
+    m_Address: Audio/SFX/Augments/augment_000
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 402dfcc754315f019aa6ac28777f727e
+    m_Address: Audio/SFX/Augments/augment_075
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 433b1894417251b5a39a624f2ab0e440
+    m_Address: Audio/SFX/Augments/augment_061
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 44a1a1577f785a9288bd0101700a8bbb
+    m_Address: Audio/SFX/Augments/augment_021
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 451b0b32d9cf52e5980aa4115f697658
+    m_Address: Audio/SFX/Augments/augment_081
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 45237cbedb39560085061156bf041a57
+    m_Address: Audio/SFX/Augments/augment_002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 458a0379637b5e0f91b12c6ba87a8733
+    m_Address: Audio/SFX/Augments/contact_012
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 45b695b5a81a597a81fafa2ca50006b9
+    m_Address: Audio/SFX/Augments/augment_001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4bd78ddaf8905e5b85ab35f4344fbe64
+    m_Address: Audio/SFX/Augments/augment_086
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4caf9c39a58453dea00dd21eea622c94
+    m_Address: Audio/SFX/Augments/augment_006
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4d5ba7219b9a568794cbab10664e65f3
+    m_Address: Audio/SFX/Augments/augment_031
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4e2b6f1a914456dabb8cac0466e77af5
+    m_Address: Audio/SFX/Augments/augment_050
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5248f2a825b85b13a42c69bf2a2f2112
+    m_Address: Audio/SFX/Augments/contact_025
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 52b9e55ae071538280aac0b2fdd66624
+    m_Address: Audio/SFX/Augments/contact_016
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 580441314e75514f8798eb0d9568c120
+    m_Address: Audio/SFX/Augments/augment_070
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 583e69747e285af1af67c8028df5c3c7
+    m_Address: Audio/SFX/Augments/augment_016
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 598b0ef042015c8fbe94b895d3e0e1ba
+    m_Address: Audio/SFX/Augments/augment_082
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 59a693391c745667bea9514163a8df73
+    m_Address: Audio/SFX/Augments/contact_040
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5c1a05aa933e5119a8e5608d86e52bf6
+    m_Address: Audio/SFX/Augments/augment_029
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5c8bcf63d06a57a5900ac7f87e9d408b
+    m_Address: Audio/SFX/Augments/augment_009
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 64e6b5cc4f5155ca98f7ec62e1e4a4c1
+    m_Address: Audio/SFX/Augments/augment_005
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 654eb56e0d855628b03eeac0cd408876
+    m_Address: Audio/SFX/Augments/augment_018
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 669d157f4880557f9c69c76167211116
+    m_Address: Audio/SFX/Augments/augment_087
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 672332ef19a753e6a7bfd25ce8ce6385
+    m_Address: Audio/SFX/Augments/augment_071
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 673d7358ba285ed0abae0b917bbbaaef
+    m_Address: Audio/SFX/Augments/augment_007
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 68ec6f2e934b55ccbb1a1efdb029c6b3
+    m_Address: Audio/SFX/Augments/augment_060
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6f898ec6c7045a1db6595d4660fcad56
+    m_Address: Audio/SFX/Augments/augment_023
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7032f8cb17ac5976aeb2d1a6bc5cf190
+    m_Address: Audio/SFX/Augments/augment_037
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 74181591028558db8c86c0c0bc614b53
+    m_Address: Audio/SFX/Augments/augment_095
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7a338d9e79e45eed937e513f63ed1555
+    m_Address: Audio/SFX/Augments/augment_068
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d0ca6c081b25a2ab64ad60e52181db3
+    m_Address: Audio/SFX/Augments/augment_073
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d138d58397c5d94b08eb7a0f0867bbf
+    m_Address: Audio/SFX/Augments/augment_015
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d66f1e76c475afca394ec21911904a1
+    m_Address: Audio/SFX/Augments/augment_024
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8406de066d655c009798a6d388e36fea
+    m_Address: Audio/SFX/Augments/augment_013
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8495fd5e40a05c9f87c6d97b44dccaa6
+    m_Address: Audio/SFX/Augments/contact_042
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 87785827cfbf51e589619abeca29895a
+    m_Address: Audio/SFX/Augments/contact_000
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8e6c5cef80385a5784b7ffe1666b6ae4
+    m_Address: Audio/SFX/Augments/augment_059
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9186bb9698415b3ca88dce1f3287d112
+    m_Address: Audio/SFX/Augments/contact_011
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9223c4e060745d8a876ec810cbb14fc5
+    m_Address: Audio/SFX/Augments/augment_019
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 95ac449d15145d99a025fbceeeef6fe3
+    m_Address: Audio/SFX/Augments/augment_012
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 97f5b1c0e35f587dbef2b685c0383e13
+    m_Address: Audio/SFX/Augments/augment_014
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9a7c60a11ded5f0bafdd9f47adca523b
+    m_Address: Audio/SFX/Augments/augment_078
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c0435a192ed54f0abee460623cc51fd
+    m_Address: Audio/SFX/Augments/augment_074
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f3cdc5ab449579a8bd3034ea6adf929
+    m_Address: Audio/SFX/Augments/augment_042
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a09fd3e464195573a57b70c2a6bccfa6
+    m_Address: Audio/SFX/Augments/augment_065
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a27f7d1b28565277988de0c47db3058c
+    m_Address: Audio/SFX/Augments/augment_040
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a29c1608ddd954ed9377d3f60189ba55
+    m_Address: Audio/SFX/Augments/contact_017
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aacf9805aecc59b781eca2efb141557f
+    m_Address: Audio/SFX/Augments/augment_011
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad1461149868590b9d4e89f727c96ac1
+    m_Address: Audio/SFX/Augments/contact_043
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad14aa6b700259fa83331bdf824ee6f2
+    m_Address: Audio/SFX/Augments/augment_046
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ae1ae90776e8587c9153c889aeeaa688
+    m_Address: Audio/SFX/Augments/augment_089
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b05bec28223d589aaf26a3102b713c0b
+    m_Address: Audio/SFX/Augments/augment_093
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b103fe32db895597b1c90842cb3929fa
+    m_Address: Audio/SFX/Augments/augment_064
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b2c2994a16bc529d821deb8cda3498bd
+    m_Address: Audio/SFX/Augments/augment_085
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b390bb22027052f39c675e8d4824512c
+    m_Address: Audio/SFX/Augments/augment_098
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b83f7a7796f45f25a1d161ecb7f142f6
+    m_Address: Audio/SFX/Augments/augment_041
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bb901d88fa065c4bb2b7ab9f94953dcb
+    m_Address: Audio/SFX/Augments/contact_010
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bc96e4edfd2a5a57bc582b3e8250ef8f
+    m_Address: Audio/SFX/Augments/augment_035
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c0ecb5198a46542396fca0bc599d03a4
+    m_Address: Audio/SFX/Augments/augment_020
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c1b24980c84457f89d4dc1e976dac412
+    m_Address: Audio/SFX/Augments/augment_055
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c3763d342631546a914363ca5defc6ec
+    m_Address: Audio/SFX/Augments/contact_052
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c4f2d91ad1475d40a13576098175aeee
+    m_Address: Audio/SFX/Augments/augment_027
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c5867fe789625237a9b906f7344b91ca
+    m_Address: Audio/SFX/Augments/contact_062
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c81f3e7d3cfa5765afc4940428397512
+    m_Address: Audio/SFX/Augments/augment_032
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca173bdcfb4c5b4c934cb372964bd228
+    m_Address: Audio/SFX/Augments/augment_038
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca3f81ae98f05ef6b2df929d51993411
+    m_Address: Audio/SFX/Augments/augment_022
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cac5acf07b535a848f07dc7b34809667
+    m_Address: Audio/SFX/Augments/augment_094
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd121631726b578d9f27a06140b0ec60
+    m_Address: Audio/SFX/Augments/augment_025
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd16c543a8945e158c1f6f2027abf3b5
+    m_Address: Audio/SFX/Augments/augment_047
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd5be4d5918c586ab7ba6f0518d72f69
+    m_Address: Audio/SFX/Augments/contact_004
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d02ff473b7ca5173a076b20b9fcee39f
+    m_Address: Audio/SFX/Augments/augment_077
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d1e0fd39bba15c34924f6c0281424b6b
+    m_Address: Audio/SFX/Augments/augment_079
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d278b37ffa2b5c55af8fcf5975d15ffe
+    m_Address: Audio/SFX/Augments/augment_056
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d372b2dba99a53ae94a756fb531bcf34
+    m_Address: Audio/SFX/Augments/augment_088
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d9a462bc92275b6ab5adc8e78181e02f
+    m_Address: Audio/SFX/Augments/augment_028
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dc8feaf60891583e953d37464a7a9a5b
+    m_Address: Audio/SFX/Augments/augment_008
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e021b095a8b15d60b46d1b732caf5ec4
+    m_Address: Audio/SFX/Augments/contact_036
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e29a846671d95bc79482324db21442d0
+    m_Address: Audio/SFX/Augments/augment_004
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e40aa84921b45533b2d6fdc60786762e
+    m_Address: Audio/SFX/Augments/contact_022
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e57d0e32aadc57df80e59c88cda42ffa
+    m_Address: Audio/SFX/Augments/augment_101
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e89fe216ace253d5a996dc057fb4b458
+    m_Address: Audio/SFX/Augments/contact_065
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ea9246344f045f38b784af1c5939c1ba
+    m_Address: Audio/SFX/Augments/augment_053
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ec29e8483c69579a9e246f8971067e42
+    m_Address: Audio/SFX/Augments/augment_043
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ee04cf4a8afc5a6a942a12e2591a5f9c
+    m_Address: Audio/SFX/Augments/contact_030
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ef5f28baab0855129960ba568a511a76
+    m_Address: Audio/SFX/Augments/augment_062
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f0baa63ad758593bbddf3a3084b6e7f2
+    m_Address: Audio/SFX/Augments/augment_051
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f1e69183f17259df8c265c922e5d2594
+    m_Address: Audio/SFX/Augments/augment_083
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f229c4b626d25784aa1565ea7df20e02
+    m_Address: Audio/SFX/Augments/augment_069
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f2822ab0ecdc52649f9894292ae592ca
+    m_Address: Audio/SFX/Augments/augment_063
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f4b520fabc575290a6b3b1e325840f55
+    m_Address: Audio/SFX/Augments/contact_073
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f5daa22db9bc5fc49b60426f7fde167a
+    m_Address: Audio/SFX/Augments/augment_066
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f783d59ce9295322a7fc619b98c7635f
+    m_Address: Audio/SFX/Augments/augment_026
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f837ee36af77553c9f7f564222362107
+    m_Address: Audio/SFX/Augments/augment_052
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f8f2063f432853359fce1fab224b5a19
+    m_Address: Audio/SFX/Augments/augment_099
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f95c2ef703db5d05951fc365f0c05146
+    m_Address: Audio/SFX/Augments/contact_082
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fa1b4d6776255f729424133e14db4c46
+    m_Address: Audio/SFX/Augments/augment_091
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fb866385facc5d8c997f7f273bc2c59d
+    m_Address: Audio/SFX/Augments/augment_090
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fc0be0240a9c5d3a853c66124629c7d8
+    m_Address: Audio/SFX/Augments/augment_010
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe45730ec0625e1e897a8d6d4546e42c
+    m_Address: Audio/SFX/Augments/augment_102
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe9cb51262a75554a2c62b46fffa7dc0
+    m_Address: Audio/SFX/Augments/contact_088
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ff4f66e94a6a56f193a85673d6b4aa86
+    m_Address: Audio/SFX/Augments/contact_005
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-battle
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: c063cecb6436d03419081f2f654a0e9e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 2eebae84b542d1e4f93379cfd4018d77, type: 2}
+    - {fileID: 11400000, guid: 9f7d34518d45bb3449550011c15b0d1d, type: 2}

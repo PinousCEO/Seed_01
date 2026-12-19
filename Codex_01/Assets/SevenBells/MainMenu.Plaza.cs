@@ -10,13 +10,13 @@ namespace SevenBells
     public sealed partial class MainMenu
     {
         static readonly Vector2 TopLeft = new Vector2(0, 1), Bottom = new Vector2(.5f, 0);
-        static readonly Color32 ParchmentInk = new Color32(41, 60, 54, 255);
-        static readonly Color32 TealInk = new Color32(37, 93, 85, 255);
-        static readonly Color32 NavyInk = new Color32(28, 60, 78, 255);
-        static readonly float[] DockCenters = { 49.33f, 144f, 240f, 360f, 480f, 576f, 670.67f };
-        static readonly float[] PaperAngles = { 3f, -1.5f, 1f };
-        RectTransform homeEmblem;
-        Outline homeLabelEdge;
+        static readonly Color32 ParchmentInk = GuildTheme.Ink, TealInk = GuildTheme.SecondaryInk;
+        const int HeaderHeight = 88, SideMargin = 24;
+        const int DockHeight = 100, DockBottom = 30, FooterReserve = DockBottom + DockHeight + 10;
+        const float EmblemHeight = 64, SelectedLift = 6;
+        const float HeaderInset=18, TitleWidth=202, WalletWidth=404;
+        readonly (RectTransform cell, RectTransform icon, Text amount)[] wallet = new (RectTransform, RectTransform, Text)[3];
+        GameObject ledgerOpener;
 
         void BuildPlazaChrome()
         {
@@ -24,90 +24,98 @@ namespace SevenBells
             UiKit.Fill(content);
             menuContent = content.gameObject.AddComponent<CanvasGroup>();
             pages = UiKit.Rect("PageContent", content);
+            UiKit.Place(pages, Vector2.zero, Vector2.one, Vector2.up * FooterReserve, Vector2.down * HeaderHeight);
 
-            var header = PlazaArt("Header", content, "header", TopLeft, 360, -62.5f, 720, 125);
-            PlazaLabel(header.transform, "현재 위치", 17, new Color32(233,216,161,255), 106, -42, 176);
-            currentLocation = PlazaLabel(header.transform, "", 26, new Color32(255,245,214,255), 106, -71, 174);
-            gold = WalletValue(header.transform, "Silver", 438, 74);
-            stones = WalletValue(header.transform, "Stones", 550, 54);
-            keys = WalletValue(header.transform, "Keys", 661, 61);
+            var header = GuildPostcardGraphic.Make("Header", content, GuildPostcardGraphic.Print.Header).rectTransform;
+            FromTop(header, HeaderInset, HeaderInset, 6, 76);
+            currentLocation = PlazaLabel(header, "", 31, GuildPostcardGraphic.Tide, 16, -38, TitleWidth-32);
+            currentLocation.name = "Location";
+            currentLocation.alignment=TextAnchor.MiddleCenter;
+            currentLocation.alignByGeometry=true;
+            var purse = UiKit.Rect("Wallet", header);
+            Anchor(purse,new Vector2(0,.5f),new Vector2(TitleWidth+WalletWidth/2,0),new Vector2(WalletWidth,64));
+            BuildWalletSlot(purse, 0, "Gold", "CoinStack");
+            BuildWalletSlot(purse, 1, "Stones", "SealStones");
+            BuildWalletSlot(purse, 2, "Keys", "ShopKey");
+            BuildSettingsButton(header);
 
-            var dock = UiKit.Rect("NavigationDock", content);
-            UiKit.Place(dock, Vector2.zero, new Vector2(1,0), Vector2.zero, new Vector2(0,162));
-            for (int i=0; i<Navigation.Length; i++)
+            var fade = GuildPostcardGraphic.Make("NavigationShade", content, GuildPostcardGraphic.Print.FooterFade).rectTransform;
+            UiKit.Place(fade, Vector2.zero, Vector2.right, Vector2.zero, Vector2.up * FooterReserve);
+            var dock = GuildPostcardGraphic.Make("NavigationDock", content, GuildPostcardGraphic.Print.Dock).rectTransform;
+            UiKit.Place(dock, Vector2.zero, Vector2.right, new Vector2(SideMargin, DockBottom),
+                new Vector2(-SideMargin, DockBottom + DockHeight));
+            for (int i = 0; i < Navigation.Length; i++)
             {
                 var page = (Page)i;
-                var entry = Navigation[i];
-                float x = DockCenters[i];
-                float left = i == 0 ? 0 : (DockCenters[i-1] + x)*.5f;
-                float right = i+1 == Navigation.Length ? 720 : (DockCenters[i+1] + x)*.5f;
-                var face = UiKit.Rect("Nav" + page, dock).gameObject.AddComponent<Image>();
-                face.color = Color.clear;
-                Anchor(face.rectTransform, Vector2.zero, new Vector2((left+right)*.5f,81), new Vector2(right-left,162));
-                var mount = UiKit.Rect("Artwork", face.transform);
-                Anchor(mount, Vector2.zero, new Vector2(x-left,0), Vector2.zero);
-                bool home = page == Page.Expedition;
-                var iconParent = mount;
-                if (home)
-                {
-                    homeEmblem = UiKit.Rect("ExpeditionEmblem", mount);
-                    Anchor(homeEmblem, Bottom, Vector2.zero, Vector2.zero);
-                    iconParent = homeEmblem;
-                }
-                else
-                {
-                    int pair = Mathf.Min(i, Navigation.Length-1-i);
-                    var paper = PlazaArt("FoldedStationery", mount, "navigationPaper", Bottom, 0,
-                        pair == 1 ? 57.33f : 60f, 93.33f, 85.33f);
-                    bool mirror = i > (int)Page.Expedition;
-                    paper.rectTransform.localEulerAngles = Vector3.forward * (mirror ? -PaperAngles[pair] : PaperAngles[pair]);
-                    if (mirror) paper.rectTransform.localScale = new Vector3(-1,1,1);
-                    var shadow = paper.gameObject.AddComponent<Shadow>();
-                    shadow.effectColor = new Color32(47,40,33,92);
-                    shadow.effectDistance = new Vector2(0,-2);
-                    var mark = UiKit.Panel("CurrentPage", mount, TealInk, 2);
-                    Anchor(mark.rectTransform, Bottom, new Vector2(0,26), new Vector2(24,2.5f));
-                    tabMarks[i] = mark;
-                }
-                var light = UiKit.Rect(home ? "MapSelectionGlow" : "SelectionLight", iconParent).gameObject.AddComponent<Image>();
-                light.material = home ? mapLight : selectionLight;
-                light.raycastTarget = false;
-                Anchor(light.rectTransform, Bottom, new Vector2(0,home ? 0 : 89),
-                    home ? new Vector2(116,92) : new Vector2(94,88));
-                tabLights[i] = light;
-                var glyph = Picture("Icon", iconParent, entry.icon);
-                Anchor(glyph.rectTransform, Bottom, Vector2.zero, Vector2.one*61);
-                glyph.preserveAspect = true;
-                var label = Text(mount, entry.label, 20, ParchmentInk, new Vector2(0,42),
-                    TextAnchor.MiddleCenter, right-left, Bottom);
-                label.rectTransform.sizeDelta = new Vector2(right-left,36);
-                var edge = label.gameObject.AddComponent<Outline>();
-                edge.effectColor = new Color32(255,243,211,230);
-                edge.effectDistance = new Vector2(.8f,-.8f);
-                if (home) homeLabelEdge = edge;
-                tabIcons.Add(glyph);
-                tabLabels.Add(label);
-                var button = Click(face, () => Open(page), tap: false);
-                button.targetGraphic = glyph;
+                var tile = UiKit.Panel("Nav" + page, dock, Color.clear, 0);
+                UiKit.Place(tile.rectTransform, new Vector2((float)i / Navigation.Length, 0),
+                    new Vector2((i + 1f) / Navigation.Length, 1), Vector2.zero, Vector2.zero);
+                var mark = GuildPostcardGraphic.Make("Selection", tile.transform, GuildPostcardGraphic.Print.Selection).rectTransform;
+                UiKit.Fill(mark);
+                tabMarks[i] = mark;
+                var icon = GuildNavigationEmblem.Make(tile.transform, page);
+                Anchor(icon.rectTransform, Bottom, Vector2.up * EmblemHeight, Vector2.one*54);
+                tabIcons[i] = icon;
+                ShowGateBadge(page,icon.transform);
+                var label = Text(tile.transform, Navigation[i].label, 23, Muted, new Vector2(0, 22), TextAnchor.MiddleCenter, 88, Bottom);
+                FitLine(label, 88, 30, 20);
+                tabLabels[i] = label;
+                Click(tile, () => Open(page), tap: false);
             }
         }
 
-        static Image PlazaArt(string name, Transform parent, string key, Vector2 anchor,
-            float x, float y, float width, float height)
+        void BuildWalletSlot(Transform parent, int index, string name, string art)
         {
-            var image = Picture(name, parent, "Plaza/" + key);
-            Anchor(image.rectTransform, anchor, new Vector2(x, y), new Vector2(width, height));
-            return image;
+            var cell = UiKit.Rect(name+"Account", parent);
+            var rule=GuildPostcardGraphic.Make("Divider",cell,GuildPostcardGraphic.Print.PurseRule);
+            Anchor(rule.rectTransform,new Vector2(0,.5f),Vector2.zero,new Vector2(10,36));
+            var icon = Picture(name+"Icon", cell, "GuildUI/"+art);
+            icon.preserveAspect = true;
+            var number = Text(cell, "", 28, GuildPostcardGraphic.WalnutInk, Vector2.zero, TextAnchor.MiddleCenter);
+            number.name = name;
+            number.alignByGeometry=true;
+            number.horizontalOverflow = HorizontalWrapMode.Wrap;
+            FitLine(number, 110, 40, 15);
+            wallet[index] = (cell, icon.rectTransform, number);
         }
 
-        Text WalletValue(Transform parent, string name, float x, float width)
+        int lastGold,lastStones,lastKeys;
+        bool walletShown;
+        void RefreshWallet()=>RepaintWallet(false);
+        void RepaintWallet(bool keyInFlight)
         {
-            var text = Text(parent, "", 26, new Color32(255,244,206,255), new Vector2(x,-46),
-                TextAnchor.MiddleCenter, width, TopLeft);
-            text.name = name;
-            FitLine(text, width, 38, 11);
-            TextEdge(text, NavyInk, 1.4f);
-            return text;
+            if(walletShown){
+                if(lastGold!=profile.Gold)WalletFeedback(0,profile.Gold>lastGold);
+                if(lastStones!=profile.Stones)WalletFeedback(1,profile.Stones>lastStones,.055f);
+                if(lastKeys!=profile.Keys && !keyInFlight)WalletFeedback(2,profile.Keys>lastKeys);
+            }
+            walletShown=true;
+            lastGold=profile.Gold;lastStones=profile.Stones;lastKeys=profile.Keys;
+            wallet[0].amount.text = profile.Gold.ToString("N0");
+            wallet[1].amount.text = profile.Stones.ToString("N0");
+            wallet[2].amount.text = profile.Keys.ToString("N0");
+            // Center each pair between its dividers. Switch to two rows together
+            // when all three balances would crowd the icons.
+            const float iconSize=39,gap=6,gutter=20;
+            float total=0;
+            foreach(var slot in wallet){
+                slot.amount.resizeTextMaxSize=28;
+                total+=Mathf.Ceil(slot.amount.preferredWidth)+4+iconSize+gap;
+            }
+            float padding=(WalletWidth-total)/wallet.Length;
+            bool stacked=padding<gutter;
+            float left=0;
+            foreach(var slot in wallet){
+                float textWidth=Mathf.Ceil(slot.amount.preferredWidth)+4;
+                float width=stacked?WalletWidth/wallet.Length:iconSize+gap+textWidth+padding;
+                Anchor(slot.cell,new Vector2(0,.5f),new Vector2(left+width/2,0),new Vector2(width,64));
+                slot.amount.resizeTextMaxSize=stacked?24:28;
+                Anchor(slot.amount.rectTransform,Middle,stacked?new Vector2(0,-16):new Vector2((iconSize+gap)/2,0),
+                    new Vector2(stacked?width-15:textWidth,stacked?30:43));
+                Anchor(slot.icon,Middle,stacked?new Vector2(0,15):new Vector2(-(textWidth+gap)/2,0),
+                    Vector2.one*(stacked?29:iconSize));
+                left+=width;
+            }
         }
 
         Text PlazaLabel(Transform parent, string copy, int size, Color color, float x, float y, float width)
@@ -127,167 +135,104 @@ namespace SevenBells
             text.resizeTextMinSize = minimum;
         }
 
-        static void TextEdge(Text text, Color color, float size)
-        {
-            var edge = text.gameObject.AddComponent<Outline>();
-            edge.effectColor = color;
-            edge.effectDistance = new Vector2(size,-size);
-        }
-
         void UpdatePlazaChrome(Page page)
         {
             currentLocation.text = Navigation[(int)page].location;
-            if (page == Page.Expedition || page == Page.Gear || page == Page.Accessories || page == Page.Summon) UiKit.Fill(pages);
-            else UiKit.Place(pages, Vector2.zero, Vector2.one, new Vector2(0,150), new Vector2(0,-102));
-
-            for (int i=0; i<tabIcons.Count; i++)
+            FitLine(currentLocation,TitleWidth-32,51,24);
+            for (int i = 0; i < tabIcons.Length; i++)
             {
-                bool selected = i == (int)page;
-                bool home = i == (int)Page.Expedition;
-                tabLights[i].gameObject.SetActive(selected);
-                if (tabMarks[i]) tabMarks[i].gameObject.SetActive(selected);
-                if (home)
-                {
-                    var map = tabIcons[i];
-                    float width = selected ? 81 : 70.5f;
-                    float height = width * map.sprite.rect.height / map.sprite.rect.width;
-                    map.rectTransform.sizeDelta = new Vector2(width,height);
-                    homeEmblem.anchoredPosition = Vector2.up * (66.67f + height*.5f);
-                    tabLabels[i].rectTransform.anchoredPosition = new Vector2(0,46);
-                    tabLabels[i].fontSize = selected ? 24 : 21;
-                    tabLabels[i].color = selected ? new Color32(255,242,191,255) : Cream;
-                    homeLabelEdge.effectColor = new Color32(48,56,58,255);
-                    homeLabelEdge.effectDistance = new Vector2(1.65f,-1.65f);
-                    continue;
-                }
-                tabIcons[i].rectTransform.anchoredPosition = new Vector2(0,selected ? 89 : 85.5f);
-                tabIcons[i].rectTransform.sizeDelta = Vector2.one * (selected ? 66 : 61);
-                tabLabels[i].fontSize = selected ? 21 : 20;
-                tabLabels[i].color = selected ? new Color32(18,78,78,255) : new Color32(40,62,64,255);
+                bool active = i == (int)page;
+                GuildMotion.Stop(tabIcons[i].rectTransform);
+                tabMarks[i].gameObject.SetActive(active);
+                tabIcons[i].SetSelected(active);
+                tabIcons[i].rectTransform.anchoredPosition = Vector2.up * EmblemHeight;
+                tabLabels[i].color = active ? GuildPostcardGraphic.IvoryType : GuildPostcardGraphic.WalnutInk;
             }
         }
 
-        Text PlaqueLabel(Image button, string copy, int size, float x, float y, float width)
+        PlazaVillage plazaVillage;
+
+        void VisitFacility(int id)
         {
-            var label = Text(button.transform, copy, size, Cream, new Vector2(x,-y),
-                TextAnchor.MiddleCenter, width, TopLeft);
-            FitLine(label,width,size*1.6f,size-2);
-            TextEdge(label,NavyInk,.8f);
-            return label;
+            if(overlay || closingSheet || leaving || MenuTileWipe.Playing || tab!=Page.Expedition)return;
+            building=id;
+            OpenDesk(Desk.Mill);
         }
 
         void Adventure()
         {
-            int region = profile.Region;
-            var supplies = PlazaArt("ExpeditionSupplies", pages, "supplies", TopLeft, 72,-180,136,136);
-            var settings = PlazaArt("SettingsButton", pages, "settings", TopLeft, 662,-144,108,120);
-            var ranking = PlazaArt("RankingButton", pages, "ranking", TopLeft, 662,-264,108,120);
-            var tag = PlaqueLabel(supplies,"특가",18,33,26.5f,43);
-            tag.rectTransform.localRotation = Quaternion.Euler(0,0,9);
-            tag.GetComponent<Outline>().effectColor = new Color32(153,65,49,255);
-            PlaqueLabel(supplies,"원정 보급",22,70,108,106);
-            PlaqueLabel(settings,"설정",20,52,91,71);
-            PlaqueLabel(ranking,"랭킹",20,52,89,71);
-            Click(supplies, () => { shopSection=0; Open(Page.Shop); });
-            Click(settings, ShowPlazaSettings);
-            Click(ranking, ShowExpeditionRecords);
-            var guide = PlazaArt("FieldGuideButton", pages, "guideFrame", TopLeft, 662,-384,108,120);
-            var book = PlazaArt("GuideBook", guide.transform, "guide", TopLeft, 52,-44,64,64);
-            book.preserveAspect = true;
-            PlaqueLabel(guide,"도감",20,52,89,71);
-            Click(guide, OpenGuide);
-
-            var card = DestinationPhoto(region);
-            var note = PlazaArt("DestinationNote", pages, "routeNote", Vector2.zero,477.5f,366,365,164);
-            PlazaLabel(note.transform, $"다음 목적지 · {region+1}장", 20, TealInk,31,-30,306);
-            PlazaLabel(note.transform, RaidCodex.Routes[region], 39, ParchmentInk,29,-69,310);
-            int reward=region>=profile.AugmentProgress?ExpeditionProfile.FirstClearAccessory(region):-1;
-            float lineY=reward>=0?-105:-121;
-            PlazaLabel(note.transform, $"라운드 1 / {RaidCodex.Rounds(region)}", 23, TealInk,31,lineY,151);
-            PlazaLabel(note.transform, "·  "+RegionalEncounter.Get(region,1).Phase, 21, new Color32(80,89,73,255),190,lineY,128);
-            if(reward>=0)PlazaLabel(note.transform,"첫 클리어 · "+EquipmentCodex.Name(reward),19,TealInk,31,-134,299);
-            StartCoroutine(SettlePostcard(card));
-            if (region > 0) RegionArrow(region-1, "PreviousRegion", "‹", 33);
-            if (region < profile.Unlocked) RegionArrow(region+1, "NextRegion", "›", 686);
-
-            startButton = PlazaArt("DepartButton", pages, "depart", Bottom,0,213,340,110);
-            var label = Text(startButton.transform, "원정 시작", 39, new Color32(255,251,230,255),
-                new Vector2(0,12), TextAnchor.MiddleCenter, 300);
-            TextEdge(label,new Color32(53,113,58,255),2);
-            var stats=Text(startButton.transform,$"공격력 {profile.Attack(profile.Equipped)}  ·  성문 체력 {BellBattle.MaxHealth+profile.GearVitality}",
-                17,Cream,new Vector2(0,-23),TextAnchor.MiddleCenter,265);
-            stats.name="ExpeditionStats";
-            FitLine(stats,265,25,15);TextEdge(stats,NavyInk,1);
-            Click(startButton, () => Depart(0));
-        }
-
-        RectTransform DestinationPhoto(int region)
-        {
-            var photo = UiKit.Rect("DestinationPostcard", pages);
-            Anchor(photo,Vector2.zero,new Vector2(200.5f,369),new Vector2(265,160));
-            photo.localRotation = Quaternion.Euler(0,0,4);
-            if (region == 0)
+            if(!plazaVillage)
             {
-                var illustration = Picture("Watermill",photo,"Plaza/watermillPostcard");
-                UiKit.Fill(illustration.rectTransform);
-                illustration.preserveAspect = true;
-                var shadow = illustration.gameObject.AddComponent<Shadow>();
-                shadow.effectColor = new Color32(68,59,45,94);
-                shadow.effectDistance = new Vector2(1,-4);
+                var view = UiKit.Rect("Riverbank", pages);
+                UiKit.Place(view, Vector2.zero, Vector2.one, Vector2.down * FooterReserve, Vector2.zero);
+                var painting = GuildTheme.Art("Watermill", view, "Plaza");
+                painting.rectTransform.pivot = new Vector2(.12f, .63f);
+                AttachRestoration(painting.rectTransform);
+                plazaVillage=view.gameObject.AddComponent<PlazaVillage>();
+                plazaVillage.Bind(painting,profile,
+                    ()=>overlay || closingSheet || leaving || MenuTileWipe.Playing || (plazaTools && plazaTools.gameObject.activeInHierarchy),
+                    VisitFacility);
             }
             else
             {
-                var paper = UiKit.Panel("PhotoFrame",photo,new Color32(255,241,206,255),6);
-                UiKit.Fill(paper.rectTransform);
-                var view = UiKit.Rect("RegionArt",paper.transform).gameObject.AddComponent<RawImage>();
-                UiKit.Fill(view.rectTransform,8);
-                view.raycastTarget = false;
-                var art = destinations[region];
-                view.texture = art;
-                float aspect = (float)art.width/art.height;
-                float frame = (265f-16)/(160f-16);
-                var crop = aspect > frame ? new Vector2(frame/aspect,1) : new Vector2(1,aspect/frame);
-                view.uvRect = new Rect((Vector2.one-crop)*.5f,crop);
+                plazaVillage.SetTown(profile.Town);
+                plazaVillage.Compare(true);
+                accents.gameObject.SetActive(profile.Town.plazaLevel>0);
+                accents.Set(profile.AugmentProgress,profile.Village.Water,Threads[profile.Village.Trim]);
             }
-            return photo;
+            UpdatePlazaReady();
+            lastDungeonDay = System.DateTime.Today;
+            BuildDeparture(profile.Region);
+            BuildJourneyGuide();
+            BuildPlazaShortcuts();
+            BuildTools();
         }
 
-        static IEnumerator SettlePostcard(RectTransform photo)
+        void ShowDestination()
         {
-            Vector2 end = photo.anchoredPosition;
-            for (float t=0; t<1 && photo && photo.gameObject.activeInHierarchy; t+=Time.unscaledDeltaTime/.26f)
+            int region = profile.Region;
+            int reward=region>=profile.AugmentProgress?ExpeditionProfile.FirstClearAccessory(region):-1;
+            bool previous=region>0, next=region<profile.Unlocked;
+            const float infoTop=297;
+            float contentBottom=infoTop+40+(reward>=0?50:0)+(previous||next?74:0);
+            var panel = PlazaDialog(RaidCodex.Routes[region], contentBottom+122, destinations[region], largeMap:true);
+            if (!panel) return;
+            var chapter=UiKit.Label("Chapter",panel,font,26,Cream,TextAnchor.MiddleCenter);
+            FromTop(chapter.rectTransform,32,32,infoTop,40);
+            chapter.text=$"{region+1}장   ·   {RaidCodex.Rounds(region)}라운드";
+            if(reward>=0)
             {
-                float rest = (1-t)*(1-t);
-                photo.anchoredPosition = end + new Vector2(-10,4)*rest;
-                photo.localRotation = Quaternion.Euler(0,0,4+3*rest);
-                yield return null;
+                var bounty=UiKit.Rect("FirstClearBounty",panel);
+                FromTop(bounty,32,32,infoTop+47,36);
+                var name=UiKit.Label("ItemName",bounty,font,22,Muted);
+                name.text="첫 클리어 · "+EquipmentCodex.Name(reward);
+                float width=Mathf.Min(390,name.preferredWidth+4);
+                Anchor(name.rectTransform,Middle,new Vector2(22,0),new Vector2(width,36));
+                Exhibit(bounty,"FirstClearItem",EquipmentIcon(reward),-(width+8)*.5f,0,36);
             }
-            if (!photo) yield break;
-            photo.anchoredPosition = end;
-            photo.localRotation = Quaternion.Euler(0,0,4);
-        }
-
-        void RegionArrow(int region, string name, string mark, int x)
-        {
-            var face = UiKit.Panel(name,pages,NavyInk,24);
-            Anchor(face.rectTransform,Vector2.zero,new Vector2(x,364),new Vector2(56,70));
-            Text(face.transform,mark,40,Cream,new Vector2(0,3),TextAnchor.MiddleCenter,48);
-            Click(face,() => { profile.SelectRegion(region); Refresh(); });
+            void Choose(int target){ClosePlazaDialog();profile.SelectRegion(target);Refresh();ShowDestination();}
+            var top=new Vector2(.5f,1);
+            if(previous)Button(panel,"PreviousRegion","이전 지역",PanelLight,new Vector2(next?-112:0,29-contentBottom),new Vector2(198,58),22,()=>Choose(region-1),top);
+            if(next)Button(panel,"NextRegion","다음 지역",PanelLight,new Vector2(previous?112:0,29-contentBottom),new Vector2(198,58),22,()=>Choose(region+1),top);
         }
 
         void ShowExpeditionRecords()
         {
             var ranked = Enumerable.Range(0,RaidCodex.Routes.Length).Where(i=>profile.Best(i)>0)
                 .OrderByDescending(i=>profile.Best(i)).ThenBy(i=>i).Take(5).ToArray();
-            float height = 234 + Mathf.Max(1,ranked.Length)*61;
-            var panel = PlazaDialog("내 원정 랭킹",height);
+            int yesterday=profile.Village.Yesterday(System.DateTime.Today);
+            float extra=yesterday>0?56:0;
+            float height = 234 + Mathf.Max(1,ranked.Length)*61+extra;
+            var panel = PlazaDialog("원정 기록",height);
             if (!panel) return;
+            if(yesterday>0)
+                PlazaLabel(panel,$"어제 최고   {yesterday/100}장 {yesterday%100}라운드",23,GuildPostcard.Warm,38,-109,426);
             if (ranked.Length == 0)
                 Text(panel,"아직 돌파 기록이 없습니다.",23,Cream,new Vector2(0,4),TextAnchor.MiddleCenter,480);
             for (int i=0;i<ranked.Length;i++)
             {
                 int region = ranked[i];
-                float y = -114-i*61;
+                float y = -114-extra-i*61;
                 PlazaLabel(panel,$"{i+1}",22,Gold,38,y,45);
                 PlazaLabel(panel,RaidCodex.Routes[region],24,Cream,90,y,260);
                 var score=Text(panel,$"{profile.Best(region)}라운드",22,Muted,new Vector2(403,y),TextAnchor.MiddleRight,126,TopLeft);
@@ -295,40 +240,86 @@ namespace SevenBells
             }
         }
 
-        RectTransform PlazaDialog(string title, float height)
+        RectTransform PlazaDialog(string title, float height, Texture2D painting = null, bool largeMap = false)
         {
             if (overlay || leaving) return null;
-            var dim = UiKit.Panel("ModalOverlay",root,new Color32(15,32,40,174),0);
+            ClearExit();
+            ledgerOpener=EventSystem.current?EventSystem.current.currentSelectedGameObject:null;
+            if ((!ledgerOpener || !ledgerOpener.activeInHierarchy) && tab==Page.Expedition)
+                ledgerOpener=plazaMenu.gameObject;
+            var dim = UiKit.Rect("ModalOverlay",root).gameObject.AddComponent<Image>();
+            dim.color=new Color32(17,27,36,185);
             overlay = dim.rectTransform;
             UiKit.Fill(overlay);
             dim.raycastTarget = true;
             menuContent.interactable = false;
             menuContent.blocksRaycasts = false;
-            var edge = UiKit.Panel("MetalTrim",overlay,new Color32(228,198,138,255),24);
-            Anchor(edge.rectTransform,Vector2.one*.5f,Vector2.zero,new Vector2(510,height));
-            var panel = UiKit.Panel("Panel",edge.transform,new Color32(39,69,79,255),22).rectTransform;
-            UiKit.Fill(panel,4);
-            Text(panel,title,33,Cream,new Vector2(0,-49),TextAnchor.MiddleCenter,450,new Vector2(.5f,1));
-            var close = DialogButton(panel,"CloseButton","닫기", -height/2+58, ClosePlazaDialog);
-            if (EventSystem.current) EventSystem.current.SetSelectedGameObject(close.gameObject);
-            return panel;
-        }
 
-        Button DialogButton(RectTransform parent, string name, string copy, float y, UnityAction action)
-        {
-            var face = UiKit.Panel(name,parent,new Color32(55,112,115,255),20);
-            Anchor(face.rectTransform,Vector2.one*.5f,new Vector2(0,y),new Vector2(266,66));
-            Text(face.transform,copy,26,Cream,Vector2.zero,TextAnchor.MiddleCenter,245);
-            return Click(face,action);
+            var cover=GuildPostcardGraphic.Make("Panel",overlay,GuildPostcardGraphic.Print.Ledger);
+            var panel=cover.rectTransform;
+            const float ledgerWidth=510;
+            Anchor(panel,Middle,Vector2.zero,new Vector2(ledgerWidth,height));
+            panel.localScale=Vector3.one*(GuildPostcard.Width/ledgerWidth);
+            var shadow=cover.gameObject.AddComponent<Shadow>();
+            shadow.effectColor=new Color32(12,22,28,120); shadow.effectDistance=Vector2.down*4;
+
+            int headerHeight=largeMap?270:67;
+            var header=UiKit.Rect(largeMap?"RegionArt":"LedgerBanner",panel);
+            FromTop(header,12,12,10,headerHeight);
+            var art=header.gameObject.AddComponent<RawImage>();
+            if (!painting)
+            {
+                painting=tab switch {
+                    Page.Gear=>SummonFilm.Interior(0), Page.Accessories=>SummonFilm.Interior(1),
+                    Page.Pets=>SummonFilm.Interior(2), Page.Summon=>SummonFilm.Interior(summonPool),
+                    _=>GameContent.Load<Texture2D>("Watermill/GuildUI/Plaza") };
+            }
+            art.texture=painting; art.raycastTarget=false;
+            float src=(float)painting.width/painting.height, dst=(ledgerWidth-24)/headerHeight;
+            float w=Mathf.Min(1,dst/src), h=Mathf.Min(1,src/dst);
+            art.uvRect=new Rect((1-w)*.5f,(1-h)*(largeMap?.91f:.54f),w,h);
+            var shade=UiKit.Rect("TitleShade",header).gameObject.AddComponent<CatalogGradient>();
+            shade.postcard=true;shade.raycastTarget=false;UiKit.Fill(shade.rectTransform);
+            var titleText=UiKit.Label("LedgerTitle",header,font,largeMap?39:32,Cream,TextAnchor.MiddleLeft,FontStyle.Bold);
+            titleText.text=title;titleText.resizeTextForBestFit=true;titleText.resizeTextMinSize=22;titleText.resizeTextMaxSize=titleText.fontSize;
+            UiKit.Place(titleText.rectTransform,Vector2.zero,Vector2.right,new Vector2(20,largeMap?14:3),new Vector2(-20,largeMap?71:64));
+            var trim=UiKit.Panel("Foil",header,new Color32(211,179,123,255),0);
+            UiKit.Place(trim.rectTransform,Vector2.zero,Vector2.right,Vector2.zero,Vector2.up*2);
+
+            var seam=GuildPostcardGraphic.Make("Binding",panel,GuildPostcardGraphic.Print.Perforation);
+            UiKit.Place(seam.rectTransform,Vector2.zero,Vector2.right,new Vector2(26,104),new Vector2(-26,106));
+            var face=GuildPostcardGraphic.Make("CloseButton",panel,GuildPostcardGraphic.Print.Dismiss);
+            UiKit.Place(face.rectTransform,Vector2.zero,Vector2.right,new Vector2(32,24),new Vector2(-32,94));
+            face.raycastTarget=true;
+            var close=face.gameObject.AddComponent<Button>();close.targetGraphic=face;
+            var label=UiKit.Label("Caption",face.transform,font,26,GuildTheme.BrassInk,TextAnchor.MiddleCenter,FontStyle.Bold);
+            UiKit.Fill(label.rectTransform,4);label.text="닫기";GuildTheme.CloseLettering(label);
+            GuildPress.Bind(close);
+            GuildMotion.Open(overlay,panel,lastCloseFrame==Time.frameCount);
+            close.onClick.AddListener(PlayMenuTap);close.onClick.AddListener(DismissPlaza);
+            if(EventSystem.current)EventSystem.current.SetSelectedGameObject(close.gameObject);
+            return panel;
         }
 
         void ClosePlazaDialog()
         {
             overlay.gameObject.SetActive(false);
             Destroy(overlay.gameObject);
+            ReleaseDialog();
+        }
+
+        void ReleaseDialog()
+        {
+            ClearLockNotice();
+            lastCloseFrame=Time.frameCount;
+            ordersOpen=false;
+            journalPage=-1;
             overlay = null;
             menuContent.interactable = true;
             menuContent.blocksRaycasts = true;
+            if(ledgerOpener && ledgerOpener.activeInHierarchy && EventSystem.current)
+                EventSystem.current.SetSelectedGameObject(ledgerOpener);
+            ledgerOpener=null;
         }
     }
 }

@@ -13,7 +13,7 @@ namespace SevenBells
 
         static Vector2[][] MakeCircles()
         {
-            var rings = new Vector2[11][];
+            var rings = new Vector2[13][];
             for (int sides = 3; sides < rings.Length; sides++)
             {
                 rings[sides] = new Vector2[sides];

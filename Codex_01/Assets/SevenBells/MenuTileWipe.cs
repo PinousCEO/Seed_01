@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -27,9 +28,10 @@ namespace SevenBells
         float clock, tileDuration;
         public override Texture mainTexture => illustration ? illustration : base.mainTexture;
 
-        internal static void Play(Motif design, CanvasGroup menu, Action covered, bool enterBattle = false)
+        internal static void Play(Motif design, CanvasGroup menu, Task prepare, Action<bool> onFailure, Action covered = null)
         {
             if (Playing) return;
+            bool enterBattle = covered == null;
             var screen = new GameObject("TabTransitionCanvas", typeof(Canvas), typeof(GraphicRaycaster));
             var canvas = screen.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -45,24 +47,22 @@ namespace SevenBells
             menu.interactable = false;
             wipe.maskable = false;
             wipe.raycastTarget = true;
-            if (!wipe.ReadDesign(design) && (design == Motif.Chart || !wipe.ReadDesign(Motif.Chart)))
+            bool animated = wipe.ReadDesign(design) || (design != Motif.Chart && wipe.ReadDesign(Motif.Chart));
+            if (!animated)
             {
-                Debug.LogError("Missing tab transition artwork in " + Folder);
-                covered();
-                if (enterBattle) SceneManager.LoadSceneAsync("SevenBells");
-                Destroy(screen);
-                return;
+                Debug.LogWarning("Missing tab transition artwork in " + Folder);
+                wipe.enabled = false;
             }
             wipe.sound = sheet.gameObject.AddComponent<AudioSource>();
             wipe.sound.playOnAwake = false;
-            wipe.sound.clip = Resources.Load<AudioClip>(Folder + "PaperSweep");
-            wipe.StartCoroutine(wipe.Run(covered, enterBattle));
+            wipe.sound.clip = GameContent.Load<AudioClip>(Folder + "PaperSweep");
+            wipe.StartCoroutine(wipe.Run(prepare, onFailure, covered, animated));
         }
 
         bool ReadDesign(Motif design)
         {
-            var image = Resources.Load<TextAsset>(Folder + design);
-            var order = Resources.Load<TextAsset>(Folder + design + "Timing");
+            var image = GameContent.Load<TextAsset>(Folder + design);
+            var order = GameContent.Load<TextAsset>(Folder + design + "Timing");
             if (!image || !order) return false;
             // One column count followed by (close, open) phase bytes per tile, starting at top left.
             timing = order.bytes;
@@ -89,15 +89,27 @@ namespace SevenBells
             return true;
         }
 
-        IEnumerator Run(Action covered, bool enterBattle)
+        IEnumerator Run(Task prepare, Action<bool> onFailure, Action covered, bool animated)
         {
             try
             {
+                bool enterBattle = covered == null;
                 float duration = enterBattle ? .65f : .28f;
-                yield return Sweep(false, duration);
-                // Render a fully opaque frame before constructing a page or activating the battle scene.
+                if (animated) yield return Sweep(false, duration);
                 yield return null;
-                covered();
+                while (!prepare.IsCompleted) yield return null;
+                if (prepare.IsFaulted || prepare.IsCanceled)
+                {
+                    if (prepare.IsFaulted) Debug.LogWarning("Content load failed: " + prepare.Exception.GetBaseException().Message);
+                    if (animated) yield return Sweep(true, duration);
+                    if (sourceMenu)
+                    {
+                        sourceMenu.interactable = menuWasInteractive;
+                        sourceMenu = null;
+                        onFailure(prepare.IsCanceled);
+                    }
+                    yield break;
+                }
                 if (enterBattle)
                 {
                     var load = SceneManager.LoadSceneAsync("SevenBells");
@@ -105,8 +117,12 @@ namespace SevenBells
                     yield return load;
                     while (Time.unscaledTime < earliestReveal) yield return null;
                 }
-                else yield return new WaitForSecondsRealtime(.06f);
-                yield return Sweep(true, duration);
+                else
+                {
+                    covered();
+                    yield return new WaitForSecondsRealtime(.06f);
+                }
+                if (animated) yield return Sweep(true, duration);
             }
             finally
             {

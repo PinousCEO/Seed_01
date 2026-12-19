@@ -73,20 +73,29 @@ namespace SevenBells
 
         // 코드로 조형한 3D 몬스터를 붙입니다. 모델이 없는 종은 null (기존 그림 유지).
         Material creature;
-        readonly Dictionary<int,(Mesh mesh,Matrix4x4 fromStudio)> creatureMeshes=new();
+        readonly Dictionary<int,(Mesh mesh,Matrix4x4 fromStudio,RangeInt tailVertices)> creatureMeshes=new();
         readonly List<Mesh> terrainMeshes=new List<Mesh>();
+        readonly Dictionary<int,GuardianRig.Binding> skeletons=new();
         public Renderer Sculpt(int species, Transform parent, float size, bool featured)
         {
-            if (!creatureMeshes.TryGetValue(species, out var model))
+            int key=(builtProps+1)*128+species;
+            if (!creatureMeshes.TryGetValue(key, out var model))
             {
                 if(builtProps==VaultProps)
                 {
-                    model.mesh=MonsterSculptor.VaultGuard(species%5);
+                    model.mesh=MonsterSculptor.VaultGuard(species%5,out model.tailVertices);
+                    model.fromStudio=Matrix4x4.identity;
+                }
+                else if(WorkshopDungeon.For(builtProps) is WorkshopDungeon site)
+                {
+                    model.mesh=MonsterSculptor.WorkshopCreature(site,species%5);
                     model.fromStudio=Matrix4x4.identity;
                 }
                 else model.mesh = MonsterSculptor.Build(species, out model.fromStudio);
                 if (!model.mesh) return null;
-                creatureMeshes.Add(species, model);
+                if((builtProps==VaultProps || WorkshopDungeon.For(builtProps)!=null) && QualitySettings.activeColorSpace==ColorSpace.Linear)
+                    model.mesh.colors=System.Array.ConvertAll(model.mesh.colors,c=>c.linear);
+                creatureMeshes.Add(key, model);
             }
             if (!creature)
             {
@@ -102,18 +111,14 @@ namespace SevenBells
             t.rotation = Quaternion.identity; t.position = parent.position + Vector3.up * .005f;
             float k = parent.lossyScale.x > .0001f ? 1 / parent.lossyScale.x : 1;
             t.localScale = Vector3.one * size * k;
-            Renderer r;
-            if (featured || species % 5 == 3)
+            if(!skeletons.TryGetValue(key,out var data))
             {
-                var skin = go.AddComponent<SkinnedMeshRenderer>();
-                go.AddComponent<GuardianRig>().Bind(skin, model.mesh, species, model.fromStudio, builtProps==VaultProps && species%5==3);
-                r = skin;
+                data=GuardianRig.Prepare(model.mesh,species,model.fromStudio,builtProps,model.tailVertices);
+                skeletons.Add(key,data);
             }
-            else
-            {
-                go.AddComponent<MeshFilter>().sharedMesh = model.mesh;
-                r = go.AddComponent<MeshRenderer>();
-            }
+            var r=go.AddComponent<SkinnedMeshRenderer>();
+            go.AddComponent<GuardianRig>().Bind(r,data,featured);
+            creature.SetFloat("_GuardianFinish",WorkshopDungeon.For(builtProps)!=null?1:0);
             r.sharedMaterial = creature; r.shadowCastingMode = ShadowCastingMode.On; r.receiveShadows = true;
             return r;
         }
@@ -126,11 +131,12 @@ namespace SevenBells
         }
 
         bool night, builtNight;
-        int builtProps;
-        public void Build(int region, bool atNight = false, int props = NoProps)
+        int builtProps, builtDungeon;
+        public void Build(int region, bool atNight = false, int props = NoProps, int dungeon = 0)
         {
-            if (region == builtRegion && atNight == builtNight && props == builtProps && root) return;
-            night = builtNight = atNight; builtProps = props;
+            if (region == builtRegion && atNight == builtNight && props == builtProps && dungeon == builtDungeon && root) return;
+            night = builtNight = atNight; builtProps = props; builtDungeon = dungeon;
+            SetWorkshopGrading(dungeon>0);
             ReleaseRegionMeshes();
             if (root) Destroy(root.gameObject);
             builtRegion = region;
@@ -148,12 +154,7 @@ namespace SevenBells
             midX = (minX + maxX) * .5f;
 
             movingWork=null;
-            if (props == VaultProps)
-            {
-                var chamber = new MB();
-                VaultChamber(chamber, a.y);
-                Emit("GoldVaultChamber", chamber, solid, true);
-            }
+            if(dungeon>0)BuildDungeonFloor(dungeon,a.y);
             else BuildRegionalTerrain(region, props);
             GlowFrames();
 
@@ -167,12 +168,20 @@ namespace SevenBells
         {
             PlanLayout();
             var ground = new MB(); solidMB = ground; canopyMB = new MB(); var foliage = new MB(); var leafCards = new MB(); var pond = new MB();
-            Ground(ground);
+            // The reef illustration already contains the lighthouse, seawall, shells and coral.
+            // Give it a flat receiver below the actual 3D paving so none of it floats off shore.
+            if(region==9){
+                var a=new Vector3(minX-24,GroundY,minZ-32);
+                var b=new Vector3(maxX+24,GroundY,maxZ+32);
+                Quad(ground,a,new Vector3(a.x,a.y,b.z),b,new Vector3(b.x,b.y,a.z),Vector3.up,P.soil);
+                for(int i=0;i<ground.uv.Count;i++)ground.uv[i]=new Vector2(-3,0);
+            }
+            else Ground(ground);
 
             if(region>0)
             {
                 if(!regionalGround)regionalGround=new Material(Resources.Load<Shader>("Watermill/RegionalGround"));
-                regionalGround.mainTexture=Resources.Load<Texture2D>("Watermill/Regions/"+RaidCodex.RouteKey(region)+"-court");
+                regionalGround.mainTexture=GameContent.Load<Texture2D>("Watermill/Regions/"+RaidCodex.RouteKey(region)+"-court");
                 regionalGround.SetVector("_CourtRect",new Vector4(minX-cw*.86f,minZ-ch*.50f,
                     1f/(maxX-minX+1.72f*cw),1f/(maxZ-minZ+1.42f*ch)));
                 // Only the banks carry the habitat painting. The court is lit stone,
@@ -181,6 +190,11 @@ namespace SevenBells
                 var paving=new MB();
                 Tiles(paving);
                 Emit("CourtSurface",paving,regionalGround,true);
+                if(region==9){
+                    movingWork=null;
+                    FrameWorkshopCourt();
+                    return;
+                }
                 ground=new MB();solidMB=ground;
             }
             if (region == 0)
@@ -212,7 +226,9 @@ namespace SevenBells
         {
             foreach(var model in creatureMeshes.Values)if(model.mesh)Destroy(model.mesh);
             foreach(var mesh in terrainMeshes)if(mesh)Destroy(mesh);
-            creatureMeshes.Clear();terrainMeshes.Clear();
+            creatureMeshes.Clear();skeletons.Clear();terrainMeshes.Clear();
+            if(dungeonPaint)Destroy(dungeonPaint);
+            dungeonPaint=null;
         }
         void OnDestroy()
         {

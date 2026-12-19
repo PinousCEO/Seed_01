@@ -1,0 +1,214 @@
+<!-- Source for Resources/Watermill/GuildUI/GuildEmblems.png.
+     Render at native size with resvg. Cell order follows MainMenu.Page. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="512" viewBox="0 0 400 200" fill="none"
+     stroke="#412127" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="gold" x2=".22" y2="1">
+      <stop stop-color="#fff8c4"/><stop offset=".23" stop-color="#ffda70"/>
+      <stop offset=".64" stop-color="#efa03e"/><stop offset="1" stop-color="#ae5026"/>
+    </linearGradient>
+    <linearGradient id="brass" x2=".85" y2=".55">
+      <stop stop-color="#bd5f29"/><stop offset=".24" stop-color="#ffcf62"/>
+      <stop offset=".39" stop-color="#fffbb9"/><stop offset=".58" stop-color="#ffbf52"/>
+      <stop offset=".86" stop-color="#d2762e"/><stop offset="1" stop-color="#ffda72"/>
+    </linearGradient>
+    <linearGradient id="lagoon" x2=".18" y2="1">
+      <stop stop-color="#7be1d2"/><stop offset=".45" stop-color="#2eaba7"/>
+      <stop offset="1" stop-color="#135366"/>
+    </linearGradient>
+    <linearGradient id="ruby" x2=".24" y2="1">
+      <stop stop-color="#ff9379"/><stop offset=".38" stop-color="#ec5045"/>
+      <stop offset="1" stop-color="#a01842"/>
+    </linearGradient>
+    <linearGradient id="vellum" x2=".36" y2="1">
+      <stop stop-color="#fffde5"/><stop offset=".53" stop-color="#ffebbd"/>
+      <stop offset="1" stop-color="#edb46d"/>
+    </linearGradient>
+    <linearGradient id="wood" x2=".12" y2="1">
+      <stop stop-color="#e99c51"/><stop offset=".44" stop-color="#af5434"/>
+      <stop offset="1" stop-color="#713440"/>
+    </linearGradient>
+    <linearGradient id="steel" x2=".8" y2=".9">
+      <stop stop-color="#bcf7ff"/><stop offset=".38" stop-color="#71b7dc"/>
+      <stop offset=".78" stop-color="#36749e"/><stop offset="1" stop-color="#0c4466"/>
+    </linearGradient>
+    <path id="glint" fill="#fffde1" stroke="none" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9"/>
+    <path id="star" d="M0-13L4-4 13 0 4 4 0 13-4 4-13 0-4-4Z"/>
+  </defs>
+
+  <!-- Tempered blade, winged guard and wrapped grip -->
+  <g transform="translate(51 49) scale(.92) rotate(44)">
+    <path fill="url(#ruby)" d="M5 33Q21 28 33 14L31 28 38 30Q28 41 8 41Z"/>
+    <path fill="#fc8260" stroke="none" d="M9 36L30 23Q22 34 9 36"/>
+    <rect x="-7.5" y="12" width="15" height="41" rx="4" fill="#713243"/>
+    <path stroke="#f9a653" stroke-width="3.6" d="M-5 28L5 24M-5 37L5 33M-5 46L5 42"/>
+    <path fill="url(#brass)" d="M-9 47H9V55L0 61-9 55Z"/>
+    <path fill="url(#steel)" d="M-14 16L-11-43 0-61 11-43 14 16Z"/>
+    <path fill="#efffff" stroke="none" d="M-11 13L-9-42 0-55V12Z"/>
+    <path fill="#c4faff" stroke="none" d="M1-38L9-30 10-16 1-23ZM1-15L10-8 10-3 1-10Z"/>
+    <path stroke="#327f9c" stroke-width="2" d="M0 6V-33"/>
+    <path fill="url(#gold)" d="M-12 9L-32 1Q-35 15-23 20L-25 25Q-13 29 0 22Q14 29 25 25L23 20Q35 15 32 1L12 9 0 3Z"/>
+    <path stroke="#a34925" stroke-width="3" d="M-23 19L-11 18M23 19L11 18"/>
+    <path stroke="#fff7bf" stroke-width="3" d="M-28 7L-16 12M16 12L28 7"/>
+    <path fill="url(#brass)" d="M0 0L14 14 0 30-14 14Z" stroke-width="3"/>
+    <path fill="url(#lagoon)" d="M0 6L8 14 0 23-8 14Z" stroke-width="2.5"/>
+    <circle cx="-2" cy="12" r="2.7" fill="white" stroke="none"/>
+    <use xlink:href="#glint" x="8" y="-41"/>
+  </g>
+
+  <!-- Emerald in a gold claw setting -->
+  <g transform="translate(151 48) scale(.92) rotate(-16)">
+    <ellipse cy="10" rx="25" ry="33" fill="none" stroke-width="19"/>
+    <ellipse cy="10" rx="25" ry="33" stroke="url(#brass)" stroke-width="11"/>
+    <path d="M-25 13Q-23 30-12 37" stroke="#fff3a6" stroke-width="3.5"/>
+    <path fill="url(#gold)" d="M-40-19L-34 9-16 17H16L34 9 40-19Z"/>
+    <path fill="#bf6824" stroke="#823929" stroke-width="2.5" d="M-31 0L-15 9 0 0 16 9 31 0 13-11H-12Z"/>
+    <path fill="url(#brass)" d="M-42-23L-25-39H25L42-23 28-1 0 10-28-1Z"/>
+    <path fill="#166778" d="M-33-22L-21-32H21L33-22 24-7 0 2-24-7Z" stroke-width="3"/>
+    <g stroke="none">
+      <path fill="#5cf3d2" d="M-31-22L-20-31H20L31-22 14-17H-15Z"/>
+      <path fill="#009596" d="M-15-17L-7-26H17L14-17 0 1Z"/>
+      <path fill="#abfff3" d="M-31-22L-19-30-12-18-23-8Z"/>
+      <path fill="#37d3ba" d="M-23-8L-12-18 0 1ZM15-18L31-22 23-8Z"/>
+      <path fill="#074956" d="M15-18L23-8 0 1Z"/>
+    </g>
+    <path stroke="white" stroke-width="4" d="M-20-24L-15-27H-5"/>
+    <path fill="url(#brass)" d="M-35-12L-24-18-22-4-28 1ZM35-12L24-18 22-4 28 1Z" stroke-width="2.8"/>
+    <use xlink:href="#glint" x="19" y="-28"/>
+  </g>
+
+  <!-- Guild kitten, enamel collar and bell -->
+  <g transform="translate(200 0)">
+    <path fill="url(#lagoon)" d="M21 63Q15 79 34 84Q53 88 72 82Q86 78 78 65Z"/>
+    <path fill="url(#gold)" d="M12 40Q7 25 12 9Q16 3 37 19Q50 15 63 19Q82 3 88 9Q92 24 88 40Q101 62 81 72Q58 84 27 76Q-5 68 12 40Z"/>
+    <path fill="#fc8984" stroke="#9b4931" stroke-width="2.5" d="M18 33Q15 24 17 16L29 24ZM82 33Q85 24 83 16L71 24Z"/>
+    <path fill="url(#vellum)" stroke="none" d="M10 50Q24 45 29 50Q38 53 43 46Q50 37 57 46Q62 53 71 50Q82 45 90 50Q94 72 55 76Q9 77 10 50Z"/>
+    <path fill="#b85c29" stroke="none" d="M33 22L40 20Q42 41 33 22M45 20H54Q48 47 45 20M59 20L67 22Q57 41 59 20"/>
+    <g fill="#422027" stroke="none">
+      <ellipse cx="31" cy="45" rx="5" ry="6.7"/><ellipse cx="69" cy="45" rx="5" ry="6.7"/>
+      <path d="M45 50Q50 48 55 50L50 55Z"/>
+    </g>
+    <path d="M50 54Q46 62 40 56M50 54Q54 62 60 56" stroke-width="3.4"/>
+    <path d="M16 50L6 47M17 57L6 60M84 50L94 47M83 57L94 60" stroke-width="3.2"/>
+    <path stroke="#ff9279" stroke-width="5" d="M22 54L26 55M78 54L74 55"/>
+    <g fill="white" stroke="none">
+      <circle cx="29.5" cy="43" r="1.9"/><circle cx="67.5" cy="43" r="1.9"/>
+      <ellipse cx="24" cy="34" rx="4.5" ry="2.6" transform="rotate(-32 24 34)"/>
+    </g>
+    <circle cx="50" cy="83" r="11" fill="url(#gold)" stroke-width="3.5"/>
+    <path d="M50 92V86M45 79L48 78" stroke-width="3.5"/>
+    <circle cx="50" cy="85" r="3.3" fill="#652b1b" stroke="none"/>
+    <path stroke="#fffadb" d="M45 80L48 78"/>
+  </g>
+
+  <!-- Rolled chart and lacquered waypoint -->
+  <g transform="translate(300 0)">
+    <path fill="url(#wood)" d="M12 22L31 10 82 24Q81 44 93 78L75 91 22 86Z"/>
+    <path fill="url(#vellum)" d="M7 23Q5 14 17 15L39 20 63 12 85 18Q81 53 93 77L69 73 44 85 14 80Q18 56 7 23Z"/>
+    <path stroke="#bd7736" stroke-width="2.4" d="M38 25L44 81M63 16L68 70"/>
+    <g stroke="none">
+      <path fill="#66b795" d="M16 32L29 20 38 24 39 40 25 47 17 44ZM46 67L65 53 67 70 46 80Z"/>
+      <path fill="#4ba8c4" d="M20 66Q27 51 39 50T62 39L66 47Q56 56 42 57T24 78L17 77Z"/>
+      <path fill="#fff6d5" d="M11 22Q8 14 34 22L33 25Z"/>
+    </g>
+    <path d="M31 70Q52 79 49 52T68 51" stroke="#ad492a" stroke-dasharray="4 7" stroke-width="4.3"/>
+    <path d="M13 74Q26 70 31 77L33 86Q10 91 13 74Z" fill="url(#brass)" stroke-width="3.4"/>
+    <circle cx="30" cy="69" r="6" fill="url(#ruby)" stroke-width="3.3"/>
+    <path fill="url(#ruby)" d="M69 58Q46 39 46 25C46-2 91-3 91 25Q91 40 69 58Z"/>
+    <path stroke="#ffb589" stroke-width="3.2" d="M52 24Q56 10 71 11"/>
+    <circle cx="68.5" cy="26" r="10" stroke-width="3" fill="#fffbd7"/>
+    <path stroke="#fff" stroke-width="3" d="M55 16L59 13"/>
+  </g>
+
+  <!-- Stone arch, amethyst portal and paired torches -->
+  <g transform="translate(0 100)">
+    <defs>
+      <linearGradient id="stone" x2=".38" y2="1">
+        <stop stop-color="#d7d7f5"/><stop offset=".27" stop-color="#9da0bb"/>
+        <stop offset=".7" stop-color="#657191"/><stop offset="1" stop-color="#394460"/>
+      </linearGradient>
+      <radialGradient id="portal" cx=".5" cy=".92" r=".82">
+        <stop stop-color="#ffe6ed"/><stop offset=".3" stop-color="#dc8cfb"/>
+        <stop offset=".63" stop-color="#8042cc"/><stop offset="1" stop-color="#2a154f"/>
+      </radialGradient>
+      <g id="torch">
+        <path d="M-4 1L-2 17H2L4 1" fill="url(#wood)" stroke-width="3"/>
+        <path d="M-7-1Q-12-8-2-22Q-2-16 4-16Q12-9 6-1Z" fill="#ff7144" stroke-width="3"/>
+        <path d="M-4 0Q-5-6 0-11L4 0Z" fill="#fff390" stroke="none"/>
+        <path d="M-8-1H8L6 5H-6Z" fill="url(#gold)" stroke-width="2.5"/>
+      </g>
+    </defs>
+    <path fill="url(#stone)" d="M11 84V48Q11 22 50 9Q89 22 89 48V84Z"/>
+    <path fill="url(#portal)" d="M28 80V52Q28 36 50 26Q72 36 72 52V80Z"/>
+    <path d="M35 74V53Q35 41 50 35Q65 41 65 53V74" stroke="#b984ee" stroke-width="3"/>
+    <path d="M12 47H28M72 47H88M12 65H28M72 65H88M23 26L36 38M77 26L64 38" stroke-width="3"/>
+    <path stroke="#edf2ff" stroke-width="3.6" d="M17 41L20 34M28 25L37 20M64 20L72 24"/>
+    <path d="M37 14L50 6 63 14 58 30 50 35 42 30Z" fill="url(#gold)" stroke-width="3.6"/>
+    <path d="M50 13L55 19 50 27 45 19Z" fill="#fffaad" stroke="#ac5624" stroke-width="2.4"/>
+    <path d="M7 90L10 77H90L93 90Z" fill="url(#stone)"/>
+    <path d="M29 90L34 76H66L71 90Z" fill="#9283b7" stroke-width="3"/>
+    <path d="M34 81H66" stroke="#e6cbff" stroke-width="3"/>
+    <use xlink:href="#torch" x="17" y="58"/>
+    <use xlink:href="#torch" x="83" y="58"/>
+    <use xlink:href="#glint" x="51" y="56"/>
+  </g>
+
+  <!-- Winged guild post, sealed with a wishing star -->
+  <g transform="translate(150 151) rotate(-9)">
+    <defs>
+      <g id="wing">
+        <path d="M-21-12Q-30-9-41-30Q-49-14-41-3Q-46 8-32 15L-19 17Z" fill="url(#vellum)" stroke-width="3.5"/>
+        <path d="M-41-4L-31 2M-42-14L-31-6" stroke="#d89041" stroke-width="3"/>
+      </g>
+    </defs>
+    <path d="M-27-7L0-31 27-7" fill="url(#ruby)"/>
+    <path d="M-34-16H34V30L28 35H-30L-34 31Z" fill="url(#vellum)"/>
+    <path d="M-32 31L-4 8H4L32 31" fill="url(#vellum)" stroke="#ae582c" stroke-width="3"/>
+    <path d="M-34-14L-4 13Q0 17 5 13L34-14" fill="#fffbe6" stroke="#8a4131" stroke-width="3"/>
+    <path stroke="#ffd27b" stroke-width="2.8" d="M-22-11L-5 4M22-11L5 4"/>
+    <use xlink:href="#wing"/>
+    <use xlink:href="#wing" transform="scale(-1 1)"/>
+    <circle cy="11" r="16" fill="url(#ruby)" stroke-width="3.5"/>
+    <circle cy="11" r="11.5" stroke="#a92536" stroke-width="2"/>
+    <use xlink:href="#star" y="11" fill="#ffed8d" stroke="none"/>
+    <use xlink:href="#star" x="14" y="-27" fill="url(#gold)" stroke-width="3.2"/>
+    <use xlink:href="#glint" x="13" y="-29"/>
+    <path d="M-27 27H-16" stroke="white" stroke-width="3"/>
+  </g>
+
+  <!-- A striped shop awning, bright windows and a brass counter -->
+  <g transform="translate(200 100)">
+    <rect x="15" y="33" width="70" height="54" rx="5" fill="url(#wood)"/>
+    <rect x="23" y="43" width="54" height="34" fill="url(#lagoon)" stroke-width="3"/>
+    <path d="M28 44H46V68H28ZM54 44H72V68H54Z" fill="url(#gold)" stroke="#733433" stroke-width="2.6"/>
+    <path stroke="#fffbbe" stroke-width="3" d="M32 62L42 53M58 62L68 53"/>
+    <path fill="url(#lagoon)" d="M12 69H88V86L83 92H17L12 86Z"/>
+    <path stroke="#7ed7b6" stroke-width="3" d="M18 74H82"/>
+    <path fill="url(#brass)" d="M10 66H90V75H10Z" stroke-width="3.2"/>
+    <path d="M9 36L21 12H79L91 36Q93 56 75 50Q64 55 59 49Q50 56 41 49Q35 55 25 50Q7 56 9 36Z" fill="url(#ruby)"/>
+    <path d="M33 14H44L42 39Q42 54 26 47L25 37ZM67 14H56L58 39Q58 54 74 47L75 37Z" fill="url(#vellum)" stroke="none"/>
+    <path d="M11 37H89" stroke="#af4724" stroke-width="2.5"/>
+    <path d="M17 31L21 23M47 32L47 24M76 22L80 30" stroke="#ffb791" stroke-width="3"/>
+    <rect x="19" y="8" width="62" height="10" rx="5" fill="url(#gold)" stroke-width="3.4"/>
+    <circle cx="50" cy="76" r="12.5" fill="url(#gold)" stroke-width="3.5"/>
+    <path d="M50 68L56 76 50 84 44 76Z" fill="#fff8b4" stroke="#b85a2a" stroke-width="2"/>
+  </g>
+
+  <!-- Brass settings wheel in the last cell, independent of the seven tabs. -->
+  <g transform="translate(350 150)">
+    <defs>
+      <path id="wheel" d="M-8-44H8L10-34Q14-33 18-30L27-36 36-27 30-18Q33-14 34-10L44-8V8L34 10Q33 14 30 18L36 27 27 36 18 30Q14 33 10 34L8 44H-8L-10 34Q-14 33-18 30L-27 36-36 27-30 18Q-33 14-34 10L-44 8V-8L-34-10Q-33-14-30-18L-36-27-27-36-18-30Q-14-33-10-34Z"/>
+    </defs>
+    <use xlink:href="#wheel" y="3" fill="#9c4d23" stroke-width="5"/>
+    <use xlink:href="#wheel" fill="url(#gold)" stroke-width="3.6"/>
+    <g stroke="#fffbc7" stroke-width="3.5">
+      <path d="M-30-27L-26-31-19-26M-6-40H5M24-29L27-31 31-27M-39-4L-32-6"/>
+      <path d="M-28-13Q-23-24-12-28"/>
+    </g>
+    <circle r="22.5" fill="url(#brass)" stroke="#9a4820" stroke-width="3"/>
+    <circle r="16.5" fill="url(#lagoon)" stroke-width="5"/>
+    <path d="M-10-5Q-7-11-2-11" stroke="#c6fff1" stroke-width="4"/>
+    <path d="M2 11Q9 10 11 4" stroke="#3bc9bb" stroke-width="2.5"/>
+  </g>
+</svg>
