@@ -285,7 +285,25 @@ namespace SevenBells
             return made;
         }
         public int Mergeable => CountMerges(gear.Where(g=>CanUseGear(g.id)));
-        public static int CountMerges(IEnumerable<GearItem> items) => items.Where(g => !g.locked && g.tier < EquipmentCodex.MaxTier).GroupBy(g => (g.id, g.tier)).Sum(x => x.Count() / 3);
+        public static int CountMerges(IEnumerable<GearItem> items)
+        {
+            // Each set of three produces one unlocked item that can take part in the next tier.
+            var counts = new Dictionary<(int, int), int>();
+            int merges = 0;
+            foreach (var item in items)
+            {
+                if (item.locked) continue;
+                for (int tier = item.tier; tier < EquipmentCodex.MaxTier; tier++)
+                {
+                    var key = (item.id, tier);
+                    counts.TryGetValue(key, out int count);
+                    counts[key] = (count + 1) % 3;
+                    if (count < 2) break;
+                    merges++;
+                }
+            }
+            return merges;
+        }
 
         public const int BundleKeys=10, BundleDraws=BundleKeys+1;
         public static int SummonCost(int amount) => amount==BundleDraws ? BundleKeys : amount;

@@ -5,6 +5,7 @@ namespace SevenBells
 {
     // Draw in the field camera's projection. The viewport can be narrower than
     // the puzzle grid, especially during a guardian entrance and on tablets.
+    [RequireComponent(typeof(CanvasRenderer))]
     internal sealed class LaneSignals : MaskableGraphic
     {
         const int Count=BellBattle.Columns;

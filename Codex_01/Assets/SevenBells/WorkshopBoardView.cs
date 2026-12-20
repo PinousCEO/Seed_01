@@ -6,6 +6,7 @@ namespace SevenBells
 {
     // Printed and inlaid markings live on the stationary tray. They never move
     // with a falling rune. At the ferry this surface also receives hub gestures.
+    [RequireComponent(typeof(CanvasRenderer))]
     public sealed class WorkshopBoardView : MaskableGraphic, IPointerDownHandler, IDragHandler, IPointerUpHandler
     {
         SevenBellsGame game;

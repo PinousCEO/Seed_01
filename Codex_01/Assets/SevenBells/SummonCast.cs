@@ -8,6 +8,7 @@ namespace SevenBells
     // Articulated foreground cut from the matching illustration. All pivots are in the
     // artist's pixel coordinates (+y down). One shared projection keeps the FX registered
     // to the moving prop even as the viewport grows to the safe area.
+    [RequireComponent(typeof(CanvasRenderer))]
     internal sealed partial class SummonCast : MaskableGraphic
     {
         Texture2D atlas;

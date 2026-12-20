@@ -4,6 +4,7 @@ using UnityEngine.UI;
 namespace SevenBells
 {
     // The gleam is drawn inside the brass, beneath its caption, without another texture or mask.
+    [RequireComponent(typeof(CanvasRenderer))]
     internal sealed class GuildGlint : MaskableGraphic
     {
         bool sweep;

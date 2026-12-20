@@ -117,12 +117,7 @@ namespace SevenBells
         {
             bool plaza=tab==Page.Expedition;
             float icon=plaza?54:ShortcutIcon,drawn=plaza?52:DrawnIcon;
-            if(plaza){
-                GlowBehind(slot,0,-26,129,49,new Color32(65,30,9,203));
-            }else{
-                GlowBehind(slot,0,1,129,112,new Color32(10,28,40,168));
-                GlowBehind(slot,0,-29,145,52,new Color32(22,20,27,216));
-            }
+            GlowBehind(slot,0,13,100,84,new Color32(10,28,40,168));
             if(count>0)GlowBehind(slot,0,13,plaza?81:95,plaza?81:95,new Color32(255,230,109,226)).name="RewardGlow";
             Graphic image;
             if(nav.HasValue){
@@ -137,7 +132,10 @@ namespace SevenBells
             var shadow=image.gameObject.AddComponent<Shadow>();
             shadow.effectDistance=new Vector2(0,-3);
             shadow.effectColor=new Color32(38,23,27,140);
-            LandscapeLabel(slot,"Label",label,0,plaza?-26:-29,ShortcutWidth,plaza?20:22,plaza?GuildPostcardGraphic.IvoryType:Color.white);
+            float captionY=plaza?-26:-31;
+            var backing=UiKit.Panel("Caption",slot,new Color32(19,46,57,222),10);
+            Pin(backing.rectTransform,0,captionY,label.Length>5?124:110,plaza?32:36,.5f);
+            LandscapeLabel(slot,"Label",label,0,captionY,ShortcutWidth,plaza?20:22,GuildPostcardGraphic.IvoryType,outline:false);
             if(plaza)Counter(slot,count,-39,30,30);
             else Counter(slot,count,-35,32,34);
             Click(tile,action).targetGraphic=image;

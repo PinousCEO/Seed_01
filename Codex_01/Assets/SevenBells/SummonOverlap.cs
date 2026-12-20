@@ -6,6 +6,7 @@ namespace SevenBells
 {
     // Use the same projection for both sides of a prop. The egg goes behind the
     // front edge of the basket and the smith's tongs pass over the anvil.
+    [RequireComponent(typeof(CanvasRenderer))]
     internal sealed class SummonOverlap : MaskableGraphic
     {
         Texture plate;

@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
@@ -201,6 +200,7 @@ namespace SevenBells
         void Refresh()
         {
             ClearLockNotice();
+            ClearInventory();
             refreshOnClose=false;
             RefreshWallet();
             for(int i=pages.childCount-1;i>=0;i--)
@@ -277,68 +277,6 @@ namespace SevenBells
             var close = book.GetComponentsInChildren<Button>().First(b => b.name == "CloseButton");
             if (UnityEngine.EventSystems.EventSystem.current)
                 UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(close.gameObject);
-        }
-
-        void ShowResults(string title, List<GearItem> items)
-        {
-            ShowLoot(title,items.Select(GearLoot).ToList());
-        }
-        void ShowLoot(string title,List<Loot> items)
-        {
-            Refresh();
-            if (overlay) Destroy(overlay.gameObject);
-            ClearExit();
-            var dim = UiKit.Panel("Result", root, new Color(0, 0, 0, .78f), 0); overlay = dim.rectTransform; UiKit.Fill(overlay); dim.raycastTarget = true;
-            bool single=items.Count==1;
-            int rows=(items.Count+4)/5;
-            var paper=UiKit.Panel("LootJournal",overlay,GuildTheme.Ivory,12);
-            Anchor(paper.rectTransform,Vector2.one*.5f,Vector2.zero,single?new Vector2(518,628):new Vector2(664,295+Mathf.Min(rows,2)*155));
-            Text(paper.transform,title,34,Ink,new Vector2(0,-78),TextAnchor.MiddleCenter,single?390:510,new Vector2(.5f,1));
-            GuildMotion.Open(overlay,paper.rectTransform);
-            var entries=paper.rectTransform;
-            float offsetY=0;
-            if(rows>2)
-            {
-                var view=UiKit.Panel("MergeResults",entries,Color.clear,0);
-                view.raycastTarget=true;
-                Anchor(view.rectTransform,new Vector2(.5f,1),new Vector2(0,-126),new Vector2(584,340));
-                view.rectTransform.pivot=new Vector2(.5f,1);
-                view.gameObject.AddComponent<RectMask2D>();
-                entries=UiKit.Rect("ItemList",view.transform);
-                Anchor(entries,new Vector2(.5f,1),Vector2.zero,new Vector2(584,rows*155+24));
-                entries.pivot=new Vector2(.5f,1);
-                var scroll=view.gameObject.AddComponent<ScrollRect>();
-                scroll.viewport=view.rectTransform;scroll.content=entries;scroll.horizontal=false;
-                scroll.movementType=ScrollRect.MovementType.Clamped;scroll.scrollSensitivity=35;
-                offsetY=126;
-            }
-            for(int i=0;i<items.Count;i++)
-            {
-                var item=items[i];int row=i/5,cols=Mathf.Min(5,items.Count-row*5);
-                float x=(i%5-(cols-1)*.5f)*114;
-                var image=UiKit.Rect("LootItem" + i,entries).gameObject.AddComponent<Image>();
-                image.sprite=item.icon;image.raycastTarget=false;image.preserveAspect=true;
-                Anchor(image.rectTransform,new Vector2(.5f,1),new Vector2(x,single?-260:offsetY-188-row*155),Vector2.one*(single?204:84));
-                if(i<10){
-                    GuildMotion.Enter(image.rectTransform,Vector2.down*16,.6f,.08f+i*.031f,.28f,true);
-                    if(i==0 || item.tier>=2)GuildGlint.Scatter(image.rectTransform,.19f+i*.031f);
-                }
-                var name=Text(entries,item.name,single?35:18,Ink,
-                    new Vector2(x,single?-399:offsetY-247-row*155),TextAnchor.MiddleCenter,single?415:109,new Vector2(.5f,1));
-                name.resizeTextForBestFit=true;name.resizeTextMinSize=single?27:13;name.resizeTextMaxSize=single?35:18;
-                var ribbon=UiKit.Panel("Rarity",entries,GuildTheme.Tile,7);
-                Anchor(ribbon.rectTransform,new Vector2(.5f,1),new Vector2(x,single?-453:offsetY-281-row*155),single?new Vector2(211,46):new Vector2(99,31));
-                string rank=EquipmentCodex.TierNames[item.tier];
-                var lootLabel=Text(ribbon.transform,item.detail.Length==0?rank:rank+" · "+item.detail,
-                    single?23:16,Cream,Vector2.zero,TextAnchor.MiddleCenter,single?180:103);
-                lootLabel.rectTransform.sizeDelta=new Vector2(single?180:94,single?34:22);
-                lootLabel.verticalOverflow=VerticalWrapMode.Truncate;
-                lootLabel.resizeTextForBestFit=true;lootLabel.resizeTextMinSize=single?15:10;lootLabel.resizeTextMaxSize=single?23:16;
-            }
-            Button(paper.transform,"ConfirmButton","확인",Gold,new Vector2(0,77),new Vector2(250,67),29,()=>
-            {
-                DismissPlaza();Refresh();
-            },new Vector2(.5f,0));
         }
 
         // ---------- 도구 ----------

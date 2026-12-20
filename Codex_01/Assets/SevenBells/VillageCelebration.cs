@@ -6,6 +6,7 @@ namespace SevenBells
 {
     // One shared, non-interactive layer in map coordinates. A pair of paper cannons
     // frames the finished building. The lettering stays clear of the roof and the HUD.
+    [RequireComponent(typeof(CanvasRenderer))]
     internal sealed class VillageCelebration : MaskableGraphic
     {
         const float Duration=1.62f;

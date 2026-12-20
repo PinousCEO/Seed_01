@@ -46,7 +46,14 @@ namespace SevenBells
         public static Image Panel(string name, Transform parent, Color color, int radius = 18, int border = 0)
         {
             var img = Rect(name, parent).gameObject.AddComponent<Image>();
-            img.sprite = Rounded(radius, border); img.type = Image.Type.Sliced; img.color = color; img.raycastTarget = false;
+            // A plain Image draws a solid quad. The rounded edge formula gives radius zero half opacity.
+            if (radius > 0 || border > 0)
+            {
+                img.sprite = Rounded(radius, border);
+                img.type = Image.Type.Sliced;
+            }
+            img.color = color;
+            img.raycastTarget = false;
             return img;
         }
         public static Text Label(string name, Transform parent, Font font, int size, Color color, TextAnchor anchor = TextAnchor.MiddleLeft, FontStyle style = FontStyle.Bold)

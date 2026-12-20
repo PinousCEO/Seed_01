@@ -5,6 +5,7 @@ using static UnityEngine.Mathf;
 namespace SevenBells
 {
     // Small untextured lights, contact shadows and particles. No per-spark objects or materials.
+    [RequireComponent(typeof(CanvasRenderer))]
     internal sealed class VillageLights : MaskableGraphic
     {
         static readonly Color Amber=new Color32(255,185,65,255), Warm=new Color32(255,247,185,255),

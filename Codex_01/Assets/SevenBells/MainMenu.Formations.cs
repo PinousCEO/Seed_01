@@ -76,7 +76,7 @@ namespace SevenBells
             Pin(face.rectTransform,74,0,108,108);
             Badge(row,EquipmentIcon(g.id),74,0,86);
             c.Line(row,"Name",EquipmentCodex.Name(g.id),342,26,383,59,30,Color.white);
-            c.Line(row,"Tier",EquipmentCodex.TierNames[g.tier]+"   +"+g.level,251,-28,204,47,25,Warm);
+            c.Line(row,"Tier",EquipmentCodex.TierNames[g.tier]+"   +"+g.level,251,-28,204,47,25,GradeLettering(g.tier));
             c.Line(row,"State",g.locked?"잠김":profile.IsEquipped(g)?"착용 중":"보관 중",441,-28,174,47,24,Cream,TextAnchor.MiddleRight);
         }
         void ManageItem(GuildPostcard c)

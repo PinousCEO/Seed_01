@@ -6,6 +6,7 @@ using static UnityEngine.Mathf;
 namespace SevenBells
 {
     // A shared batch for the chips kicked up by the mallets. Positions are in plot widths.
+    [RequireComponent(typeof(CanvasRenderer))]
     internal sealed class VillageBuilders : MaskableGraphic
     {
         static readonly Rect[] Poses={Frame(6,515,472,487),Frame(493,515,515,487),Frame(1032,515,476,487)};

@@ -12,6 +12,23 @@ namespace SevenBells
     internal static class DungeonMenuLayoutRegression
     {
 #if UNITY_EDITOR
+        [MenuItem("Seven Bells/검증/커스텀 UI 렌더러")]
+        internal static void CheckGraphicRenderers()
+        {
+            int count = 0;
+            foreach (var type in TypeCache.GetTypesDerivedFrom<MaskableGraphic>())
+            {
+                if (type.IsAbstract || type.Assembly != typeof(MainMenu).Assembly) continue;
+                bool required = false;
+                foreach (RequireComponent attr in type.GetCustomAttributes(typeof(RequireComponent), true))
+                    required |= attr.m_Type0 == typeof(CanvasRenderer) || attr.m_Type1 == typeof(CanvasRenderer)
+                        || attr.m_Type2 == typeof(CanvasRenderer);
+                Require(required, type.FullName + " missing CanvasRenderer requirement");
+                count++;
+            }
+            Debug.Log($"커스텀 UI {count}종의 CanvasRenderer 의존성을 확인했습니다.");
+        }
+
         const string Command = "Seven Bells/검증/열린 던전 지도 또는 설정창";
         [MenuItem(Command, true)]
         static bool CanCheck() => Application.isPlaying && (GameObject.Find("DungeonHall") || GameObject.Find("GuildSettings"));

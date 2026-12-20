@@ -6,6 +6,7 @@ using V=UnityEngine.Vector2;
 namespace SevenBells
 {
     // Soft contact shadows below the cast and localized light above it.
+    [RequireComponent(typeof(CanvasRenderer))]
     internal sealed partial class SummonStageArt : MaskableGraphic
     {
         internal int Highlight;

@@ -8,7 +8,8 @@ namespace SevenBells
     internal sealed partial class GuildPostcardGraphic : MaskableGraphic
     {
         internal enum Print { Paper, Ledger, Stamp, Display, Perforation, Coupon, Primary, Secondary, Header, FooterFade, Dock, Selection, Tactic, Bubble, Jewel, Orbit, Setting, Guide, Arc, Spark, Waterline, Departure, Waypoint, Hall, Cup, SealCheck, Glow, RouteFlag, Cog, Selected, Slate, Upgrade, Sound, Timber, Masonry, SpeedTicket, Keep, Reroll, Banish, CountSeal, PurseRule, PartyFlag, RouteCard, GuildTag, PlazaMenu, SettingsBezel,
-            SettingsPaper, SettingsRule, MotionBadge, BrassKnob, SwitchOn, SwitchOff, Choice, ChoiceActive, StarryStamp, Dismiss, FurnaceDoors, RestSign, TradeArrow, SoldStamp, Shortage }
+            SettingsPaper, SettingsRule, MotionBadge, BrassKnob, SwitchOn, SwitchOff, Choice, ChoiceActive, StarryStamp, Dismiss, FurnaceDoors, RestSign, TradeArrow, SoldStamp, Shortage,
+            MergeStage, MergeRibbon }
         Print pattern;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         internal bool IsDismiss => pattern==Print.Dismiss;
@@ -39,6 +40,8 @@ namespace SevenBells
             mesh = vh;
             switch (pattern)
             {
+                case Print.MergeStage: MergeStage();break;
+                case Print.MergeRibbon: MergeRibbon();break;
                 case Print.FurnaceDoors: FurnaceDoors();break;
                 case Print.RestSign: RestSign();break;
                 case Print.TradeArrow: TradeArrow();break;

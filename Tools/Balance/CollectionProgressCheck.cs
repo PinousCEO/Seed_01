@@ -16,9 +16,34 @@ namespace SevenBells
             RewardCheck.UseMemorySave();
             var previous=UnityEngine.Random.Seeded;
             UnityEngine.Random.Seeded=new System.Random(731);
-            try { CheckGearAndWishes();CheckPets(); }
+            try { CheckGearAndWishes();CheckPets();CheckChainMerge(); }
             finally { UnityEngine.Random.Seeded=previous; }
             Console.WriteLine("PASS equipment, preserved outfit slots, summon pools, wish selection, pets and route access");
+        }
+
+        static void CheckChainMerge()
+        {
+            var p=ExpeditionProfile.FromJson("");
+            p.CompleteGate(3,false);
+            var gear=(System.Collections.Generic.List<GearItem>)p.Gear;
+            var original=p.InSlot(0);
+            original.tier=0;
+            for(int i=0;i<8;i++)gear.Add(new GearItem { uid=10001+i, id=original.id });
+            var locked=new GearItem { uid=10010, id=original.id, locked=true };
+            gear.Add(locked);
+            Check(ExpeditionProfile.CountMerges(new[]{original,original,locked})==0,"locked item counted in preview");
+            int expected=p.Mergeable;
+            Check(expected==4,"nine matching items should merge three times, then once more");
+            int before=gear.Count;
+            var made=p.MergeAll();
+            Check(made.Count==expected && gear.Count==before-2*expected,"chain merge count differs from preview");
+            Check(gear.Contains(locked) && made.Count(gear.Contains)==1,"locked or intermediate gear after chain merge");
+            Check(p.InSlot(0)==made.Last() && p.Mergeable==0,"chain merge lost equipped item");
+            var high=new GearItem { id=original.id, tier=EquipmentCodex.MaxTier-1 };
+            var max=new GearItem { id=original.id, tier=EquipmentCodex.MaxTier };
+            Check(ExpeditionProfile.CountMerges(new[]{max,max,high,high,high})==1,"merge beyond max tier");
+            var low=new GearItem { id=original.id, tier=EquipmentCodex.MaxTier-2 };
+            Check(ExpeditionProfile.CountMerges(new[]{high,low,low,high,low})==2,"mixed tiers skipped carry");
         }
 
         static void CheckGearAndWishes()

@@ -92,8 +92,8 @@ namespace SevenBells
             bool hasDetail=!string.IsNullOrEmpty(item.detail);
             if(hasDetail)detail+="   ·   "+item.detail;
             var badge=Block(card,"Rarity",0,-117,hasDetail?275:130,48,
-                Color.Lerp(GuildPostcard.Night,EquipmentCodex.TierColors[item.tier],.31f),16);
-            SummonLabel(badge.transform,"Grade",detail,0,1,badge.rectTransform.sizeDelta.x-24,23,Color.white);
+                Color.Lerp(GuildPostcard.Night,EquipmentCodex.TierColors[item.tier],.12f),16);
+            SummonLabel(badge.transform,"Grade",detail,0,1,badge.rectTransform.sizeDelta.x-24,23,GradeLettering(item.tier));
             SummonLabel(card,"Name",item.name,0,-184,430,36,GuildPostcard.Night);
             for(int j=0;j<=item.tier;j++)
             {
@@ -111,7 +111,7 @@ namespace SevenBells
 
         Image PrizeCard(RectTransform panel,Loot item)
         {
-            Color tier=item.tier==EquipmentCodex.MaxTier?new Color32(111,122,243,255):EquipmentCodex.TierColors[item.tier];
+            Color tier=EquipmentCodex.TierColors[item.tier];
             var edge=Block(panel,"Edge",0,0,154,201,Color.Lerp(tier,Color.white,.44f),14);
             RewardShadow(edge,5);
             var enamel=Block(panel,"Enamel",0,0,148,195,Color.Lerp(GuildPostcard.Night,tier,.22f),12);
@@ -119,8 +119,8 @@ namespace SevenBells
             var shine=UiKit.Rect("Glow",face.transform).gameObject.AddComponent<SummonItemLight>();
             Anchor(shine.rectTransform,Middle,Vector2.zero,Vector2.one*140);
             shine.color=Color.white;shine.raycastTarget=false;
-            var grade=Block(panel,"Grade",0,83,74,30,Color.Lerp(GuildPostcard.Night,tier,.34f),9);
-            SummonLabel(grade.transform,"Rank",EquipmentCodex.TierNames[item.tier],0,1,67,18,Color.white);
+            var grade=Block(panel,"Grade",0,83,74,30,Color.Lerp(GuildPostcard.Night,tier,.12f),9);
+            SummonLabel(grade.transform,"Rank",EquipmentCodex.TierNames[item.tier],0,1,67,18,GradeLettering(item.tier));
             float y=string.IsNullOrEmpty(item.detail)?8:18;
             var icon=Exhibit(panel,"RewardIcon",item.icon,0,y,105);
             RewardShadow(icon,2);

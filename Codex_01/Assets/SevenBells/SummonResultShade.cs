@@ -28,6 +28,7 @@ namespace SevenBells
         }
     }
 
+    [RequireComponent(typeof(CanvasRenderer))]
     internal sealed class SummonItemLight : MaskableGraphic
     {
         protected override void OnPopulateMesh(VertexHelper mesh)
