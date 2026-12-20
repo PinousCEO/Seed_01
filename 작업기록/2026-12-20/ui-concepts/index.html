@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102e35">
+<title>세븐벨즈 · 장비와 펫 화면 시안</title>
+<style>
+:root{color-scheme:dark;--ink:#102e35;--deep:#091f26;--fog:#b4d5d1;--milk:#fffaf0;--gold:#ffcf7a;--side:clamp(14px,2.1vw,38px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--milk);font:500 15px/1.35 "Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all}
+button,a{color:inherit;border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.wrap{margin:0 auto;max-width:2048px;padding:0 var(--side)}
+header,nav,.bar,.title,footer{display:flex;align-items:center}
+header{min-height:70px;gap:14px;justify-content:space-between}
+h1{font-size:clamp(19px,1.5vw,28px);line-height:1;letter-spacing:-.05em;margin:0;display:flex;gap:10px;align-items:center}
+h1 svg{width:34px;height:36px;color:var(--gold)}
+nav{gap:2px;background:var(--deep);border-radius:25px;padding:3px}
+nav button{font-weight:700;min-width:70px;flex:auto;padding:0 16px;height:34px;color:var(--fog);font-size:14px;border-radius:24px}
+nav button[aria-pressed=true]{color:var(--deep);background:var(--gold)}
+main{display:grid;gap:clamp(14px,1.3vw,28px) var(--side);grid-template-columns:repeat(3,minmax(0,1fr))}
+main.single{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:clamp(10px,1.3vw,24px)}
+main button{display:block;min-width:0;text-align:left}
+.title{height:38px;gap:9px;font-weight:700;font-size:clamp(15px,1.16vw,21px)}
+.title b{font-size:1.1em;color:var(--gold);font-weight:800;letter-spacing:0}
+.title svg{margin-left:auto;color:var(--fog);width:17px}
+img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:var(--pos,50%) center}
+main img{background:var(--deep);border-radius:6px;box-shadow:0 3px 10px #05171c42}
+.single img{aspect-ratio:1/2}
+@media(hover:hover){
+main button:hover img{outline:2px solid var(--gold);outline-offset:3px}
+main button:hover .title svg,nav button[aria-pressed=false]:hover, .bar button:hover{color:var(--gold)}
+}
+footer{justify-content:space-between;gap:16px;flex-wrap:wrap;padding:21px 0 26px;color:var(--fog);font-size:13px}
+dialog{position:fixed;inset:0;margin:0;border:0;padding:0 var(--side);max-width:none;max-height:none;width:100%;height:100%;height:100dvh;background:var(--deep);color:var(--milk)}
+dialog[open]{display:grid;grid-template-rows:58px minmax(0,1fr) 62px;justify-items:center}
+body:has(dialog[open]){overflow:hidden}
+.bar{width:100%;max-width:1560px;gap:6px}
+.bar>*:is(button,a){width:40px;height:40px;display:grid;place-items:center;background:#173b43;border-radius:50%}
+#current{font-size:clamp(15px,1.3vw,19px);font-weight:bold;margin-right:auto}
+#current b{color:var(--gold);padding-right:8px}
+.stage{width:100%;height:100%;display:grid;place-items:center;container-type:size}
+.stage img{width:min(100cqw,150cqh);height:auto;max-height:100cqh;cursor:zoom-in}
+.stage.single img{width:min(100cqw,50cqh);cursor:zoom-out}
+dialog nav{align-self:center;background:var(--ink)}
+@media(min-width:1101px) and (min-aspect-ratio:19/10){
+body>.wrap{max-width:calc(224vh + 8vw)}
+}
+@media(max-width:1100px){
+main{grid-template-columns:repeat(2,minmax(0,1fr))}
+main.single{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+header{flex-direction:column;gap:10px;align-items:stretch;padding:14px 0 10px}
+h1 svg{width:28px;height:29px}
+nav button{min-width:0;padding:0 8px;height:35px}
+main{grid-template-columns:1fr;row-gap:12px}
+main.single{grid-template-columns:repeat(2,minmax(0,1fr))}
+.single .title{font-size:13px;gap:5px}
+.single .title svg{display:none}
+footer{gap:6px;line-height:1.65;font-size:12px}
+dialog nav{width:100%}.bar{gap:4px}.bar>*:is(button,a){width:35px;height:35px}
+#current{font-size:14px}#current b{padding-right:5px}
+}
+@media(max-height:500px){
+dialog[open]{grid-template-rows:46px minmax(0,1fr) 48px}
+}
+</style>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="bell" viewBox="0 0 36 36"><path d="M16 6a3 3 0 1 1 5 0M8 25c6-8-1-17 10-17s4 9 10 17M6 26h24M16 30q2 4 5 0" stroke-width="2.7"/><path d="m3 12 3 2m23-2 3-2M14 17l1-4"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header><h1><svg aria-hidden="true"><use href="#bell"/></svg>세븐벨즈 화면 시안</h1><nav aria-label="비교할 화면"></nav></header>
+<main></main>
+<footer><span>이미지를 누르면 확대됩니다. 방향키로 다른 시안을 볼 수 있어요.</span><span>이미지 생성 시안 · 글자와 수치는 예시입니다.</span></footer>
+</div>
+<dialog aria-labelledby="current">
+<div class="bar">
+<div id="current" aria-live="polite"></div>
+<button id="prev" aria-label="이전 시안"><svg><use href="#arr"/></svg></button>
+<button id="next" aria-label="다음 시안"><svg style="transform:rotate(180deg)"><use href="#arr"/></svg></button>
+<a id="download" aria-label="세 화면 원본 저장" title="세 화면 원본 저장" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<button id="close" aria-label="닫기" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="stage"><img alt=""></div><nav aria-label="확대할 화면"></nav>
+</dialog>
+<script>
+const $=q=>document.querySelector(q);
+const gallery=$('main'),viewer=$('dialog'),stage=$('.stage'),large=$('dialog img');
+const names=["햇살 시장","모험 만화","미니어처","스테인드글라스","고양이 원정대","민화 축제"];
+const modes=['전체','장비','장신구','펫'];
+const num=i=>String(i+1).padStart(2,'0');
+const sources=['01.png','02.png','03.png','04.png','05.png','06.png'];
+let index=0,mode=0,zoom=0;
+function select(root,nav,n) {
+    root.classList.toggle('single',n!==0);
+    root.style.setProperty('--pos',['50%','0%','50%','100%'][n]);
+    Array.from(nav.children).forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===n)));
+}
+function tabs(nav,set){
+    modes.forEach((text,i)=>{
+        const tab=document.createElement('button');
+        tab.textContent=text;
+        tab.onclick=()=>set(i);
+        nav.append(tab);
+    });
+}
+function setMode(n){
+    mode=n;
+    select(gallery,$('header nav'),n);
+    Array.from(gallery.children).forEach((b,i)=>b.setAttribute('aria-label',(i+1)+'번 '+names[i]+' '+modes[n]+' 확대'));
+}
+function setZoom(n){
+    zoom=n;
+    select(stage,$('dialog nav'),n);
+    large.alt=names[index]+' '+(n ? modes[n] : '장비, 장신구, 펫');
+}
+tabs($('header nav'),setMode);
+tabs($('dialog nav'),setZoom);
+function display(i){
+    index=(i+names.length)%names.length;
+    $('#current').innerHTML='<b>'+num(index)+'</b>'+names[index];
+    large.src=sources[index];
+    $('#download').href=large.src;
+    $('#download').download='SevenBells-'+num(index)+'-'+names[index]+'.png';
+    setZoom(zoom);
+}
+function openViewer(i,clicked=1){
+    zoom=mode || (matchMedia('(max-width:700px) and (orientation:portrait)').matches ? clicked : 0);
+    display(i);
+    viewer.showModal();
+}
+names.forEach((name,i)=>{
+    const b=document.createElement('button');
+    b.dataset.concept=num(i);
+    b.innerHTML='<span class="title"><b>'+num(i)+'</b>'+name+'<svg aria-hidden="true"><use href="#expand"/></svg></span><img alt="">';
+    b.querySelector('img').src=sources[i];
+    b.onclick=e=>{
+        const r=b.querySelector('img').getBoundingClientRect();
+        const third=Math.floor((e.clientX-r.left)*3/r.width);
+        openViewer(i,e.detail && e.clientY>=r.top ? 1+Math.max(0,Math.min(2,third)):1);
+    };
+    gallery.append(b);
+});
+setMode(0);
+$('#prev').onclick=()=>display(index-1);
+$('#next').onclick=()=>display(index+1);
+$('#close').onclick=()=>viewer.close();
+large.onclick=e=>setZoom(zoom?0:Math.min(3,1+Math.floor(3*e.offsetX/large.clientWidth)));
+stage.onclick=e=>{if(e.target===stage) viewer.close()};
+document.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(/^[1-6]$/.test(e.key)) return viewer.open ? display(+e.key-1) : openViewer(+e.key-1);
+    if(!viewer.open)return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight') {
+        e.preventDefault();
+        display(index+(e.key==='ArrowRight'?1:-1));
+    }
+});
+let origin;
+stage.addEventListener('touchstart',e=>{origin=e.touches.length===1?e.touches[0]:null},{passive:true});
+stage.addEventListener('touchend',e=>{
+    if(!origin||e.touches.length||window.visualViewport?.scale>1)return;
+    const x=e.changedTouches[0].clientX-origin.clientX,y=e.changedTouches[0].clientY-origin.clientY;
+    origin=null;
+    if(Math.abs(x)>55 && Math.abs(y)<Math.abs(x)/2) {
+        if(e.cancelable)e.preventDefault();
+        display(index+(x>0?-1:1));
+    }
+},{passive:false});
+</script>
+</html>

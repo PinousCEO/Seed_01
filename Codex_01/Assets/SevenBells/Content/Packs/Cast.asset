@@ -13,17 +13,20 @@ MonoBehaviour:
   m_Name: Cast
   m_EditorClassIdentifier: Assembly-CSharp::SevenBells.ContentPack
   paths:
+  - Watermill/Atelier/Armory
   - Watermill/Atelier/Companions
   - Watermill/Atelier/FernRustle
   - Watermill/Atelier/Forge
   - Watermill/Atelier/HammerContact
   - Watermill/Atelier/HarborCaustics
   - Watermill/Atelier/HarborWaterMask
+  - Watermill/Atelier/JewelerLight
   - Watermill/Atelier/MailHarbor
   - Watermill/Atelier/MailOvertone
   - Watermill/Atelier/ManorOrchard
   - Watermill/Atelier/ManorResidents
   - Watermill/Atelier/PaintedCutter
+  - Watermill/Atelier/PetRetreat
   - Watermill/Atelier/Provisions
   - Watermill/Atelier/Sealed
   - Watermill/Atelier/SmithHammerGrip
@@ -62,17 +65,20 @@ MonoBehaviour:
   - Watermill/Summons/Smith
   - Watermill/Summons/Worktable
   objects:
+  - {fileID: 2800000, guid: bbe6cac65a4d4833abee963adeeae539, type: 3}
   - {fileID: 21300000, guid: 0e5b7f0fd5194559bb107958c8478f31, type: 3}
   - {fileID: 8300000, guid: 85af3500283949d18b2a1be32f683e87, type: 3}
   - {fileID: 21300000, guid: f9893db8761e4439b4402cfa496553b5, type: 3}
   - {fileID: 8300000, guid: 6768f24a224a4cea953a3eec80df994f, type: 3}
   - {fileID: 2800000, guid: db5ae3203e2c4f15a22c6a19905e7ee3, type: 3}
   - {fileID: 2800000, guid: 25e4d1faf7464664b080eca302df3c25, type: 3}
+  - {fileID: 2800000, guid: a736ec4675784dd9b8484716b3d11249, type: 3}
   - {fileID: 21300000, guid: 277b3c6a76904d45bd1e6184075a844e, type: 3}
   - {fileID: 8300000, guid: f86e3c724a1943858fb55c7362030328, type: 3}
   - {fileID: 2800000, guid: c2eecdcb630f4acd8d2aefc174738acb, type: 3}
   - {fileID: 2800000, guid: 1348746a5dd24b9ea0e538b9e5e6583a, type: 3}
   - {fileID: 2800000, guid: c34d2501586d47d790f54f4b2d38ef15, type: 3}
+  - {fileID: 2800000, guid: 9c6086985cb24514975984e9803c9683, type: 3}
   - {fileID: 21300000, guid: bdf67ae7423047c98d51b077f750344c, type: 3}
   - {fileID: 21300000, guid: a8ccb02b4f1a411b86b1d32452222f7f, type: 3}
   - {fileID: 2800000, guid: d7ff259ad15046a9b44b3e877818de83, type: 3}

@@ -14,12 +14,6 @@ namespace SevenBells
         static readonly string[] PoolNames={"장비","장신구","펫"};
         static readonly string[] PoolIcons={"GuildUI/Gear","GuildUI/Jewelry","GuildUI/Paw"};
 
-        Image Shelf(Transform parent,string name,float x,float y,float w,float h)
-        {
-            var board=UiKit.Panel(name,parent,GuildTheme.Tile,10);
-            Anchor(board.rectTransform,Bottom,new Vector2(x,y),new Vector2(w,h));
-            return board;
-        }
         Image Exhibit(Transform parent,string name,Sprite sprite,float x,float y,float size)
         {
             var face=UiKit.Rect(name,parent).gameObject.AddComponent<Image>();
@@ -32,27 +26,24 @@ namespace SevenBells
             var pets=GuildCollection.Data.pets.Where(p=>!p.reserve || profile.Pets.Contains(p.id)).ToArray();
             var catalog=pets.Where(p=>p.grade==petGrade).ToArray();
             var pet=catalog.FirstOrDefault(p=>p.id==selectedPet) ?? catalog[0];
+            selectedPet=pet.id;
             bool owned=profile.Pets.Contains(pet.id);
-            var field=UiKit.Rect("CompanionView",pages);
-            UiKit.Place(field,Vector2.zero,Vector2.one,new Vector2(0,782),Vector2.zero);
-            SummonFilm.Workshop(field,2);
-            var mat=UiKit.Panel("RegisterSurface",pages,GuildTheme.Slate,0);
-            UiKit.Place(mat.rectTransform,Vector2.zero,Vector2.right,Vector2.zero,Vector2.up*782);
-            var total=UiKit.Label("CompanionCount",mat.transform,font,22,Muted,TextAnchor.MiddleCenter);
-            FromTop(total.rectTransform,0,0,8,48);
-            total.text=$"펫 도감   {profile.Pets.Count} / {pets.Length}";
-            var stage=Shelf(pages,"CompanionProfile",0,596,660,239);
-            var burst=GuildPostcardGraphic.Make("PortraitGlow",stage.transform,Print.Display,GuildTheme.Amber);
-            Anchor(burst.rectTransform,Middle,new Vector2(-191,34),new Vector2(226,172));
-            var portrait=Exhibit(stage.transform,"Portrait",GuildCollection.Portrait(pet.id),-191,35,152);
-            GuildMotion.Enter(portrait.rectTransform,Vector2.down*15,.76f,PageDelay,.29f);
-            GuildMotion.Enter(burst.rectTransform,Vector2.zero,.65f,PageDelay,.33f,true);
-            if(enteringPage)GuildMotion.Row(stage.rectTransform,0,PageDelay);
-            Text(stage.transform,EquipmentCodex.TierNames[pet.grade]+"  ·  "+(owned?"보유 중":"미보유"),21,pet.grade==0?Muted:EquipmentCodex.TierColors[pet.grade],new Vector2(91,83),TextAnchor.MiddleLeft,340);
-            Text(stage.transform,pet.name,38,Cream,new Vector2(91,38),TextAnchor.MiddleLeft,340);
-            Text(stage.transform,pet.skill+"   ·   "+pet.period+"턴",25,GuildTheme.Amber,new Vector2(91,-14),TextAnchor.MiddleLeft,340);
-            Text(stage.transform,pet.Rule,21,Cream,new Vector2(91,-73),TextAnchor.MiddleLeft,340);
-            var shelf=Shelf(pages,"CompanionRegister",0,233,660,438);
+            var surface=UiKit.Rect("CompanionView",pages);UiKit.Fill(surface);
+            AlbumDesk(surface,512);
+            var stage=AlbumLayer(surface,"CompanionProfile",0,512,0,0);
+            AlbumSpread(stage);
+            ShowPortrait(stage,"SelectedPet",GuildCollection.Portrait(pet.id));
+            var team=profile.PartyPets(0);
+            var companion=profile.Companion(pet.id,team.Length>0 && team[0]==pet.id);
+            PetProfile(SceneLayer(stage),companion,owned);
+            PetFormation(stage,team,pet.id,owned);
+
+            int index=Array.IndexOf(catalog,pet);
+            AlbumText(surface,"CompanionCount","펫 도감",-56,0,472,146,40,26,Cream);
+            AlbumText(surface,"ActiveCount",profile.Pets.Count.ToString(),18,0,472,48,40,25,GuildTheme.Amber);
+            AlbumText(surface,"TotalCount","/ "+pets.Length,66,0,472,66,40,24,Cream);
+            var shelf=UiKit.Panel("CompanionRegister",surface,TrayRail,14);
+            Anchor(shelf.rectTransform,Bottom,new Vector2(0,233),new Vector2(650,433));
             for(int i=0;i<EquipmentCodex.TierNames.Length;i++)
             {
                 int grade=i;
@@ -62,38 +53,103 @@ namespace SevenBells
                 if(petGrade==i)GuildTheme.Inlay(filter.transform,Print.Selected);
             }
             const int pageSize=8;
-            int page=Array.IndexOf(catalog,pet)/pageSize;
+            int page=index/pageSize;
             int start=page*pageSize;
             for(int i=0;i<Math.Min(pageSize,catalog.Length-start);i++)
             {
                 var entry=catalog[start+i];
                 var face=UiKit.Panel("Pet"+entry.id,shelf.transform,entry.id==pet.id?GuildTheme.Sea:GuildTheme.Slate,13);
                 Anchor(face.rectTransform,Vector2.one*.5f,new Vector2(-231+(i%4)*154,64-(i/4)*123),new Vector2(141,112));
+                var enamel=GuildPostcardGraphic.Make("Inlay",face.transform,Print.TrayCell);
+                UiKit.Fill(enamel.rectTransform);
+                enamel.SetTrayColor(EquipmentCodex.TierColors[entry.grade],entry.id==pet.id);
                 var art=Exhibit(face.transform,"Portrait",GuildCollection.Portrait(entry.id),0,14,74);
                 if(enteringPage || previousPetGrade!=petGrade || previousPetPage!=page)
                     GuildMotion.Enter(art.rectTransform,Vector2.down*12,.7f,PageDelay+i*.022f,.21f,true);
                 else if(entry.id==pet.id)GuildMotion.Pulse(art.rectTransform);
-                Text(face.transform,entry.name,17,profile.Pets.Contains(entry.id)?Cream:Muted,new Vector2(0,-37),TextAnchor.MiddleCenter,138);
+                if(!profile.Pets.Contains(entry.id))art.color=new Color(1,1,1,.80f);
+                else {
+                    var check=GuildPostcardGraphic.Make("Owned",face.transform,Print.SealCheck,AlbumTeal);
+                    Anchor(check.rectTransform,Middle,new Vector2(-51,37),Vector2.one*26);
+                }
+                Text(face.transform,entry.name,17,AlbumInk,new Vector2(0,-37),TextAnchor.MiddleCenter,138);
                 var border=UiKit.Panel("Rarity",face.transform,entry.id==pet.id?GuildTheme.Amber:EquipmentCodex.TierColors[entry.grade],13,entry.id==pet.id?3:1);
-                UiKit.Fill(border.rectTransform);Click(face,()=>{
-                    if(selectedPet==entry.id)return;
-                    GameSfx.Play("Guild/pet",.39f,.94f+entry.grade*.05f,priority:162);
-                    selectedPet=entry.id;Refresh();
-                },tap:false);
+                UiKit.Fill(border.rectTransform);
+                Click(face,()=>SelectCompanion(entry),tap:false);
             }
             previousPetGrade=petGrade;previousPetPage=page;
             if(catalog.Length>pageSize)
             {
                 int last=(catalog.Length-1)/pageSize;
                 void Go(int target){selectedPet=catalog[target*pageSize].id;Refresh();}
-                if(page>0) Button(shelf.transform,"PreviousPets","이전",PanelLight,new Vector2(-198,-149),new Vector2(100,48),20,()=>Go(page-1));
+                if(page>0) Button(shelf.transform,"PreviousPets","이전",PanelLight,new Vector2(-198,-149),new Vector2(100,48),20,()=>Go(page-1)).color=TrayTab;
                 Text(shelf.transform,$"{page+1} / {last+1}",19,Cream,new Vector2(0,-149),TextAnchor.MiddleCenter,120);
-                if(page<last) Button(shelf.transform,"NextPets","다음",PanelLight,new Vector2(198,-149),new Vector2(100,48),20,()=>Go(page+1));
+                if(page<last) Button(shelf.transform,"NextPets","다음",PanelLight,new Vector2(198,-149),new Vector2(100,48),20,()=>Go(page+1)).color=TrayTab;
             }
             Text(shelf.transform,"출전한 펫만 발동   ·   5종 수집마다 성문 체력 +1",19,Cream,new Vector2(0,catalog.Length>pageSize?-192:-157),TextAnchor.MiddleCenter,616);
-            if(owned)Button(stage.transform,"PetTeam","펫 관리",Gold,new Vector2(-191,-78),new Vector2(158,60),22,()=>{petChoice=pet.id;petRoute=0;OpenDesk(Desk.Pets);});
-            else Button(stage.transform,"VisitPetSummons","펫 소환",Gold,new Vector2(-191,-78),new Vector2(158,60),22,()=>{summonPool=2;Open(Page.Summon);});
         }
+
+        void PetProfile(RectTransform scene,GuildPet pet,bool owned)
+        {
+            const float left=-317;
+            float height=SceneHeight(scene);
+            float nameY=Mathf.Min(height*.5f+95,height-104);
+            var tag=GuildPostcardGraphic.Make("Ownership",scene,Print.GuildTag);
+            Anchor(tag.rectTransform,Bottom,new Vector2(left+81,nameY+65),new Vector2(166,45));
+            string state=EquipmentCodex.TierNames[pet.grade]+(owned?"  ·  보유 중":"  ·  미보유");
+            AlbumText(tag.transform,"PetOwned",state,0,.5f,0,152,34,21,Cream);
+            Caption(scene,"ItemName",pet.name,left+129,nameY,258,41,Cream,true,true);
+            Line(scene,left+100,nameY-42,178,new Color32(255,212,134,189));
+            Caption(scene,"PetSkill",pet.skill+"   ·   "+pet.period+"턴",left+135,nameY-82,268,27,GuildTheme.Amber,true,true);
+            var rule=Caption(scene,"PetRule",pet.AssistCaption,left+146,nameY-128,292,23,Cream,false,true);
+            if(rule.preferredWidth>292){
+                // Let the longest two-part skill descriptions wrap below the first line.
+                FitLine(rule,292,71,18);
+                rule.rectTransform.anchoredPosition+=Vector2.down*17;
+            }
+        }
+
+        void PetFormation(RectTransform stage,int[] team,int selected,bool owned)
+        {
+            void Manage(int id){petChoice=id;petRoute=0;OpenDesk(Desk.Pets);}
+            void Summon(){summonPool=2;Open(Page.Summon);}
+            void Invite(){
+                // Only the management screen changes assignments.
+                if(owned && !team.Contains(selected)){Manage(selected);return;}
+                foreach(int id in profile.Pets)
+                    if(!team.Contains(id)){Manage(id);return;}
+                Summon();
+            }
+            for(int i=0;i<3;i++){
+                bool filled=i<team.Length;
+                float x=i*130-244;
+                var edge=UiKit.Panel("ActivePet"+i,stage,filled?GuildTheme.Amber:new Color32(116,159,143,255),49);
+                Anchor(edge.rectTransform,Bottom,new Vector2(x,111),Vector2.one*101);
+                var face=UiKit.Panel("Face",edge.transform,filled?new Color32(255,237,197,255):new Color32(17,45,44,255),47);
+                UiKit.Fill(face.rectTransform,3);
+                if(filled){
+                    int id=team[i];
+                    var portrait=Exhibit(edge.transform,"Member",GuildCollection.Portrait(id),0,0,85);
+                    if(enteringPage)GuildMotion.Enter(portrait.rectTransform,Vector2.down*8,.8f,PageDelay+i*.035f,.22f,true);
+                    Click(edge,()=>Manage(id));
+                }else{
+                    AlbumText(edge.transform,"Invite","+",0,.5f,4,68,68,44,new Color32(180,216,193,255));
+                    Click(edge,Invite);
+                }
+                AlbumText(stage,"Role",i==0?"리더":"지원 "+i,x,0,34,116,34,22,i==0?GuildTheme.Amber:Cream);
+            }
+            if(owned)AlbumButton(stage,"PetTeam","펫 관리",215,Print.Cog,()=>Manage(selected),Page.Pets,y:100);
+            else AlbumButton(stage,"VisitPetSummons","펫 소환",215,Print.Hall,Summon,Page.Summon,y:100);
+        }
+
+        void SelectCompanion(GuildPet entry)
+        {
+            if(selectedPet==entry.id)return;
+            GameSfx.Play("Guild/pet",.39f,.94f+entry.grade*.05f,priority:162);
+            selectedPet=entry.id;
+            Refresh();
+        }
+
         void BuyButton(Transform parent,int index,int x,int y,int width)
         {
             var offer=ExpeditionProfile.Offers[index];

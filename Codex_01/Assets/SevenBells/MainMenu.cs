@@ -119,7 +119,14 @@ namespace SevenBells
             var safeSize = Vector2.Scale(size, area.size / screen);
             float scale = Mathf.Max(.01f, Mathf.Min(safeSize.x / 720f, safeSize.y / 1280f));
             root.anchorMin = root.anchorMax = new Vector2(.5f, .5f);
-            root.sizeDelta = new Vector2(720, safeSize.y / scale);
+            float height = safeSize.y / scale;
+            // Room cropping and the inventory viewport depend on the usable height.
+            if (pages && Mathf.Abs(height - root.sizeDelta.y) > .5f && (tab == Page.Gear || tab == Page.Accessories || tab == Page.Pets))
+            {
+                if (gearScroll) gearScrollPosition = gearScroll.verticalNormalizedPosition;
+                refreshOnClose = true;
+            }
+            root.sizeDelta = new Vector2(720, height);
             root.localScale = Vector3.one * scale;
         }
 
