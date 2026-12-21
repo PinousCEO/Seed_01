@@ -6,6 +6,9 @@
 # See: https://github.com/github/gitignore/tree/main/Global
 #
 .utmp/
+.DS_Store
+Thumbs.db
+__pycache__/
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
