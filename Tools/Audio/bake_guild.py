@@ -88,6 +88,16 @@ class Cue:
             meta.write_text("\n".join(lines) + "\n", encoding="utf8")
 
 
+def prologue():
+    # One short bronze strike, transposed by the reader. Leave space for
+    # the answering note in the gem instead of baking a long audio track.
+    c = Cue("prologue_bell", .83)
+    c.note(0, 523.25, .72, .238, ((1, 1), (2.004, .34), (2.39, .21), (3.02, .25), (4.59, .12)))
+    c.note(.004, 261.63, .35, .24, SILK, attack=.008)
+    c.air(0, .04, .046, 900, 5800)
+    c.save(.15)
+
+
 def fanfare():
     # A pair of cork pops, a rising brass call and the guild bell on the downbeat.
     c = Cue("fanfare", 1.27)
@@ -304,6 +314,7 @@ def summoning():
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True, parents=True)
     village()
+    prologue()
     fanfare()
     board()
     summoning()

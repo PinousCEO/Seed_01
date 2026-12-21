@@ -89,10 +89,12 @@ namespace SevenBells
             {
                 var label=UiKit.Label(id,page,font,20,FinePrint,TextAnchor.MiddleLeft,FontStyle.Normal);
                 FromTop(label.rectTransform,32,32,top,height);
+                label.resizeTextForBestFit=true;label.resizeTextMinSize=17;label.resizeTextMaxSize=20;
                 GuildIcons.Set(label,copy);
             }
-            Note("GuaranteeRule","첫 9회에 희귀 이상이 없으면 10번째에 보장 확률 적용",361,54);
-            Note("BonusRule","보너스 1회는 기본 확률 적용",419,32);
+            const int draws=ExpeditionProfile.BundleDraws,paid=ExpeditionProfile.BundleKeys;
+            Note("GuaranteeRule",$"{draws}회 묶음에서 첫 {paid-1}회에 희귀 이상이 없으면\n{paid}번째에 보장 확률을 적용해요.",355,64);
+            Note("BonusRule","단일 소환과 보너스 1회는 기본 확률을 적용해요.",421,32);
             Note("DuplicateRule",summonPool==2?$"중복 펫은 등급에 따라 {GuildIcons.Stones} 1~5개로 교환":"같은 품목·등급 3개로 합성 가능",457,46);
         }
         static string OfferContents(ExpeditionProfile.Offer offer)
@@ -146,11 +148,13 @@ namespace SevenBells
                     var card=Block(p,"FreeSupply"+i,0,165-row++*201,648,174,Denim,13);
                     Exhibit(card.transform,"Merchandise",WatermillArt.Get(i==0?"GuildUI/CoinStack":"GuildUI/SealStones"),-237,0,117);
                     if(receipt==null)GuildMotion.Row(card.rectTransform,i,PageDelay);
-                    Caption(card.transform,i==0?"금화 보급":"각인석 보급",-145,29,278,30,Letter);
-                    Caption(card.transform,contents+"  ·  "+RewardedAds.Status(placement),-145,-24,300,20,FinePrint);
+                    bool exhausted=RewardedAds.Remaining(placement)==0;
+                    string status=exhausted?RewardedAds.TodayLabel(placement):RewardedAds.Status(placement);
+                    Caption(card.transform,i==0?"금화 보급":"각인석 보급",-150,29,252,30,Letter);
+                    Caption(card.transform,contents+"  ·  "+status,-150,-24,252,20,FinePrint);
                     bool open=RewardedAds.Available(placement);
                     var watch=Block(card.transform,"WatchAd"+i,210,0,185,69,open?Color.clear:Denim,12);
-                    Caption(watch.transform,RewardedAds.AdFree?"바로 받기":"광고 보기",-92,0,184,24,open?GuildTheme.BrassInk:FinePrint,TextAnchor.MiddleCenter);
+                    Caption(watch.transform,exhausted?"오늘 완료":RewardedAds.AdFree?"바로 받기":"광고 보기",-92,0,184,24,open?GuildTheme.BrassInk:FinePrint,TextAnchor.MiddleCenter);
                     var claim=Click(watch,()=>RewardedAds.Show(placement,()=>{
                         profile.GrantAdBonus(silver,stones,0);
                         GameSfx.Play("Interface/purchase", .68f, priority: 139);

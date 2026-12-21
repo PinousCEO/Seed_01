@@ -72,7 +72,8 @@ namespace SevenBells
         internal static Texture2D Decor=>Sheet(5);
         readonly VillageWorksite[] sitesInProgress=new VillageWorksite[TownBook.Plaza+1];
         VillageWorksite marker;
-        VillageMeadow meadow,ruins;
+        VillageMeadow ruins;
+        VillageApproach approach;
         VillageAccents current,petals;
         RawImage skiff;
         float sailing;
@@ -240,7 +241,18 @@ namespace SevenBells
 
         internal static readonly Rect Hourglass=UV(759,651,360,568);
         internal static readonly Rect Hammer=UV(904,853,267,384);
-        const float WorldWidth=1336;
+        // Both riverbank textures are 1024 x 1536. The original 1086-wide site
+        // drawing registers their row 278 at y=68, with x=512 at x=543.
+        internal const float WorldWidth=1336, UnitsPerPixel=WorldWidth/1024f;
+        internal const float WorldHeight=1536*UnitsPerPixel, PaperTop=278*UnitsPerPixel-68;
+        internal static float MapScale(float width,float height)
+        {
+            // Leave room for the guide above the departure strip. The market and
+            // garden share the lowest baseline. Limit the zoom to retain outer plots.
+            float fullWidth=width/WorldWidth;
+            float available=height-MainMenu.GuideDepth-6;
+            return Mathf.Clamp(available/(PaperTop+VillageSite.LowestFoot),fullWidth,1.14f*fullWidth);
+        }
         internal static RawImage DecorAt(Transform parent,string name,Rect uv,float x,float y,float width)
         {
             var item=Part(parent,name,Decor,uv);
@@ -266,15 +278,21 @@ namespace SevenBells
             if(fit)fit.enabled=false;
             paper.anchorMin=paper.anchorMax=paper.pivot=new Vector2(.5f,1);
             paper.sizeDelta=new Vector2(Width,Height);
-            var grass=Part(view,"UnbuiltRiverbank",River,new Rect(0,0,1,1));
-            UiKit.Fill(grass.rectTransform);grass.transform.SetAsFirstSibling();
-            meadow=grass.gameObject.AddComponent<VillageMeadow>();
+            // The painting, ruins, ferry, building sites and touch targets travel together.
+            var bank=UiKit.Rect("RiverbankArt",paper);
+            Spot(bank,Width*.5f,-PaperTop,WorldWidth,WorldHeight,.5f,1);
+            var grass=Part(bank,"UnbuiltRiverbank",River,new Rect(0,0,1,1));
+            UiKit.Fill(grass.rectTransform);
             ruins=VillageMeadow.Cover(grass);
+            approach=UiKit.Rect("VillagePath",bank).gameObject.AddComponent<VillageApproach>();
+            approach.texture=Ruins;
+            approach.raycastTarget=false;
             mill.enabled=false;
             accents=paper.Find("VillageAccents").gameObject;
             current=UiKit.Rect("RiverGlints",paper).gameObject.AddComponent<VillageAccents>();
             UiKit.Fill(current.rectTransform);current.raycastTarget=false;current.SetRiver();
             current.transform.SetAsFirstSibling();
+            bank.SetAsFirstSibling();
             bridge=DecorAt(paper,"Bridge",UV(34,53,593,532),844,176,330);
             bridge.rectTransform.localScale=new Vector3(-1,1,1);
             skiff=Part(paper,"SpringFerry",Crew,Frame(550,30,459,460));
@@ -357,21 +375,27 @@ namespace SevenBells
                 if(!book.Working(i))continue;
                 if(!sitesInProgress[i])sitesInProgress[i]=VillageWorksite.Make(jobs,plot,onVisit);
                 sitesInProgress[i].StartWork(book);
+                FitLabel(sitesInProgress[i]);
             }
+        }
+
+        void FitLabel(VillageWorksite site)
+        {
+            float scale=paper.localScale.x;
+            float rightLimit=Width*.5f+(viewport.x*.5f-MainMenu.PlazaShortcutDepth-8)/scale;
+            site.FitLabel(scale,rightLimit);
         }
 
         void Layout()
         {
             viewport=view.rect.size;
             if(viewport.x<2 || viewport.y<2)return;
-            float scale=viewport.x/WorldWidth;
-            float space=viewport.y/scale;
-            float top=Mathf.Clamp(362+(space-2200)*.36f,350,680);
+            float scale=MapScale(viewport.x,viewport.y);
             paper.localScale=Vector3.one*scale;
-            paper.anchoredPosition=Vector2.down*top*scale;
-            meadow.Layout(top,space);
-            ruins.Layout(top,space);
-            petals.Horizon=top;
+            paper.anchoredPosition=Vector2.down*PaperTop*scale;
+            approach.Fit(viewport.y/scale);
+            FitLabel(marker);
+            foreach(var site in sitesInProgress)if(site)FitLabel(site);
         }
 
         void LateUpdate()

@@ -15,10 +15,40 @@ namespace SevenBells
         RectTransform canvas, painting, dock, action, progress, fill;
         DawnLight glints;
         Button button;
+#if UNITY_ANDROID && !UNITY_EDITOR
+        Button google;
+        async void SelectGoogle()
+        {
+            if(busy)return;
+            busy=true;
+            button.interactable=google.interactable=false;
+            note.text=Copy("Google 계정을 확인하고 있어요.","Checking your Google account…");
+            var token=destroyCancellationToken;
+            try
+            {
+                MobileServices.Account("signIn");
+                while(MobileServices.AccountState()=="busy")await Awaitable.NextFrameAsync(token);
+                if(MobileServices.AccountState()=="signed")
+                {
+                    busy=false;
+                    Enter();
+                    return;
+                }
+                note.text=MobileServices.AccountState()=="cancelled"
+                    ?Copy("로그인을 취소했어요. 진행도는 이 기기에만 저장돼요.","Canceled. Saves stay on this device.")
+                    :Copy("로그인 실패 · 연결을 확인하거나 게스트로 시작해 주세요.","Sign-in failed. Retry or play as guest.");
+            }
+            catch(OperationCanceledException) { return; }
+            catch(AndroidJavaException) { note.text=Copy("Google 로그인을 열 수 없어요.","Google sign-in is unavailable."); }
+            if(!this)return;
+            busy=false;
+            button.interactable=google.interactable=true;
+        }
+#endif
         Text caption, note, status, percent;
         bool busy;
         Rect previousArea;
-        Vector2 previousSize;
+        Vector2 previousSize,previousScreen;
         int value=-1;
         static readonly Color Navy=new Color32(9,21,46,255),Rich=new Color32(73,35,20,255),
             Honey=new Color32(255,206,103,255),Ivory=new Color32(255,240,190,255);
@@ -100,10 +130,10 @@ namespace SevenBells
             note.gameObject.AddComponent<Shadow>().effectDistance=new Vector2(0,-2);
 
             progress=UiKit.Rect("EntryProgress",dock);UiKit.Fill(progress);
-            status=Label(progress,"Status",26,26,404,50,Color.white,TextAnchor.MiddleLeft);
-            status.rectTransform.anchoredPosition+=Vector2.left*66;
-            percent=Label(progress,"Percent",24,26,125,50,Honey,TextAnchor.MiddleRight);
-            percent.rectTransform.anchoredPosition+=Vector2.right*205.5f;
+            status=Label(progress,"Status",26,26,430,50,Color.white,TextAnchor.MiddleLeft);
+            status.rectTransform.anchoredPosition+=Vector2.left*53;
+            percent=Label(progress,"Percent",24,26,88,50,Honey,TextAnchor.MiddleRight);
+            percent.rectTransform.anchoredPosition+=Vector2.right*224;
             // Sunlit cobbles can fall directly behind the loading text on shorter screens.
             foreach(var label in new[]{status,percent})
             {
@@ -129,11 +159,12 @@ namespace SevenBells
         {
             Rect safe=Screen.safeArea;
             var size=canvas.rect.size;
-            if(size==previousSize && safe==previousArea)return;
-            previousSize=size;previousArea=safe;
-            if(size.x<=0 || size.y<=0)return;
-            float ratio=size.y/Mathf.Max(1,Screen.height);
-            float bottom=safe.yMin*ratio,top=(Screen.height-safe.yMax)*ratio;
+            if(size.x<=0 || size.y<=0 || safe.width<=0 || safe.height<=0 || Screen.height<=0 || Screen.width<=0)return;
+            var screen=new Vector2(Screen.width,Screen.height);
+            if(size==previousSize && safe==previousArea && screen==previousScreen)return;
+            previousSize=size;previousArea=safe;previousScreen=screen;
+            float ratio=size.y/screen.y;
+            float bottom=safe.yMin*ratio,top=(screen.y-safe.yMax)*ratio;
             float space=Mathf.Max(1,size.y-bottom-top);
             // Keep the whole sign above the plaza. Only sky and blossoms occupy the top 6%.
             // Tall phones may crop up to 3% off each side, clear of the party and lettering.
@@ -148,13 +179,18 @@ namespace SevenBells
             dock.localScale=Vector3.one*scale;
             // The cat's paw ends at 85.5% of the illustration. Share the clear paving between
             // the guest button and loading display, leaving the notice above the home indicator.
-            dock.anchoredPosition=new Vector2((safe.center.x-Screen.width*.5f)*ratio,bottom+121*scale+.42f*extra);
+            dock.anchoredPosition=new Vector2((safe.center.x-screen.x*.5f)*ratio,bottom+121*scale+.42f*extra);
         }
 
         void Update()=>Layout();
 
         void Start()
         {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            MobileServices.Resume(null);
+            if(MobileServices.Remote && !GuestSession.Remembered)
+                google=MobileServices.SignInButton(dock,new Vector2(166,0),SelectGoogle);
+#endif
             if(GuestSession.Remembered)Enter();
             else Prompt(false);
         }
@@ -167,8 +203,23 @@ namespace SevenBells
             action.gameObject.name=failed?"RetryEntry":"GuestLogin";
             caption.text=failed?Copy("다시 시도","Retry"):known?Copy("원정 이어하기","Continue"):Copy("게스트로 시작","Play as guest");
             if(!failed)note.text=known?Copy("이 기기에 저장된 게스트 기록으로 이어갑니다","Continue with your guest save on this device."):
-                Copy("기록은 이 기기에 저장되며 다음부터 자동 로그인됩니다","Your progress stays on this device. Next time, you'll sign in automatically.");
+                Copy("기록은 이 기기에 저장되며 다음부터 자동 로그인됩니다","Saved on this device. You'll sign in automatically next time.");
             action.gameObject.SetActive(true);
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if(google)
+            {
+                bool offer=!failed && MobileServices.AccountState()!="signed";
+                google.gameObject.SetActive(offer);
+                button.interactable=google.interactable=true;
+                action.anchoredPosition=offer?new Vector2(-166,0):Vector2.zero;
+                action.localScale=Vector3.one*(offer?.69f:.9f);
+                if(!failed)
+                {
+                    note.text=Copy("로그인해도 진행도는 이 기기에만 저장돼요.","Progress is saved on this device only, even with Google.");
+                    if(!offer)caption.text=Copy("게임 시작","Continue");
+                }
+            }
+#endif
             if(EventSystem.current)EventSystem.current.SetSelectedGameObject(action.gameObject);
         }
 
@@ -178,7 +229,7 @@ namespace SevenBells
             if(status.text!=text)status.text=text;
             if(next==value)return;
             value=next;
-            percent.text=Copy("전체 ","Overall ")+next+"%";
+            percent.text=next+"%";
             fill.sizeDelta=new Vector2(5.34f*next,11);
         }
 
@@ -186,6 +237,9 @@ namespace SevenBells
         {
             if(busy)return;
             busy=true;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if(google)google.gameObject.SetActive(false);
+#endif
             action.gameObject.SetActive(false);
             note.gameObject.SetActive(false);
             progress.gameObject.SetActive(true);
@@ -198,7 +252,7 @@ namespace SevenBells
                 await EntryContent.Prepare(Report,token);
                 if(!Application.CanStreamedLevelBeLoaded("Main"))throw new InvalidOperationException("Missing Main scene.");
                 problem=Copy("저장 기록을 열 수 없습니다. 기기 저장 공간을 확인해 주세요.","Unable to open your save. Check free space on this device.");
-                Report(.8f,Copy("게스트 로그인 중","Signing in as guest"));
+                Report(.8f,Copy("기기 기록 불러오는 중","Loading local save"));
                 await Awaitable.NextFrameAsync(token);
                 GuestSession.SignIn();
                 problem=Copy("광장을 열 수 없습니다. 설치 상태를 확인해 주세요.","The plaza could not open. Check your installation.");

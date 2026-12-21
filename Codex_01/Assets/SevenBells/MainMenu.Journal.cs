@@ -250,7 +250,10 @@ namespace SevenBells
                 BookAction(card,"CanalCard","이번 주 기념 엽서",ShowCanalCard);
                 BookAction(card,"CanalWear","광장 장식 보기",()=>ReopenJournal(0),false);
             }
-            else BookAction(card,"WorkCanal","원정 시작",()=>{ClosePlazaDialog();Depart(0);});
+            else BookAction(card,"WorkCanal",profile.Trail==null?"원정 시작":"이어하기",()=>{
+                ClosePlazaDialog();
+                StartExpedition();
+            });
         }
         void FestivalList(GuildPostcard card)
         {

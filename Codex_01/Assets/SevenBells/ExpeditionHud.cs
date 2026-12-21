@@ -173,7 +173,9 @@ namespace SevenBells
             chapter.color=WatermillArt.Gold;
             chapter.text=battle.Timed?$"{Mathf.Max(0,20-battle.ExpeditionTurn)}턴 남음   ·   {battle.Points:N0} 피해":
                 battle.TripMode==Trip.Tower?BellBattle.Trials[battle.Rule]:
-                $"{battle.room}/{battle.RoundLimit}"+(battle.Dungeon>0?"   "+battle.RoomProgress:"")+
+                (battle.Dungeon>0?$"{battle.room}/{battle.RoundLimit}   {battle.RoomProgress}":
+                    $"라운드 {battle.room}/{battle.RoundLimit}   ·   "+
+                    (battle.FinalRound?"보스 처치":$"남은 적 {battle.foes.Count+battle.Remaining}"))+
                 (battle.Warning>0?"   ! "+battle.NextPressure+"턴":"");
             game.roomTitle.text=game.Excursion?game.TripTitle:game.Festival.Active
                 ? (game.Festival.Ranked?"주말 도전":"연습")+"  ·  누적 "+battle.ExpeditionTurn+"턴"
@@ -196,6 +198,7 @@ namespace SevenBells
         internal void CancelBoardInput()
         {
             game.CancelBoardGesture();
+            game.progression.CancelDraftPresses();
             InputVersion++;
         }
 
@@ -282,11 +285,15 @@ namespace SevenBells
             safeContent.offsetMin=Vector2.Max(Vector2.zero,lower-parent.rect.min);
             safeContent.offsetMax=Vector2.Min(Vector2.zero,upper-parent.rect.max);
         }
+        internal Button ReportClose { get; set; }
+
         void Update()
         {
             FitSafeArea();
             if (UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame != true) return;
+            if(ContentTransfer.Showing)return;
             if(game.archive.IsOpen)game.archive.Close();
+            else if(ReportClose && ReportClose.isActiveAndEnabled && ReportClose.IsInteractable())ReportClose.onClick.Invoke();
             else if(paused && page)BackToPause();
             else if(paused)Resume();
             else Pause();

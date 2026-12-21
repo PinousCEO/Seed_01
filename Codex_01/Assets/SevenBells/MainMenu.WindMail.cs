@@ -66,6 +66,7 @@ namespace SevenBells
 
             if(!available)return;
 
+            int displayedPool=summonPool;
             var desk=UiKit.Panel("SummonActions",page,GuildTheme.Slate,0);
             Anchor(desk.rectTransform,Bottom,new Vector2(0,98),new Vector2(720,196));
             DrawButton(desk.rectTransform,1,-163,false);
@@ -77,7 +78,7 @@ namespace SevenBells
                 var adText=UiKit.Label("Offer",video.transform,font,21,GuildTheme.Amber,TextAnchor.MiddleCenter);
                 UiKit.Fill(adText.rectTransform);
                 adText.text=(RewardedAds.AdFree?"무료 1회 소환":"광고 보고 1회 소환")+"   ·   "+RewardedAds.Status(AdPlacement.FreeSummon);
-                Click(video,RewardedSummon);
+                Click(video,()=>RewardedSummon(displayedPool));
             }
             else LandscapeLabel(desk.transform,"Bundle",ExpeditionProfile.BundleDraws+"회 소환 시 희귀 이상 1개 보장",0,-60,630,21,Muted);
 
@@ -87,7 +88,7 @@ namespace SevenBells
             var swipe=gesture.gameObject.AddComponent<WindMailGesture>();
             swipe.transition=Selectable.Transition.None;swipe.interactable=profile.CanOpen(1);
             swipe.aim=summonFilm.Aim;
-            swipe.launch=()=>{if(tab==Page.Summon && !MenuTileWipe.Playing)Pull(1);};
+            swipe.launch=()=>Pull(1,displayedPool);
             var strip=UiKit.Rect("LaunchCaption",gesture.transform);
             Anchor(strip,Bottom,new Vector2(0,37),new Vector2(720,74));
             LandscapeLabel(strip,"Place",SummonPlaces[summonPool],-176,0,286,30,PaperInk,TextAnchor.MiddleLeft);
@@ -104,22 +105,22 @@ namespace SevenBells
             }
         }
 
-        void RewardedSummon()
+        void RewardedSummon(int pool)
         {
-            int pool=summonPool;
             bool Unlocked()=>profile.HasAccess(JourneyFeature.Summon) && profile.HasAccess(SummonGate(pool));
-            if(tab!=Page.Summon || overlay || leaving || MenuTileWipe.Playing || !Unlocked() || profile.Keys==int.MaxValue)return;
+            if(tab!=Page.Summon || pool!=summonPool || overlay || leaving || MenuTileWipe.Playing || !Unlocked() || profile.Keys==int.MaxValue)return;
             RewardedAds.Show(AdPlacement.FreeSummon,()=>{
                 if(!this || !Unlocked())return;
                 profile.Award(ExpeditionProfile.SummonCost(1));
                 PlayJournal.Update(d=>d.adSummons++);
-                if(tab==Page.Summon && pool==summonPool && !leaving && !overlay && !MenuTileWipe.Playing)Pull(1);
+                if(tab==Page.Summon && pool==summonPool && !leaving && !overlay && !MenuTileWipe.Playing)Pull(1,pool);
                 else RefreshWallet();
             });
         }
 
         void DrawButton(RectTransform actions,int count,float x,bool primary)
         {
+            int pool=summonPool;
             bool ready=profile.CanOpen(count);
             bool gold=ready && (primary || !profile.CanOpen(ExpeditionProfile.BundleDraws));
             var face=UiKit.Panel("Summon"+count,actions,Color.clear,0);
@@ -129,13 +130,13 @@ namespace SevenBells
             var title=UiKit.Label("DrawCount",face.transform,font,28,ink,TextAnchor.MiddleCenter);
             Anchor(title.rectTransform,Middle,new Vector2(-49,3),new Vector2(163,49));
             title.text=count+"회 소환";
-            var key=Exhibit(face.transform,"DrawKey",ShopIcon("ShopKey"),64,3,44);
+            var key=Exhibit(face.transform,"DrawKey",ShopIcon("ShopKey"),61,3,44);
             if(!ready)GuildIcons.MarkShort(key.rectTransform,44);
             var cost=UiKit.Label("Cost",face.transform,font,25,ready?ink:GuildIcons.ShortLight,TextAnchor.MiddleCenter);
-            Anchor(cost.rectTransform,Middle,new Vector2(105,3),new Vector2(46,44));
+            Anchor(cost.rectTransform,Middle,new Vector2(111,3),new Vector2(46,44));
             cost.text=ExpeditionProfile.SummonCost(count).ToString();
             if(gold)GuildGlint.Polish(finish.rectTransform,1.15f);
-            var draw=Click(face,()=>Pull(count));draw.targetGraphic=finish;draw.interactable=ready;
+            var draw=Click(face,()=>Pull(count,pool));draw.targetGraphic=finish;draw.interactable=ready;
         }
     }
 }

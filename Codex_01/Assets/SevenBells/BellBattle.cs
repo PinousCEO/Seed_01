@@ -102,6 +102,10 @@ namespace SevenBells
         bool SupportReady(int id)=>tiers[id]>=EquipmentCodex.SupportTier;
         public int Stage => room==RoundLimit?6:Math.Min(5,(room-1)*6/Math.Max(1,RoundLimit-1));
         public bool FinalRound => room==RoundLimit;
+        readonly bool festivalBattle;
+        // The score service replays the exact sequence of ranked moves and draft choices.
+        internal bool RankedRules=>festivalBattle || Timed;
+        bool GuardianDefeated=>FinalRound && !PuzzleObjectivePending && foes.All(f=>f.kind!=3);
         RegionalEncounter encounter;
         Foe encounterLeader;
         Foe objectiveGuard;
@@ -153,6 +157,7 @@ namespace SevenBells
             FinalRound?"보스 "+EnemyName(3)+" 처치":encounter?.LeaderKind==4?EnemyName(4)+"와 호위를 처치하세요":Dungeon==1?"금화 아래에서 매치해 맨 아래로 떨어뜨리세요.":Dungeon==2?"4개 이상 매치로 추가 피해를 주세요.":InBelfry?"사슬 옆에서 매치해 봉인을 깨세요.":"몬스터를 모두 처치하세요";
         public event Action<int> HeroSkillActivated;
         public event Action<int,int> ExperienceGained;
+        [Serializable]
         public struct DamageTotal { public int hp, armor, hits; }
         public readonly DamageTotal[] damageBySpecies=new DamageTotal[RaidCodex.Species.Length];
         public event Action<Foe,int> FoeStruck;
@@ -179,6 +184,7 @@ namespace SevenBells
         public BellBattle(int hero,int seed,string bossName="수정 바위게",int startRoute=0,int[] party=null,ExpeditionProfile profile=null,int dungeon=0,int dungeonStage=0,bool festival=false)
         {
             this.startRoute=startRoute;
+            festivalBattle=festival;
             AugmentProgress=profile?.AugmentProgress ?? 0;
             this.hero=ActiveHero=hero;Party=(party??profile?.Party??new[]{hero}).Distinct().Take(5).ToArray();
             training=new int[BellCodex.Heroes.Length];tiers=new int[BellCodex.Heroes.Length];
@@ -423,6 +429,8 @@ namespace SevenBells
                 Level++;
                 rewards++;
             }
+            // Keep the XP and level. A draft after the last kill has no future turn.
+            if(rewards>0 && !RankedRules && GuardianDefeated)rewards=0;
             ExperienceGained?.Invoke(f.Cell, earned);
             return Task.CompletedTask;
         }
@@ -556,7 +564,7 @@ namespace SevenBells
             source=DamageFrom.Companion;
             try{await ResolvePets();}finally{source=DamageFrom.Field;}
             await StormTurn();
-            bool CombatOver()=>hp<=0 || (FinalRound && !PuzzleObjectivePending && foes.All(n=>n.kind!=3));
+            bool CombatOver()=>hp<=0 || GuardianDefeated;
             foreach(var f in foes.OrderBy(f=>f.y).ThenBy(f=>f.x).ToArray())
             {
                 if(CombatOver())break;

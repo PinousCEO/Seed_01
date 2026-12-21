@@ -58,20 +58,47 @@ namespace SevenBells
             b.NextRoom();b.NextRoom();
             b.board.runes[12]=new Rune(2){power=RunePower.Row,engraved=true};
             b.fraction[2]=63;b.Sources[1]=472;
+            b.damageBySpecies[4]=new BellBattle.DamageTotal{hp=472,armor=13,hits=32};
             var camp=b.Pack(p.TrailKit(),default,true);
             camp.choice=2;
             p.WriteTrail(camp);
             var saved=ExpeditionProfile.Load().Trail;
             Expect(saved!=null && saved.Valid && saved.Fork && saved.revived,"checkpoint");
+            // A malformed run must not crash the next move or make the rest of the profile unreadable.
+            var damaged=JsonUtility.FromJson<Camp>(JsonUtility.ToJson(saved));
+            damaged.board[0]=7;
+            var profile=ExpeditionProfile.FromJson(saved.kit);
+            profile.WriteTrail(damaged,false);
+            var recovered=ExpeditionProfile.FromJson(JsonUtility.ToJson(profile));
+            Expect(recovered.Trail==null && recovered.Equipped==p.Equipped,"invalid checkpoint colour");
+            damaged.board[0]=((int)RunePower.Resonance+1)<<7;
+            Expect(!damaged.Valid,"invalid checkpoint power");
+            damaged.board[0]=32;
+            damaged.owners[0]=-1;
+            Expect(damaged.Valid,"legacy unassigned essence");
+            damaged.owners[0]=HeroWeave.All.Length;
+            Expect(!damaged.Valid,"invalid checkpoint essence");
+            damaged.board[0]=0;
+            damaged.cards=new[]{-1};
+            Expect(!damaged.Valid,"negative checkpoint augment");
+            damaged.cards=new[]{BellCodex.Augments.Length};
+            Expect(!damaged.Valid,"unknown checkpoint augment");
             var copy=ExpeditionProfile.FromJson(saved.kit);
             Expect(copy.Trail==null,"recursive checkpoint");
+            Expect(typeof(BellBattle.DamageTotal).IsDefined(typeof(SerializableAttribute),false),"Unity species ledger serialization");
+            var legacy=System.Text.Json.Nodes.JsonNode.Parse(JsonUtility.ToJson(saved)).AsObject();
+            Expect(legacy.Remove("damageByKind"),"missing species ledger");
+            var oldCamp=JsonUtility.FromJson<Camp>(legacy.ToJsonString());
+            var oldBattle=new BellBattle(copy.Equipped,99,party:copy.Party,profile:copy);
+            oldBattle.Unpack(oldCamp);oldBattle.LeaveCamp(oldCamp);
+            Expect(oldBattle.room==4 && oldBattle.Points==472 && oldBattle.damageBySpecies.All(d=>d.hits==0),"pre-ledger camp");
             var other=new BellBattle(copy.Equipped,99,party:copy.Party,profile:copy);
             saved.excluded=saved.excluded.Concat(new[]{-1,-7}).ToArray();
             other.Unpack(saved);
             b.LeaveCamp(camp);other.LeaveCamp(saved);
             Expect(other.Elite && other.room==4 && b.board.runes.SequenceEqual(other.board.runes) &&
                 b.foes.Select(f=>f.hp).SequenceEqual(other.foes.Select(f=>f.hp)) &&
-                b.Sources.SequenceEqual(other.Sources) && b.fraction.SequenceEqual(other.fraction) &&
+                b.Sources.SequenceEqual(other.Sources) && b.damageBySpecies.SequenceEqual(other.damageBySpecies) && b.fraction.SequenceEqual(other.fraction) &&
                 other.Banned.SetEquals(b.Banned) && other.Rerolls==0 && other.Exiles==0 &&
                 b.OfferRewards(false).SequenceEqual(other.OfferRewards(false)),"checkpoint continuity");
             var last=new BellBattle(p.Equipped,93,party:p.Party,profile:p);
@@ -85,7 +112,7 @@ namespace SevenBells
                 last.AcquireAugment(left[0]);
             }
             Expect(last.OfferRewards().Count==0 && !last.CanReplace(last.OfferRewards()),"all available augments claimed");
-            Console.WriteLine("PASS protected first draft, held card, exile, spent tools, empty pool and deterministic checkpoint");
+            Console.WriteLine("PASS protected first draft, held card, exile, spent tools, empty pool, checkpoint with and without species ledger");
         }
         static void Settlement()
         {

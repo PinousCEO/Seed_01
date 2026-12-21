@@ -13,6 +13,10 @@ namespace SevenBells
     // It must be usable before the very first bundle arrives.
     internal static class ContentTransfer
     {
+        // Keep Back on the download sheet until its canvas is gone.
+        static GameObject prompt;
+        internal static bool Showing=>prompt;
+
         static string Size(long bytes)=>bytes<100000?$"{Mathf.CeilToInt(bytes/1000f)} KB":$"{bytes/1000000d:F1} MB";
 
         internal static async Task Ensure(IEnumerable<string> keys,string title,CancellationToken token,
@@ -25,6 +29,7 @@ namespace SevenBells
             if(bytes<=0)return;
 
             var screen=new GameObject("DownloadCanvas",typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));
+            prompt=screen;
             try
             {
                 var canvas=screen.GetComponent<Canvas>();
@@ -56,7 +61,12 @@ namespace SevenBells
                 later.onClick.AddListener(()=>answer=false);
                 accept.onClick.AddListener(()=>answer=true);
                 card.Finish(accept);
-                while(answer==null)await Awaitable.NextFrameAsync(token);
+                while(answer==null)
+                {
+                    await Awaitable.NextFrameAsync(token);
+                    if(answer==null && UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame==true)
+                        answer=false;
+                }
                 if(answer==false)throw new OperationCanceledException();
                 left.gameObject.SetActive(false);
                 right.gameObject.SetActive(false);

@@ -283,7 +283,8 @@ namespace SevenBells
             var rank=HallLabel("ChallengeStage",choose.transform,stage+"단계",43,MapInk,TextAnchor.MiddleCenter);
             float halfTitle=Mathf.Ceil(rank.preferredWidth*.5f);
             FromTop(rank.rectTransform,0,0,0,62);
-            var arrow=HallLabel("StageMenuArrow",choose.transform,"▾",23,HallMuted,TextAnchor.MiddleCenter,false);
+            var arrow=HallLabel("StageMenuArrow",choose.transform,"▼",20,HallMuted,TextAnchor.MiddleCenter,false);
+            arrow.alignByGeometry=true;
             Anchor(arrow.rectTransform,new Vector2(.5f,1),new Vector2(halfTitle+18,-31),new Vector2(30,40));
             string record="총 "+DungeonChallenge.Limit(mode)+"단계   ·   "+(stage>open?GuildPostcard.Goal("미개방"):
                 best==0?GuildPostcard.Accent("첫 도전"):"최고 "+GuildPostcard.Accent(best+"단계"));

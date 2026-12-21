@@ -11,7 +11,7 @@ namespace SevenBells
     {
         int petGrade, selectedPet, summonPool;
         int previousPetGrade=-1,previousPetPage=-1;
-        static readonly string[] PoolNames={"장비","장신구","펫"};
+        static readonly string[] PoolNames={"무기","장신구","펫"};
         static readonly string[] PoolIcons={"GuildUI/Gear","GuildUI/Jewelry","GuildUI/Paw"};
 
         Image Exhibit(Transform parent,string name,Sprite sprite,float x,float y,float size)
@@ -39,9 +39,9 @@ namespace SevenBells
             PetFormation(stage,team,pet.id,owned);
 
             int index=Array.IndexOf(catalog,pet);
-            AlbumText(surface,"CompanionCount","펫 도감",-56,0,472,146,40,26,Cream);
-            AlbumText(surface,"ActiveCount",profile.Pets.Count.ToString(),18,0,472,48,40,25,GuildTheme.Amber);
-            AlbumText(surface,"TotalCount","/ "+pets.Length,66,0,472,66,40,24,Cream);
+            AlbumText(surface,"CompanionCount","펫 도감",-59,0,472,100,40,26,Cream);
+            AlbumText(surface,"ActiveCount",profile.Pets.Count.ToString(),18,0,472,44,40,25,GuildTheme.Amber);
+            AlbumText(surface,"TotalCount","/ "+pets.Length,76,0,472,66,40,24,Cream);
             var shelf=UiKit.Panel("CompanionRegister",surface,TrayRail,14);
             Anchor(shelf.rectTransform,Bottom,new Vector2(0,233),new Vector2(650,433));
             for(int i=0;i<EquipmentCodex.TierNames.Length;i++)
@@ -153,7 +153,9 @@ namespace SevenBells
         void BuyButton(Transform parent,int index,int x,int y,int width)
         {
             var offer=ExpeditionProfile.Offers[index];
-            bool sold=profile.ExchangeLeft(index)==0;
+            int remaining=profile.ExchangeLeft(index);
+            bool sold=remaining==0;
+            var day=lastDungeonDay;
             bool affordable=!sold && profile.Gold>=offer.silver;
             var buy=Block(parent,"Purchase"+index,x,y,width,69,affordable?Color.clear:new Color32(235,218,188,255),8);
             if(sold){
@@ -164,28 +166,33 @@ namespace SevenBells
             }else Caption(buy.transform,GuildIcons.GoldCost(offer.silver,profile.Gold),-width*.5f,0,width,25,
                 affordable?GuildTheme.BrassInk:GuildTheme.SecondaryInk,TextAnchor.MiddleCenter);
             var button=Click(buy,()=>{
-                if(profile.BuyOffer(index)){
+                if(!affordable || !buy || !buy.gameObject.activeInHierarchy || tab!=Page.Shop || leaving || overlay || MenuTileWipe.Playing)return;
+                // A stale card must not draw on tomorrow's stock if midnight passed during a press.
+                if(day!=DateTime.Today || profile.ExchangeLeft(index)!=remaining){
+                    receipt="교환 횟수가 갱신됐어요. 다시 선택하세요.";
+                }else if(profile.BuyOffer(index)){
                     GameSfx.Play("Interface/purchase", .68f, priority: 139);
-                    receipt=OfferContents(offer)+" 획득";Refresh();
-                }
+                    receipt=OfferContents(offer)+" 획득";
+                }else receipt="교환할 수 없어요. 보유량을 확인하세요.";
+                Refresh();
             }, tap: false);
             if(affordable)button.targetGraphic=GuildTheme.Inlay(buy.transform,Print.Primary);
             button.interactable=affordable;
         }
-        void Pull(int amount)
+        void Pull(int amount,int pool)
         {
-            if(tab!=Page.Summon || overlay || leaving || MenuTileWipe.Playing ||
-                !profile.HasAccess(SummonGate(summonPool)) || !profile.CanOpen(amount))return;
+            if(tab!=Page.Summon || pool!=summonPool || overlay || leaving || MenuTileWipe.Playing ||
+                !profile.HasAccess(SummonGate(pool)) || !profile.CanOpen(amount))return;
             List<Loot> rewards;
-            if(summonPool==2)
+            if(pool==2)
                 rewards=profile.OpenPets(amount).Select(r=>new Loot(r.pet.name,r.pet.grade,GuildCollection.Portrait(r.pet.id),
                     r.stones==0?"신규":$"{GuildIcons.Stones} +{r.stones}")).ToList();
             else
-                rewards=profile.OpenChest(amount,summonPool==1).Select(GearLoot).ToList();
+                rewards=profile.OpenChest(amount,pool==1).Select(GearLoot).ToList();
             if(rewards.Count==0)return;
             PlayJournal.Update(d=>{
-                if(summonPool==2)d.petDraws+=rewards.Count;
-                else if(summonPool==1)d.accessoryDraws+=rewards.Count;
+                if(pool==2)d.petDraws+=rewards.Count;
+                else if(pool==1)d.accessoryDraws+=rewards.Count;
                 else d.weaponDraws+=rewards.Count;
                 if(amount==ExpeditionProfile.BundleDraws)d.bundles++;
             });

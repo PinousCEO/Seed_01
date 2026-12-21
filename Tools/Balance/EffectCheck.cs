@@ -90,7 +90,7 @@ namespace SevenBells
             if(a.Trigger==AugmentTrigger.Wounded || id==93 || id==96)b.hp=35;
             else if(id!=97)b.hp=70;
             if(a.Trigger==AugmentTrigger.Guarded)b.shield=5;
-            if(a.Trigger==AugmentTrigger.ThirdTurn || id==101 || id==102)b.turn=2;
+            if(a.Trigger==AugmentTrigger.ThirdTurn || id==101 || id==102){b.StartTurn();b.StartTurn();}
             b.StartTurn();b.BeginCascade();
             if(a.Trigger==AugmentTrigger.Cascade || id==94)b.BeginCascade();
             int before=b.foes.Sum(f=>f.hp),armor=b.foes.Sum(f=>f.armor);

@@ -17,6 +17,7 @@ namespace SevenBells
     public sealed partial class BellBattle
     {
         internal bool FirstDraft=>AugmentProgress==0 && cards.Count==0;
+        int[] previousDraft=Array.Empty<int>();
         readonly HashSet<int> spentAugments=new();
         internal Func<int,int[],Task> PresentAugmentMissiles;
         internal Func<int,int,AugmentImpact,int,Task> PresentAugmentImpact;
@@ -27,10 +28,14 @@ namespace SevenBells
         internal event Action<int> AugmentActivated;
         internal event Action<int> AugmentLanded;
         int Bonus(int id)=>cards.Contains(id)?BellCodex.Augments[id].Percent:0;
+        // A short room does not reset the three-turn cycle. Ranked recordings use the old clock.
+        bool ThirdAugmentTurn=>turn>0 && (RankedRules?turn:ExpeditionTurn)%3==0;
+        internal bool CountsAcrossRooms(int id)=>!RankedRules &&
+            (BellCodex.Augments[id].Trigger==AugmentTrigger.ThirdTurn || id is 101 or 102);
         public int AugmentHealthPercent=>Bonus(99);
         public int AugmentAttackPercent=>Bonus(98)+(turn==1?Bonus(92):0)
             +(hp*2<=HealthLimit?Bonus(93):0)+(combo>=2?Bonus(94):0)
-            +(turn>0 && turn%3==0?Bonus(101):0);
+            +(ThirdAugmentTurn?Bonus(101):0);
 
         public void AcquireAugment(int id)
         {
@@ -41,22 +46,53 @@ namespace SevenBells
         }
         internal List<int> OfferRewards(bool introduceUnlock=false)
         {
-            if(FirstDraft)return new List<int>(AugmentUnlocks.FirstDraft);
+            if(!RankedRules && (victory || GuardianDefeated))return new List<int>();
+            if(FirstDraft)return RememberDraft(new List<int>(AugmentUnlocks.FirstDraft));
             var pool=Enumerable.Range(0,BellCodex.Names.Length)
                 .Where(Eligible)
                 .OrderBy(id=>random.Next()).ToList();
+            if(!RankedRules)
+            {
+                pool=PrioritizeOffers(pool);
+                if(AugmentProgress==0 && Dungeon==0 && TripMode==Trip.Ordinary && cards.Count==1)
+                {
+                    // Include a reliable choice alongside more situational cards.
+                    int ready=pool.FindIndex(id=>id is 0 or 1 or 24 or 98 or 99);
+                    if(ready>=3)(pool[2],pool[ready])=(pool[ready],pool[2]);
+                }
+            }
             IEnumerable<int> priority=pool.Where(BellCodex.IsEvolution).Take(1);
             if(introduceUnlock && AugmentProgress>0)
                 priority=priority.Concat(pool.Where(id=>AugmentUnlocks.RequiredChapter(id)==AugmentProgress).Take(1));
-            return priority.Concat(pool).Distinct().Take(3).ToList();
+            return RememberDraft(priority.Concat(pool).Distinct().Take(3).ToList());
+        }
+        List<int> RememberDraft(List<int> options)
+        {
+            if(!RankedRules)previousDraft=options.ToArray();
+            return options;
+        }
+        List<int> PrioritizeOffers(List<int> shuffled)
+        {
+            // Prefer effects the player can use. Keep evolution ingredients in
+            // play, and fall back to the whole pool as it gets smaller.
+            bool armored=foes.Any(f=>f.armor>0);
+            bool NeedsSetup(int id)
+            {
+                var a=BellCodex.Augments[id];
+                if(BellCodex.EvolutionFor(id)>=0 && !BellCodex.IsEvolution(id) && Has(BellCodex.PartnerOf(id)))return false;
+                if(a.Trigger==AugmentTrigger.Wounded || id is 93 or 96)return hp*4>HealthLimit*3;
+                if(a.Action==AugmentAction.Heal || id==102)return hp>=HealthLimit;
+                return a.Action==AugmentAction.Break && !armored;
+            }
+            return shuffled.OrderBy(NeedsSetup).ThenBy(id=>previousDraft.Contains(id)).ToList();
         }
         void StartAugmentTurn()
         {
             spentAugments.Clear();
             if(turn==1)ShowBonus(92);
             if(hp*2<=HealthLimit)ShowBonus(93);
-            if(turn>0 && turn%3==0)ShowBonus(101);
-            if((turn==1 && Has(92)) || (hp*2<=HealthLimit && Has(93)) || (turn>0 && turn%3==0 && Has(101)))_=Cue(BattleCue.Buff);
+            if(ThirdAugmentTurn)ShowBonus(101);
+            if((turn==1 && Has(92)) || (hp*2<=HealthLimit && Has(93)) || (ThirdAugmentTurn && Has(101)))_=Cue(BattleCue.Buff);
             if(turn==1 && Has(95))GrantAugmentShield(95,Bonus(95));
             if(hp==HealthLimit && Has(97))GrantAugmentShield(97,Bonus(97));
             if(Has(100))GrantAugmentShield(100,Bonus(100));
@@ -82,7 +118,7 @@ namespace SevenBells
         {
             if(hp<=0)return;
             if(hp*2<=HealthLimit && Has(96))HealFromAugment(96,Bonus(96));
-            if(turn%3==0 && Has(102) && hp<HealthLimit)
+            if(ThirdAugmentTurn && Has(102) && hp<HealthLimit)
             {
                 HealFromAugment(102,Bonus(102));
                 PresentStarterSupport?.Invoke(102);
@@ -98,7 +134,7 @@ namespace SevenBells
             AugmentTrigger.Cascade=>combo>1,
             AugmentTrigger.OpeningTurn=>turn==1,
             AugmentTrigger.Guarded=>state.guarded,
-            AugmentTrigger.ThirdTurn=>turn>0 && turn%3==0,
+            AugmentTrigger.ThirdTurn=>ThirdAugmentTurn,
             AugmentTrigger.Wounded=>state.wounded,
             AugmentTrigger.Crowd=>state.crowd,
             AugmentTrigger.Boss=>state.boss,
@@ -115,6 +151,7 @@ namespace SevenBells
                 if(!AugmentMatches(a.Trigger,m,state) || (a.Once && spentAugments.Contains(id)))continue;
                 bool support=a.Action==AugmentAction.Guard || a.Action==AugmentAction.Heal;
                 if(!support && foes.Count==0)continue;
+                if(a.Action==AugmentAction.Break && !foes.Any(f=>f.armor>0))continue;
                 if(a.Once)spentAugments.Add(id);
                 int power=AugmentPower(id,m.cells.Count);
                 if(a.Action==AugmentAction.Guard)

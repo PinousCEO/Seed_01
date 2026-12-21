@@ -372,6 +372,7 @@ namespace SevenBells
         }
         void StartExpedition()
         {
+            if(leaving || overlay || MenuTileWipe.Playing)return;
             var camp=profile.Trail;
             if(camp==null){Depart(0);return;}
             var c=OpenMenuPostcard();

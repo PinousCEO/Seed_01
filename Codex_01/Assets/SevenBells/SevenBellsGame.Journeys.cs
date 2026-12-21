@@ -66,8 +66,8 @@ namespace SevenBells
                 var frame=UiKit.Rect("Background",edge);UiKit.Fill(frame,3);
                 GuildPostcard.Scene(frame,GameContent.Load<Texture2D>("Watermill/GuildUI/"+art),554,186,.80f,.42f);
                 var strip=GuildPostcard.Plate(road,"Preview",0,-59,553,65,new Color32(14,34,49,229),.5f);
-                sheet.Line(road,"Route",name,192,40,340,65,38,Color.white);
-                sheet.Line(strip,"Reward",benefit,266,0,487,57,27,GuildPostcard.Warm);
+                sheet.Line(road,"Route",name,192,cost.Length>0?56:40,340,60,38,Color.white);
+                sheet.Line(strip,"Reward",benefit,256,0,468,57,27,GuildPostcard.Warm);
                 sheet.Line(strip,"Arrow","›",-31,4,45,55,39,Color.white,TextAnchor.MiddleCenter,1);
                 if(cost.Length>0){
                     var risk=GuildPostcard.Plate(road,"Risk",169,-1,300,42,new Color32(108,35,58,240));

@@ -166,7 +166,6 @@ namespace SevenBells
             }
             AlbumButton(gearDetail,"EquippedSlots","착용 슬롯",g==null?0:-224,Print.Setting,ShowEquippedSlots,tab);
             if(g==null){
-                if(upgradeButton)upgradeButton.gameObject.SetActive(false);
                 ShowPortrait(gearDetail,"EmptySlotMark",SlotMark(slot),empty:true);
                 string hint=jewelry && !profile.Gear.Any(item=>EquipmentCodex.IsAccessory(item.id))?
                     "1~5장을 클리어하면 장신구를 얻습니다":"보관함에서 장착할 장비를 선택하세요";
@@ -191,27 +190,31 @@ namespace SevenBells
             else WeaponLabels(gearDetail,g,title,active);
             AlbumButton(gearDetail,"SkillDetails",jewelry?"세트 정보":"스킬 정보",0,Print.Guide,()=>OpenItemSkill(g,true));
             AlbumButton(gearDetail,"ItemStoryButton",g.locked?"잠금 관리":"장비 관리",224,Print.Cog,()=>OpenDesk(Desk.Equipment));
-            UpdateUpgradeButton();
+            BuildUpgradeButton(g);
         }
 
         void EquipAction(RectTransform root,Vector2 anchor,Vector2 pos)
         {
             var equip=UiKit.Panel("EquipButton",root,Color.clear,0);
             Anchor(equip.rectTransform,anchor,pos,new Vector2(144,50));
-            Click(equip,EquipFocusedItem).targetGraphic=GuildTheme.Inlay(equip.transform,Print.Primary);
+            var item=focus;
+            Click(equip,()=>EquipFocusedItem(item)).targetGraphic=GuildTheme.Inlay(equip.transform,Print.Primary);
             AlbumText(equip.transform,"Label","장착",0,.5f,0,134,44,24,GuildTheme.BrassInk);
         }
 
         void JewelryLabels(RectTransform root,GearItem g,string title,bool active)
         {
             float h=SceneHeight(root);
-            float scale=Mathf.Min(h/396f,1.15f);
-            float Y(float offset)=>h*.5f+(offset-198)*scale;
+            // Fixed-size equip and stat controls still need a full line between them on 16:9 screens.
+            float scale=Mathf.Clamp(h/396f,.88f,1.15f);
+            float center=Mathf.Min(h*.5f,h-32-(350-198)*scale);
+            float Y(float offset)=>center+(offset-198)*scale;
             if(!active)EquipAction(root,Bottom,new Vector2(244,Y(350)));
             var tag=GuildPostcardGraphic.Make("Current",root,Print.GuildTag);
             Anchor(tag.rectTransform,Bottom,new Vector2(74,Y(350)),new Vector2(163,44));
             AlbumText(tag.transform,"State",EquipmentCodex.TierNames[g.tier]+(active?"  ·  착용 중":"  ·  장착 시"),0,.5f,0,150,34,21,Cream);
-            Caption(root,"ItemName",title,154,Y(285),320,32,Cream,true,true);
+            int titleSize=Mathf.Min(32,Mathf.FloorToInt((52*scale-25)*2/1.55f));
+            Caption(root,"ItemName",title,154,Y(285),320,titleSize,Cream,true,true);
             var stats=UiKit.Rect("Stats",root);
             float end=PartyStat(stats,0,"Attack","GuildUI/Gear",EquipmentCodex.AttackStat(g),GuildTheme.Amber);
             end=PartyStat(stats,end+35,"Health","GuildUI/Gate",EquipmentCodex.HealthStat(g),GuildTheme.Amber);
@@ -253,14 +256,23 @@ namespace SevenBells
             name.font=UiKit.SemiBold;
             int spell=RaidCodex.Starter(EquipmentCodex.Prototype(g.id));
             string power=RaidCodex.HitPercent(spell,StarterPower(g))+"%";
+            bool capped=g.level>=EquipmentCodex.LevelCap(g.tier);
+            float shift=capped?0:-64;
             var order=UiKit.Panel("EquippedSpell",root,Color.clear,0);
             var strip=order.rectTransform;
             Click(order,()=>OpenItemSkill(g,true));
-            Anchor(strip,Bottom,new Vector2(-115,133),new Vector2(245,49));
+            Anchor(strip,Bottom,new Vector2(-115+shift,133),new Vector2(245,49));
             var label=AlbumText(strip,"SpellName",RaidCodex.SpellNames[spell],23,.5f,0,191,44,26,GuildTheme.Amber);
             Exhibit(strip,"SpellIcon",SpellIllustration.Get(spell),-Mathf.Min(191,label.preferredWidth)*.5f-5,0,43);
-            AlbumText(root,"HitLabel","피해 계수",73,0,133,130,44,24,Cream);
-            AlbumText(root,"HitPercent",power,172,0,133,87,44,27,GuildTheme.Amber);
+            AlbumText(root,"HitLabel","피해 계수",68+shift,0,133,114,44,24,Cream);
+            AlbumText(root,"HitPercent",power,172+shift,0,133,80,44,27,GuildTheme.Amber);
+            if(capped)return;
+            var next=g.Clone();
+            next.level++;
+            var arrow=GuildPostcardGraphic.Make("UpgradeArrow",root,Print.TradeArrow);
+            Anchor(arrow.rectTransform,Bottom,new Vector2(173,133),new Vector2(37,24));
+            string after=RaidCodex.HitPercent(spell,StarterPower(next))+"%";
+            AlbumText(root,"NextHitPercent",after,235,0,133,80,44,27,new Color32(140,249,195,255));
         }
     }
 }

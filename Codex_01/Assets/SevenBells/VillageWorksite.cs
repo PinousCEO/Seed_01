@@ -10,7 +10,6 @@ namespace SevenBells
     internal sealed class VillageWorksite : MonoBehaviour
     {
         static readonly Color Gold=new Color32(255,205,101,255);
-        const float UiScale=1336f/720;
         RectTransform pad,bar,clock,mallet;
         VillageAssembly assembly;
         Image plate;
@@ -53,9 +52,9 @@ namespace SevenBells
             bool empty=level==0;
             Spot(pad,543,empty?758:965,empty?530:174,empty?495:85);
             if(empty && !constructionUnlocked){
-                Spot(clock,265,279,198,52);
+                Spot(clock,265,279,398,54);
                 plate.color=GuildPostcard.Night;
-                label.text="광장 건설  ·  잠김";
+                label.text="광장 건설  ·  <color=#FFD77A>"+JourneyGuide.RoundLabel(JourneyFeature.Construction)+"</color> 돌파 후 개방";
                 label.fontSize=22;
                 label.color=GuildPostcardGraphic.IvoryType;
                 mallet.gameObject.SetActive(false);
@@ -73,7 +72,6 @@ namespace SevenBells
         {
             var rim=UiKit.Panel("Rim",pad,new Color32(67,41,25,241),18);
             clock=rim.rectTransform;
-            clock.localScale=Vector3.one*UiScale;
             var edge=UiKit.Panel("Brass",clock,new Color32(255,222,145,255),16);
             UiKit.Place(edge.rectTransform,Vector2.zero,Vector2.one,new Vector2(1.5f,4),new Vector2(-1.5f,-1.5f));
             plate=UiKit.Panel("Enamel",edge.transform,GuildPostcardGraphic.Tide,15);
@@ -117,6 +115,20 @@ namespace SevenBells
             assembly=new VillageAssembly(stage,plot.Index,w);
             Badge(true);
         }
+        internal void FitLabel(float scale,float rightLimit)
+        {
+            clock.localScale=Vector3.one/scale;
+            if(!plot)return;
+            var position=clock.anchoredPosition;
+            float shift=plot.Index==7?86:0;
+            if(plot.Index==6)
+                shift=Min(0,rightLimit-plot.Foot.x-clock.sizeDelta.x*.5f/scale);
+            // Keep the timer over the lab, clear of the carpenters on the pier.
+            if(plot.Index==3)
+                position.y=plot.Height-pad.rect.height+(MainMenu.LaboratoryClearance(scale)-8-clock.sizeDelta.y*.5f)/scale;
+            position.x=w*.5f+shift;
+            clock.anchoredPosition=position;
+        }
         internal void StartWork(TownBook town)
         {
             long due=town.constructionDue[plot.Index];
@@ -127,10 +139,9 @@ namespace SevenBells
             Spot(pad,plot.Foot.x,plot.Foot.y,w,reach,.5f,0);
             Spot(assembly.Root,w*.5f,reach,w,1.1f*w,.5f,0);
             // Leave space for the expedition strip, the northern clocks and the pier.
-            float shift=plot.Index switch {3=>-156,7=>86,_=>0};
-            float clearance=plot.Index switch {2 or 5=>.86f*w,4=>.92f*w,_=>reach};
-            clock.anchoredPosition=plot.Index==TownBook.Plaza?new Vector2(w*.5f,-w*1.1f-80):
-                new Vector2(w*.5f+shift,56+clearance-reach);
+            float clearance=plot.Index switch {2 or 5=>.86f*w,_=>reach};
+            clock.anchoredPosition=new Vector2(clock.anchoredPosition.x,
+                plot.Index==TownBook.Plaza?-w*1.1f-80:56+clearance-reach);
             frame.alpha=1;clock.gameObject.SetActive(true);
             age=town.Fraction(plot.Index,TownBook.ClockMs)<.005f?0:1;
             left=-1;

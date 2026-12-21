@@ -108,6 +108,7 @@ namespace SevenBells
         internal Intent NextIntent(Foe f)
         {
             if(f==FeaturedFoe && turn+1==nextPatternTurn)return Intent.Cast;
+            if(f.frozen>0)return Intent.Halt;
             if(f.y==0 && !f.rooted && f.slowTurn!=turn+1)return Intent.Breach;
             if(f.clock<=1){
                 if(f.kind==1)return Intent.Shoot;
@@ -169,15 +170,18 @@ namespace SevenBells
             var fresh=Enumerable.Range(0,BellCodex.Names.Length).Where(id=>Eligible(id) && !offers.Contains(id))
                 .OrderBy(_=>random.Next()).ToList();
             if(fresh.Count==0 || offers.Count==1 && keep==0)return false;
+            // An explicit reroll can also find situational cards for a future room.
             if(exile>=0){Banned.Add(offers[exile]);Exiles--;offers[exile]=fresh[0];}
             else{
                 Rerolls--;
                 int j=0;
                 for(int i=0;i<offers.Count && j<fresh.Count;i++)if(i!=keep)offers[i]=fresh[j++];
             }
+            RememberDraft(offers);
             return true;
         }
         bool Eligible(int id)=>AugmentUnlocks.RequiredChapter(id)<=AugmentProgress && !Has(id) && !Banned.Contains(id) &&
+            (RankedRules || !FinalRound || turn==0 || (BellCodex.Augments[id].Trigger!=AugmentTrigger.OpeningTurn && id!=92 && id!=95)) &&
             (!BellCodex.IsEvolution(id) || (Has(BellCodex.FirstIngredient(id)) && Has(BellCodex.FirstIngredient(id)+1)));
 
         internal void Intercept()
@@ -227,7 +231,7 @@ namespace SevenBells
         async Task Pressure()
         {
             if(hp<=0 || Warning<=0 || ExpeditionTurn<Warning || (ExpeditionTurn-Warning)%3!=0 || foes.Count==0)return;
-            if(FinalRound && !PuzzleObjectivePending && foes.All(f=>f.kind!=3))return;
+            if(GuardianDefeated)return;
             int amount=ScaleHealth(Math.Min(28,6+Math.Min(3,DungeonStage/3)+(ExpeditionTurn-Warning)/3*3));
             await Strike(UrgentEnemy(),amount);
             message="경보 · 성문에 "+amount+" 피해";

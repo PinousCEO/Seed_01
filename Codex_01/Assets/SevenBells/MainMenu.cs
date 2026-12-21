@@ -15,7 +15,7 @@ namespace SevenBells
         ExpeditionProfile profile;
         RectTransform root, safe, pages;
         Rect lastSafe;
-        Vector2 lastCanvas;
+        Vector2 lastCanvas, lastScreen;
         internal enum Page { Gear, Accessories, Pets, Expedition, Dungeon, Summon, Shop }
         static readonly (string label, string location, MenuTileWipe.Motif transition)[] Navigation = {
             ("장비", "장비", MenuTileWipe.Motif.Forge),
@@ -45,7 +45,11 @@ namespace SevenBells
         void Awake()
         {
             if (Application.isMobilePlatform) Screen.orientation = ScreenOrientation.Portrait;
-            profile = GuestSession.TakeProfile() ?? ExpeditionProfile.Load();
+            var signedIn = GuestSession.TakeProfile();
+            profile = signedIn ?? ExpeditionProfile.Load();
+#if UNITY_ANDROID && !UNITY_EDITOR
+            MobileServices.Resume(profile);
+#endif
             PlayJournal.Visit();
             accessoryFilter = AllCategories;
             focus = profile.InSlot(selectedSocket);
@@ -69,6 +73,17 @@ namespace SevenBells
                 openDungeons=true;
             }
             fromKeyRoutes=false;
+            if(signedIn!=null && profile.ProloguePending && !openDungeons && returnFocus==0 &&
+                !gear && !ExpeditionEntry.ReturnTrips && !ExpeditionEntry.ReturnFestival)
+            {
+                GuildMusic.Menu(Page.Expedition);
+                PlayPrologue(read => {
+                    try { if(read)profile.CompletePrologue(); }
+                    catch(PlayerPrefsException) { Debug.LogWarning("프롤로그 진행 상태를 저장하지 못했습니다."); }
+                    ShowPage(Page.Expedition);
+                });
+                return;
+            }
             if(gear)ShowUpgradeItem();
             else ShowPage(openDungeons || returnFocus>0 ? Page.Dungeon : Page.Expedition);
             if(ExpeditionEntry.ReturnTrips){ExpeditionEntry.ReturnTrips=false;OpenDesk(Desk.Trails);}
@@ -79,7 +94,24 @@ namespace SevenBells
             }
         }
 
+        void PlayPrologue(System.Action<bool> finished=null)
+        {
+            if(leaving || BellPrologue.IsPlaying || !safe.gameObject.activeSelf)return;
+            var events=UnityEngine.EventSystems.EventSystem.current;
+            var selected=events?events.currentSelectedGameObject:null;
+            safe.gameObject.SetActive(false);
+            BellPrologue.Show(safe.parent,read=>{
+                if(!this || !safe)return;
+                lastCloseFrame=Time.frameCount;
+                safe.gameObject.SetActive(true);
+                FitMenu();
+                if(events && selected)events.SetSelectedGameObject(selected);
+                finished?.Invoke(read);
+            },replay:finished==null);
+        }
+
         // ---------- 뼈대 ----------
+        static readonly Color32 MenuGround=new(24,65,70,255);
         void Build()
         {
             var canvasGo = new GameObject("MenuCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -93,7 +125,7 @@ namespace SevenBells
             if (!FindFirstObjectByType<UnityEngine.EventSystems.EventSystem>())
                 new GameObject("EventSystem", typeof(UnityEngine.EventSystems.EventSystem), typeof(UnityEngine.InputSystem.UI.InputSystemUIInputModule));
             var matte = UiKit.Rect("Letterbox",canvasRect).gameObject.AddComponent<Image>();
-            matte.color=new Color32(24,65,70,255);matte.raycastTarget=false;
+            matte.color=MenuGround;matte.raycastTarget=false;
             UiKit.Fill(matte.rectTransform);
             safe = UiKit.Rect("SafeArea", canvasRect);
             root = UiKit.Rect("Headquarters", safe);
@@ -112,9 +144,13 @@ namespace SevenBells
             var parent = (RectTransform)safe.parent;
             var area = Screen.safeArea;
             var size = parent.rect.size;
-            if (size == lastCanvas && area == lastSafe) return;
-            lastCanvas = size; lastSafe = area;
-            var screen = new Vector2(Mathf.Max(1, Screen.width), Mathf.Max(1, Screen.height));
+            // During a surface change Android can briefly report an empty safe area.
+            // Keep the last valid frame instead of rebuilding every panel at zero height.
+            if (size.x <= 0 || size.y <= 0 || area.width <= 0 || area.height <= 0 ||
+                Screen.width <= 0 || Screen.height <= 0) return;
+            var screen = new Vector2(Screen.width, Screen.height);
+            if (size == lastCanvas && area == lastSafe && screen == lastScreen) return;
+            lastCanvas = size; lastSafe = area; lastScreen = screen;
             UiKit.Place(safe, area.min / screen, area.max / screen, Vector2.zero, Vector2.zero);
             var safeSize = Vector2.Scale(size, area.size / screen);
             float scale = Mathf.Max(.01f, Mathf.Min(safeSize.x / 720f, safeSize.y / 1280f));
@@ -128,6 +164,8 @@ namespace SevenBells
             }
             root.sizeDelta = new Vector2(720, height);
             root.localScale = Vector3.one * scale;
+            FitSkyline();
+            FitPlazaLinks();
         }
 
         void Open(Page page, int? socket = null)
@@ -194,14 +232,17 @@ namespace SevenBells
         {
             int uid=ExpeditionEntry.UpgradeItem;
             var item=profile.Gear.FirstOrDefault(g=>g.uid==uid);
-            if(item==null){
-                ShowPage(Page.Gear);
-                return;
+            bool accessory=item!=null && EquipmentCodex.IsAccessory(item.id);
+            var page=accessory?Page.Accessories:Page.Gear;
+            int? socket=null;
+            if(item!=null){
+                if(accessory)accessoryFilter=AllCategories;else weaponFilter=AllCategories;
+                focus=item;
+                socket=-1;
             }
-            bool accessory=EquipmentCodex.IsAccessory(item.id);
-            if(accessory)accessoryFilter=AllCategories;else weaponFilter=AllCategories;
-            focus=item;
-            ShowPage(accessory?Page.Accessories:Page.Gear,-1);
+            // Returning from combat already prepared Cast. The dungeon page released it.
+            if(tab==Page.Dungeon)Open(page,socket);
+            else ShowPage(page,socket);
         }
 
         void Refresh()
@@ -221,6 +262,11 @@ namespace SevenBells
             dispatchWindow=null;
             summonFilm=null;
             if(tab==Page.Summon)lastDungeonDay=System.DateTime.Today;
+            // Don't stack a second village above the rooftops on tall screens.
+            bool plaza=tab==Page.Expedition;
+            skyline.texture=plaza?WatermillArt.DungeonPainting(7,true):destinations[profile.Region];
+            skyline.color=plaza?Color.white:(Color)new Color32(157,185,204,255);
+            FitSkyline();
             if(PageGate(tab) is JourneyFeature gate && !profile.HasAccess(gate)){
                 ClosedWorkshop(pages,gate);
                 return;
@@ -239,9 +285,40 @@ namespace SevenBells
 
         void Update()
         {
+            if(BellPrologue.IsPlaying)return;
             FitMenu();
+            // The same Escape that ended a replay must leave settings open.
+            if(lastCloseFrame!=Time.frameCount && UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame==true)
+                BackInMenu();
             RefreshMenuDate();
             TickConstruction();
+#if UNITY_ANDROID && !UNITY_EDITOR
+            TickMobileSettings();
+#endif
+        }
+
+        void BackInMenu()
+        {
+            if(leaving || MenuTileWipe.Playing || ContentTransfer.Showing || closingSheet)return;
+            if(overlay)
+            {
+                // Only use explicit dismiss actions. The selected button may spend currency,
+                // overwrite a camp or start a battle. A help sheet takes priority over its owner.
+                var help=overlay.Find("HelpCurtain");
+                foreach(var button in (help?help:overlay).GetComponentsInChildren<Button>())
+                {
+                    if(!button.isActiveAndEnabled || !button.IsInteractable())continue;
+                    if(button.name is "DismissDetails" or "CloseButton" or "BackToCanal" or "BackToBook" or "BackToSettings"){
+                        button.onClick.Invoke();
+                        return;
+                    }
+                }
+                return;
+            }
+            if(sortMenu && sortMenu.gameObject.activeInHierarchy){ToggleGearSort();return;}
+            if(plazaTools && plazaTools.gameObject.activeInHierarchy){ShowPlazaTools(false);return;}
+            if(tab==Page.Dungeon && mapSelection>0){CloseDungeonDetails();return;}
+            if(tab!=Page.Expedition)Open(Page.Expedition);
         }
 
         void Depart(int mode,int stage=1,int oaths=0)

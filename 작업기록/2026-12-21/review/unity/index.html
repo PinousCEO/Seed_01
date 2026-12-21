@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세븐벨즈 · 광장 화면 검수</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff4d8;background:#0f2628;font:15px/1.5 "Malgun Gothic",sans-serif;word-break:keep-all}
+main{padding:22px clamp(12px,2.7vw,38px) 16px;max-width:1290px;margin:auto}
+header,nav,section{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between}
+h1{font-size:clamp(21px,2.3vw,28px);letter-spacing:-1px;line-height:1.35;margin:0}
+p{color:#c0d6cf;margin:7px 0 13px;font-size:14px}
+a{color:#ffd582;text-underline-offset:4px}
+section{justify-content:space-between;gap:10px}
+button{border:1px solid #477474;background:#1b393b;color:#fef2da;min-height:40px;padding:7px 14px;border-radius:9px;cursor:pointer;font:inherit}
+button[aria-pressed=true]{background:#ffda90;color:#3d2719;border-color:#ffda90;font-weight:bold}
+button:hover,button:focus-visible{border-color:#ffd582}
+#shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px;margin-top:17px}
+figure{margin:0;text-align:center}
+img{width:100%;display:block;max-height:calc(100vh - 232px);min-height:360px;object-fit:contain}
+figcaption{margin-bottom:7px;font-size:16px;font-weight:700;color:#ffda90}
+small{color:#c0d6cf}
+footer{margin-top:15px}
+@media(max-width:760px){#shots{grid-template-columns:1fr}img{max-height:86vh;min-height:0}header{gap:5px}nav{gap:6px}button{font-size:14px;padding:7px 10px}}
+</style>
+<main>
+<header><h1>세븐벨즈　원정 광장</h1><a href="../index.html#plaza">이전 Android 화면</a></header>
+<p>Unity 플레이 모드에서 같은 장면의 건설 상태와 화면 크기를 바꿔 촬영했습니다. 이미지를 누르면 원본 크기로 열립니다.</p>
+<section>
+<nav id="scenes" aria-label="건설 단계"><button data-mode="town">광장 변화</button><button data-mode="site">건물별 공사</button><button data-mode="history">배경 수정 전후</button><button data-mode="clocks">시계 수정 전후</button></nav>
+<nav id="sizes" aria-label="화면 크기"><button data-size="1280">720 × 1280</button><button data-size="1560">720 × 1560</button><button data-size="1600">720 × 1600</button></nav>
+</section>
+<div id="shots"></div>
+<footer><small id="about"></small></footer>
+</main>
+<script>
+const shots=document.querySelector('#shots');
+const labels={fresh:'착공 전',building:'광장 공사 중',town:'광장 12단계',early:'광장 1단계',north:'성문 · 전망대 · 배달 부두 · 룬 연구소',south:'물레방앗간 · 대장간 · 교역소 · 펫 정원'};
+const modes=Array.from(document.querySelectorAll('[data-mode]'),b=>b.dataset.mode);
+let mode=modes.includes(location.hash.slice(1))?location.hash.slice(1):'town',size=1560;
+function update(){
+ const clocks=mode==='clocks',history=mode==='history'||clocks;
+ const scene=mode==='site'?['early','north','south']:['fresh','building','town'];
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',!history&&+b.dataset.size===size));
+ shots.replaceChildren();
+ const items=clocks?[['before-north.png','수정 전 · 시계와 메뉴 겹침'],['mid-north.png','1차 · 고양이가 시계를 가림'],['north-1560.png','재수정 · 연구소 위로 이동']]:history?[['../plaza.png','중간 빌드 · 이전 Android 캡처'],['before.png','이번 수정 전 · Unity'],['fresh-1560.png','이번 수정 후 · Unity']]:scene.map(k=>[k+'-'+size+(size===1560?'.png':'.jpg'),labels[k]]);
+ for(const [path,label] of items){
+   const card=document.createElement('figure'), a=document.createElement('a'), img=new Image(),caption=document.createElement('figcaption');
+   caption.textContent=label; a.href=path; a.target='_blank'; a.rel='noopener'; img.alt=label; img.src=path;
+   a.append(img); card.append(caption,a);shots.append(card);
+ }
+ document.getElementById('about').textContent=(clocks?'세 장 모두 720 × 1560의 Unity 화면입니다. 오른쪽 연구소의 시계와 배달 부두를 비교할 수 있습니다. ':history?'720 × 1560입니다. Android는 이전 플레이 기록이며, 두 Unity 화면은 같은 테스트 데이터로 촬영했습니다. ':size===1560?'위쪽 안전 여백 136px을 적용했습니다. ':'위아래 안전 여백이 없는 조건입니다. ')+'Unity 화면은 테스트용 진행 데이터를 넣고 카메라로 직접 렌더링했습니다. 실제 휴대폰의 노치, 상태 표시줄과 터치 동작은 별도 확인이 필요합니다.';
+}
+window.onhashchange=()=>{mode=modes.includes(location.hash.slice(1))?location.hash.slice(1):'town';update()};
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{location.hash=b.dataset.mode};
+for(const b of document.querySelectorAll('[data-size]'))b.onclick=()=>{size=+b.dataset.size;if(['history','clocks'].includes(mode))location.hash='town';else update()};
+update();
+</script>
+</html>

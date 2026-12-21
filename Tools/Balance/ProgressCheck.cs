@@ -12,6 +12,7 @@ namespace SevenBells
         }
         internal static void Run()
         {
+            CheckPrologue();
             RewardCheck.UseMemorySave();
             var p=ExpeditionProfile.FromJson("");
             int[] gates={103,105,108,112,115,120,205,210,220,310,320,410,510,610};
@@ -96,6 +97,28 @@ namespace SevenBells
                 !restored.HasDungeon(1) && restored.NextLesson(true)==null,"legacy migration");
             Console.WriteLine("PASS retained prior upgrades, construction and summons across reload");
             BellBattle.CheckBoundBell();
+        }
+
+        static void CheckPrologue()
+        {
+            RewardCheck.UseMemorySave();
+            var fresh=ExpeditionProfile.Load(fromEntry:true);
+            Expect(fresh.ProloguePending,"first login missed prologue");
+            var resumed=ExpeditionProfile.Load(fromEntry:true);
+            Expect(resumed.ProloguePending,"lost interrupted prologue");
+            resumed.CompletePrologue();
+            var returning=ExpeditionProfile.Load(fromEntry:true);
+            Expect(!returning.ProloguePending && fresh.Gold==returning.Gold && fresh.Keys==returning.Keys &&
+                fresh.Stones==returning.Stones && fresh.Party.SequenceEqual(returning.Party),"prologue persisted incorrectly");
+            PlayerPrefs.RejectWrite=true;
+            returning.CompletePrologue();
+
+            RewardCheck.UseMemorySave();
+            PlayerPrefs.SetString("SevenBells.Expedition.v1","{\"revision\":5}");
+            Expect(!ExpeditionProfile.Load(fromEntry:true).ProloguePending,"existing player forced into prologue");
+            RewardCheck.UseMemorySave();
+            Expect(!ExpeditionProfile.Load().ProloguePending,"direct scene started prologue");
+            Console.WriteLine("PASS prologue first login, interruption, completion, repeat, legacy, direct scene");
         }
     }
 

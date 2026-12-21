@@ -14,7 +14,6 @@ namespace SevenBells
         float nextFrame;
         bool river,shade,spring,afloat,wheelWake;
         Vector2 wheelContact;
-        internal float Horizon {get;set;}
         float lamplight=-1;
         internal void SetLamp(float light)
         {
@@ -122,11 +121,11 @@ namespace SevenBells
         }
         void Spring(float time)
         {
-            // Distant chimneys are in the stretchable top strip of the painting.
+            // Chimneys are fixed points in the same painting as the roofs.
             for(int flue=0;flue<3;flue++)
             {
                 float baseX=flue==0?-19:flue==1?332:598;
-                float baseY=-Horizon+(Horizon+68)*(flue==0?.59f:flue==1?.44f:.33f);
+                float baseY=(flue==0?164:flue==1?122:92)*PlazaVillage.UnitsPerPixel-PlazaVillage.PaperTop;
                 for(int n=0;n<7;n++)
                 {
                     float u=Mathf.Repeat(.37f*time+n/7f+.32f*flue,1);

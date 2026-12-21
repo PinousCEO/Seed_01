@@ -80,6 +80,16 @@ mono_crash.*
 # Crashlytics generated file
 crashlytics-build.properties
 
+# Local mobile configuration and signing material
+/Codex_01/Firebase/
+google-services.json
+google-services.json.meta
+GoogleService-Info.plist
+GoogleService-Info.plist.meta
+*-firebase-adminsdk-*.json
+*.keystore
+*.jks
+
 # TestRunner generated files
 InitTestScene*.unity*
 

@@ -1,0 +1,360 @@
+BEGIN NVIDIA GeForce RTX 5060
+PASS first visit Korean guest
+PASS guest pending saved
+PASS one new panel 0 to 1
+PASS automatic reveal page 1 revealed 1 (expect 1/1)
+PASS only first 1 captions visible, observed 1
+PASS previous captions remain at reveal 1
+REVEAL 1 elapsed=0.57
+PASS canvas coverage intro-1-1280
+SHOT intro-1-1280 MenuCanvas 0.0,0.0..720.0,1280.0
+PASS one new panel 1 to 2
+PASS canvas coverage mid-2-1280
+SHOT mid-2-1280 MenuCanvas 0.0,0.0..720.0,1280.0
+PASS automatic reveal page 1 revealed 2 (expect 1/2)
+PASS only first 2 captions visible, observed 2
+PASS previous captions remain at reveal 2
+REVEAL 2 elapsed=2.64
+PASS canvas coverage intro-2-1280
+SHOT intro-2-1280 MenuCanvas 0.0,0.0..720.0,1280.0
+PASS one new panel 2 to 3
+PASS automatic reveal page 1 revealed 3 (expect 1/3)
+PASS only first 3 captions visible, observed 3
+PASS previous captions remain at reveal 3
+REVEAL 3 elapsed=4.28
+PASS canvas coverage intro-3-1280
+SHOT intro-3-1280 MenuCanvas 0.0,0.0..720.0,1280.0
+PASS one new panel 3 to 4
+PASS automatic reveal page 1 revealed 4 (expect 1/4)
+PASS only first 4 captions visible, observed 4
+PASS previous captions remain at reveal 4
+REVEAL 4 elapsed=6.03
+PASS canvas coverage intro-4-1280
+SHOT intro-4-1280 MenuCanvas 0.0,0.0..720.0,1280.0
+PASS one new panel 4 to 5
+PASS automatic reveal page 1 revealed 5 (expect 1/5)
+PASS only first 5 captions visible, observed 5
+PASS previous captions remain at reveal 5
+REVEAL 5 elapsed=7.78
+PASS all five reveal stages observed in order
+PASS canvas coverage page1-1280
+PASS page1-1280 page 1 revealed 5 (expect 1/5)
+PASS page1-1280 available actions per page
+PASS page1-1280 button bounds safe and separate
+PASS page1-1280 no viewport scrolling
+PASS page1-1280 all five captions visible
+PASS page1-1280 Cut1 bounds (x:18.00, y:872.26, width:684.00, height:303.74)
+PASS page1-1280 Cut1 masked layers=2
+PASS page1-1280 Cut1 visible image Scene (x:18.00, y:872.26, width:684.00, height:303.74)
+PASS page1-1280 Cut1 principal art uniform UV scale 0.00000
+PASS page1-1280 Cut1 아침마다 일곱 종이 울리면 / 마을에 결계가 생겼어요. 2 lines (x:85.00, y:905.26, width:281.00, height:65.00)
+PASS page1-1280 Cut1 unobstructed caption
+PASS page1-1280 Cut2 bounds (x:18.00, y:517.22, width:335.00, height:355.04)
+PASS page1-1280 Cut2 masked layers=2
+PASS page1-1280 Cut2 visible image Scene (x:18.00, y:517.22, width:335.00, height:355.04)
+PASS page1-1280 Cut2 principal art uniform UV scale 0.00000
+PASS page1-1280 Cut2 하나, 둘, 셋! 1 lines (x:109.00, y:561.22, width:143.00, height:32.00)
+PASS page1-1280 Cut2 unobstructed caption
+PASS page1-1280 Cut3 bounds (x:336.00, y:497.11, width:366.00, height:387.22)
+PASS page1-1280 Cut3 masked layers=1
+PASS page1-1280 Cut3 visible image Scene (x:336.00, y:497.11, width:366.00, height:387.22)
+PASS page1-1280 Cut3 principal art uniform UV scale 0.00000
+PASS page1-1280 Cut3 넷, 다섯, 여섯! 1 lines (x:435.00, y:550.11, width:168.00, height:32.00)
+PASS page1-1280 Cut3 unobstructed caption
+PASS page1-1280 Cut4 bounds (x:18.00, y:130.00, width:270.00, height:391.24)
+PASS page1-1280 Cut4 masked layers=2
+PASS page1-1280 Cut4 visible image Scene (x:18.00, y:130.00, width:270.00, height:391.24)
+PASS page1-1280 Cut4 principal art uniform UV scale 0.00000
+PASS page1-1280 Cut4 …어? 1 lines (x:106.00, y:169.00, width:76.00, height:32.00)
+PASS page1-1280 Cut4 unobstructed caption
+PASS page1-1280 Cut5 bounds (x:265.00, y:130.00, width:437.00, height:378.17)
+PASS page1-1280 Cut5 masked layers=1
+PASS page1-1280 Cut5 visible image Scene (x:265.00, y:130.00, width:437.00, height:378.17)
+PASS page1-1280 Cut5 principal art uniform UV scale 0.00000
+PASS page1-1280 Cut5 일곱 번째 종이 / 울리지 않았어요. 2 lines (x:450.00, y:160.00, width:182.00, height:65.00)
+PASS page1-1280 Cut5 unobstructed caption
+PASS page1-1280 artwork and captions present together
+PASS page1-1280 page distinct from previous captures
+PASS page1-1280 Number 1 / 3 (x:52.00, y:1221.00, width:51.00, height:28.00)
+PASS page1-1280 Title 일곱 개의 종탑 (x:246.00, y:1215.00, width:227.00, height:38.00)
+PASS page1-1280 SkipLabel 건너뛰기 (x:596.00, y:1221.00, width:83.00, height:25.00)
+PASS page1-1280 Finish 다음 장 (x:301.00, y:46.00, width:94.00, height:32.00)
+SHOT page1-1280 MenuCanvas 0.0,0.0..720.0,1280.0
+PASS page remains until player advances page 1 revealed 5 (expect 1/5)
+PASS progress still pending before next page
+PASS safe AdvancePrologue 153.0,1179.0..567.0,1263.0
+TAP AdvancePrologue 153.0,1179.0..567.0,1263.0
+PASS started next page 2 with animation reset
+PASS safe AdvancePrologue 274.0,1179.0..688.0,1263.0
+TAP AdvancePrologue 274.0,1179.0..688.0,1263.0
+PASS tap reveals rest without leaving page page 2 revealed 5 (expect 2/5)
+PASS canvas coverage page2-1280
+PASS page2-1280 page 2 revealed 5 (expect 2/5)
+PASS page2-1280 available actions per page
+PASS page2-1280 button bounds safe and separate
+PASS page2-1280 no viewport scrolling
+PASS page2-1280 all five captions visible
+PASS page2-1280 Cut1 bounds (x:18.00, y:841.08, width:329.00, height:334.92)
+PASS page2-1280 Cut1 masked layers=2
+PASS page2-1280 Cut1 visible image Scene (x:18.00, y:841.08, width:329.00, height:334.92)
+PASS page2-1280 Cut1 principal art uniform UV scale 0.00000
+PASS page2-1280 Cut1 둥! 둥! 1 lines (x:104.17, y:879.68, width:129.36, height:63.84)
+PASS page2-1280 Cut1 unobstructed caption
+PASS page2-1280 Cut2 bounds (x:332.00, y:821.97, width:370.00, height:354.03)
+PASS page2-1280 Cut2 masked layers=2
+PASS page2-1280 Cut2 visible image Scene (x:332.00, y:821.97, width:370.00, height:354.03)
+PASS page2-1280 Cut2 principal art uniform UV scale 0.00000
+PASS page2-1280 Cut2 북울음메기다! / 강물이 불고 있어! 2 lines (x:437.00, y:858.97, width:188.00, height:65.00)
+PASS page2-1280 Cut2 unobstructed caption
+PASS page2-1280 Cut3 bounds (x:18.00, y:496.10, width:684.00, height:348.00)
+PASS page2-1280 Cut3 masked layers=4
+PASS page2-1280 Cut3 visible image Scene (x:18.00, y:496.10, width:684.00, height:348.00)
+PASS page2-1280 Cut3 principal art uniform UV scale 0.00000
+PASS page2-1280 Cut3 결계가 풀리자 마물들이 / 물살을 타고 내려와… 2 lines (x:93.00, y:541.10, width:241.00, height:62.00)
+PASS page2-1280 Cut3 unobstructed caption
+PASS page2-1280 Cut4 bounds (x:18.00, y:130.00, width:336.00, height:371.13)
+PASS page2-1280 Cut4 masked layers=4
+PASS page2-1280 Cut4 visible image Scene (x:18.00, y:130.00, width:336.00, height:371.13)
+PASS page2-1280 Cut4 principal art uniform UV scale 0.00000
+PASS page2-1280 Cut4 순식간에 성문 앞까지! 1 lines (x:70.00, y:170.00, width:227.00, height:26.00)
+PASS page2-1280 Cut4 unobstructed caption
+PASS page2-1280 Cut5 bounds (x:344.00, y:130.00, width:358.00, height:388.23)
+PASS page2-1280 Cut5 masked layers=1
+PASS page2-1280 Cut5 visible image Scene (x:344.00, y:130.00, width:358.00, height:388.23)
+PASS page2-1280 Cut5 principal art uniform UV scale 0.00000
+PASS page2-1280 Cut5 우리 광장이… 1 lines (x:492.00, y:179.00, width:157.00, height:28.00)
+PASS page2-1280 Cut5 unobstructed caption
+PASS page2-1280 artwork and captions present together
+PASS page2-1280 page distinct from previous captures
+PASS page2-1280 Number 2 / 3 (x:51.00, y:1221.00, width:53.00, height:28.00)
+PASS page2-1280 Title 일곱 개의 종탑 (x:246.00, y:1215.00, width:227.00, height:38.00)
+PASS page2-1280 SkipLabel 건너뛰기 (x:596.00, y:1221.00, width:83.00, height:25.00)
+PASS page2-1280 Earlier 이전 장 (x:96.00, y:44.00, width:87.00, height:30.00)
+PASS page2-1280 Finish 다음 장 (x:422.00, y:46.00, width:94.00, height:32.00)
+SHOT page2-1280 MenuCanvas 0.0,0.0..720.0,1280.0
+PASS progress still pending on page 2
+PASS safe AdvancePrologue 274.0,1179.0..688.0,1263.0
+TAP AdvancePrologue 274.0,1179.0..688.0,1263.0
+PASS started next page 3 with animation reset
+PASS safe AdvancePrologue 274.0,1179.0..688.0,1263.0
+TAP AdvancePrologue 274.0,1179.0..688.0,1263.0
+PASS tap reveals rest without leaving page page 3 revealed 5 (expect 3/5)
+PASS canvas coverage page3-1280
+PASS page3-1280 page 3 revealed 5 (expect 3/5)
+PASS page3-1280 available actions per page
+PASS page3-1280 button bounds safe and separate
+PASS page3-1280 no viewport scrolling
+PASS page3-1280 all five captions visible
+PASS page3-1280 Cut1 bounds (x:18.00, y:828.00, width:386.00, height:348.00)
+PASS page3-1280 Cut1 masked layers=3
+PASS page3-1280 Cut1 visible image Scene (x:18.00, y:828.00, width:386.00, height:348.00)
+PASS page3-1280 Cut1 principal art uniform UV scale 0.00000
+PASS page3-1280 Cut1 잠깐, 무슨 소리 안 나? 1 lines (x:98.00, y:877.00, width:230.00, height:29.00)
+PASS page3-1280 Cut1 unobstructed caption
+PASS page3-1280 Cut2 bounds (x:391.00, y:853.15, width:311.00, height:322.85)
+PASS page3-1280 Cut2 masked layers=2
+PASS page3-1280 Cut2 visible image Scene (x:391.00, y:853.15, width:311.00, height:322.85)
+PASS page3-1280 Cut2 principal art uniform UV scale 0.00000
+PASS page3-1280 Cut2 댕… 1 lines (x:475.78, y:890.72, width:88.80, height:53.82)
+PASS page3-1280 Cut2 unobstructed caption
+PASS page3-1280 Cut3 bounds (x:18.00, y:447.82, width:334.00, height:389.23)
+PASS page3-1280 Cut3 masked layers=7
+PASS page3-1280 Cut3 visible image Scene (x:18.00, y:447.82, width:334.00, height:389.23)
+PASS page3-1280 Cut3 principal art uniform UV scale 0.00000
+PASS page3-1280 Cut3 다섯 보석이 울리자 / 검이 깨어났어요. 2 lines (x:88.00, y:486.82, width:187.00, height:61.00)
+PASS page3-1280 Cut3 unobstructed caption
+PASS page3-1280 Cut4 bounds (x:338.00, y:423.68, width:364.00, height:435.50)
+PASS page3-1280 Cut4 masked layers=4
+PASS page3-1280 Cut4 visible image Scene (x:338.00, y:423.68, width:364.00, height:435.50)
+PASS page3-1280 Cut4 principal art uniform UV scale 0.00000
+PASS page3-1280 Cut4 광장은 우리가 / 다시 지을게요! 2 lines (x:458.00, y:467.68, width:157.00, height:65.00)
+PASS page3-1280 Cut4 unobstructed caption
+PASS page3-1280 Cut5 bounds (x:18.00, y:130.00, width:684.00, height:324.86)
+PASS page3-1280 Cut5 masked layers=5
+PASS page3-1280 Cut5 visible image Scene (x:18.00, y:130.00, width:684.00, height:324.86)
+PASS page3-1280 Cut5 principal art uniform UV scale 0.00000
+PASS page3-1280 Cut5 길드장님, 성문을 부탁해요! 1 lines (x:202.00, y:171.00, width:329.00, height:33.00)
+PASS page3-1280 Cut5 unobstructed caption
+PASS page3-1280 artwork and captions present together
+PASS page3-1280 page distinct from previous captures
+PASS page3-1280 Number 3 / 3 (x:51.00, y:1221.00, width:53.00, height:28.00)
+PASS page3-1280 Title 일곱 개의 종탑 (x:246.00, y:1215.00, width:227.00, height:38.00)
+PASS page3-1280 SkipLabel 건너뛰기 (x:596.00, y:1221.00, width:83.00, height:25.00)
+PASS page3-1280 Earlier 이전 장 (x:96.00, y:44.00, width:87.00, height:30.00)
+PASS page3-1280 Finish 광장으로 (x:410.00, y:46.00, width:117.00, height:32.00)
+SHOT page3-1280 MenuCanvas 0.0,0.0..720.0,1280.0
+PASS progress still pending on page 3
+PASS safe AdvancePrologue 274.0,1179.0..688.0,1263.0
+TAP AdvancePrologue 274.0,1179.0..688.0,1263.0
+PASS finished page 3
+PASS completion saved in guest profile
+PASS second guest login opens menu
+PASS safe SettingsButton 624.0,1.0..708.0,87.0
+TAP SettingsButton 624.0,1.0..708.0,87.0
+PASS safe ReplayPrologue 98.0,672.0..622.0,736.0
+TAP ReplayPrologue 98.0,672.0..622.0,736.0
+PASS opened replay from settings
+PASS replay starts over with motion
+PASS replay does not reset first visit
+PASS safe SkipPrologue 572.0,17.0..704.0,75.0
+TAP SkipPrologue 572.0,17.0..704.0,75.0
+PASS skip returned to menu
+PASS completion saved in guest profile
+PASS skip replay restored settings
+PASS new guest English reduced motion
+PASS immediate display with motion disabled page 1 revealed 5 (expect 1/5)
+PASS canvas coverage page1-1600
+PASS page1-1600 page 1 revealed 5 (expect 1/5)
+PASS page1-1600 available actions per page
+PASS page1-1600 button bounds safe and separate
+PASS page1-1600 no viewport scrolling
+PASS page1-1600 all five captions visible
+PASS page1-1600 Cut1 bounds (x:18.00, y:1076.28, width:684.00, height:364.72)
+PASS page1-1600 Cut1 masked layers=2
+PASS page1-1600 Cut1 visible image Scene (x:18.00, y:1076.28, width:684.00, height:364.72)
+PASS page1-1600 Cut1 principal art uniform UV scale 0.00000
+PASS page1-1600 Cut1 Each morning, seven bells / raised a shield over town. 2 lines (x:86.00, y:1115.28, width:279.00, height:53.00)
+PASS page1-1600 Cut1 unobstructed caption
+PASS page1-1600 Cut2 bounds (x:18.00, y:649.96, width:335.00, height:426.32)
+PASS page1-1600 Cut2 masked layers=2
+PASS page1-1600 Cut2 visible image Scene (x:18.00, y:649.96, width:335.00, height:426.32)
+PASS page1-1600 Cut2 principal art uniform UV scale 0.00000
+PASS page1-1600 Cut2 One, two, three! 1 lines (x:91.00, y:696.96, width:180.00, height:26.00)
+PASS page1-1600 Cut2 unobstructed caption
+PASS page1-1600 Cut3 bounds (x:336.00, y:625.81, width:366.00, height:464.96)
+PASS page1-1600 Cut3 masked layers=1
+PASS page1-1600 Cut3 visible image Scene (x:336.00, y:625.81, width:366.00, height:464.96)
+PASS page1-1600 Cut3 principal art uniform UV scale 0.00000
+PASS page1-1600 Cut3 Four, five, six! 1 lines (x:439.00, y:680.81, width:160.00, height:27.00)
+PASS page1-1600 Cut3 unobstructed caption
+PASS page1-1600 Cut4 bounds (x:18.00, y:185.00, width:270.00, height:469.79)
+PASS page1-1600 Cut4 masked layers=2
+PASS page1-1600 Cut4 visible image Scene (x:18.00, y:185.00, width:270.00, height:469.79)
+PASS page1-1600 Cut4 principal art uniform UV scale 0.00000
+PASS page1-1600 Cut4 …Huh? 1 lines (x:97.00, y:227.00, width:94.00, height:25.00)
+PASS page1-1600 Cut4 unobstructed caption
+PASS page1-1600 Cut5 bounds (x:265.00, y:185.00, width:437.00, height:454.09)
+PASS page1-1600 Cut5 masked layers=1
+PASS page1-1600 Cut5 visible image Scene (x:265.00, y:185.00, width:437.00, height:454.09)
+PASS page1-1600 Cut5 principal art uniform UV scale 0.00000
+PASS page1-1600 Cut5 The seventh bell / stayed silent. 2 lines (x:448.00, y:218.00, width:185.00, height:60.00)
+PASS page1-1600 Cut5 unobstructed caption
+PASS page1-1600 artwork and captions present together
+PASS page1-1600 page distinct from previous captures
+PASS page1-1600 Number 1 / 3 (x:52.00, y:1486.00, width:51.00, height:28.00)
+PASS page1-1600 Title The Seven Bell Towers (x:190.00, y:1485.00, width:339.00, height:28.00)
+PASS page1-1600 SkipLabel Skip (x:613.00, y:1485.00, width:50.00, height:27.00)
+PASS page1-1600 Finish Next page (x:271.00, y:100.00, width:153.00, height:34.00)
+SHOT page1-1600 MenuCanvas 0.0,0.0..720.0,1600.0
+PASS safe AdvancePrologue 153.0,1444.0..567.0,1528.0
+TAP AdvancePrologue 153.0,1444.0..567.0,1528.0
+PASS immediate display with motion disabled page 2 revealed 5 (expect 2/5)
+PASS canvas coverage page2-1600
+PASS page2-1600 page 2 revealed 5 (expect 2/5)
+PASS page2-1600 available actions per page
+PASS page2-1600 button bounds safe and separate
+PASS page2-1600 no viewport scrolling
+PASS page2-1600 all five captions visible
+PASS page2-1600 Cut1 bounds (x:18.00, y:1038.84, width:329.00, height:402.16)
+PASS page2-1600 Cut1 masked layers=2
+PASS page2-1600 Cut1 visible image Scene (x:18.00, y:1038.84, width:329.00, height:402.16)
+PASS page2-1600 Cut1 principal art uniform UV scale 0.00000
+PASS page2-1600 Cut1 BOOM! 1 lines (x:97.88, y:1081.28, width:141.41, height:59.95)
+PASS page2-1600 Cut1 unobstructed caption
+PASS page2-1600 Cut2 bounds (x:332.00, y:1015.89, width:370.00, height:425.11)
+PASS page2-1600 Cut2 masked layers=2
+PASS page2-1600 Cut2 visible image Scene (x:332.00, y:1015.89, width:370.00, height:425.11)
+PASS page2-1600 Cut2 principal art uniform UV scale 0.00000
+PASS page2-1600 Cut2 The drumfish! / The river is rising! 2 lines (x:430.00, y:1055.89, width:201.00, height:60.00)
+PASS page2-1600 Cut2 unobstructed caption
+PASS page2-1600 Cut3 bounds (x:18.00, y:624.60, width:684.00, height:417.86)
+PASS page2-1600 Cut3 masked layers=4
+PASS page2-1600 Cut3 visible image Scene (x:18.00, y:624.60, width:684.00, height:417.86)
+PASS page2-1600 Cut3 principal art uniform UV scale 0.00000
+PASS page2-1600 Cut3 The shield fell. Monsters / rode the flood… 2 lines (x:81.00, y:673.60, width:265.00, height:53.00)
+PASS page2-1600 Cut3 unobstructed caption
+PASS page2-1600 Cut4 bounds (x:18.00, y:185.00, width:336.00, height:445.64)
+PASS page2-1600 Cut4 masked layers=4
+PASS page2-1600 Cut4 visible image Scene (x:18.00, y:185.00, width:336.00, height:445.64)
+PASS page2-1600 Cut4 principal art uniform UV scale 0.00000
+PASS page2-1600 Cut4 Right up to the gate! 1 lines (x:74.00, y:225.00, width:219.00, height:26.00)
+PASS page2-1600 Cut4 unobstructed caption
+PASS page2-1600 Cut5 bounds (x:344.00, y:185.00, width:358.00, height:466.17)
+PASS page2-1600 Cut5 masked layers=1
+PASS page2-1600 Cut5 visible image Scene (x:344.00, y:185.00, width:358.00, height:466.17)
+PASS page2-1600 Cut5 principal art uniform UV scale 0.00000
+PASS page2-1600 Cut5 Our plaza… 1 lines (x:499.00, y:234.00, width:143.00, height:28.00)
+PASS page2-1600 Cut5 unobstructed caption
+PASS page2-1600 artwork and captions present together
+PASS page2-1600 page distinct from previous captures
+PASS page2-1600 Number 2 / 3 (x:51.00, y:1486.00, width:53.00, height:28.00)
+PASS page2-1600 Title The Seven Bell Towers (x:190.00, y:1485.00, width:339.00, height:28.00)
+PASS page2-1600 SkipLabel Skip (x:613.00, y:1485.00, width:50.00, height:27.00)
+PASS page2-1600 Earlier Previous (x:78.00, y:100.00, width:123.00, height:27.00)
+PASS page2-1600 Finish Next page (x:392.00, y:100.00, width:153.00, height:34.00)
+SHOT page2-1600 MenuCanvas 0.0,0.0..720.0,1600.0
+PASS safe AdvancePrologue 274.0,1444.0..688.0,1528.0
+TAP AdvancePrologue 274.0,1444.0..688.0,1528.0
+PASS immediate display with motion disabled page 3 revealed 5 (expect 3/5)
+PASS canvas coverage page3-1600
+PASS page3-1600 page 3 revealed 5 (expect 3/5)
+PASS page3-1600 available actions per page
+PASS page3-1600 button bounds safe and separate
+PASS page3-1600 no viewport scrolling
+PASS page3-1600 all five captions visible
+PASS page3-1600 Cut1 bounds (x:18.00, y:1023.14, width:386.00, height:417.86)
+PASS page3-1600 Cut1 masked layers=3
+PASS page3-1600 Cut1 visible image Scene (x:18.00, y:1023.14, width:386.00, height:417.86)
+PASS page3-1600 Cut1 principal art uniform UV scale 0.00000
+PASS page3-1600 Cut1 Wait! Hear that? 1 lines (x:118.00, y:1075.14, width:190.00, height:23.00)
+PASS page3-1600 Cut1 unobstructed caption
+PASS page3-1600 Cut2 bounds (x:391.00, y:1053.33, width:311.00, height:387.67)
+PASS page3-1600 Cut2 masked layers=2
+PASS page3-1600 Cut2 visible image Scene (x:391.00, y:1053.33, width:311.00, height:387.67)
+PASS page3-1600 Cut2 principal art uniform UV scale 0.00000
+PASS page3-1600 Cut2 Ding… 1 lines (x:453.37, y:1095.18, width:133.45, height:47.24)
+PASS page3-1600 Cut2 unobstructed caption
+PASS page3-1600 Cut3 bounds (x:18.00, y:566.63, width:334.00, height:467.38)
+PASS page3-1600 Cut3 masked layers=7
+PASS page3-1600 Cut3 visible image Scene (x:18.00, y:566.63, width:334.00, height:467.38)
+PASS page3-1600 Cut3 principal art uniform UV scale 0.00000
+PASS page3-1600 Cut3 Five gems rang out. / The sword awoke. 2 lines (x:77.00, y:609.63, width:210.00, height:53.00)
+PASS page3-1600 Cut3 unobstructed caption
+PASS page3-1600 Cut4 bounds (x:338.00, y:537.65, width:364.00, height:522.93)
+PASS page3-1600 Cut4 masked layers=4
+PASS page3-1600 Cut4 visible image Scene (x:338.00, y:537.65, width:364.00, height:522.93)
+PASS page3-1600 Cut4 principal art uniform UV scale 0.00000
+PASS page3-1600 Cut4 We’ll rebuild / the plaza! 2 lines (x:464.00, y:582.65, width:146.00, height:63.00)
+PASS page3-1600 Cut4 unobstructed caption
+PASS page3-1600 Cut5 bounds (x:18.00, y:185.00, width:684.00, height:390.08)
+PASS page3-1600 Cut5 masked layers=5
+PASS page3-1600 Cut5 visible image Scene (x:18.00, y:185.00, width:684.00, height:390.08)
+PASS page3-1600 Cut5 principal art uniform UV scale 0.00000
+PASS page3-1600 Cut5 Guildmaster, guard the gate! 1 lines (x:191.00, y:228.00, width:352.00, height:30.00)
+PASS page3-1600 Cut5 unobstructed caption
+PASS page3-1600 artwork and captions present together
+PASS page3-1600 page distinct from previous captures
+PASS page3-1600 Number 3 / 3 (x:51.00, y:1486.00, width:53.00, height:28.00)
+PASS page3-1600 Title The Seven Bell Towers (x:190.00, y:1485.00, width:339.00, height:28.00)
+PASS page3-1600 SkipLabel Skip (x:613.00, y:1485.00, width:50.00, height:27.00)
+PASS page3-1600 Earlier Previous (x:78.00, y:100.00, width:123.00, height:27.00)
+PASS page3-1600 Finish To the plaza (x:374.00, y:99.00, width:189.00, height:36.00)
+SHOT page3-1600 MenuCanvas 0.0,0.0..720.0,1600.0
+PASS safe PreviousPrologue 32.0,1445.0..248.0,1527.0
+TAP PreviousPrologue 32.0,1445.0..248.0,1527.0
+PASS previous page page 2 revealed 5 (expect 2/5)
+PASS back restores all captions on page 2
+PASS safe PreviousPrologue 32.0,1445.0..248.0,1527.0
+TAP PreviousPrologue 32.0,1445.0..248.0,1527.0
+PASS previous page page 1 revealed 5 (expect 1/5)
+PASS back restores all captions on page 1
+PASS previous no longer available on first page
+PASS safe AdvancePrologue 153.0,1444.0..567.0,1528.0
+TAP AdvancePrologue 153.0,1444.0..567.0,1528.0
+PASS advance again after going back page 2 revealed 5 (expect 2/5)
+PASS safe SkipPrologue 572.0,72.0..704.0,130.0
+TAP SkipPrologue 572.0,72.0..704.0,130.0
+PASS skip returned to menu
+PASS completion saved in guest profile
+PASS three different full pages in each language
+END errors=0

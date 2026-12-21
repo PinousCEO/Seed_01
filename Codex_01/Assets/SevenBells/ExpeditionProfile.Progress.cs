@@ -44,6 +44,7 @@ namespace SevenBells
             throw new ArgumentOutOfRangeException(nameof(feature));
         }
         internal static string Target(JourneyFeature f){var step=At(f);return step.Chapter+"-"+step.Room;}
+        internal static string RoundLabel(JourneyFeature f){var step=At(f);return $"{step.Chapter}장 {step.Room}라운드";}
         internal static string Condition(JourneyFeature f)=>"원정 "+Target(f)+" 돌파 후 개방";
         internal static string Title(JourneyFeature f)=>At(f).Name;
     }

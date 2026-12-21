@@ -11,7 +11,9 @@ namespace SevenBells
     {
         [Header("Published documents (HTTPS)")]
         [SerializeField] string privacyPolicyUrl;
+        [SerializeField] string privacyPolicyEnglishUrl;
         [SerializeField] string termsOfServiceUrl;
+        const string SupportEmail="ceo@pinous.co.kr";
         AudioSource settingsSample;
         RectTransform settingsPage;
         GameObject settingsOpener;
@@ -20,7 +22,7 @@ namespace SevenBells
         const int PaperBodySize=24, PaperDetailSize=22;
         const float SettingsFrameWidth=616, SettingsSideInset=46, SettingsVerticalInset=40;
         const float SettingsTitleHeight=64, SettingsBodyTop=140, SettingsGap=20;
-        const float SoundHeight=136, MotionHeight=68, LanguageHeight=124, DocumentsHeight=180, GuestHeight=68, CloseHeight=84;
+        const float SoundHeight=136, MotionHeight=68, LanguageHeight=124, DocumentsHeight=332, GuestHeight=68, CloseHeight=84;
         const float SettingsFrameHeight=SettingsBodyTop+SoundHeight+MotionHeight+LanguageHeight+DocumentsHeight
             +GuestHeight+CloseHeight+5*SettingsGap+SettingsVerticalInset;
         const float SettingsBodyWidth = SettingsFrameWidth - 2 * SettingsSideInset;
@@ -49,17 +51,16 @@ namespace SevenBells
             if (overlay || leaving || MenuTileWipe.Playing) return;
             if (plazaTools && plazaTools.gameObject.activeSelf) ShowPlazaTools(false);
             ClearExit();
-            var shade = UiKit.Rect("SettingsOverlay",root).gameObject.AddComponent<Image>();
-            shade.color = new Color32(15,38,38,196);
-            overlay = shade.rectTransform;
-            UiKit.Fill(overlay);
-            shade.raycastTarget = true;
+            overlay=GuildPostcard.Overlay(root,"SettingsOverlay",new Color32(15,38,38,196));
             menuContent.interactable = menuContent.blocksRaycasts = false;
             BuildGuildSettings(false);
         }
 
         void BuildGuildSettings(bool focusLanguage,bool focusMotion=false)
         {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            showingMobileSettings=false;
+#endif
             if (settingsPage)
             {
                 settingsPage.gameObject.SetActive(false);
@@ -107,16 +108,40 @@ namespace SevenBells
             var korean = LanguageButton(languages,false);
             var english = LanguageButton(languages,true);
             var documents = SettingsSection(body,"Documents",DocumentsHeight);
-            SectionTitle(documents,"DocumentsHeading",GuildSettings.Copy("안내","Information"),70);
-            DocumentRow(documents,"PrivacyPolicy",GuildSettings.Copy("개인정보 처리방침","Privacy policy"),privacyPolicyUrl,16);
-            DocumentRow(documents,"TermsOfService",GuildSettings.Copy("이용약관","Terms of service"),termsOfServiceUrl,-56);
-            var line=UiKit.Panel("DocumentRule",documents,new Color32(178,105,39,104),0);
-            Anchor(line.rectTransform,Middle,new Vector2(0,-20),new Vector2(SettingsBodyWidth,1.5f));
+            SectionTitle(documents,"DocumentsHeading",GuildSettings.Copy("안내","Information"),142);
+            InformationRow(documents,"ReplayPrologue",GuildSettings.Copy("프롤로그 다시 보기","Replay prologue"),
+                "›",84,64,()=>PlayPrologue(),30);
+            string privacy=GuildSettings.English && !string.IsNullOrWhiteSpace(privacyPolicyEnglishUrl)
+                ? privacyPolicyEnglishUrl : privacyPolicyUrl;
+            DocumentRow(documents,"PrivacyPolicy",GuildSettings.Copy("개인정보 처리방침","Privacy policy"),privacy,12);
+            InformationRow(documents,"SupportEmail",GuildSettings.Copy("고객 문의","Support"),SupportEmail+"  ›",-60,300,
+                ()=>Application.OpenURL("mailto:"+SupportEmail));
+            DocumentRow(documents,"TermsOfService",GuildSettings.Copy("이용약관","Terms of service"),termsOfServiceUrl,-132);
+            foreach (float y in new[] {48f,-24f,-96f})
+            {
+                var line=UiKit.Panel("DocumentRule",documents,new Color32(178,105,39,104),0);
+                line.raycastTarget=false;
+                Anchor(line.rectTransform,Middle,new Vector2(0,y),new Vector2(SettingsBodyWidth,1.5f));
+            }
             var account=SettingsSection(body,"GuestAccount",GuestHeight);
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if(MobileServices.Available)
+                SettingAction(account,"MobileSettings",-100,0,324,60,
+                    MobileServices.Remote?GuildSettings.Copy("계정 및 알림","Account & alerts"):GuildSettings.Copy("마을 알림","Town alerts"),
+                    Print.Choice,OpenMobileSettings);
+            else
+#endif
             SettingsLabel(account,"Guest",GuildSettings.Copy("이 기기의 게스트","Device guest")+"  ·  "+GuestSession.ShortId,
                 -100,0,324,60,PaperDetailSize,GuildPostcardGraphic.WalnutInk,TextAnchor.MiddleLeft);
             SettingAction(account,"ReturnToTitle",SettingsBodyWidth*.5f-90,0,180,60,GuildSettings.Copy("로그아웃","Sign out"),Print.Choice,()=>{
                 if(leaving || !Application.CanStreamedLevelBeLoaded("Entry"))return;
+#if UNITY_ANDROID && !UNITY_EDITOR
+                if(MobileServices.Remote)
+                {
+                    if(MobileServices.AccountState()=="busy"){OpenMobileSettings();return;}
+                    MobileServices.Account("signOut");
+                }
+#endif
                 leaving=true;
                 GuestSession.SignOut();
                 UnityEngine.SceneManagement.SceneManager.LoadScene("Entry");
@@ -154,6 +179,9 @@ namespace SevenBells
                 english?"English":"한국어",english==GuildSettings.English?Print.ChoiceActive:Print.Choice,() => {
                     if (GuildSettings.English==english) return;
                     GuildSettings.SetEnglish(english);
+#if UNITY_ANDROID && !UNITY_EDITOR
+                    MobileServices.Resume(profile);
+#endif
                     BuildGuildSettings(true);
                 });
         }
@@ -242,15 +270,25 @@ namespace SevenBells
         void DocumentRow(RectTransform group,string name,string caption,string address,float y)
         {
             bool published=Uri.TryCreate(address,UriKind.Absolute,out var url) && url.Scheme==Uri.UriSchemeHttps && !string.IsNullOrEmpty(url.Host);
+            UnityAction open=null;
+            if(published)open=()=>Application.OpenURL(url.AbsoluteUri);
+            InformationRow(group,name,caption,published?"›":GuildSettings.Copy("게시 준비 중","Coming soon"),
+                y,144,open,published?30:PaperDetailSize);
+        }
+
+        void InformationRow(RectTransform group,string name,string caption,string status,float y,float statusWidth,
+            UnityAction open,int statusSize=PaperDetailSize)
+        {
+            bool published=open!=null;
             var face=UiKit.Panel(name,group,published?Color.white:Color.clear,8);
             var plate=face.rectTransform;
             Anchor(plate,Middle,new Vector2(0,y),new Vector2(SettingsBodyWidth,64));
-            const float statusWidth=144, gap=16;
+            const float gap=16;
             float nameWidth=SettingsBodyWidth-gap-statusWidth;
             SettingsLabel(plate,"Name",caption,(nameWidth-SettingsBodyWidth)*.5f,0,nameWidth,48,PaperBodySize,
                 GuildPostcardGraphic.WalnutInk,TextAnchor.MiddleLeft);
-            SettingsLabel(plate,"Status",published?"›":GuildSettings.Copy("게시 준비 중","Coming soon"),(SettingsBodyWidth-statusWidth)*.5f,0,statusWidth,48,
-                published?30:PaperDetailSize,published?GuildPostcardGraphic.Tide:new Color32(132,80,40,255),TextAnchor.MiddleRight);
+            SettingsLabel(plate,"Status",status,(SettingsBodyWidth-statusWidth)*.5f,0,statusWidth,48,
+                statusSize,published?GuildPostcardGraphic.Tide:new Color32(132,80,40,255),TextAnchor.MiddleRight);
             var button=plate.gameObject.AddComponent<Button>();
             GuildPress.Bind(button);
             button.targetGraphic=face;face.raycastTarget=published;button.interactable=published;
@@ -260,7 +298,7 @@ namespace SevenBells
             colors.pressedColor=new Color32(50,102,82,50);
             face.canvasRenderer.SetColor(Color.clear);
             button.colors=colors;
-            if(published)button.onClick.AddListener(()=>Application.OpenURL(url.AbsoluteUri));
+            if(published)button.onClick.AddListener(open);
         }
 
         void CloseGuildSettings()
@@ -275,6 +313,14 @@ namespace SevenBells
         void OnApplicationPause(bool paused)
         {
             if(paused && settingsPage) PlayerPrefs.Save();
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if(!paused && profile!=null && !leaving)
+            {
+                MobileServices.Resume(profile);
+                alertMessage="";
+                if(showingMobileSettings && settingsPage)RefreshMobileSettings();
+            }
+#endif
         }
     }
 }

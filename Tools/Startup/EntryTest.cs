@@ -33,13 +33,14 @@ namespace SevenBells
     internal sealed class EntryTest : MonoBehaviour
     {
         const string Auto="SevenBells.Guest.Auto", Guest="SevenBells.Guest.Id", Save="SevenBells.Expedition.v1";
-        enum Step { Prompt, Loading, Plaza, LockedGear, ReturnFromForge, Gear, Back, Retry, Tools, Settings, Exit }
+        enum Step { Prompt, Loading, Prologue, Plaza, LockedGear, ReturnFromForge, Gear, Back, Retry,
+            Tools, Settings, Replay, AfterReplay, Exit }
         Step step;
         MainMenu menu;
         ExpeditionProfile guestProfile;
         bool broken, returning, done, progress, mid, clicked;
         string folder, originalId, originalSave;
-        bool testLogout,restore;
+        bool testLogout,restore,prologueDue;
         double started, since, shown = -1;
         int engineErrors;
 
@@ -70,6 +71,8 @@ namespace SevenBells
                 qa.restore=args.Contains("-restore");
                 qa.originalId = PlayerPrefs.GetString(Guest, "");
                 qa.originalSave = PlayerPrefs.GetString(Save, "");
+                qa.prologueDue = !PlayerPrefs.HasKey(Save) || qa.originalSave.Length>0 &&
+                    JsonUtility.FromJson<ExpeditionProfile>(qa.originalSave).ProloguePending;
                 if (qa.returning)
                 {
                     if (qa.broken || PlayerPrefs.GetInt(Auto,0)!=1 || qa.originalId.Length==0 || qa.originalSave.Length==0)
@@ -175,7 +178,7 @@ namespace SevenBells
             // A legal clock/visitor update can change serialized metadata during navigation.
             var before=JsonUtility.FromJson<ExpeditionProfile>(originalSave);
             var after=JsonUtility.FromJson<ExpeditionProfile>(current);
-            return before!=null && after!=null && before.Gold==after.Gold &&
+            return before!=null && after!=null && !after.ProloguePending && before.Gold==after.Gold &&
                 before.Keys==after.Keys && before.Stones==after.Stones && before.Region==after.Region &&
                 before.Unlocked==after.Unlocked && before.Gear.Select(x=>JsonUtility.ToJson(x))
                     .SequenceEqual(after.Gear.Select(x=>JsonUtility.ToJson(x))) &&
@@ -226,7 +229,16 @@ namespace SevenBells
                     }
                     if (scene!="Main" || !progress || returning==clicked)
                     { Finish("invalid Entry to Main transition",33); return; }
-                    Advance(Step.Plaza);
+                    Advance(prologueDue ? Step.Prologue : Step.Plaza);
+                    return;
+                case Step.Prologue:
+                case Step.Replay:
+                    if(!Stable(BellPrologue.IsPlaying && Uncovered("SkipPrologue"),.6))return;
+                    if(Ready("SettingsButton") || Ready("NavGear") || Ready("ReturnToTitle"))
+                    { Finish("menu input behind prologue",59);return; }
+                    Capture(step.ToString());
+                    Advance(step==Step.Prologue ? Step.Plaza : Step.AfterReplay);
+                    Click("SkipPrologue");
                     return;
                 case Step.Retry:
                     if (!Stable(Ready("RetryEntry"),.7)) return;
@@ -248,6 +260,7 @@ namespace SevenBells
                 case Step.Plaza:
                 case Step.Back:
                     if (scene!="Main") { Finish("left Main unexpectedly",35); return; }
+                    if (!prologueDue && BellPrologue.IsPlaying) { Finish("unexpected prologue on return",60);return; }
                     if (!Stable(!MenuTileWipe.Playing && Visible(GameObject.Find("SettingsButton")) &&
                         Visible(GameObject.Find("DepartButton")) && Ready("NavGear"),.65)) return;
                     if(!WatermillArt.ItemIcon(299) || !WatermillArt.Augment(20) ||
@@ -302,6 +315,10 @@ namespace SevenBells
                 case Step.Settings:
                     if(!Stable(Ready("ReturnToTitle"),.6))return;
                     Capture("Settings");
+                    Advance(Step.Replay); Click("ReplayPrologue");return;
+                case Step.AfterReplay:
+                    if(!Stable(!BellPrologue.IsPlaying && Uncovered("ReplayPrologue"),.4))return;
+                    if(!Preserved()) { Finish("replay changed guest profile",61);return; }
                     Advance(Step.Exit); Click("ReturnToTitle");return;
                 case Step.Exit:
                     if(!Stable(Ready("GuestLogin"),.6))return;

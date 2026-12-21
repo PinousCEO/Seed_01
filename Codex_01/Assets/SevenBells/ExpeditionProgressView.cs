@@ -88,15 +88,15 @@ namespace SevenBells
             draftTitle=sheet.Find("Title").GetComponent<Text>();
             draftTitle.transform.SetParent(masthead,false);
             reached.transform.SetParent(masthead,false);
-            Format(draftTitle,-82,-9,380,57,40,GuildTheme.White,TextAnchor.MiddleLeft);
-            Format(reached,-82,28,376,29,21,GuildPostcard.Warm,TextAnchor.MiddleLeft);
+            Format(draftTitle,-82,-15,380,54,40,GuildTheme.White,TextAnchor.MiddleLeft);
+            Format(reached,-82,30,376,30,21,GuildPostcard.Warm,TextAnchor.MiddleLeft);
             originalEffects=new string[cards.Length];shortEffects=new string[cards.Length];
             var toggle=UiKit.Rect("Details",masthead);
             Place(toggle,227,0,134,76);
             detailsCaption=UiKit.Label("More",toggle,UiKit.SemiBold,26,GuildPostcard.Warm,TextAnchor.MiddleCenter);
             UiKit.Fill(detailsCaption.rectTransform);
             GuildPostcard.Press(toggle,"ToggleDraftInfo",()=>{
-                if(!accepting || showing==null)return;
+                if(!accepting || showing==null || game.hud.IsPaused || game.archive.IsOpen)return;
                 EndDeal();
                 expandedRules=!expandedRules;
                 ArrangeOffers();
@@ -294,6 +294,8 @@ namespace SevenBells
                 card.relic.sprite=IconFor(id);
                 card.title.text=BellCodex.Names[id];
                 card.rule.text=DraftCondition(id);
+                if(battle.CountsAcrossRooms(id))
+                    card.rule.text="원정 누적 3턴마다"+(BellCodex.Augments[id].Once?" · 매치 1회":"");
                 card.limit.text=DraftEffect(id);
                 card.school.text=firstDraft?"":SelectionDetails(id);
                 if(earnedLevel==2 && battle.AugmentProgress>0 && AugmentUnlocks.RequiredChapter(id)==battle.AugmentProgress)
@@ -349,17 +351,17 @@ namespace SevenBells
             sheet.sizeDelta=new Vector2(688,stackHeight+ExtraHeight+(tools?318:172));
             FitSheet();
             float halfStack=(stackHeight+ExtraHeight)*.5f;
-            Place(masthead,0,halfStack+36,635,105);
-            Place(selectionHint.rectTransform,0,-halfStack-36,630,46);
+            Place(masthead,0,halfStack+32,635,105);
+            Place(selectionHint.rectTransform,0,-halfStack-29,630,36);
             float y=stackHeight*.5f-25;
             for(int i=0;i<offers.Count;i++)
             {
                 var card=cards[i];
                 float height=RestHeight(card);
-                LayoutCard(card,y-height*.5f,0);
+                LayoutCard(card,y-height*.5f,0,tools && ShowDraftLocks);
                 y-=height+Gutter;
             }
-            DraftActions(tools,-halfStack-92);
+            DraftActions(tools,-halfStack-98);
         }
 
         static string Emphasize(string effect)
@@ -379,7 +381,7 @@ namespace SevenBells
 
         static float RestHeight(Card card) => CardHeight+(card.school.gameObject.activeSelf?NoteHeight:0);
 
-        static void LayoutCard(Card card,float centerY,float expansion)
+        static void LayoutCard(Card card,float centerY,float expansion,bool reserveLock=false)
         {
             float height=RestHeight(card)+ExtraHeight*expansion;
             Place(card.frame.rectTransform,0,centerY,635+36*expansion,height);
@@ -387,8 +389,9 @@ namespace SevenBells
             float iconSize=135+35*expansion;
             Place(card.relic.rectTransform,-209-5*expansion,1,iconSize,iconSize);
             float x=99+6*expansion, width=400+14*expansion, top=height*.5f-12;
-            Place(card.title.rectTransform,x-34,top-26,width-68,52);
-            Place(card.rule.rectTransform,x-32,top-69,width-64,33);
+            float inset=reserveLock?88:68;
+            Place(card.title.rectTransform,x-inset*.5f,top-26,width-inset,52);
+            Place(card.rule.rectTransform,x-inset*.5f,top-69,width-inset,33);
             Place(card.limit.rectTransform,x,top-120,width,69);
             if(card.school.gameObject.activeSelf)
                 Place(card.school.rectTransform,x,top-177,width,45);
@@ -405,9 +408,16 @@ namespace SevenBells
             if(id==evolution)return "재료 2/2  ·  "+BellCodex.IngredientNames(id)+" 효과 유지";
             int partner=BellCodex.PartnerOf(id);
             string name=BellCodex.Names[evolution];
+            if(battle.Banned.Contains(partner))return BellCodex.Names[partner]+" 제외 · 이번 원정 진화 불가";
             return battle.cards.Contains(partner)
                 ? name+" 2/2  ·  진화 후보 개방"
                 : name+" 1/2  ·  필요  "+BellCodex.Names[partner];
+        }
+
+        internal void CancelDraftPresses()
+        {
+            if(!accepting)return;
+            foreach(var card in cards)card.button.ResetPresses();
         }
 
         public bool SelectCard(int index)

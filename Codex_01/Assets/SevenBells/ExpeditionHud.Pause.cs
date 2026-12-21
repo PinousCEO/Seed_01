@@ -32,8 +32,8 @@ namespace SevenBells
             var objective=c.Row("Mission",91);
             var seal=Plate(objective,"MissionSeal",43,0,73,73,Jade);
             Badge(seal,WatermillArt.Get("GuildUI/Compass"),0,0,53,.5f).color=Warm;
-            c.Line(objective,"Progress",(b.Timed || b.TripMode==Trip.Tower?"":"라운드  ")+chapter.text,324,22,447,35,22,Jade);
-            menuObjective=c.Line(objective,"Objective",b.Objective,324,-17,447,51,28,Night);
+            c.Line(objective,"Progress",(!b.Timed && b.TripMode!=Trip.Tower && b.Dungeon>0?"라운드  ":"")+chapter.text,324,26,447,34,22,Jade);
+            menuObjective=c.Line(objective,"Objective",b.Objective,324,-19,447,48,28,Night);
             c.Space(12);
             var row=c.Row("Party",106);
             Plate(row,"Backing",0,0,560,106,Night,.5f);
@@ -51,7 +51,7 @@ namespace SevenBells
             }
             var stats=c.Row("Stats",68);
             Badge(stats,WatermillArt.Get("GuildUI/Gear"),27,0,39).color=Wine;
-            c.Line(stats,"Power",b.AttackPower.ToString("N0"),92,0,78,40,24,Ink);
+            c.Line(stats,"Power",b.AttackPower.ToString("N0"),90,0,74,40,24,Ink);
             Badge(stats,WatermillArt.Get("GuildUI/Gate"),152,0,39).color=Jade;
             c.Line(stats,"Health",$"{b.hp:N0} / {b.HealthLimit:N0}",267,0,178,40,24,Ink);
             var effects=Plate(stats,"Abilities",461,0,190,51,Jade);
@@ -161,7 +161,7 @@ namespace SevenBells
                     for(int x=0;x<form[y].Length;x++)
                         if(form[y][x]=='1')Badge(sample,WatermillArt.Rune((i-1)%5),
                             (x-(form[y].Length-1)*.5f)*pitch,((form.Length-1)*.5f-y)*pitch,pitch,.5f);
-                c.Line(line,"Name",RuneBoard.PowerNames[i],279,0,144,42,24,Night);
+                c.Line(line,"Name",RuneBoard.PowerNames[i],277,0,140,42,24,Night);
                 c.Line(line,"Effect",RuneBoard.PowerEffects[i-1],453,0,201,42,22,Jade,TextAnchor.MiddleRight);
             }
             c.Space(10);

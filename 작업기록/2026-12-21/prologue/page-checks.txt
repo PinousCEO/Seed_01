@@ -1,0 +1,430 @@
+BEGIN NVIDIA GeForce RTX 5060
+PASS new guest
+PASS new guest pending saved
+PASS canvas coverage page-1280
+SHOT page-1280 MenuCanvas 0.0,0.0..720.0,1280.0
+PASS controls in safe area SkipPrologue 575.0,15.0..709.0,77.0 AdvancePrologue 188.0,1179.0..532.0,1263.0
+PASS no scrolling required
+PASS wordmark visible and separate from skip
+PASS all six cuts active together
+PASS Cut1 12.0,104.0..450.0,421.8 panel fits
+PASS mask entirely covered Cut1 (x:16.00, y:862.18, width:430.00, height:309.82)
+PASS visible Cut1 Prologue/Panel01 1024x1280 crop=(x:16.00, y:862.18, width:430.00, height:309.82)
+PASS undistorted UV mapping Cut1 Prologue/Panel01 1024x1280 error=0.00000
+PASS Cut1 일곱 개의 종이 울리면 / 마을에 결계가 펼쳐졌다. lines=2 glyphs=(x:54.00, y:903.18, width:260.00, height:65.00)
+PASS caption clear of other text and controls Cut1
+PASS reading Cut1 does not trigger either action
+PASS Cut2 414.0,104.0..708.0,396.7 panel fits
+PASS mask entirely covered Cut2 (x:418.00, y:887.32, width:286.00, height:284.68)
+PASS visible Cut2 Prologue/Panel02 1024x1280 crop=(x:418.00, y:887.32, width:286.00, height:284.68)
+PASS undistorted UV mapping Cut2 Prologue/Panel02 1024x1280 error=0.00000
+PASS Cut2 그날은 여섯 번뿐… lines=1 glyphs=(x:475.00, y:929.32, width:197.00, height:26.00)
+PASS caption clear of other text and controls Cut2
+PASS reading Cut2 does not trigger either action
+PASS Cut3 12.0,411.8..396.0,757.8 panel fits
+PASS mask entirely covered Cut3 (x:16.00, y:526.25, width:376.00, height:337.98)
+PASS visible Cut3 Prologue/Panel03 1024x1280 crop=(x:16.00, y:526.25, width:376.00, height:337.98)
+PASS undistorted UV mapping Cut3 Prologue/Panel03 1024x1280 error=0.00000
+PASS Cut3 결계가 깨지자 마물들이 / 광장을 덮쳤다. lines=2 glyphs=(x:59.00, y:574.25, width:241.00, height:62.00)
+PASS caption clear of other text and controls Cut3
+PASS reading Cut3 does not trigger either action
+PASS Cut4 377.0,390.6..708.0,775.9 panel fits
+PASS mask entirely covered Cut4 (x:381.00, y:508.15, width:323.00, height:377.21)
+PASS visible Cut4 Prologue/Panel04 1024x1280 crop=(x:381.00, y:508.15, width:323.00, height:377.21)
+PASS undistorted UV mapping Cut4 Prologue/Panel04 1024x1280 error=0.00000
+PASS Cut4 보석에서 종소리가 나! lines=1 glyphs=(x:441.00, y:545.15, width:227.00, height:26.00)
+PASS caption clear of other text and controls Cut4
+PASS reading Cut4 does not trigger either action
+PASS Cut5 12.0,747.7..333.0,1150.0 panel fits
+PASS mask entirely covered Cut5 (x:16.00, y:134.00, width:313.00, height:394.31)
+PASS visible Cut5 Prologue/Panel05 1024x1280 crop=(x:16.00, y:134.00, width:313.00, height:394.31)
+PASS undistorted UV mapping Cut5 Prologue/Panel05 1024x1280 error=0.00000
+PASS Cut5 다섯 보석이 울리자 / 검이 깨어났다. lines=2 glyphs=(x:65.00, y:158.00, width:187.00, height:61.00)
+PASS caption clear of other text and controls Cut5
+PASS reading Cut5 does not trigger either action
+PASS Cut6 316.0,766.8..708.0,1150.0 panel fits
+PASS mask entirely covered Cut6 (x:320.00, y:134.00, width:384.00, height:375.20)
+PASS visible Cut6 Prologue/Panel06 1024x1280 crop=(x:320.00, y:134.00, width:384.00, height:375.20)
+PASS undistorted UV mapping Cut6 Prologue/Panel06 1024x1280 error=0.00000
+PASS Cut6 길드장님, 원정을 떠나요! / 마지막 종을 울리러! lines=2 glyphs=(x:386.00, y:157.00, width:268.00, height:65.00)
+PASS caption clear of other text and controls Cut6
+PASS reading Cut6 does not trigger either action
+PASS six different images and six caption blocks in one frame
+PASS title/control Title 일곱 개의 종탑
+PASS title/control SkipLabel 건너뛰기
+PASS title/control Finish 광장으로
+PASS Guild register Prologue/Panel01
+PASS Guild register Prologue/Panel02
+PASS Guild register Prologue/Panel03
+PASS Guild register Prologue/Panel04
+PASS Guild register Prologue/Panel05
+PASS Guild register Prologue/Panel06
+PASS MenuAudio register Audio/SFX/Guild/prologue_bell
+PASS six bell events scheduled
+PASS no auto-close after 24 s
+PASS waiting for explicit player choice
+PASS canvas coverage idle-1280
+SHOT idle-1280 MenuCanvas 0.0,0.0..720.0,1280.0
+PASS controls in safe area SkipPrologue 575.0,15.0..709.0,77.0 AdvancePrologue 188.0,1179.0..532.0,1263.0
+PASS no scrolling required
+PASS wordmark visible and separate from skip
+PASS all six cuts active together
+PASS Cut1 12.0,104.0..450.0,421.8 panel fits
+PASS mask entirely covered Cut1 (x:16.00, y:862.18, width:430.00, height:309.82)
+PASS visible Cut1 Prologue/Panel01 1024x1280 crop=(x:16.00, y:862.18, width:430.00, height:309.82)
+PASS undistorted UV mapping Cut1 Prologue/Panel01 1024x1280 error=0.00000
+PASS Cut1 일곱 개의 종이 울리면 / 마을에 결계가 펼쳐졌다. lines=2 glyphs=(x:54.00, y:903.18, width:260.00, height:65.00)
+PASS caption clear of other text and controls Cut1
+PASS reading Cut1 does not trigger either action
+PASS Cut2 414.0,104.0..708.0,396.7 panel fits
+PASS mask entirely covered Cut2 (x:418.00, y:887.32, width:286.00, height:284.68)
+PASS visible Cut2 Prologue/Panel02 1024x1280 crop=(x:418.00, y:887.32, width:286.00, height:284.68)
+PASS undistorted UV mapping Cut2 Prologue/Panel02 1024x1280 error=0.00000
+PASS Cut2 그날은 여섯 번뿐… lines=1 glyphs=(x:475.00, y:929.32, width:197.00, height:26.00)
+PASS caption clear of other text and controls Cut2
+PASS reading Cut2 does not trigger either action
+PASS Cut3 12.0,411.8..396.0,757.8 panel fits
+PASS mask entirely covered Cut3 (x:16.00, y:526.25, width:376.00, height:337.98)
+PASS visible Cut3 Prologue/Panel03 1024x1280 crop=(x:16.00, y:526.25, width:376.00, height:337.98)
+PASS undistorted UV mapping Cut3 Prologue/Panel03 1024x1280 error=0.00000
+PASS Cut3 결계가 깨지자 마물들이 / 광장을 덮쳤다. lines=2 glyphs=(x:59.00, y:574.25, width:241.00, height:62.00)
+PASS caption clear of other text and controls Cut3
+PASS reading Cut3 does not trigger either action
+PASS Cut4 377.0,390.6..708.0,775.9 panel fits
+PASS mask entirely covered Cut4 (x:381.00, y:508.15, width:323.00, height:377.21)
+PASS visible Cut4 Prologue/Panel04 1024x1280 crop=(x:381.00, y:508.15, width:323.00, height:377.21)
+PASS undistorted UV mapping Cut4 Prologue/Panel04 1024x1280 error=0.00000
+PASS Cut4 보석에서 종소리가 나! lines=1 glyphs=(x:441.00, y:545.15, width:227.00, height:26.00)
+PASS caption clear of other text and controls Cut4
+PASS reading Cut4 does not trigger either action
+PASS Cut5 12.0,747.7..333.0,1150.0 panel fits
+PASS mask entirely covered Cut5 (x:16.00, y:134.00, width:313.00, height:394.31)
+PASS visible Cut5 Prologue/Panel05 1024x1280 crop=(x:16.00, y:134.00, width:313.00, height:394.31)
+PASS undistorted UV mapping Cut5 Prologue/Panel05 1024x1280 error=0.00000
+PASS Cut5 다섯 보석이 울리자 / 검이 깨어났다. lines=2 glyphs=(x:65.00, y:158.00, width:187.00, height:61.00)
+PASS caption clear of other text and controls Cut5
+PASS reading Cut5 does not trigger either action
+PASS Cut6 316.0,766.8..708.0,1150.0 panel fits
+PASS mask entirely covered Cut6 (x:320.00, y:134.00, width:384.00, height:375.20)
+PASS visible Cut6 Prologue/Panel06 1024x1280 crop=(x:320.00, y:134.00, width:384.00, height:375.20)
+PASS undistorted UV mapping Cut6 Prologue/Panel06 1024x1280 error=0.00000
+PASS Cut6 길드장님, 원정을 떠나요! / 마지막 종을 울리러! lines=2 glyphs=(x:386.00, y:157.00, width:268.00, height:65.00)
+PASS caption clear of other text and controls Cut6
+PASS reading Cut6 does not trigger either action
+PASS six different images and six caption blocks in one frame
+PASS title/control Title 일곱 개의 종탑
+PASS title/control SkipLabel 건너뛰기
+PASS title/control Finish 광장으로
+PASS safe AdvancePrologue 188.0,1179.0..532.0,1263.0
+TAP AdvancePrologue 188.0,1179.0..532.0,1263.0
+PASS read closed via finish
+PASS completion saved in guest profile
+PASS canvas coverage finished-1280
+SHOT finished-1280 MenuCanvas 0.0,0.0..720.0,1280.0
+PASS no replay on next login
+PASS safe SettingsButton 624.0,1.0..708.0,87.0
+TAP SettingsButton 625.9,3.0..706.1,85.0
+PASS canvas coverage settings-1280
+SHOT settings-1280 MenuCanvas 0.0,0.0..720.0,1280.0
+PASS settings layout and text
+PASS safe ReplayPrologue 98.0,672.0..622.0,736.0
+TAP ReplayPrologue 98.0,672.0..622.0,736.0
+PASS replay started from settings
+PASS canvas coverage replay-1280
+SHOT replay-1280 MenuCanvas 0.0,0.0..720.0,1280.0
+PASS controls in safe area SkipPrologue 575.0,15.0..709.0,77.0 AdvancePrologue 188.0,1179.0..532.0,1263.0
+PASS no scrolling required
+PASS wordmark visible and separate from skip
+PASS all six cuts active together
+PASS Cut1 12.0,104.0..450.0,421.8 panel fits
+PASS mask entirely covered Cut1 (x:16.00, y:862.18, width:430.00, height:309.82)
+PASS visible Cut1 Prologue/Panel01 1024x1280 crop=(x:16.00, y:862.18, width:430.00, height:309.82)
+PASS undistorted UV mapping Cut1 Prologue/Panel01 1024x1280 error=0.00000
+PASS Cut1 일곱 개의 종이 울리면 / 마을에 결계가 펼쳐졌다. lines=2 glyphs=(x:54.00, y:903.18, width:260.00, height:65.00)
+PASS caption clear of other text and controls Cut1
+PASS reading Cut1 does not trigger either action
+PASS Cut2 414.0,104.0..708.0,396.7 panel fits
+PASS mask entirely covered Cut2 (x:418.00, y:887.32, width:286.00, height:284.68)
+PASS visible Cut2 Prologue/Panel02 1024x1280 crop=(x:418.00, y:887.32, width:286.00, height:284.68)
+PASS undistorted UV mapping Cut2 Prologue/Panel02 1024x1280 error=0.00000
+PASS Cut2 그날은 여섯 번뿐… lines=1 glyphs=(x:475.00, y:929.32, width:197.00, height:26.00)
+PASS caption clear of other text and controls Cut2
+PASS reading Cut2 does not trigger either action
+PASS Cut3 12.0,411.8..396.0,757.8 panel fits
+PASS mask entirely covered Cut3 (x:16.00, y:526.25, width:376.00, height:337.98)
+PASS visible Cut3 Prologue/Panel03 1024x1280 crop=(x:16.00, y:526.25, width:376.00, height:337.98)
+PASS undistorted UV mapping Cut3 Prologue/Panel03 1024x1280 error=0.00000
+PASS Cut3 결계가 깨지자 마물들이 / 광장을 덮쳤다. lines=2 glyphs=(x:59.00, y:574.25, width:241.00, height:62.00)
+PASS caption clear of other text and controls Cut3
+PASS reading Cut3 does not trigger either action
+PASS Cut4 377.0,390.6..708.0,775.9 panel fits
+PASS mask entirely covered Cut4 (x:381.00, y:508.15, width:323.00, height:377.21)
+PASS visible Cut4 Prologue/Panel04 1024x1280 crop=(x:381.00, y:508.15, width:323.00, height:377.21)
+PASS undistorted UV mapping Cut4 Prologue/Panel04 1024x1280 error=0.00000
+PASS Cut4 보석에서 종소리가 나! lines=1 glyphs=(x:441.00, y:545.15, width:227.00, height:26.00)
+PASS caption clear of other text and controls Cut4
+PASS reading Cut4 does not trigger either action
+PASS Cut5 12.0,747.7..333.0,1150.0 panel fits
+PASS mask entirely covered Cut5 (x:16.00, y:134.00, width:313.00, height:394.31)
+PASS visible Cut5 Prologue/Panel05 1024x1280 crop=(x:16.00, y:134.00, width:313.00, height:394.31)
+PASS undistorted UV mapping Cut5 Prologue/Panel05 1024x1280 error=0.00000
+PASS Cut5 다섯 보석이 울리자 / 검이 깨어났다. lines=2 glyphs=(x:65.00, y:158.00, width:187.00, height:61.00)
+PASS caption clear of other text and controls Cut5
+PASS reading Cut5 does not trigger either action
+PASS Cut6 316.0,766.8..708.0,1150.0 panel fits
+PASS mask entirely covered Cut6 (x:320.00, y:134.00, width:384.00, height:375.20)
+PASS visible Cut6 Prologue/Panel06 1024x1280 crop=(x:320.00, y:134.00, width:384.00, height:375.20)
+PASS undistorted UV mapping Cut6 Prologue/Panel06 1024x1280 error=0.00000
+PASS Cut6 길드장님, 원정을 떠나요! / 마지막 종을 울리러! lines=2 glyphs=(x:386.00, y:157.00, width:268.00, height:65.00)
+PASS caption clear of other text and controls Cut6
+PASS reading Cut6 does not trigger either action
+PASS six different images and six caption blocks in one frame
+PASS title/control Title 일곱 개의 종탑
+PASS title/control SkipLabel 닫기
+PASS title/control Finish 돌아가기
+PASS safe SkipPrologue 575.0,15.0..709.0,77.0
+TAP SkipPrologue 575.0,15.0..709.0,77.0
+PASS replay restored UI
+PASS returned to settings
+PASS canvas coverage return-settings-1280
+SHOT return-settings-1280 MenuCanvas 0.0,0.0..720.0,1280.0
+PASS safe CloseButton 98.0,1062.0..622.0,1146.0
+TAP CloseButton 103.8,1062.9..616.2,1145.1
+PASS settings dismiss leaves profile complete
+PASS canvas coverage page-1560
+SHOT page-1560 MenuCanvas 0.0,0.0..720.0,1560.0
+PASS controls in safe area SkipPrologue 575.0,151.0..709.0,213.0 AdvancePrologue 188.0,1423.0..532.0,1507.0
+PASS no scrolling required
+PASS wordmark visible and separate from skip
+PASS all six cuts active together
+PASS Cut1 12.0,240.0..450.0,590.6 panel fits
+PASS mask entirely covered Cut1 (x:16.00, y:973.36, width:430.00, height:342.64)
+PASS visible Cut1 Prologue/Panel01 1024x1280 crop=(x:16.00, y:973.36, width:430.00, height:342.64)
+PASS undistorted UV mapping Cut1 Prologue/Panel01 1024x1280 error=0.00000
+PASS Cut1 일곱 개의 종이 울리면 / 마을에 결계가 펼쳐졌다. lines=2 glyphs=(x:54.00, y:1014.36, width:260.00, height:65.00)
+PASS caption clear of other text and controls Cut1
+PASS reading Cut1 does not trigger either action
+PASS Cut2 414.0,240.0..708.0,562.9 panel fits
+PASS mask entirely covered Cut2 (x:418.00, y:1001.10, width:286.00, height:314.90)
+PASS visible Cut2 Prologue/Panel02 1024x1280 crop=(x:418.00, y:1001.10, width:286.00, height:314.90)
+PASS undistorted UV mapping Cut2 Prologue/Panel02 1024x1280 error=0.00000
+PASS Cut2 그날은 여섯 번뿐… lines=1 glyphs=(x:475.00, y:1043.10, width:197.00, height:26.00)
+PASS caption clear of other text and controls Cut2
+PASS reading Cut2 does not trigger either action
+PASS Cut3 12.0,579.5..396.0,961.3 panel fits
+PASS mask entirely covered Cut3 (x:16.00, y:602.75, width:376.00, height:373.71)
+PASS visible Cut3 Prologue/Panel03 1024x1280 crop=(x:16.00, y:602.75, width:376.00, height:373.71)
+PASS undistorted UV mapping Cut3 Prologue/Panel03 1024x1280 error=0.00000
+PASS Cut3 결계가 깨지자 마물들이 / 광장을 덮쳤다. lines=2 glyphs=(x:59.00, y:650.75, width:241.00, height:62.00)
+PASS caption clear of other text and controls Cut3
+PASS reading Cut3 does not trigger either action
+PASS Cut4 377.0,556.2..708.0,981.2 panel fits
+PASS mask entirely covered Cut4 (x:381.00, y:582.78, width:323.00, height:416.98)
+PASS visible Cut4 Prologue/Panel04 1024x1280 crop=(x:381.00, y:582.78, width:323.00, height:416.98)
+PASS undistorted UV mapping Cut4 Prologue/Panel04 1024x1280 error=0.00000
+PASS Cut4 보석에서 종소리가 나! lines=1 glyphs=(x:441.00, y:619.78, width:227.00, height:26.00)
+PASS caption clear of other text and controls Cut4
+PASS reading Cut4 does not trigger either action
+PASS Cut5 12.0,950.2..333.0,1394.0 panel fits
+PASS mask entirely covered Cut5 (x:16.00, y:170.00, width:313.00, height:435.85)
+PASS visible Cut5 Prologue/Panel05 1024x1280 crop=(x:16.00, y:170.00, width:313.00, height:435.85)
+PASS undistorted UV mapping Cut5 Prologue/Panel05 1024x1280 error=0.00000
+PASS Cut5 다섯 보석이 울리자 / 검이 깨어났다. lines=2 glyphs=(x:65.00, y:194.00, width:187.00, height:61.00)
+PASS caption clear of other text and controls Cut5
+PASS reading Cut5 does not trigger either action
+PASS Cut6 316.0,971.2..708.0,1394.0 panel fits
+PASS mask entirely covered Cut6 (x:320.00, y:170.00, width:384.00, height:414.76)
+PASS visible Cut6 Prologue/Panel06 1024x1280 crop=(x:320.00, y:170.00, width:384.00, height:414.76)
+PASS undistorted UV mapping Cut6 Prologue/Panel06 1024x1280 error=0.00000
+PASS Cut6 길드장님, 원정을 떠나요! / 마지막 종을 울리러! lines=2 glyphs=(x:386.00, y:193.00, width:268.00, height:65.00)
+PASS caption clear of other text and controls Cut6
+PASS reading Cut6 does not trigger either action
+PASS six different images and six caption blocks in one frame
+PASS title/control Title 일곱 개의 종탑
+PASS title/control SkipLabel 건너뛰기
+PASS title/control Finish 광장으로
+PASS safe SkipPrologue 575.0,151.0..709.0,213.0
+TAP SkipPrologue 575.0,151.0..709.0,213.0
+PASS read closed via skip
+PASS completion saved in guest profile
+PASS canvas coverage skipped-1560
+SHOT skipped-1560 MenuCanvas 0.0,0.0..720.0,1560.0
+PASS skip persisted on next login
+PASS canvas coverage page-1600
+SHOT page-1600 MenuCanvas 0.0,0.0..720.0,1600.0
+PASS controls in safe area SkipPrologue 575.0,70.0..709.0,132.0 AdvancePrologue 188.0,1444.0..532.0,1528.0
+PASS no scrolling required
+PASS wordmark visible and separate from skip
+PASS all six cuts active together
+PASS Cut1 12.0,159.0..450.0,540.6 panel fits
+PASS mask entirely covered Cut1 (x:16.00, y:1063.37, width:430.00, height:373.63)
+PASS visible Cut1 Prologue/Panel01 1024x1280 crop=(x:16.00, y:1063.37, width:430.00, height:373.63)
+PASS undistorted UV mapping Cut1 Prologue/Panel01 1024x1280 error=0.00000
+PASS Cut1 Seven bells rang daily / to protect our village. lines=2 glyphs=(x:62.00, y:1107.37, width:244.00, height:60.00)
+PASS caption clear of other text and controls Cut1
+PASS reading Cut1 does not trigger either action
+PASS Cut2 414.0,159.0..708.0,510.4 panel fits
+PASS mask entirely covered Cut2 (x:418.00, y:1093.56, width:286.00, height:343.44)
+PASS visible Cut2 Prologue/Panel02 1024x1280 crop=(x:418.00, y:1093.56, width:286.00, height:343.44)
+PASS undistorted UV mapping Cut2 Prologue/Panel02 1024x1280 error=0.00000
+PASS Cut2 Only six rang… lines=1 glyphs=(x:490.00, y:1134.56, width:168.00, height:27.00)
+PASS caption clear of other text and controls Cut2
+PASS reading Cut2 does not trigger either action
+PASS Cut3 12.0,528.6..396.0,944.0 panel fits
+PASS mask entirely covered Cut3 (x:16.00, y:660.00, width:376.00, height:407.45)
+PASS visible Cut3 Prologue/Panel03 1024x1280 crop=(x:16.00, y:660.00, width:376.00, height:407.45)
+PASS undistorted UV mapping Cut3 Prologue/Panel03 1024x1280 error=0.00000
+PASS Cut3 The shield broke. / Monsters poured in. lines=2 glyphs=(x:69.00, y:709.00, width:221.00, height:60.00)
+PASS caption clear of other text and controls Cut3
+PASS reading Cut3 does not trigger either action
+PASS Cut4 377.0,503.2..708.0,965.7 panel fits
+PASS mask entirely covered Cut4 (x:381.00, y:638.26, width:323.00, height:454.55)
+PASS visible Cut4 Prologue/Panel04 1024x1280 crop=(x:381.00, y:638.26, width:323.00, height:454.55)
+PASS undistorted UV mapping Cut4 Prologue/Panel04 1024x1280 error=0.00000
+PASS Cut4 This gem is ringing! lines=1 glyphs=(x:445.00, y:674.26, width:220.00, height:27.00)
+PASS caption clear of other text and controls Cut4
+PASS reading Cut4 does not trigger either action
+PASS Cut5 12.0,931.9..333.0,1415.0 panel fits
+PASS mask entirely covered Cut5 (x:16.00, y:189.00, width:313.00, height:475.08)
+PASS visible Cut5 Prologue/Panel05 1024x1280 crop=(x:16.00, y:189.00, width:313.00, height:475.08)
+PASS undistorted UV mapping Cut5 Prologue/Panel05 1024x1280 error=0.00000
+PASS Cut5 Five gems rang. / A sword awoke. lines=2 glyphs=(x:73.00, y:217.00, width:172.00, height:53.00)
+PASS caption clear of other text and controls Cut5
+PASS reading Cut5 does not trigger either action
+PASS Cut6 316.0,954.9..708.0,1415.0 panel fits
+PASS mask entirely covered Cut6 (x:320.00, y:189.00, width:384.00, height:452.13)
+PASS visible Cut6 Prologue/Panel06 1024x1280 crop=(x:320.00, y:189.00, width:384.00, height:452.13)
+PASS undistorted UV mapping Cut6 Prologue/Panel06 1024x1280 error=0.00000
+PASS Cut6 Let’s go, Guildmaster! / We’ll ring the last bell! lines=2 glyphs=(x:391.00, y:213.00, width:257.00, height:63.00)
+PASS caption clear of other text and controls Cut6
+PASS reading Cut6 does not trigger either action
+PASS six different images and six caption blocks in one frame
+PASS title/control Title The Seven Bell Towers
+PASS title/control SkipLabel Skip
+PASS title/control Finish To the plaza
+PASS safe AdvancePrologue 188.0,1444.0..532.0,1528.0
+TAP AdvancePrologue 188.0,1444.0..532.0,1528.0
+PASS read closed via finish
+PASS completion saved in guest profile
+PASS safe SettingsButton 624.0,1.0..708.0,87.0
+TAP SettingsButton 624.0,1.0..708.0,87.0
+PASS canvas coverage settings-1600
+SHOT settings-1600 MenuCanvas 0.0,0.0..720.0,1600.0
+PASS settings layout and text
+PASS safe ReplayPrologue 98.0,832.0..622.0,896.0
+TAP ReplayPrologue 98.0,832.0..622.0,896.0
+PASS replay started from settings
+PASS canvas coverage replay-1600
+SHOT replay-1600 MenuCanvas 0.0,0.0..720.0,1600.0
+PASS controls in safe area SkipPrologue 575.0,70.0..709.0,132.0 AdvancePrologue 188.0,1444.0..532.0,1528.0
+PASS no scrolling required
+PASS wordmark visible and separate from skip
+PASS all six cuts active together
+PASS Cut1 12.0,159.0..450.0,540.6 panel fits
+PASS mask entirely covered Cut1 (x:16.00, y:1063.37, width:430.00, height:373.63)
+PASS visible Cut1 Prologue/Panel01 1024x1280 crop=(x:16.00, y:1063.37, width:430.00, height:373.63)
+PASS undistorted UV mapping Cut1 Prologue/Panel01 1024x1280 error=0.00000
+PASS Cut1 Seven bells rang daily / to protect our village. lines=2 glyphs=(x:62.00, y:1107.37, width:244.00, height:60.00)
+PASS caption clear of other text and controls Cut1
+PASS reading Cut1 does not trigger either action
+PASS Cut2 414.0,159.0..708.0,510.4 panel fits
+PASS mask entirely covered Cut2 (x:418.00, y:1093.56, width:286.00, height:343.44)
+PASS visible Cut2 Prologue/Panel02 1024x1280 crop=(x:418.00, y:1093.56, width:286.00, height:343.44)
+PASS undistorted UV mapping Cut2 Prologue/Panel02 1024x1280 error=0.00000
+PASS Cut2 Only six rang… lines=1 glyphs=(x:490.00, y:1134.56, width:168.00, height:27.00)
+PASS caption clear of other text and controls Cut2
+PASS reading Cut2 does not trigger either action
+PASS Cut3 12.0,528.6..396.0,944.0 panel fits
+PASS mask entirely covered Cut3 (x:16.00, y:660.00, width:376.00, height:407.45)
+PASS visible Cut3 Prologue/Panel03 1024x1280 crop=(x:16.00, y:660.00, width:376.00, height:407.45)
+PASS undistorted UV mapping Cut3 Prologue/Panel03 1024x1280 error=0.00000
+PASS Cut3 The shield broke. / Monsters poured in. lines=2 glyphs=(x:69.00, y:709.00, width:221.00, height:60.00)
+PASS caption clear of other text and controls Cut3
+PASS reading Cut3 does not trigger either action
+PASS Cut4 377.0,503.2..708.0,965.7 panel fits
+PASS mask entirely covered Cut4 (x:381.00, y:638.26, width:323.00, height:454.55)
+PASS visible Cut4 Prologue/Panel04 1024x1280 crop=(x:381.00, y:638.26, width:323.00, height:454.55)
+PASS undistorted UV mapping Cut4 Prologue/Panel04 1024x1280 error=0.00000
+PASS Cut4 This gem is ringing! lines=1 glyphs=(x:445.00, y:674.26, width:220.00, height:27.00)
+PASS caption clear of other text and controls Cut4
+PASS reading Cut4 does not trigger either action
+PASS Cut5 12.0,931.9..333.0,1415.0 panel fits
+PASS mask entirely covered Cut5 (x:16.00, y:189.00, width:313.00, height:475.08)
+PASS visible Cut5 Prologue/Panel05 1024x1280 crop=(x:16.00, y:189.00, width:313.00, height:475.08)
+PASS undistorted UV mapping Cut5 Prologue/Panel05 1024x1280 error=0.00000
+PASS Cut5 Five gems rang. / A sword awoke. lines=2 glyphs=(x:73.00, y:217.00, width:172.00, height:53.00)
+PASS caption clear of other text and controls Cut5
+PASS reading Cut5 does not trigger either action
+PASS Cut6 316.0,954.9..708.0,1415.0 panel fits
+PASS mask entirely covered Cut6 (x:320.00, y:189.00, width:384.00, height:452.13)
+PASS visible Cut6 Prologue/Panel06 1024x1280 crop=(x:320.00, y:189.00, width:384.00, height:452.13)
+PASS undistorted UV mapping Cut6 Prologue/Panel06 1024x1280 error=0.00000
+PASS Cut6 Let’s go, Guildmaster! / We’ll ring the last bell! lines=2 glyphs=(x:391.00, y:213.00, width:257.00, height:63.00)
+PASS caption clear of other text and controls Cut6
+PASS reading Cut6 does not trigger either action
+PASS six different images and six caption blocks in one frame
+PASS title/control Title The Seven Bell Towers
+PASS title/control SkipLabel Close
+PASS title/control Finish Return
+PASS safe AdvancePrologue 188.0,1444.0..532.0,1528.0
+TAP AdvancePrologue 188.0,1444.0..532.0,1528.0
+PASS replay restored UI
+PASS returned to settings
+PASS canvas coverage return-settings-1600
+SHOT return-settings-1600 MenuCanvas 0.0,0.0..720.0,1600.0
+PASS safe CloseButton 98.0,1222.0..622.0,1306.0
+TAP CloseButton 98.0,1222.0..622.0,1306.0
+PASS settings dismiss leaves profile complete
+PASS canvas coverage page-1024
+SHOT page-1024 MenuCanvas 0.0,0.0..720.0,1024.0
+PASS controls in safe area SkipPrologue 532.8,12.1..640.5,61.9 AdvancePrologue 221.8,942.8..498.2,1010.3
+PASS no scrolling required
+PASS wordmark visible and separate from skip
+PASS all six cuts active together
+PASS Cut1 80.3,83.6..432.3,337.6 panel fits
+PASS mask entirely covered Cut1 (x:83.50, y:689.63, width:345.62, height:247.56)
+PASS visible Cut1 Prologue/Panel01 1024x1280 crop=(x:83.50, y:689.63, width:345.62, height:247.56)
+PASS undistorted UV mapping Cut1 Prologue/Panel01 1024x1280 error=0.00000
+PASS Cut1 일곱 개의 종이 울리면 / 마을에 결계가 펼쳐졌다. lines=2 glyphs=(x:120.08, y:723.99, width:196.92, height:50.24)
+PASS caption clear of other text and controls Cut1
+PASS reading Cut1 does not trigger either action
+PASS Cut2 403.4,83.6..639.7,317.5 panel fits
+PASS mask entirely covered Cut2 (x:406.62, y:709.73, width:229.88, height:227.47)
+PASS visible Cut2 Prologue/Panel02 1024x1280 crop=(x:406.62, y:709.73, width:229.88, height:227.47)
+PASS undistorted UV mapping Cut2 Prologue/Panel02 1024x1280 error=0.00000
+PASS Cut2 그날은 여섯 번뿐… lines=1 glyphs=(x:452.63, y:742.88, width:157.74, height:21.10)
+PASS caption clear of other text and controls Cut2
+PASS reading Cut2 does not trigger either action
+PASS Cut3 80.3,329.5..388.9,606.0 panel fits
+PASS mask entirely covered Cut3 (x:83.50, y:421.17, width:302.22, height:270.07)
+PASS visible Cut3 Prologue/Panel03 1024x1280 crop=(x:83.50, y:421.17, width:302.22, height:270.07)
+PASS undistorted UV mapping Cut3 Prologue/Panel03 1024x1280 error=0.00000
+PASS Cut3 결계가 깨지자 마물들이 / 광장을 덮쳤다. lines=2 glyphs=(x:119.87, y:459.55, width:190.89, height:50.24)
+PASS caption clear of other text and controls Cut3
+PASS reading Cut3 does not trigger either action
+PASS Cut4 373.7,312.7..639.7,620.5 panel fits
+PASS mask entirely covered Cut4 (x:376.88, y:406.71, width:259.62, height:301.41)
+PASS visible Cut4 Prologue/Panel04 1024x1280 crop=(x:376.88, y:406.71, width:259.62, height:301.41)
+PASS undistorted UV mapping Cut4 Prologue/Panel04 1024x1280 error=0.00000
+PASS Cut4 보석에서 종소리가 나! lines=1 glyphs=(x:426.31, y:435.84, width:180.85, height:21.10)
+PASS caption clear of other text and controls Cut4
+PASS reading Cut4 does not trigger either action
+PASS Cut5 80.3,598.0..338.3,919.5 panel fits
+PASS mask entirely covered Cut5 (x:83.50, y:107.70, width:251.58, height:315.08)
+PASS visible Cut5 Prologue/Panel05 1024x1280 crop=(x:83.50, y:107.70, width:251.58, height:315.08)
+PASS undistorted UV mapping Cut5 Prologue/Panel05 1024x1280 error=0.00000
+PASS Cut5 다섯 보석이 울리자 / 검이 깨어났다. lines=2 glyphs=(x:125.10, y:127.80, width:146.69, height:48.23)
+PASS caption clear of other text and controls Cut5
+PASS reading Cut5 does not trigger either action
+PASS Cut6 324.6,613.3..639.7,919.5 panel fits
+PASS mask entirely covered Cut6 (x:327.85, y:107.70, width:308.65, height:299.81)
+PASS visible Cut6 Prologue/Panel06 1024x1280 crop=(x:327.85, y:107.70, width:308.65, height:299.81)
+PASS undistorted UV mapping Cut6 Prologue/Panel06 1024x1280 error=0.00000
+PASS Cut6 길드장님, 원정을 떠나요! / 마지막 종을 울리러! lines=2 glyphs=(x:386.12, y:127.60, width:203.96, height:50.24)
+PASS caption clear of other text and controls Cut6
+PASS reading Cut6 does not trigger either action
+PASS six different images and six caption blocks in one frame
+PASS title/control Title 일곱 개의 종탑
+PASS title/control SkipLabel 건너뛰기
+PASS title/control Finish 광장으로
+PASS safe AdvancePrologue 221.8,942.8..498.2,1010.3

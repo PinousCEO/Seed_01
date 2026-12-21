@@ -11,10 +11,11 @@ namespace SevenBells
     {
         const float GearPixels = 2f;
         const float InventoryInset = 21, InventoryWidth = 390 - 2 * InventoryInset, InventoryTop = 320;
-        const int InventoryColumns = 4, InventoryRowHeight = 75;
+        const int InventoryColumns = 4, InventoryRowHeight = 75, InventoryTileHeight = 70;
+        const int InventoryRowGap = InventoryRowHeight - InventoryTileHeight;
         const float UpgradeHeight = 46;
         // Keep at least two complete rows on short screens. Keep the button clear of the list and navigation.
-        float InventoryHeight => Mathf.Clamp(184 - (1440 - root.rect.height) * .25f, 2 * InventoryRowHeight - 5, 184);
+        float InventoryHeight => Mathf.Clamp(184 - (1440 - root.rect.height) * .25f, 2 * InventoryRowHeight - InventoryRowGap, 184);
         float UpgradeTop => InventoryTop + InventoryHeight + 8;
         float GearHeight => UpgradeTop + UpgradeHeight + 7;
         static readonly Color32 LightInk = GuildTheme.White;
@@ -50,10 +51,6 @@ namespace SevenBells
         List<GearItem> inventoryItems;
         int firstInventoryRow;
         Button upgradeButton;
-        Text upgradeCaption, upgradeHint;
-        UpgradePrice upgradeGold, upgradeStone;
-        RectTransform upgradeCosts;
-        Graphic upgradeReady, upgradeRoute;
 
         static void GearBox(RectTransform rt, float x, float y, float w, float h)
         {
@@ -195,6 +192,8 @@ namespace SevenBells
         {
             bool rebuild=!gearDetail;
             if(gearDetail){gearDetail.gameObject.SetActive(false);Destroy(gearDetail.gameObject);}
+            // A press must end on the same item and price that it started on.
+            if(upgradeButton){upgradeButton.gameObject.SetActive(false);Destroy(upgradeButton.gameObject);upgradeButton=null;}
             foreach (var tile in gearTiles)
             {
                 if (tile.item == null) continue;
@@ -328,67 +327,53 @@ namespace SevenBells
             }
         }
 
-        void UpdateUpgradeButton()
+        void BuildUpgradeButton(GearItem item)
         {
-            if(!upgradeButton)
-            {
-                var face=GearPanel(gearStage,"UpgradeButton",Color.clear,InventoryInset,UpgradeTop,InventoryWidth,UpgradeHeight);
-                upgradeButton=Click(face,UpgradeSelected,tap:false);
-                if(enteringPage)GuildMotion.Row(face.rectTransform,3,PageDelay);
-                upgradeReady=GuildTheme.Inlay(face.transform,Print.Primary);
-                upgradeRoute=GuildTheme.Inlay(face.transform,Print.Slate);
-                upgradeCaption=GearLabel(face.transform,"",0,0,126,44,17,GuildTheme.BrassInk,TextAnchor.MiddleCenter,true);
-                upgradeHint=GearLabel(face.transform,"",5,22,118,19,10,GuildTheme.Amber,TextAnchor.MiddleCenter);
-                FitLine(upgradeHint,236,38,17);
-                upgradeCosts=GuildPostcardGraphic.Make("UpgradeCost",face.transform,Print.PriceWell).rectTransform;
-                GearBox(upgradeCosts,InventoryWidth-CostWidth-12,5,CostWidth,CostHeight);
-                upgradeGold=new UpgradePrice(this,upgradeCosts,true);
-                upgradeStone=new UpgradePrice(this,upgradeCosts,false);
-            }
-
-            bool max=focus.level>=EquipmentCodex.LevelCap(focus.tier);
-            bool ready=!max && profile.CanUpgrade(focus);
+            int level=item.level;
+            bool max=level>=EquipmentCodex.LevelCap(item.tier);
+            bool ready=!max && profile.CanUpgrade(item);
             bool low=!max && !ready;
-            upgradeButton.gameObject.SetActive(true);
+            int gold=max?0:profile.UpgradePrice(level);
+            var face=GearPanel(gearStage,"UpgradeButton",Color.clear,InventoryInset,UpgradeTop,InventoryWidth,UpgradeHeight);
+            upgradeButton=Click(face,()=>UpgradeSelected(item,level,gold,ready),tap:false);
+            if(enteringPage)GuildMotion.Row(face.rectTransform,3,PageDelay);
+            upgradeButton.targetGraphic=GuildTheme.Inlay(face.transform,ready?Print.Primary:Print.Slate);
             upgradeButton.interactable=!max;
-            upgradeButton.transform.SetAsLastSibling();
-            upgradeReady.gameObject.SetActive(ready);
-            upgradeRoute.gameObject.SetActive(!ready);
-            upgradeButton.targetGraphic=ready?upgradeReady:upgradeRoute;
-            upgradeCosts.gameObject.SetActive(!max);
-            upgradeHint.gameObject.SetActive(low);
-            GearBox(upgradeCaption.rectTransform,0,low?2:0,max?InventoryWidth:128,low?22:44);
-            upgradeCaption.fontSize=low?24:34;
-            upgradeCaption.color=ready?GuildTheme.BrassInk:Cream;
-            if(max){upgradeCaption.text="최대 강화";return;}
-
-            int gold=profile.UpgradePrice(focus.level), stones=EquipmentCodex.StoneCost(focus.level);
-            upgradeGold.Show(gold,profile.Gold);
-            upgradeStone.Show(stones,profile.Stones);
-            upgradeCaption.text=ready?"강화":"재화 부족";
+            GearLabel(face.transform,max?"최대 강화":ready?"강화":"재화 부족",0,low?2:0,max?InventoryWidth:128,
+                low?22:44,low?12:17,ready?GuildTheme.BrassInk:Cream,TextAnchor.MiddleCenter,true);
+            if(max)return;
+            var costs=GuildPostcardGraphic.Make("UpgradeCost",face.transform,Print.PriceWell).rectTransform;
+            GearBox(costs,InventoryWidth-CostWidth-12,5,CostWidth,CostHeight);
+            new UpgradePrice(this,costs,true).Show(gold,profile.Gold);
+            new UpgradePrice(this,costs,false).Show(EquipmentCodex.StoneCost(level),profile.Stones);
             if(low){
                 int mode=profile.Gold<gold?1:2;
-                upgradeHint.text=DungeonChallenge.Name(mode)+(profile.HasDungeon(mode)?"  ›":" 잠김");
+                string route=DungeonChallenge.Name(mode)+(profile.HasDungeon(mode)?"  ›":" 잠김");
+                FitLine(GearLabel(face.transform,route,5,22,118,19,10,GuildTheme.Amber,TextAnchor.MiddleCenter),236,38,17);
             }
         }
 
-        void UpgradeSelected()
+        bool CanActOn(GearItem item) => item!=null && item==focus && !leaving && !overlay && !sortMenu &&
+            !MenuTileWipe.Playing && (tab==Page.Gear || tab==Page.Accessories) && InGearFilter(item);
+
+        void UpgradeSelected(GearItem item,int level,int gold,bool ready)
         {
-            if (focus == null || focus.level >= EquipmentCodex.LevelCap(focus.tier)) return;
-            if (!profile.CanUpgrade(focus))
+            if (!CanActOn(item) || level!=item.level || level>=EquipmentCodex.LevelCap(item.tier)) return;
+            if (ready!=profile.CanUpgrade(item) || gold!=profile.UpgradePrice(level))
             {
-                if (leaving || overlay || MenuTileWipe.Playing) return;
-                int mode = profile.Gold < profile.UpgradePrice(focus.level) ? 1 : 2;
-                OpenDungeonShortcut(mode,focus);
+                RefreshWallet();
+                ShowGearSelection();
                 return;
             }
-            if (!profile.Upgrade(focus)) return;
-            PlayJournal.Upgrade(focus.uid);
+            if (!ready){OpenDungeonShortcut(profile.Gold<gold?1:2,item);return;}
+            if (!profile.Upgrade(item)) return;
+            PlayJournal.Upgrade(item.uid);
             GameSfx.Play("Interface/upgrade", .77f, priority: 123);
             RefreshWallet();
             if (gearSort == 2)
             {
                 inventoryItems.Sort((a, b) => a.level != b.level ? b.level.CompareTo(a.level) : a.uid.CompareTo(b.uid));
+                RevealInventoryItem(item);
                 RefreshInventoryWindow();
             }
             foreach (var tile in gearTiles)
@@ -396,12 +381,54 @@ namespace SevenBells
             ShowGearSelection(true);
         }
 
-        void EquipFocusedItem()
+        void EquipFocusedItem(GearItem item)
         {
-            if (!profile.Equip(focus)) return;
+            if (!CanActOn(item) || !profile.Equip(item)) return;
             GameSfx.Play("Interface/equip", .71f, priority: 142);
             RebuildGear(true);
         }
+
+        void RevealInventoryItem(GearItem item)
+        {
+            int index=inventoryItems.IndexOf(item);
+            float view=gearScroll.viewport.rect.height;
+            float range=gearScroll.content.rect.height-view;
+            if(index<0 || range<=0)return;
+            gearScroll.StopMovement();
+            gearScroll.verticalNormalizedPosition=InventoryPosition(index,view,range,gearScroll.content.anchoredPosition.y);
+        }
+
+        // Move only as far as needed to see the whole tile after sorting.
+        static float InventoryPosition(int index,float view,float range,float offset)
+        {
+            float top=index/InventoryColumns*InventoryRowHeight*GearPixels;
+            float bottom=top+InventoryTileHeight*GearPixels;
+            return 1-Mathf.Clamp01(Mathf.Clamp(offset,bottom-view,top)/range);
+        }
+
+#if UNITY_EDITOR
+        [UnityEditor.MenuItem("Seven Bells/검증/정렬 후 선택 장비 노출")]
+        static void CheckInventoryPosition()
+        {
+            foreach(float height in new[]{145f,164f,184f})
+            {
+                float view=height*GearPixels;
+                const int count=41; // a partial last row
+                float range=((count-1)/InventoryColumns*InventoryRowHeight+InventoryTileHeight)*GearPixels-view;
+                for(int i=0;i<count;i++)
+                for(int step=0;step<=10;step++)
+                {
+                    float before=range*step/10;
+                    float after=range*(1-InventoryPosition(i,view,range,before));
+                    float y=i/InventoryColumns*InventoryRowHeight*GearPixels;
+                    float end=y+InventoryTileHeight*GearPixels;
+                    if(after>y+.01f || after+view<end-.01f ||
+                        (before<=y && before+view>=end && Mathf.Abs(before-after)>.01f))
+                        throw new System.InvalidOperationException($"Inventory scroll {height} / item {i} / step {step}");
+                }
+            }
+        }
+#endif
 
         void BuildInventory(List<GearItem> items)
         {
@@ -450,7 +477,7 @@ namespace SevenBells
             gearScroll.scrollSensitivity = 35;
             var inner = UiKit.Rect("InventoryContent", view);
             int rows = (items.Count + InventoryColumns - 1) / InventoryColumns;
-            float height = Mathf.Max(InventoryHeight, rows * InventoryRowHeight - 5);
+            float height = Mathf.Max(InventoryHeight, rows * InventoryRowHeight - InventoryRowGap);
             GearBox(inner, 0, 0, InventoryWidth, height);
             gearScroll.viewport = view;
             gearScroll.content = inner;
@@ -474,6 +501,7 @@ namespace SevenBells
             }
             gearScroll.verticalNormalizedPosition = Mathf.Clamp01(gearScrollPosition);
             inventoryItems = items;
+            if(focus!=null && selectedSocket<0)RevealInventoryItem(focus);
             // Allow a partial row and one spare row on each side of the viewport.
             int capacity = (Mathf.CeilToInt(InventoryHeight / InventoryRowHeight) + 3) * InventoryColumns;
             for (int i = 0; i < Mathf.Min(capacity, items.Count); i++) BuildTile(inner);
@@ -522,7 +550,7 @@ namespace SevenBells
                 tile.rect.gameObject.SetActive(item != null);
                 if (item == null) continue;
                 tile.rect.name = "InventoryItem" + item.uid;
-                GearBox(tile.rect, i % InventoryColumns * 88, i / InventoryColumns * InventoryRowHeight, 82, 70);
+                GearBox(tile.rect, i % InventoryColumns * 88, i / InventoryColumns * InventoryRowHeight, 82, InventoryTileHeight);
                 tile.icon.sprite = EquipmentIcon(item.id);
                 tile.equipped.enabled = profile.IsEquipped(item);
                 UpdateTile(tile);
@@ -600,7 +628,13 @@ namespace SevenBells
             tile.level.name = "Level";
             tile.upgradeMark=GuildPostcardGraphic.Make("CanUpgrade",edge.transform,Print.Upgrade);
             GearBox(tile.upgradeMark.rectTransform,5,52,14,13);
-            Click(edge, () => { focus = tile.item; selectedSocket = -1; ShowGearSelection(); });
+            Click(edge, () => {
+                if(tile.item==null || overlay || sortMenu || leaving || MenuTileWipe.Playing)return;
+                selectedSocket=-1;
+                if(focus==tile.item)return;
+                focus=tile.item;
+                ShowGearSelection();
+            });
         }
 
         void PaintTileSelection(InventoryTile tile)

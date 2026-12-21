@@ -40,6 +40,7 @@ MonoBehaviour:
   - Audio/SFX/Guild/pet
   - Audio/SFX/Guild/prism_open
   - Audio/SFX/Guild/prism_rise
+  - Audio/SFX/Guild/prologue_bell
   - Audio/SFX/Guild/research
   - Audio/SFX/Guild/resume
   - Audio/SFX/Guild/revive
@@ -90,6 +91,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 9f3a92c619055fd391a2c1af95eb8cbc, type: 3}
   - {fileID: 8300000, guid: 818640eaff705f748b1544c9d5527317, type: 3}
   - {fileID: 8300000, guid: 8a5417b9cb9e545a8382c66daee56398, type: 3}
+  - {fileID: 8300000, guid: 4bb7665570db51279dc62af15debd0f9, type: 3}
   - {fileID: 8300000, guid: 69d21721b81b5c598283eef70f6c9d50, type: 3}
   - {fileID: 8300000, guid: a0ae3454d7e35843ad8a06cd725819ad, type: 3}
   - {fileID: 8300000, guid: 8bbf73335b5754599174009bc49380c5, type: 3}

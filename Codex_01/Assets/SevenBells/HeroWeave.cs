@@ -131,7 +131,7 @@ namespace SevenBells
         async Task<(string text,int created)> ResolveMember(int hero,List<RuneMatch> matches,HashSet<int> removed,Dictionary<int,Rune> replacements)
         {
             var w=HeroWeave.All[hero];
-            int element=RaidCodex.Element(hero), born=0, popped=0;
+            int element=RaidCodex.Element(hero), born=0, popped=0, unused=-1;
             var changed=new List<int>();
             void Place(int index,bool essence)
             {
@@ -148,6 +148,9 @@ namespace SevenBells
             {
                 int lane=LaneForRune(cell);
                 var target=foes.OrderBy(f=>Math.Abs(f.x-lane)).ThenBy(f=>f.y).FirstOrDefault();
+                // The volley or an earlier core can clear the field. Light still
+                // shields the gate, but an empty attack must not hold the board.
+                if(target==null && element!=4){unused=cell;continue;}
                 var snap=new Snapshot(this);
                 await CastSpell(HeroWeave.Spell(hero),target,RaidCodex.EssenceBoost+essencePower[hero],
                     sourceRune:cell,extraEssence:popped++>0);
@@ -176,6 +179,12 @@ namespace SevenBells
                 bool charged=weaveCounts[hero]>=w.Period;
                 Place(slot,charged);
                 if(charged)weaveCounts[hero]=0;
+            }
+            // Keep one missed core per weapon if a matching plain gem survived.
+            // It settles with the board, without another pause or a new charge receipt.
+            if(unused>=0 && born==0 && !RankedRules && !GuardianDefeated){
+                int slot=OtherSocket(unused,element,WeaveReach.Nearest,true,removed,replacements);
+                if(slot>=0)replacements[slot]=new Rune(element){essence=true,owner=hero};
             }
             if(changed.Count>0)
             {

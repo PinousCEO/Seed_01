@@ -7,10 +7,21 @@ import subprocess
 import sys
 import tempfile
 
+from check_firebase import config_status, MISSING, VALID, RELEASE_PACKAGE
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = ROOT / "Codex_01"
 SETTINGS = PROJECT / "ProjectSettings"
+ANDROID_ID = RELEASE_PACKAGE
+
+
+def android_identifier(settings):
+    """Read the Android override, ignoring Standalone and the separate test project."""
+    ids = re.search(r"(?m)^  applicationIdentifier:\n((?:    [^\n]*\n)+)", settings)
+    if not ids or not re.search(r"(?m)^  overrideDefaultApplicationIdentifier: 1$", settings):
+        return None
+    android = re.search(r"(?m)^    Android: (\S+)$", ids[1])
+    return android[1] if android else None
 
 
 def content_mode(settings):
@@ -36,10 +47,15 @@ def content_mode(settings):
 def run_tests(data):
     jobs = [
         ("Startup/test_delivery.py",),
+        ("Startup/test_apk.py",),
+        ("Startup/test_firebase.py",),
+        ("Startup/test_connect_firebase.py",),
+        ("Startup/test_send_notice.py",),
         ("Business/test_model.py",),
         ("League/test_service.py",),
         ("Balance/run.py", "effects"),
         ("Balance/run.py", "rewards"),
+        ("Balance/run.py", "tempo", "12", "5200", "1"),
         ("Balance/run.py", "rotation", "2026-12-20"),
     ]
     with tempfile.TemporaryDirectory(prefix="SevenBells-check-") as work:
@@ -64,7 +80,11 @@ def main():
     data = Path(os.getenv("UNITY_DATA") or hub / version / "Editor/Data").resolve()
     modules = data / "PlaybackEngines/AndroidPlayer"
     address = PROJECT / "Assets/AddressableAssetsData/AddressableAssetSettings.asset"
+    package = android_identifier((SETTINGS / "ProjectSettings.asset").read_text(encoding="utf-8-sig"))
+    firebase = config_status()
     print("Project Unity version:", version)
+    print("Android project ID:", package or "no explicit override")
+    print("Firebase:", firebase)
     print("Unity compiler:", "found" if (data / "DotNetSdkRoslyn/csc.dll").is_file() else "set UNITY_DATA")
     print("Bundled Android tools:", ", ".join(
         f"{name} {'found' if (modules / name).is_dir() else 'missing'}"
@@ -73,6 +93,11 @@ def main():
     for key in ("SB_CONTENT_ORIGIN", "SB_WEBROOT"):
         print(key, "set" if os.getenv(key, "").strip() else "not set")
     print("Next steps: Tools/Startup/RELEASE.md")
+    if package != ANDROID_ID:
+        print("Expected Android package:", ANDROID_ID, file=sys.stderr)
+        return 1
+    if firebase not in (MISSING, VALID):
+        return 1
     return run_tests(data) if args.test else 0
 
 

@@ -9,7 +9,9 @@ namespace SevenBells
         // Inspect only the immediate matches, without falling, drawing replacements or consuming the RNG.
         internal bool TryHint(out int first,out int second)
         {
-            if(Dungeon==0)return board.TryFindSwap(out first,out second);
+            // Keep the opening gesture and special trips on their original path.
+            if(Dungeon==0 && (TripMode!=Trip.Ordinary || Region==0 && room==1 && turn==0))
+                return board.TryFindSwap(out first,out second);
             first=second=-1;
             int best=0;
             var before=(Rune[])board.runes.Clone();
@@ -22,7 +24,7 @@ namespace SevenBells
                         if(!rotor)board.Swap(i,j);
                         var matches=rotor?board.Rotate(i):board.Matches(j,i);
                         if(matches.Count>0){
-                            int points=HintValue(matches);
+                            int points=Dungeon==0?ExpeditionHintValue(matches):HintValue(matches);
                             if(points>best){
                                 best=points;first=i;second=rotor?-1:j;
                             }
@@ -52,6 +54,32 @@ namespace SevenBells
             }
             finally {Array.Copy(before,board.runes,before.Length);}
             return first>=0;
+        }
+
+        int ExpeditionHintValue(List<RuneMatch> matches)
+        {
+            int value=0;
+            bool createsPower=false,usesEssence=false,urgent=false;
+            foreach(var m in matches){
+                value+=m.cells.Count;
+                // A wave can clear four cells without actually making a special gem.
+                createsPower|=m.prize!=RunePower.None;
+                foreach(int cell in m.cells){
+                    var rune=board.runes[cell];
+                    if(rune.essence && SkillReady(rune.owner<0?hero:rune.owner))usesEssence=true;
+                }
+                var foe=VolleyTarget(m);
+                if(foe==null)continue;
+                if(m.color==RaidCodex.Weakness(foe.species))value+=2;
+                if(foe.frozen==0 && foe.y<=1)value+=2;
+                if(foe.frozen==0 && (NextIntent(foe) is Intent.Breach or Intent.Shoot))urgent=true;
+                if(foe==regionalLeader && m.color==CounterColor || UrgentEscort(foe))urgent=true;
+            }
+            // Demonstrate the round-three lesson when possible. Otherwise defend the gate first.
+            if(createsPower)value+=Region==0 && room==3 && turn==0?150:5;
+            if(urgent)value+=60;
+            if(usesEssence)value+=10;
+            return value;
         }
 
         int HintValue(List<RuneMatch> matches)
