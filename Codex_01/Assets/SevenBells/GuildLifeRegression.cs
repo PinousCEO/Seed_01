@@ -42,6 +42,10 @@ namespace SevenBells
             Check(!saved.Contribute(sunday) && !saved.Record(new FestivalRun(1,sunday),1,next),"Stale score");
             var old=ExpeditionProfile.FromJson("");
             Check(old.Village.Trim==0 && old.Village.Owned(0) && !old.Village.Owned(5),"Save defaults");
+            var shortCatalog=ExpeditionProfile.FromJson("{\"revision\":5,\"silver\":478,\"unlocked\":1,\"town\":{\"history\":[1,0,1]}}");
+            int gift=ExpeditionProfile.FirstClearAccessory(0);
+            Check(shortCatalog.Gold==478 && shortCatalog.Owns(gift) && shortCatalog.Town.history[gift]==1 &&
+                shortCatalog.Town.history[2]==1,"Restore catalog and retroactive accessory");
             Debug.Log("PASS village, weekend, new year, clock rollback and serialization");
         }
     }

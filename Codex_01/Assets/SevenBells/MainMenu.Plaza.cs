@@ -18,11 +18,41 @@ namespace SevenBells
         readonly (RectTransform cell, RectTransform icon, Text amount)[] wallet = new (RectTransform, RectTransform, Text)[3];
         GameObject ledgerOpener;
 
+        RawImage skyline;
+
+        // Put the seam behind the wallet. The visible part above it should
+        // contain just the canopy and hills, never the garden's stone arch.
+        const float BankOverlap=10;
+        static Rect PlazaSky(Texture art,float aspect,float exposed)
+        {
+            float ratio=aspect*art.height/art.width;
+            float width=Mathf.Min(1,ratio*.14f/exposed);
+            float height=width/ratio;
+            return new Rect(Mathf.Clamp(.73f-width*.5f,0,1-width),1-height,width,height);
+        }
+
+        // Keep the wallet and navigation inside the safe area. Only the painting runs behind the camera.
+        void FitSkyline()
+        {
+            if(!skyline)return;
+            float height=HeaderHeight+Mathf.Max(0,1-lastSafe.yMax/Mathf.Max(1,Screen.height))*lastCanvas.y/root.localScale.y;
+            UiKit.Place(skyline.rectTransform,Vector2.up,Vector2.one,Vector2.down*HeaderHeight,Vector2.up*(height-HeaderHeight));
+            float aspect=root.rect.width/height;
+            skyline.uvRect=tab==Page.Expedition && skyline.texture
+                ?PlazaSky(skyline.texture,aspect,(height-HeaderHeight+6)/height)
+                :WatermillArt.Cover(skyline.texture,aspect,.5f,1);
+        }
+
         void BuildPlazaChrome()
         {
             var content = UiKit.Rect("MenuContent", root);
             UiKit.Fill(content);
             menuContent = content.gameObject.AddComponent<CanvasGroup>();
+            skyline=UiKit.Rect("Skyline",content).gameObject.AddComponent<RawImage>();
+            skyline.raycastTarget=false;
+            var edge=UiKit.Panel("HeaderEdge",skyline.transform,new Color32(230,177,94,255),0);
+            edge.raycastTarget=false;
+            UiKit.Place(edge.rectTransform,Vector2.zero,Vector2.right,Vector2.zero,Vector2.up*2);
             pages = UiKit.Rect("PageContent", content);
             UiKit.Place(pages, Vector2.zero, Vector2.one, Vector2.up * FooterReserve, Vector2.down * HeaderHeight);
 
@@ -170,7 +200,7 @@ namespace SevenBells
             if(!plazaVillage)
             {
                 var view = UiKit.Rect("Riverbank", pages);
-                UiKit.Place(view, Vector2.zero, Vector2.one, Vector2.down * FooterReserve, Vector2.zero);
+                UiKit.Place(view, Vector2.zero, Vector2.one, Vector2.down * FooterReserve, Vector2.up * BankOverlap);
                 var painting = GuildTheme.Art("Watermill", view, "Plaza");
                 painting.rectTransform.pivot = new Vector2(.12f, .63f);
                 AttachRestoration(painting.rectTransform);

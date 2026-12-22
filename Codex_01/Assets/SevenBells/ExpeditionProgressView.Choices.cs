@@ -7,6 +7,7 @@ namespace SevenBells
     {
         RectTransform draftTools;
         GuildPostcardGraphic[] locks;
+        bool ShowDraftLocks => game.Removing || (battle.Rerolls>0 && showing.Count>1);
         internal void RefreshDraftTools()
         {
             EndDeal();
@@ -32,7 +33,7 @@ namespace SevenBells
             draftTools=UiKit.Rect("DraftActions",sheet);
             Place(draftTools,0,y,635,92);
             bool redraw=!removing && battle.Rerolls>0,ban=battle.Exiles>0;
-            if(removing || (redraw && showing.Count>1))
+            if(ShowDraftLocks)
             {
                 locks=new GuildPostcardGraphic[showing.Count];
                 for(int i=0;i<showing.Count;i++)
@@ -63,7 +64,7 @@ namespace SevenBells
                 var icon=GuildPostcardGraphic.Make("Glyph",face.transform,reroll?GuildPostcardGraphic.Print.Reroll:GuildPostcardGraphic.Print.Banish);
                 Place(icon.rectTransform,-width*.5f+48,2,60,60);
                 var caption=UiKit.Label("Title",face.transform,UiKit.SemiBold,28,reroll?new Color32(81,40,21,255):GuildTheme.White,TextAnchor.MiddleCenter);
-                Place(caption.rectTransform,11,2,width-132,47);
+                Place(caption.rectTransform,9,2,width-148,47);
                 caption.text=reroll?"다시 뽑기":"제외";
                 var badge=GuildPostcardGraphic.Make("Remaining",face.transform,GuildPostcardGraphic.Print.CountSeal,
                     reroll?new Color32(128,69,27,255):new Color32(25,41,59,255));

@@ -48,8 +48,14 @@ namespace SevenBells
                 Hire(2,.069f,.785f,.292f,1,2.41f,1.27f,new Color32(230,242,255,255));
                 Hire(3,.974f,.753f,.297f,-1,2.86f,.88f,new Color32(255,233,212,255));
             }
-            Hire(0,plaza?.185f:.173f,1.103f,plaza?.342f:Max(.43f,97/width),1,2.16f,0,Color.white);
-            Hire(1,site==0?1.027f:plaza?.829f:.842f,site==0?.81f:1.065f,plaza?.312f:Max(.404f,93/width),-1,2.62f,.51f,new Color32(240,242,255,255));
+            if(site==4){
+                // Stand on the two ends of the pier, above the guild hall's dome.
+                Hire(0,.29f,.846f,.43f,1,2.16f,0,Color.white);
+                Hire(1,.78f,.966f,.404f,-1,2.62f,.51f,new Color32(240,242,255,255));
+            }else{
+                Hire(0,plaza?.185f:.173f,1.103f,plaza?.342f:Max(.43f,97/width),1,2.16f,0,Color.white);
+                Hire(1,site==0?1.027f:plaza?.829f:.842f,site==0?.81f:1.065f,plaza?.312f:Max(.404f,93/width),-1,2.62f,.51f,new Color32(240,242,255,255));
+            }
             team.transform.SetAsLastSibling();
             return team;
         }

@@ -134,14 +134,17 @@ namespace SevenBells
             foreach(int owner in b.Party.Where(b.HasWeapon)){
                 int spell=RaidCodex.Starter(owner);
                 string condition=BellCodex.Colors[spell/10]+" 매치";
-                if(b.SkillReady(owner))condition+=$" · 정수 {b.WeaponCharge(owner)}/{HeroWeave.All[owner].Period}";
+                if(b.SkillReady(owner))condition+=$" · 충전 {b.WeaponCharge(owner)}/{HeroWeave.All[owner].Period}";
                 string rider=RaidCodex.SpellRider(spell,owner==21 && profile.BattleWeapon(owner)?.tier>=EquipmentCodex.SupportTier);
                 Entry(WeaponArt(owner),RaidCodex.SpellNames[spell],condition,
                     RaidCodex.SpellLine(spell,b.WeaponPower(owner))+(rider.Length>0?"\n"+rider:""),Warm);
             }
             foreach(int id in b.cards.OrderBy(id=>id)){
                 var a=BellCodex.Augments[id];
-                Entry(game.progression.IconFor(id),a.Name,EffectStory.Condition(a),
+                string condition=EffectStory.Condition(a);
+                if(b.CountsAcrossRooms(id))
+                    condition=game.AwaitingMove?$"누적 3턴마다 · {3-b.ExpeditionTurn%3}턴 후":"원정 누적 3턴마다";
+                Entry(game.progression.IconFor(id),a.Name,condition,
                     ExpeditionProgressView.BriefEffect(id,a.Effect),new Color32(193,224,218,255));
             }
             foreach(var item in profile.EquippedAccessories){

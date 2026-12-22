@@ -7,6 +7,47 @@ namespace SevenBells
 {
     internal static class VillageConstructionRegression
     {
+        static void CheckReminders()
+        {
+            void Require(bool ok,string reason)
+            {
+                if(!ok)throw new InvalidOperationException("Town reminders / "+reason);
+            }
+            var profile=ExpeditionProfile.FromJson("");
+            var town=profile.Town;
+            var instant=new DateTimeOffset(2026,12,21,0,0,0,TimeSpan.Zero);
+            long start=instant.Ticks/TimeSpan.TicksPerMillisecond, unix=instant.ToUnixTimeMilliseconds();
+            long storage=TownBook.MillStorageMinutes*60000L;
+            Require(TownReminders.Plan(profile,start,false).Length==0,"empty town");
+            town.day=0;
+            town.plazaLevel=1;
+            town.millMinute=start/60000;
+            town.constructionDue[0]=start+180123;
+            var first=TownReminders.Plan(profile,start,false);
+            Require(first.Length==2 && first[0].id==1 && first[0].unixMs==unix+180123 &&
+                first[1].id==20 && first[1].unixMs==unix+180000+storage,"first build and minute rounding");
+            Require(town.day==0 && town.facilities[0]==0 && town.constructionDue[0]==start+180123,"read only");
+            Require(profile.ResolveConstruction(start+180123),"resolve first mill");
+            var active=TownReminders.Plan(profile,start+180123,false);
+            Require(active.Length==1 && active[0].unixMs==first[1].unixMs &&
+                active[0].body.Contains(town.MillIncome(TownBook.MillStorageMinutes).ToString()),"production rate");
+
+            long next=start+180000+storage-60000;
+            town.facilities[4]=1;
+            town.dispatchDue=next/60000+120;
+            town.constructionDue[0]=next+600000;
+            var split=TownReminders.Plan(profile,next,true);
+            Require(split.Select(r=>r.id).SequenceEqual(new[]{21,1,22,20}) &&
+                split[0].unixMs==first[1].unixMs && split[2].unixMs==split[0].unixMs+119*60000 &&
+                split[3].unixMs==split[1].unixMs+storage && split[1].title.Contains("Watermill"),"split and dispatch");
+            Require(split[0].expiresUnixMs==split[1].unixMs && split.Skip(1).All(r=>r.expiresUnixMs==0),
+                "pre-upgrade gold expires at automatic collection");
+            town.constructionDue[0]=next+60000;
+            Require(TownReminders.Plan(profile,next,false).Select(r=>r.id).SequenceEqual(new[]{1,22,20}),
+                "old cap at exact upgrade is auto-collected");
+            Require(TownReminders.Plan(profile,next+60000+storage,false).Length==0,"no overdue alerts");
+        }
+
         // Run entirely in memory. Never call Load, Improve or FinishConstruction on an editor save.
         [UnityEditor.MenuItem("Seven Bells/검증/광장 건설과 오프라인 완공")]
         internal static void Run()
@@ -16,6 +57,7 @@ namespace SevenBells
                 if(!ok)throw new InvalidOperationException(reason);
             }
             int plaza=TownBook.Plaza;
+            CheckReminders();
             var profile=ExpeditionProfile.FromJson("");
             var town=profile.Town;
             long start=TownBook.ClockMs+600000;
@@ -130,6 +172,8 @@ namespace SevenBells
             crowded=ExpeditionProfile.FromJson(JsonUtility.ToJson(crowded));
             Require(crowded.Town.Busy==9 && crowded.Town.Seconds(plaza)==345600 &&
                 crowded.Town.Seconds(0)==172800 && crowded.Town.TimeLeft(plaza,start)==3600,"Legacy crew cap");
+            Require(TownReminders.Plan(crowded,start,false).Take(9).Select(r=>r.id).SequenceEqual(Enumerable.Range(1,9)),
+                "Simultaneous construction reminders");
             Require(crowded.ResolveConstruction(start+3600000) && crowded.Town.Busy==0 && crowded.Town.Warehouse==64 &&
                 crowded.Town.plazaLevel==8,"Grandfathered jobs");
 

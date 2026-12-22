@@ -183,6 +183,18 @@ MonoBehaviour:
     m_SerializedLabels:
     - sevenbells-workshop
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c6086985cb24514975984e9803c9683
+    m_Address: Watermill/Atelier/PetRetreat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a736ec4675784dd9b8484716b3d11249
+    m_Address: Watermill/Atelier/JewelerLight
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a8ccb02b4f1a411b86b1d32452222f7f
     m_Address: Watermill/Atelier/Sealed
     m_ReadOnly: 0
@@ -191,6 +203,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b10ba90ec6d04600a98ed0d3e7d3008b
     m_Address: Watermill/Atelier/WindVault
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sevenbells-workshop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bbe6cac65a4d4833abee963adeeae539
+    m_Address: Watermill/Atelier/Armory
     m_ReadOnly: 0
     m_SerializedLabels:
     - sevenbells-workshop

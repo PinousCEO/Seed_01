@@ -1,0 +1,17 @@
+﻿SevenBells - C# story flow test, no Unity runtime or renderer
+Time (local) 2026-12-21 21:54:10 +09:00
+Source Codex_01/Assets/SevenBells/Startup/BellPrologue.cs
+Exact BellPrologue.cs snapshot SHA256 9C40AD1CC1602EB629599EC03F78E72F3972D787A881BDDC8DFBEC6FC49BF3EC
+PASS readers=520 assertions=770720 simulated_updates=91228 button_callbacks=1216 keyboard_events=2092 explicit_refits=1776
+PASS natural=64 manual=32 randomized=384 lifecycle=24 injected_failures_caught=16
+Matrix: Korean / English x motion enabled / disabled x first visit / replay. 48 seeded navigation traces per combination, seeds 20012026..20012073.
+Natural visits per combination: 60,30,120,10,24 fps, 250ms stalls, 7ms updates, varying steps. Each page was held for 25s simulated real time after reveal.
+Natural bell calls across 32 motion-on visits by page: 192,0,32. Motion-off visits produced no sound calls.
+Natural 60fps example: page 1 cues=prologue_bell,prologue_bell,prologue_bell,prologue_bell,prologue_bell,prologue_bell,wind; bell seconds=1.867,2.283,2.683,3.583,4.000,4.400; complete=7.300 s
+Natural 60fps example: page 2 cues=stamp,water,sweep,latch,cut; bell seconds=; complete=7.300 s
+Natural 60fps example: page 3 cues=prologue_bell,prism_rise,stone; bell seconds=1.733; complete=7.300 s
+Sound keys invoked: Guild/cut, Guild/latch, Guild/prism_rise, Guild/prologue_bell, Guild/stamp, Guild/stone, Guild/sweep, Guild/water, Guild/wind
+END errors=0
+Scope: complete BellPrologue.cs unmodified, including Show/Build/Fit/Step/Update/Pose/Advance/ShowAll/Previous/Turn/DrawPage/Close/Finish/OnDestroy.
+Limits: simulated engine, keyboard, language/motion flags and button callbacks. BuildPanel replaced with opacity groups only. No actual art, geometry, fonts, raycast hit testing, animation perception, sound playback, save/profile integration, Addressables, device or performance verification.
+Counts are repeated checks in deterministic scenarios, not unique defects or full game playthroughs.

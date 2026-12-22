@@ -1,6 +1,4 @@
 using System;
-using System.Threading;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -17,10 +15,40 @@ namespace SevenBells
         Button button;
         Button stats;
         Text statsLabel;
+#if UNITY_ANDROID && !UNITY_EDITOR
+        Button google;
+        async void SelectGoogle()
+        {
+            if(busy)return;
+            busy=true;
+            button.interactable=google.interactable=false;
+            note.text=Copy("Google 계정을 확인하고 있어요.","Checking your Google account…");
+            var token=destroyCancellationToken;
+            try
+            {
+                MobileServices.Account("signIn");
+                while(MobileServices.AccountState()=="busy")await Awaitable.NextFrameAsync(token);
+                if(MobileServices.AccountState()=="signed")
+                {
+                    busy=false;
+                    Enter();
+                    return;
+                }
+                note.text=MobileServices.AccountState()=="cancelled"
+                    ?Copy("로그인을 취소했어요. 진행도는 이 기기에만 저장돼요.","Canceled. Saves stay on this device.")
+                    :Copy("로그인 실패 · 연결을 확인하거나 게스트로 시작해 주세요.","Sign-in failed. Retry or play as guest.");
+            }
+            catch(OperationCanceledException) { return; }
+            catch(AndroidJavaException) { note.text=Copy("Google 로그인을 열 수 없어요.","Google sign-in is unavailable."); }
+            if(!this)return;
+            busy=false;
+            button.interactable=google.interactable=true;
+        }
+#endif
         Text caption, note, status, percent;
         bool busy;
         Rect previousArea;
-        Vector2 previousSize;
+        Vector2 previousSize,previousScreen;
         int value=-1;
         static readonly Color Navy=new Color32(9,21,46,255),Rich=new Color32(73,35,20,255),
             Honey=new Color32(255,206,103,255),Ivory=new Color32(255,240,190,255);
@@ -108,10 +136,10 @@ namespace SevenBells
             stats.onClick.AddListener(StatsChoice);
 
             progress=UiKit.Rect("EntryProgress",dock);UiKit.Fill(progress);
-            status=Label(progress,"Status",26,26,404,50,Color.white,TextAnchor.MiddleLeft);
-            status.rectTransform.anchoredPosition+=Vector2.left*66;
-            percent=Label(progress,"Percent",24,26,125,50,Honey,TextAnchor.MiddleRight);
-            percent.rectTransform.anchoredPosition+=Vector2.right*205.5f;
+            status=Label(progress,"Status",26,26,430,50,Color.white,TextAnchor.MiddleLeft);
+            status.rectTransform.anchoredPosition+=Vector2.left*53;
+            percent=Label(progress,"Percent",24,26,88,50,Honey,TextAnchor.MiddleRight);
+            percent.rectTransform.anchoredPosition+=Vector2.right*224;
             // Sunlit cobbles can fall directly behind the loading text on shorter screens.
             foreach(var label in new[]{status,percent})
             {
@@ -137,11 +165,12 @@ namespace SevenBells
         {
             Rect safe=Screen.safeArea;
             var size=canvas.rect.size;
-            if(size==previousSize && safe==previousArea)return;
-            previousSize=size;previousArea=safe;
-            if(size.x<=0 || size.y<=0)return;
-            float ratio=size.y/Mathf.Max(1,Screen.height);
-            float bottom=safe.yMin*ratio,top=(Screen.height-safe.yMax)*ratio;
+            if(size.x<=0 || size.y<=0 || safe.width<=0 || safe.height<=0 || Screen.height<=0 || Screen.width<=0)return;
+            var screen=new Vector2(Screen.width,Screen.height);
+            if(size==previousSize && safe==previousArea && screen==previousScreen)return;
+            previousSize=size;previousArea=safe;previousScreen=screen;
+            float ratio=size.y/screen.y;
+            float bottom=safe.yMin*ratio,top=(screen.y-safe.yMax)*ratio;
             float space=Mathf.Max(1,size.y-bottom-top);
             // Keep the whole sign above the plaza. Only sky and blossoms occupy the top 6%.
             // Tall phones may crop up to 3% off each side, clear of the party and lettering.
@@ -156,13 +185,16 @@ namespace SevenBells
             dock.localScale=Vector3.one*scale;
             // The cat's paw ends at 85.5% of the illustration. Share the clear paving between
             // the guest button and loading display, leaving the notice above the home indicator.
-            dock.anchoredPosition=new Vector2((safe.center.x-Screen.width*.5f)*ratio,bottom+121*scale+.42f*extra);
+            dock.anchoredPosition=new Vector2((safe.center.x-screen.x*.5f)*ratio,bottom+121*scale+.42f*extra);
         }
 
-        const string StoryKey="SevenBells.Guest.Prologue";
         void StatsChoice()
         {
             if(busy || !stats.interactable)return;
+            busy=true;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if(google)google.interactable=false;
+#endif
             stats.interactable=button.interactable=false;
             var shade=UiKit.Panel("StatsConsent",canvas,new Color32(5,13,30,196),0);
             UiKit.Fill(shade.rectTransform);shade.raycastTarget=true;
@@ -187,134 +219,16 @@ namespace SevenBells
             Choice("KeepOff",-144,Copy("꺼두기","Keep off"),false);
             Choice("AcceptStats",144,Copy("동의하고 켜기","Enable"),true);
         }
-        RectTransform page;
-        int turn;
 
-        void Update()
-        {
-            Layout();
-            if(page)FitPage();
-        }
-
-        void FitPage()
-        {
-            var safe=Screen.safeArea;
-            float unit=canvas.rect.height/Mathf.Max(1,Screen.height);
-            page.localScale=Vector3.one*(unit*Mathf.Min(safe.width/720,safe.height/1280));
-            page.anchoredPosition=(safe.center-new Vector2(Screen.width,Screen.height)*.5f)*unit;
-        }
-
-        void StoryButton(string id,string title,float x,float y,int width,int direction)
-        {
-            bool primary=direction==1;
-            var face=Layer(id,page,primary?Honey:new Color32(36,52,82,255),width,84,y,32);
-            face.rectTransform.anchoredPosition=new Vector2(x,y);
-            face.raycastTarget=true;
-            var control=face.gameObject.AddComponent<Button>();
-            control.targetGraphic=face;
-            control.onClick.AddListener(()=>{if(turn==0)turn=direction;});
-            var titleLabel=Label(face.rectTransform,"Caption",28,0,width-20,74,primary?Rich:Ivory);
-            titleLabel.text=title;
-            titleLabel.raycastTarget=false;
-            if(primary && EventSystem.current)EventSystem.current.SetSelectedGameObject(face.gameObject);
-        }
-
-        // Crop the original illustrations around a focal point measured from the top left.
-        RectTransform Frame(float y,float height,Texture2D art,float x,float top,float span,string line,bool speech=false)
-        {
-            var edge=Layer("Frame",page,Ivory,666,height+6,y,0).rectTransform;
-            var photo=UiKit.Rect("Art",edge).gameObject.AddComponent<RawImage>();
-            photo.rectTransform.sizeDelta=new Vector2(660,height);
-            photo.texture=art;
-            float h=span*art.width*height/(660*art.height);
-            photo.uvRect=new Rect(Mathf.Clamp(x-span/2,0,1-span),Mathf.Clamp(1-top-h/2,0,1-h),span,h);
-            var box=Layer("Dialogue",edge,speech?Ivory:new Color32(9,21,46,240),speech?460:636,68,
-                (speech?1:-1)*(height/2-46),speech?32:4).rectTransform;
-            if(speech)box.anchoredPosition+=Vector2.left*84;
-            Label(box,"Line",26,0,box.sizeDelta.x-22,60,speech?Rich:Ivory).text=line;
-            return edge;
-        }
-
-        void DrawStory(int number)
-        {
-            bool first=number==1;
-            var heading=Label(page,"Chapter",32,562,first?430:620,70,Honey);
-            if(first)heading.rectTransform.anchoredPosition+=Vector2.left*100;
-            heading.text=first?
-                Copy("01   사라진 종소리","01   The Silent Bell"):Copy("02   첫 번째 의뢰","02   The First Request");
-            if(first)
-            {
-                StoryButton("StorySkip",Copy("건너뛰기","Skip"),237,562,180,2);
-                Frame(342,308,EntryContent.Get<Texture2D>("PlazaSpring"),.5f,.56f,1,
-                    Copy("매일 아침, 일곱 종이 광장을 깨웠다.","Each morning, seven bells woke the plaza."));
-                Frame(28,274,dawn,.64f,.38f,.39f,
-                    Copy("그날은 여섯 번에서 멈췄다.","That day, the bells stopped at six."));
-                var ruins=Frame(-322,382,EntryContent.Get<Texture2D>("PlazaRuins"),.5f,.56f,1,
-                    Copy("“광장이… 어디 갔지?”","“Where did the plaza go?”"),true);
-                var cat=UiKit.Rect("Builder",ruins).gameObject.AddComponent<RawImage>();
-                cat.texture=EntryContent.Get<Texture2D>("PlazaCrew");
-                cat.uvRect=new Rect(0,0,.33f,.49f);
-                cat.rectTransform.sizeDelta=new Vector2(252,250);
-                cat.rectTransform.anchoredPosition=new Vector2(175,-58);
-            }
-            else
-            {
-                Frame(354,284,dawn,.265f,.55f,.38f,
-                    Copy("“지도엔 아직 광장이 있어!”","“It’s still on the map!”"),true);
-                var map=Frame(53,272,dawn,.266f,.59f,.115f,
-                    Copy("지도 위, 보석 세 개가 한 줄로 빛났다.","Three gems lit up in a row on the map."));
-                for(int i=-1;i<=1;i++)
-                {
-                    var gem=Layer("Gem",map,Ivory,76,76,36,10).rectTransform;
-                    gem.anchoredPosition+=Vector2.right*(i*130);
-                    gem.localRotation=Quaternion.Euler(0,0,45);
-                    Layer("Sapphire",gem,new Color32(26,119,222,255),66,66,0,9);
-                    Layer("Facet",gem,new Color32(74,225,255,255),44,44,4,7);
-                    Layer("Spark",gem,Color.white,14,14,17,6);
-                }
-                Frame(-307,412,dawn,.5f,.641f,1,
-                    Copy("“성문으로 가자! 마지막 종을 울리러!”","“To the gate! Let’s ring the last bell!”"));
-                StoryButton("StoryBack",Copy("이전","Back"),-222,-576,204,-1);
-            }
-            StoryButton(first?"StoryNext":"StoryFinish",first?Copy("다음   ›","Next   ›"):Copy("원정 광장으로","Enter the plaza"),
-                first?0:110,-576,first?500:416,1);
-        }
-
-        async Task ReadStory(int number,CancellationToken token)
-        {
-            var curtain=UiKit.Panel("Prologue",canvas,Navy,0);
-            UiKit.Fill(curtain.rectTransform);
-            curtain.raycastTarget=true;
-            dock.gameObject.SetActive(false);
-            try
-            {
-                while(number<=2)
-                {
-                    turn=0;
-                    page=UiKit.Rect("StoryPage",curtain.rectTransform);
-                    page.sizeDelta=new Vector2(720,1280);
-                    FitPage();
-                    DrawStory(number);
-                    PlayJournal.Reach(PlayJournal.First.Story);
-                    while(turn==0)await Awaitable.NextFrameAsync(token);
-                    number+=turn;
-                    if(number>2)PlayJournal.Reach(PlayJournal.First.StoryDone,turn==2);
-                    PlayerPrefs.SetInt(StoryKey,number);
-                    PlayerPrefs.Save();
-                    page.gameObject.SetActive(false);
-                    Destroy(page.gameObject);
-                    page=null;
-                }
-            }
-            finally
-            {
-                if(curtain)Destroy(curtain.gameObject);
-                if(dock)dock.gameObject.SetActive(true);
-            }
-        }
+        void Update() => Layout();
 
         void Start()
         {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            MobileServices.Resume(null);
+            if(MobileServices.Remote && !GuestSession.Remembered)
+                google=MobileServices.SignInButton(dock,new Vector2(166,0),SelectGoogle);
+#endif
             if(GuestSession.Remembered)Enter();
             else Prompt(false);
         }
@@ -333,8 +247,25 @@ namespace SevenBells
             action.gameObject.name=failed?"RetryEntry":"GuestLogin";
             caption.text=failed?Copy("다시 시도","Retry"):known?Copy("원정 이어하기","Continue"):Copy("게스트로 시작","Play as guest");
             if(!failed)note.text=known?Copy("이 기기에 저장된 게스트 기록으로 이어갑니다","Continue with your guest save on this device."):
-                Copy("기록은 이 기기에 저장되며 다음부터 자동 로그인됩니다","Your progress stays on this device. Next time, you'll sign in automatically.");
+                Copy("기록은 이 기기에 저장되며 다음부터 자동 로그인됩니다","Saved on this device. You'll sign in automatically next time.");
             action.gameObject.SetActive(true);
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if(google)
+            {
+                bool offerGoogle=!failed && MobileServices.AccountState()!="signed";
+                google.gameObject.SetActive(offerGoogle);
+                button.interactable=google.interactable=true;
+                float y=offer?53:0;
+                action.anchoredPosition=new Vector2(offerGoogle?-166:0,y);
+                ((RectTransform)google.transform).anchoredPosition=new Vector2(166,y);
+                action.localScale=Vector3.one*(offerGoogle?.69f:.9f);
+                if(!failed)
+                {
+                    note.text=Copy("로그인해도 진행도는 이 기기에만 저장돼요.","Progress is saved on this device only, even with Google.");
+                    if(!offerGoogle)caption.text=Copy("게임 시작","Continue");
+                }
+            }
+#endif
             if(EventSystem.current)EventSystem.current.SetSelectedGameObject(action.gameObject);
         }
 
@@ -344,7 +275,7 @@ namespace SevenBells
             if(status.text!=text)status.text=text;
             if(next==value)return;
             value=next;
-            percent.text=Copy("전체 ","Overall ")+next+"%";
+            percent.text=next+"%";
             fill.sizeDelta=new Vector2(5.34f*next,11);
         }
 
@@ -354,6 +285,9 @@ namespace SevenBells
             busy=true;
             stats.gameObject.SetActive(false);
             if(!ExpeditionProfile.HasLocalSave)PlayJournal.Reach(PlayJournal.First.Guest);
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if(google)google.gameObject.SetActive(false);
+#endif
             action.gameObject.SetActive(false);
             note.gameObject.SetActive(false);
             progress.gameObject.SetActive(true);
@@ -367,14 +301,10 @@ namespace SevenBells
                 PlayJournal.Reach(PlayJournal.First.Files);
                 if(!Application.CanStreamedLevelBeLoaded("Main"))throw new InvalidOperationException("Missing Main scene.");
                 problem=Copy("저장 기록을 열 수 없습니다. 기기 저장 공간을 확인해 주세요.","Unable to open your save. Check free space on this device.");
-                Report(.8f,Copy("게스트 로그인 중","Signing in as guest"));
+                Report(.8f,Copy("기기 기록 불러오는 중","Loading local save"));
                 await Awaitable.NextFrameAsync(token);
-                // Load creates the expedition save. Persist a pending page before that first write.
-                if(!ExpeditionProfile.HasLocalSave)PlayerPrefs.SetInt(StoryKey,1);
                 GuestSession.SignIn();
                 PlayJournal.Reach(PlayJournal.First.Login);
-                int number=PlayerPrefs.GetInt(StoryKey,3);
-                if(number==1 || number==2)await ReadStory(number,token);
                 problem=Copy("광장을 열 수 없습니다. 설치 상태를 확인해 주세요.","The plaza could not open. Check your installation.");
                 string opening=Copy("원정 광장으로 이동 중","Entering the plaza");
                 var scene=SceneManager.LoadSceneAsync("Main");

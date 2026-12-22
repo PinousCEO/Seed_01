@@ -196,6 +196,8 @@ namespace SevenBells
 #if SEVENBELLS_EARNED
             if(args[0]=="earned"){Earned(args);return;}
 #endif
+            if(args[0]=="stress"){StressCheck.Run(args);return;}
+            if(args[0]=="tempo"){Tempo(args);return;}
             if(args[0]=="pace"){Pacing(args);return;}
             if(args[0]=="rooms"){Rooms(args);return;}
             if(args[0]=="rotationlog"){RotationLog(args[1],args[2]);return;}

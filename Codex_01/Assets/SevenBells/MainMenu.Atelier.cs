@@ -187,11 +187,13 @@ namespace SevenBells
                     var card=Block(p,"FreeSupply"+i,0,165-row++*201,648,174,Denim,13);
                     Exhibit(card.transform,"Merchandise",WatermillArt.Get(i==0?"GuildUI/CoinStack":"GuildUI/SealStones"),-237,0,117);
                     if(receipt==null)GuildMotion.Row(card.rectTransform,i,PageDelay);
-                    Caption(card.transform,i==0?"금화 보급":"각인석 보급",-145,29,278,30,Letter);
-                    Caption(card.transform,contents+"  ·  "+RewardedAds.Status(placement),-145,-24,300,20,FinePrint);
+                    bool exhausted=RewardedAds.Remaining(placement)==0;
+                    string status=exhausted?RewardedAds.TodayLabel(placement):RewardedAds.Status(placement);
+                    Caption(card.transform,i==0?"금화 보급":"각인석 보급",-150,29,252,30,Letter);
+                    Caption(card.transform,contents+"  ·  "+status,-150,-24,252,20,FinePrint);
                     bool open=RewardedAds.Available(placement);
                     var watch=Block(card.transform,"WatchAd"+i,210,0,185,69,open?Color.clear:Denim,12);
-                    Caption(watch.transform,RewardedAds.AdFree?"바로 받기":"광고 보기",-92,0,184,24,open?GuildTheme.BrassInk:FinePrint,TextAnchor.MiddleCenter);
+                    Caption(watch.transform,exhausted?"오늘 완료":RewardedAds.AdFree?"바로 받기":"광고 보기",-92,0,184,24,open?GuildTheme.BrassInk:FinePrint,TextAnchor.MiddleCenter);
                     var claim=Click(watch,()=>RewardedAds.Show(placement,()=>{
                         profile.GrantAdBonus(silver,stones,0);
                         GameSfx.Play("Interface/purchase", .68f, priority: 139);

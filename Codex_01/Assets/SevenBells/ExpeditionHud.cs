@@ -201,6 +201,7 @@ namespace SevenBells
         internal void CancelBoardInput()
         {
             game.CancelBoardGesture();
+            game.progression.CancelDraftPresses();
             InputVersion++;
         }
 
@@ -287,11 +288,15 @@ namespace SevenBells
             safeContent.offsetMin=Vector2.Max(Vector2.zero,lower-parent.rect.min);
             safeContent.offsetMax=Vector2.Min(Vector2.zero,upper-parent.rect.max);
         }
+        internal Button ReportClose { get; set; }
+
         void Update()
         {
             FitSafeArea();
             if (UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame != true) return;
+            if(ContentTransfer.Showing)return;
             if(game.archive.IsOpen)game.archive.Close();
+            else if(ReportClose && ReportClose.isActiveAndEnabled && ReportClose.IsInteractable())ReportClose.onClick.Invoke();
             else if(paused && page)BackToPause();
             else if(paused)Resume();
             else Pause();

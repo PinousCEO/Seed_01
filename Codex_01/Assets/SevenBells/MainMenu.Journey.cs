@@ -81,12 +81,14 @@ namespace SevenBells
         }
 
         Text journeyCaption;
+        const float GuideCenter=182, GuideHeight=60;
+        internal const float GuideDepth=FooterReserve+GuideCenter+GuideHeight*.5f;
         void BuildJourneyGuide()
         {
             var hit=UiKit.Panel("JourneyGuideButton",pages,Color.clear,0);
-            Anchor(hit.rectTransform,Bottom,Vector2.up*188,new Vector2(362,60));
+            Anchor(hit.rectTransform,Bottom,Vector2.up*GuideCenter,new Vector2(444,GuideHeight));
             UiKit.Fill(GuildPostcardGraphic.Make("Paper",hit.transform,GuildPostcardGraphic.Print.RouteCard).rectTransform);
-            journeyCaption=LandscapeLabel(hit.transform,"Milestone","",0,0,325,23,GuildPostcardGraphic.Tide,TextAnchor.MiddleCenter,false);
+            journeyCaption=LandscapeLabel(hit.transform,"Milestone","",0,0,409,23,GuildPostcardGraphic.Tide,TextAnchor.MiddleCenter,false);
             UpdateJourneyCaption();
             Click(hit,()=>ShowJourney((profile.NextLesson(true)??profile.NextLesson(false)??JourneyGuide.Route[0]).Feature));
         }
@@ -95,7 +97,7 @@ namespace SevenBells
             if(!journeyCaption)return;
             var pending=profile.NextLesson(true);
             var next=pending??profile.NextLesson(false);
-            journeyCaption.text=next.HasValue?(pending.HasValue?"개방  ":("다음  "+GuildPostcard.Goal(JourneyGuide.Target(next.Value.Feature))+"   "))+next.Value.Name+"   ›":"원정 길잡이   ›";
+            journeyCaption.text=next.HasValue?(pending.HasValue?"개방  ":("다음  "+GuildPostcard.Goal(JourneyGuide.RoundLabel(next.Value.Feature))+"   "))+next.Value.Name+"   ›":"원정 길잡이   ›";
         }
 
         // Compact shortcuts use a temporary notice. Dungeon cards open the full guide.

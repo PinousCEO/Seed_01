@@ -53,7 +53,7 @@ namespace SevenBells
             }
             else BuildMergeGrid(body, items, rows, columns, pitch);
 
-            var confirm = Button(sheet, "ConfirmButton", "확인", Gold, Vector2.up*77,
+            var confirm = Button(sheet, "CloseButton", "확인", Gold, Vector2.up*77,
                 new Vector2(326, 78), 32, DismissPlaza, Bottom);
             GuildMotion.Open(overlay, sheet);
             if (EventSystem.current) EventSystem.current.SetSelectedGameObject(confirm.gameObject);

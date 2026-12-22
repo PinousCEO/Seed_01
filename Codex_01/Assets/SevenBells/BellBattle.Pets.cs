@@ -59,6 +59,7 @@ namespace SevenBells
                         break;
                     case "Peel":
                         var armored=living.OrderByDescending(f=>f.armor).First();
+                        if(armored.armor<=0){cueLook=0;continue;}
                         await Cue(BattleCue.Peel,armored.Cell);armored.armor=Math.Max(0,armored.armor-ScaleAttack(power));break;
                     case "Mark":
                         var marked=living.OrderByDescending(f=>f.hp).First();

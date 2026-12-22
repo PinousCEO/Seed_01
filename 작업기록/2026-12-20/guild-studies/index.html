@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c3035">
+<title>세븐벨즈 · 장비, 장신구, 펫 UI 미리보기</title>
+<style>
+:root{color-scheme:dark;--deep:#071f25;--teal:#0c3035;--sea:#b2d1cb;--gold:#ffda8f;--ivory:#fff9e9;--gap:clamp(14px,1.3vw,26px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;background:linear-gradient(#123e41,var(--teal) 30%,#0a282f);color:var(--ivory);font:500 15px/1.3 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all}
+button{margin:0;border:none;padding:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;flex:none}
+.wrap{margin:auto;width:calc(100% - 2 * var(--gap));max-width:min(2200px,calc(200svh - 254px + 3 * var(--gap)))}
+header{height:68px;border-bottom:1px solid #a6d6c831;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+h1,nav,.compare,.title,.bar,.controls{display:flex;align-items:center}
+h1{margin:0;font-size:21px;font-weight:800;gap:8px;letter-spacing:-.065em}
+h1 small{color:var(--sea);font-size:14px;font-weight:600;letter-spacing:-.035em;margin:3px 0 0 3px}
+h1 svg{width:31px;height:32px;color:var(--gold)}
+nav{background:var(--deep);border:1px solid #9ecabd26;padding:3px;border-radius:30px;gap:2px}
+nav button{height:36px;min-width:84px;border-radius:30px;color:var(--sea);font-weight:700}
+nav button[aria-pressed=true]{background:var(--gold);color:var(--deep);box-shadow:inset 0 -2px 0 #c98e42}
+.compare{justify-self:end;gap:5px;color:var(--sea);font-size:14px}
+.compare span{padding-right:8px}
+.compare button{height:36px;padding:0 12px;border-radius:8px;font-weight:700}
+.compare button[aria-pressed=true]{background:#225054;color:var(--ivory);box-shadow:inset 0 0 0 1px #82b5aa8a}
+main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);padding-bottom:12px}
+main button{text-align:left;min-width:0;border-radius:5px;cursor:zoom-in}
+.title{height:47px;gap:9px;font-size:clamp(16px,1.2vw,22px);font-weight:700}
+.title b{font:700 1.32em/1 Georgia,serif;color:var(--gold);font-variant-numeric:lining-nums}
+.title svg{margin-left:auto;width:16px;color:var(--sea)}
+.reference .title{color:var(--sea)}
+img{display:block}
+main img{background:var(--deep);border-radius:7px;box-shadow:0 3px 12px #04191d50;aspect-ratio:1/2;width:100%;height:auto;object-fit:contain}
+body:has(dialog[open]){overflow:hidden}
+dialog{position:fixed;inset:0;border:0;padding:0;margin:0;background:#061c21;color:var(--ivory);width:100%;height:100%;height:100dvh;max-width:none;max-height:none}
+dialog[open]{display:grid;grid-template-rows:56px minmax(0,1fr)}
+.bar{padding:0 12px;background:var(--teal);justify-content:space-between;gap:4px;min-width:0}
+#current{font-size:17px;font-weight:700}
+.controls{gap:6px}
+.controls button{height:42px;width:42px;border-radius:50%;display:grid;place-items:center}
+#close{background:#255055}
+#stage{overflow:auto;overscroll-behavior:contain;display:flex;container-type:size}
+#detail{width:min(100cqw,50cqh);height:auto;aspect-ratio:1/2;object-fit:contain;flex:none;margin:auto;cursor:zoom-in;touch-action:manipulation}
+#stage.zoom #detail{width:max(720px,min(200cqw,100cqh));cursor:zoom-out}
+@media(hover:hover){
+  nav button[aria-pressed=false]:hover,.compare button[aria-pressed=false]:hover,.controls button:hover,main button:hover svg{color:var(--gold)}
+  main button:hover img{outline:2px solid var(--gold);outline-offset:2px}
+}
+@media(max-width:900px),(max-height:535px){
+  .wrap{max-width:none}
+  header{grid-template-columns:1fr auto;grid-template-rows:52px 52px;height:auto;padding-bottom:5px}
+  nav{grid-row:2;grid-column:1/-1;justify-self:center;width:100%;max-width:480px}
+  nav button{min-width:0;flex:1}
+  .compare{gap:1px}
+  .compare button{padding:0 10px;height:38px}
+  .compare span{padding-right:4px}
+  main{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:4px}
+  .title{height:42px}
+}
+@media(max-width:500px){
+  :root{--gap:10px}
+  h1{font-size:17px;gap:4px}
+  h1 svg{width:24px}
+  h1 small{font-size:12px;margin:1px 0 0 2px}
+  .compare{font-size:13px}
+  .compare span{display:none}
+  .title{height:36px;gap:6px;font-size:14px}
+  .title svg{width:14px}
+  .bar{padding:0 6px 0 10px}
+  #current{font-size:14px}
+  .controls{gap:0}
+}
+@media(min-width:720px) and (max-height:535px){
+  header{grid-template-columns:1fr auto 1fr;grid-template-rows:54px;padding:0}
+  nav{grid-area:auto;width:auto}
+  nav button{min-width:64px}
+  main{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="bell" viewBox="0 0 36 36"><path d="M16 6a3 3 0 1 1 5 0M8 25c6-8-1-17 10-17s4 9 10 17M6 26h24M16 30q2 4 5 0" stroke-width="2.7"/><path d="m3 12 3 2m23-2 3-2M14 17l1-4"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header>
+  <h1><svg aria-hidden="true"><use href="#bell"/></svg>세븐벨즈<small>UI 미리보기</small></h1>
+  <nav aria-label="화면 선택"><button>장비</button><button>장신구</button><button>펫</button></nav>
+  <div class="compare" role="group" aria-label="기존 화면 선택"><span>기존 화면</span><button>소환창</button><button>광장</button></div>
+</header>
+<main aria-label="UI 시안과 기존 화면 비교"></main>
+</div>
+<dialog aria-labelledby="current">
+  <div class="bar">
+    <div id="current" aria-live="polite"></div>
+    <div class="controls">
+      <button id="prev" aria-label="이전 화면"><svg><use href="#arrow"/></svg></button>
+      <button id="next" aria-label="다음 화면"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+      <button id="close" aria-label="닫기" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div id="stage"><img id="detail" alt="" draggable="false"></div>
+</dialog>
+<script>
+const embedded = {};
+const $ = selector => document.querySelector(selector);
+const viewer = $('dialog'), stage = $('#stage'), detail = $('#detail');
+const types = ['Gear','Accessories','Pets'];
+const references = ['SummonGear.jpg','SummonJewelry.jpg','SummonPet.jpg'];
+const names = ['공방 진열대','강변 광장','준비대'];
+let mode = 0, plaza = false, index = 0;
+const cards = Array.from({length:4}, (_, i) => {
+  const card = document.createElement('button');
+  if (i === 3) card.className = 'reference';
+  card.innerHTML = '<span class="title">'+(i<3 ? '<b>'+(i+1)+'</b>' : '')+
+    '<span></span><svg aria-hidden="true"><use href="#expand"/></svg></span><img alt="" width="720" height="1440">';
+  card.onclick = () => { display(i); viewer.showModal() };
+  $('main').append(card);
+  return card;
+});
+function buttons(selector, change) {
+  const group = Array.from(document.querySelectorAll(selector+' button'));
+  group.forEach((button, i) => {
+    button.onclick = () => {
+      group.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
+      change(i);
+      render();
+    };
+    button.setAttribute('aria-pressed',String(!i));
+  });
+  return group;
+}
+const modes = buttons('nav', i => mode = i);
+buttons('.compare', i => plaza = Boolean(i));
+function render() {
+  cards.forEach((card,i) => {
+    const filename = i<3 ? '0'+(i+1)+'-'+types[mode]+'.jpg' : plaza ? 'Plaza.jpg' : references[mode];
+    const caption = i<3 ? names[i] : plaza ? '기존 광장' : '기존 소환창';
+    const image = card.querySelector('img');
+    card.querySelector('.title span').textContent = caption;
+    image.alt = (i===3 && plaza ? '' : modes[mode].textContent+' · ')+(i<3 ? (i+1)+' ' : '')+caption;
+    if (image.dataset.file !== filename) {
+      image.dataset.file = filename;
+      image.src = embedded[filename] || filename;
+    }
+    card.setAttribute('aria-label',image.alt+' 확대');
+  });
+}
+render();
+function display(i) {
+  index = (i+cards.length) % cards.length;
+  const image = cards[index].querySelector('img');
+  stage.classList.remove('zoom');
+  detail.src = image.src;
+  detail.alt = image.alt;
+  $('#current').textContent = image.alt;
+}
+$('#prev').onclick = () => display(index-1);
+$('#next').onclick = () => display(index+1);
+$('#close').onclick = () => viewer.close();
+viewer.onkeydown = event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key==='ArrowLeft' || event.key==='ArrowRight') {
+    event.preventDefault();
+    display(index+(event.key==='ArrowLeft' ? -1 : 1));
+  }
+};
+stage.onclick = event => {
+  if (event.target===stage) return viewer.close();
+  const rect = detail.getBoundingClientRect();
+  if (stage.classList.toggle('zoom')) {
+    stage.scrollLeft = detail.clientWidth*(event.clientX-rect.left)/rect.width-stage.clientWidth/2;
+    stage.scrollTop = detail.clientHeight*(event.clientY-rect.top)/rect.height-stage.clientHeight/2;
+  }
+};
+let touch;
+stage.addEventListener('touchstart',event => {
+  touch = event.touches.length===1 && !stage.classList.contains('zoom') ? event.touches[0] : null;
+},{passive:true});
+stage.addEventListener('touchend',event => {
+  if (!touch || event.touches.length || window.visualViewport?.scale>1) return;
+  const x = event.changedTouches[0].clientX-touch.clientX;
+  const y = event.changedTouches[0].clientY-touch.clientY;
+  touch = null;
+  if (Math.abs(x)>55 && Math.abs(y)<Math.abs(x)/2) {
+    if (event.cancelable) event.preventDefault();
+    display(index+(x>0 ? -1 : 1));
+  }
+},{passive:false});
+</script>
+</body>
+</html>

@@ -2,14 +2,81 @@
 
 Unity 6000.3.13f1에서 `Codex_01`을 열고 `Assets/SevenBells/Entry.unity`에서 실행한다. 빌드에 포함되는 장면 순서는 Entry → Main → SevenBells다.
 
+Android 기기 알림, 선택형 Google 로그인과 공지 푸시의 설정 경로 및 검증 절차는 [Firebase 연결 안내](FIREBASE.md)에 정리했다. 게스트 모드에서 마을 알림을 설정할 수 있다.
+
+## Android 내장형 테스트 APK
+
+Windows에서 저장소 루트 기준으로 실행한다. [출시 진행 기록](RELEASE.md)에 공개 배포 전 확인할 항목이 있다.
+
+```powershell
+$work = Join-Path 'D:\SevenBellsWork' ("SevenBells-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+python -B Tools/Startup/build_android_test.py --work $work
+```
+
+- Unity Hub의 프로젝트 버전, Android Build Support, SDK 36, NDK, OpenJDK 및 Python 3.10 이상을 사용한다. 별도 설치한 경우 `UNITY_DATA`에 해당 Unity의 `Editor/Data` 경로를 지정한다.
+- 위의 D 드라이브는 이 PC의 예시다. 빌드 중 생성되는 C++ 및 Gradle 중간 파일과 마지막 디버그 백업까지 고려해 작업 드라이브의 여유 공간이 24 GiB 미만이면 복사 전에 멈춘다. 30 GiB 이상 여유가 있는 로컬 SSD를 권장한다. 사용자 폴더가 다른 드라이브에 있다면 Gradle 캐시 여유 공간도 확인한다.
+- [빌드 도구](build_android_test.py)가 저장소 밖 새 폴더에 현재 `Assets`, `Packages`, `ProjectSettings`를 복사하고 [테스트 전용 에디터 코드](AndroidPlaytest.cs)를 추가한다. 수정 중인 로컬 파일도 포함된다. 새 폴더에서만 Local로 전환하고 플레이어와 콘텐츠를 함께 만든다. 첫 임포트 시 패키지 복원과 충분한 디스크 여유가 필요하다.
+- `$work/SevenBells-playtest.apk`는 ARM64·IL2CPP, 패키지 `com.sevenbells.playtest`, 표시 이름 ‘세븐벨즈 테스트’, 소환 보석 아이콘과 기본 테스트 서명을 사용한다. 프로젝트의 정식 Android 패키지는 `com.pinous.sevenbells`이다. 테스트 APK는 별도 설치되며 정식 서명은 아직 미설정이다. `$work/Android-playtest.log`에서 Unity 실행 결과를 확인한다.
+- 빌드 후 [APK 검사](check_apk.py)가 자동 실행된다. 기존 파일만 재검사하려면 `python -B Tools/Startup/check_apk.py "$work/SevenBells-playtest.apk"`를 실행한다. 실제 터치·저장·렌더링은 설치 후 확인한다.
+- 새 APK에서 `Legacy summon videos`가 0개, 0바이트인지 확인한다. 구형 APK는 기존 소환 영상 3개가 차지하는 용량을 별도로 표시한다. 이 값은 어드레서블 번들 합계에 포함되지 않는다.
+- APK를 별도로 보관한 뒤 사본을 정리할 때는 이번 명령에서 만든 작업 폴더인지 확인한다. Unity 로그에는 실패 시 환경 변수 값이 포함될 수 있으므로 로그 원본을 공유하거나 커밋하지 않는다.
+- 기기를 고른 뒤 Android SDK의 `adb -s <기기번호> install "$work/SevenBells-playtest.apk"`로 설치한다. 기존 설치가 있으면 신규 설치와 업데이트를 구분한다. 저장을 유지하는 업데이트에는 같은 서명과 `install -r`이 필요하다.
+- 새 기기에서 인터넷 연결을 끈 채 게스트 시작 → 프롤로그 → 광장 → 원정 시작 → 1장 1라운드를 확인한다. 첫 라운드를 통과하고 다음 라운드에서 재실행해 광장 자동 로그인과 야영지 이어하기를 확인한다. 잠금이 풀리면 무기·장신구·펫 화면도 확인한다.
+
+## 저장된 메뉴 캡처 검사
+
+이 PC에서는 에뮬레이터를 사용하지 않는다. Python과 Pillow만으로 아래 검사를 실행할 수 있다. [메뉴 비교](../../작업기록/2026-12-21/review/index.html)에서 본문과 그림도 확인한다.
+
+```powershell
+python -B Tools/Startup/review_menu.py 작업기록/2026-12-21/review
+python -B Tools/Startup/review_menu.py 작업기록/2026-12-21/review/gear-short.png
+```
+
+[파일 검사](review_menu.py)는 폴더를 주면 전환 순서, 탭 조합, 제목과 선택 표시를 확인한다. 사진 한 장을 주면 게임 화면 중앙의 밝기를 검사한다. 이전에 실패한 `hole-black.png`와 `hole-restore.png`는 각각 종료 코드 1이 정상이다. 어두운 연출이 없는 메뉴 화면에만 쓴다.
+
+### 글꼴과 로딩 문구 검사
+
+Pillow와 fonttools가 설치된 환경에서 `python -B Tools/Startup/review_text.py`를 실행한다. [문구 검사](review_text.py)는 런타임 C# 문자열에 직접 쓰인 문자와 두 글꼴의 문자표를 대조하고 시작 화면의 한·영 안내문, 다운로드 용량 예시, 0~100% 진행률을 기본 크기로 측정한다. 문자열을 조합한 최종 화면, 외부 데이터와 Unity의 실제 줄바꿈은 별도 확인한다.
+
+## Android 메뉴와 화면 변경 반복 검사
+
+**별도 시험 환경용 절차다. 이 PC에서 실행하지 않는다.**
+
+아래 검사는 Pillow를 설치한 PC와 전용 가상 기기 `SevenBellsQA`에서 실행한다. 실제 기기나 사용자가 플레이하는 계정을 쓰지 않는다. 테스트 앱의 메뉴 방문 기록과 읽은 안내가 달라질 수 있다. 앱을 실행해 한국어 원정 광장을 열고 팝업을 닫는다. 화면은 기본 720×1560, 밀도 320dpi, Android 화면 크기 재정의 및 카메라 구멍 모의 설정은 꺼 둔다. 기기 번호를 확인하고 검사마다 빈 출력 폴더를 쓴다.
+
+```powershell
+$serial = 'emulator-5564'
+$out = Join-Path $env:TEMP ("SevenBells-QA-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+python -B Tools/Startup/test_navigation.py --serial $serial --cycles 30 --out "$out/nav"
+```
+
+- [메뉴 검사](test_navigation.py)는 7개 탭의 서로 다른 출발·도착 조합 42개를 6바퀴마다 한 번씩 시도한다. 30바퀴면 210회다. 선택 표시와 제목, 프로세스, 포커스와 앱 오류 로그를 확인한다. 첫 바퀴의 탭별 PNG를 직접 대조해야 한다. 제목이 맞아도 본문이 비었거나 잘린 문제는 이 검사만으로 판정할 수 없다.
+- [화면 변경 검사](test_lifecycle.py)는 **원정 광장 또는 장비 화면**에서 시작한다. 각 시험이 끝나면 `summary.json`의 상태와 `restored.png`를 확인한다. 크기나 카메라 구멍을 바꾸는 시험은 `changed.png`도 확인한다. 검은 화면이나 앱 종료가 있으면 다음 시험으로 넘어가기 전에 기기 상태와 `events.log`를 확인한다.
+
+```powershell
+foreach ($case in @('home', 'resize', 'hole', 'combined')) {
+    python -B Tools/Startup/test_lifecycle.py $case --serial $serial --out "$out/$case"
+    if ($LASTEXITCODE -ne 0) { break }
+}
+```
+
+`home`은 백그라운드 복귀, `resize`는 720×1280으로 변경, `hole`은 카메라 구멍 모의 설정을 검사한다. `combined`는 카메라 구멍을 켠 직후 해상도를 바꾼다. 각 시험이 끝나면 바꾼 설정을 복원한다. 도중에 검사를 강제 종료했다면 같은 가상 기기인지 확인하고 `adb -s $serial shell wm size`와 `adb -s $serial shell cmd overlay list --user 0`에서 원복 여부를 점검한다. 결과 파일에는 화면과 로그가 포함되므로 공유 전 확인한다.
+
 ## 로그인과 저장
 
 첫 화면에서 **플레이 통계 · 꺼짐**을 누르면 [기기 내 통계](../Analytics/README.md)의 보관 기간과 항목이 표시된다. 선택하지 않아도 게스트로 시작할 수 있다. 로그인 전에 켜면 웹툰을 건너뛴 경우와 마지막 장까지 진행한 경우를 구분하고, 첫 원정 3라운드까지의 도달 단계를 기록한다. 광장 메뉴 → 원정 기록 → 플레이 통계에서 언제든지 중지하고 삭제할 수 있다.
 
 - 새 기기에서 **게스트로 시작**을 선택한다. 이전 설치의 원정이 있는 경우에는 **원정 이어하기**가 표시된다.
-- 필수 파일을 읽은 뒤 기존 `ExpeditionProfile.Load()`로 원정을 불러온다. 최초 성공 시 기기별 게스트 ID와 자동 로그인 여부를 저장한다. 다음 실행부터는 바로 로딩이 시작된다.
+- 필수 파일을 읽은 뒤 `ExpeditionProfile.Load(fromEntry:true)`로 원정을 불러온다. 최초 성공 시 기기별 게스트 ID와 자동 로그인 여부를 저장한다. 다음 실행부터는 바로 로딩이 시작된다.
 - 광장 메뉴의 **설정 → 로그아웃**은 자동 로그인만 끈다. 원정과 게스트 ID는 보존되며 같은 기기에서 다시 이어갈 수 있다.
 - 한 기기에 원정 하나를 사용한다. 기기 데이터 삭제나 기기 변경 시 게스트 ID만으로 복구할 수 없다. 표시용 ID는 서버 인증이나 리그 동기화에 쓰지 않는다.
+
+### 첫 접속 프롤로그
+
+- 새 원정 저장을 만든 뒤 광장이 열리기 전에 [일곱 개의 종탑](../../Codex_01/Assets/SevenBells/Startup/BellPrologue.cs)이 한 번 자동 재생된다. 예전 저장, 로그아웃 후 재로그인, 원정 복귀, Main 직접 실행에서는 자동 재생하지 않는다. 재생 중 앱을 종료하면 다음 로그인 때 처음부터 다시 보여준다.
+- [세로 세 장](../../작업기록/2026-12-21/prologue/index.html)에 각각 다섯 컷이 차례로 나타난다. **한 번에 보기**로 그 장의 남은 컷을 펼치고 **다음 장**으로 넘긴다. 자동으로 다음 장으로 넘어가지 않는다. **이전 장**으로 되돌아가거나 UI 애니메이션을 끄면 다섯 컷을 한꺼번에 표시한다. 마지막 장의 **광장으로**, 오른쪽 위 **건너뛰기** 또는 기기 뒤로가기로 종료한다. **설정 → 안내 → 프롤로그 다시 보기**로 연 경우에는 **돌아가기**와 **닫기**로 설정에 복귀한다.
+- [장면 구성](../../Codex_01/Assets/SevenBells/Startup/BellPrologue.Scenes.cs)과 [한국어·영어 배치 미리보기](../../작업기록/2026-12-21/prologue/game.html)를 대조한다. 첫 장에서만 [종소리](../../Codex_01/Assets/SevenBells/Content/Library/Audio/SFX/Guild/prologue_bell.wav)가 여섯 번 들린다. 2장에서 맷돌가재가 수문을 열고, 3장에서 성문이 공격받는다. 세공사가 보석을 건네면 길드장이 같은 색 셋을 맞춰 가재를 물리친다. 모션을 끄거나 즉시 펼친 부분은 효과음을 생략한다.
+- `python -B -X utf8 Tools/Startup/review_text.py`로 두 언어에서 대사와 컷 경계의 간격, 그림 여덟 구역, 팩과 주소를 확인한다. 긴 기기와 최저 화질에서도 세공사의 손과 가로로 놓인 불 보석 세 개가 대사 위로 온전히 보이는지 확인한다. 반격 컷에서 불덩이가 집게를 맞히고 마지막 컷에서 가재가 물레방아 쪽으로 물러나야 한다.
 
 ## Addressables
 

@@ -9,7 +9,7 @@ namespace SevenBells
 {
     public sealed partial class MainMenu
     {
-        RectTransform plazaMenu, plazaTools;
+        RectTransform plazaMenu, plazaTools, plazaLinks;
         GameObject orderShortcut, destinationShortcut;
 
         void TogglePlazaTools()
@@ -94,6 +94,7 @@ namespace SevenBells
         // The touch rectangle belongs to the shortcut, not to its smaller drawing.
         const float ShortcutWidth=132, ShortcutHeight=100, ShortcutPitch=102;
         const float ShortcutInset=76, ShortcutTop=17, PlazaShortcutInset=70;
+        internal const float PlazaShortcutDepth=PlazaShortcutInset+ShortcutWidth*.5f;
         const float ShortcutIcon=93/1.5f, DrawnIcon=89/1.5f;
 
         RectTransform PictureShortcut(Transform parent,string id,int row,string label,int count,UnityAction action,
@@ -141,17 +142,41 @@ namespace SevenBells
             Click(tile,action).targetGraphic=image;
         }
 
+        const float FirstLink=96, LastLink=480;
+        // Reserve a single slot for the floating crystal or the upgrade clock.
+        static float LaboratoryTop(float scale)=>(PlazaVillage.PaperTop+VillageSite.LaboratoryRoof)*scale-BankOverlap;
+        static float LinkScale(float scale)=>Mathf.Clamp((LaboratoryTop(scale)-60-FirstLink)/(LastLink-FirstLink),.815f,1);
+        internal static float LaboratoryClearance(float scale)
+        {
+            return LaboratoryTop(scale)-Mathf.Lerp(FirstLink,LastLink,LinkScale(scale));
+        }
+
+        void FitPlazaLinks()
+        {
+            if(!plazaLinks || tab!=Page.Expedition)return;
+            // Scale the four lower shortcuts around their first top edge. Keep the
+            // menu toggle above the dismiss layer and the season meter off the roof.
+            float scale=PlazaVillage.MapScale(root.rect.width,root.rect.height-HeaderHeight+BankOverlap);
+            float fit=LinkScale(scale);
+            plazaLinks.localScale=Vector3.one*fit;
+            plazaLinks.anchoredPosition=Vector2.down*(FirstLink*(1-fit));
+        }
+
         void BuildPlazaShortcuts()
         {
             var t=profile.Town;
             plazaMenu=PictureShortcut(pages,"PlazaMenu",0,"광장 메뉴",0,TogglePlazaTools,null,Print.PlazaMenu);
-            orderShortcut=PictureShortcut(pages,"DailyOrders",1,"일일 의뢰",profile.TodayOrders.Ready?1:0,ShowOrders,
+            plazaLinks=UiKit.Rect("PlazaLinks",pages);
+            plazaLinks.pivot=Vector2.one;
+            UiKit.Fill(plazaLinks);
+            FitPlazaLinks();
+            orderShortcut=PictureShortcut(plazaLinks,"DailyOrders",1,"일일 의뢰",profile.TodayOrders.Ready?1:0,ShowOrders,
                 WatermillArt.Get("GuildUI/SupplyPass")).gameObject;
-            PictureShortcut(pages,"VillageBook",2,"조합 본부",Pending(t,Desk.Dispatches)+Pending(t,Desk.Collect)+Pending(t,Desk.Dock),
+            PictureShortcut(plazaLinks,"VillageBook",2,"조합 본부",Pending(t,Desk.Dispatches)+Pending(t,Desk.Collect)+Pending(t,Desk.Dock),
                 ()=>OpenDesk(Desk.Center),null,Print.Hall);
-            PictureShortcut(pages,"Weekend",3,FestivalRun.Weekend(DateTime.Today)?"주말 도전":"주말 연습",0,
+            PictureShortcut(plazaLinks,"Weekend",3,FestivalRun.Weekend(DateTime.Today)?"주말 도전":"주말 연습",0,
                 ()=>ShowJournal(3),null,Print.Cup);
-            var travel=PictureShortcut(pages,"TravelPass",4,"시즌 여행첩",Pending(t,Desk.Gift),()=>OpenDesk(Desk.Gift),ShopIcon("ShopChest"),extra:34);
+            var travel=PictureShortcut(plazaLinks,"TravelPass",4,"시즌 여행첩",Pending(t,Desk.Gift),()=>OpenDesk(Desk.Gift),ShopIcon("ShopChest"),extra:34);
             ShortcutMeter(travel,WatermillArt.Rune(5),Math.Min(70,t.seasonXP)+" / 70");
         }
 

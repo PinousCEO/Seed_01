@@ -15,6 +15,8 @@ namespace SevenBells
         public int[] dropItems;
         public bool revived;
         public int[] board,owners,cards,counts,sources,excluded,fractions;
+        public int[] previousDraft;
+        public BellBattle.DamageTotal[] damageByKind;
         public string kit;
         internal bool Fork=>room>=3 && room%4==3;
         // The elite road pays in attack for later rooms, so the stop right before the guardian offers the waystation alone.
@@ -28,8 +30,18 @@ namespace SevenBells
         internal bool Valid=>region>=0 && region<RaidCodex.Routes.Length && room>=1 && room<RaidCodex.Rounds(region)
             && hp>0 && !string.IsNullOrEmpty(kit) && board?.Length==RuneBoard.Count && owners?.Length==board.Length
             && counts?.Length==50 && sources?.Length==6 && excluded!=null && cards!=null
-            && board.All(bits=>bits>=0 && (bits&7)<5 && (bits>>7)<=(int)RunePower.Resonance)
-            && cards.All(id=>id>=0 && id<BellCodex.Names.Length);
+            && cards.All(id=>id>=0 && id<BellCodex.Augments.Length) && ValidRunes();
+
+        bool ValidRunes()
+        {
+            // Unpack indexes the colour and power tables. Older essences can use -1 for the party leader.
+            for(int i=0;i<board.Length;i++){
+                int bits=board[i];
+                if(bits<0 || (bits&7)>=BellCodex.Colors.Length || (bits>>7)>(int)RunePower.Resonance)return false;
+                if((bits&32)!=0 && (owners[i]<-1 || owners[i]>=HeroWeave.All.Length))return false;
+            }
+            return true;
+        }
     }
 
     public sealed partial class BellBattle
@@ -40,6 +52,8 @@ namespace SevenBells
                 peak=PeakChain,powers=PowerCount,rerolls=Rerolls,exiles=Exiles,forge=Forge,elites=EliteWins,blocks=Deflections,
                 board=board.runes.Select(r=>r.color+(r.star?8:0)+(r.engraved?16:0)+(r.essence?32:0)+(r.thread?64:0)+128*(int)r.power).ToArray(),
                 owners=board.runes.Select(r=>r.owner).ToArray(),cards=cards.OrderBy(i=>i).ToArray(),
+                damageByKind=damageBySpecies.Skip(Region*5).Take(5).ToArray(),
+                previousDraft=previousDraft.ToArray(),
                 fractions=fraction.ToArray(),counts=weaveCounts.ToArray(),sources=Sources.ToArray(),excluded=Banned.ToArray(),seed=random.Next(),revived=revived,
                 gold=haul.Gold,stones=haul.Stones,keys=haul.Keys};
         }
@@ -55,8 +69,11 @@ namespace SevenBells
                     thread=(bits&64)!=0,power=(RunePower)(bits>>7),owner=c.owners[i]};
             }
             cards.Clear();cards.UnionWith(c.cards);
+            previousDraft=c.previousDraft?.Take(3).ToArray() ?? Array.Empty<int>();
             Banned.Clear();Banned.UnionWith(c.excluded.Where(id=>id>=0));Array.Copy(c.counts,weaveCounts,c.counts.Length);
             if(c.fractions?.Length==5)Array.Copy(c.fractions,fraction,5);
+            // Older camps only kept totals by damage source. New camps also keep the five local species.
+            if(c.damageByKind?.Length==5)Array.Copy(c.damageByKind,0,damageBySpecies,Region*5,5);
             Array.Copy(c.sources,Sources,c.sources.Length);sightings.Clear();
         }
         internal void LeaveCamp(Camp c)

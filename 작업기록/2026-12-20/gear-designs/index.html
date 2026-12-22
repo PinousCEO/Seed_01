@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세븐벨즈 · 장비 화면 시안 6종</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffda91;--sea:#81daca;--dim:#abbdc5;--bg:#0c1923}
+body{margin:0 auto;max-width:1470px;background:var(--bg);color:#fff6de;font:16px/1.55 "Malgun Gothic",sans-serif;word-break:keep-all;padding:36px clamp(18px,4vw,64px)}
+header,nav,.row,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #3b515d;padding-bottom:24px}
+b{color:var(--gold);font-size:13px;letter-spacing:.16em}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em}
+p{color:var(--dim)}.tips{font-size:14px;margin-top:12px}
+nav{padding:5px;background:#07121a;border:1px solid #38505e;border-radius:12px;gap:4px}
+button,a{color:inherit;font:inherit;font-weight:700;border:0;cursor:pointer;background:none;padding:0;text-decoration:none}
+nav button,.tools button{min-height:44px;min-width:48px;padding:9px 18px;border-radius:8px;font-size:15px}
+button[aria-pressed=true]{background:#ffdc96;color:#371f21}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(16px,2.3vw,44px);margin:26px 0}
+article{min-width:0}h2{font-size:22px;letter-spacing:-.03em}h2 span{font-weight:700;color:var(--sea);margin-right:12px;font-variant-numeric:tabular-nums}
+article p{font-size:14px;min-height:2.2em;margin-top:3px}img{display:block;width:100%;height:auto;aspect-ratio:1/2}
+.zoom{display:block;position:relative;overflow:hidden;width:100%;border-radius:10px;box-shadow:0 8px 20px #0005;transition:box-shadow .15s}
+.zoom:hover{box-shadow:0 0 0 2px var(--gold),0 10px 20px #0006}
+footer{padding:20px 0;border-top:1px solid #354552;color:var(--dim);font-size:14px}
+dialog{padding:14px;border:1px solid #43616b;background:#10232f;color:#fff4d3;border-radius:16px;max-width:98vw;max-height:99dvh;margin:auto}
+dialog::backdrop{background:#07101af5}
+dialog img{height:min(calc(100dvh - 156px), 158vw);width:auto;max-width:100%;object-fit:contain;margin:auto}
+.row{justify-content:space-between;margin:2px 4px 12px}.tools{justify-content:center;margin-top:10px;gap:6px}
+.tools button,.tools a{font-size:14px;padding:10px;background:#234051;border-radius:8px}
+#change{color:var(--gold)}
+@media(max-width:940px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){main{grid-template-columns:1fr}body{padding-top:20px}nav button{font-size:14px;padding:8px 11px}header{padding-bottom:13px}article p{margin-bottom:6px}nav{position:relative}h2{font-size:20px}}
+html.sheet body{padding:10px 26px 26px;width:1300px;max-width:none}html.sheet :is(header,footer,.tips,article p){display:none}
+html.sheet main{margin:0;grid-template-columns:repeat(3,400px);gap:8px 24px}
+html.sheet .zoom{border-radius:5px;box-shadow:none}html.sheet h2{font-size:25px;line-height:60px}
+</style></head>
+<body>
+<header>
+<div><b>SEVEN BELLS</b><h1>장비 화면 시안 6종</h1></div>
+<nav aria-label="비교할 무기"><button aria-pressed="true" data-set="Gear">착용한 창</button><button aria-pressed="false" data-set="Alt">보관 중인 철퇴 +2</button></nav>
+</header>
+<p class="tips">화면을 누르면 크게 볼 수 있어요. 왼쪽·오른쪽 방향키로 시안을 넘기고, 위쪽·아래쪽 방향키로 무기를 바꿔 보세요.</p>
+<main></main>
+<footer>Unity 테스트 플레이어에서 촬영한 장비 화면 시안입니다. 모든 화면은 같은 테스트 계정과 무기 8개를 사용했습니다. 원본 크기는 720 × 1440입니다.</footer>
+<dialog aria-labelledby="title">
+<div class="row"><strong id="title"></strong><button id="dismiss">닫기 ×</button></div>
+<img id="current" alt="">
+<div class="tools"><button id="prev" aria-label="이전 시안">←</button><button id="change">무기 바꾸기</button><a id="full" target="_blank" rel="noopener">원본</a><button id="next" aria-label="다음 시안">→</button></div>
+</dialog>
+<script>
+const $=s=>document.querySelector(s)
+const models=[
+ ["별빛 무기고","선택한 무기를 중심으로 다른 속성의 착용 무기를 배치했습니다."],
+ ["길드 도감","왼쪽에는 무기와 등급, 오른쪽에는 주문과 피해 계수를 담았습니다."],
+ ["하늘 제단","밝은 하늘 위에 무기를 띄우고 옆에 정보를 모았습니다."],
+ ["착용 슬롯","다섯 속성의 착용 상태와 선택한 무기를 함께 보여 줍니다."],
+ ["강화 전후","다음 강화 단계에서 피해 계수가 얼마나 오르는지 보여 줍니다."],
+ ["숲길 전시","그림을 넓게 쓰고 광장과 같은 바로가기를 오른쪽에 뒀습니다."]
+]
+const params=new URLSearchParams(location.search)
+let set=params.has("alt")?"Alt":"Gear", pos=0
+if(params.has("sheet"))document.documentElement.classList.add("sheet")
+const file=i=>set+"0"+(i+1)+".jpg"
+const modal=$("dialog")
+function refresh(){
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.set===set))
+ document.querySelectorAll(".zoom img").forEach((e,i)=>{e.src=file(i);e.alt=models[i][0]+" · "+(set==="Gear"?"잿불 기사의 창":"불꽃 대장장이의 철퇴 +2")})
+ if(modal.open)show(pos)
+}
+function show(i){
+ pos=(i+models.length)%models.length
+ $("#title").textContent="0"+(pos+1)+"   "+models[pos][0]
+ $("#current").src=$("#full").href=file(pos)
+ $("#current").alt=document.querySelectorAll(".zoom img")[pos].alt
+ $("#change").textContent=set==="Gear"?"철퇴 보기":"창 보기"
+ if(!modal.open)modal.showModal()
+}
+models.forEach(([name,caption],i)=>{
+ const a=document.createElement("article")
+ a.innerHTML="<h2><span>0"+(i+1)+"</span>"+name+"</h2><p>"+caption+"</p><button class='zoom'><img alt=''></button>"
+ a.querySelector("button").onclick=()=>show(i)
+ $("main").append(a)
+})
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{set=b.dataset.set;refresh()})
+$("#dismiss").onclick=()=>modal.close()
+$("#prev").onclick=()=>show(pos-1)
+$("#next").onclick=()=>show(pos+1)
+$("#change").onclick=()=>{set=set==="Gear"?"Alt":"Gear";refresh()}
+modal.onclick=ev=>{if(ev.target===modal)modal.close()}
+document.onkeydown=e=>{
+ if(!modal.open)return
+ if(e.key==="ArrowRight")show(pos+1)
+ if(e.key==="ArrowLeft")show(pos-1)
+ if(e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();$("#change").click()}
+}
+refresh()
+</script>
+</body></html>

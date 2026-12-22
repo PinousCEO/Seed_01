@@ -169,6 +169,13 @@ MonoBehaviour:
     - entry-required
     - sevenbells-session
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 267b6584784c41afab9ef633681ac968
+    m_Address: Watermill/GuildUI/PrologueStand
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 291f64570a0f41b7bd3cf3c9082e1548
     m_Address: Watermill/GuildUI/ferry
     m_ReadOnly: 0
@@ -486,6 +493,13 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6eb97a78a931f9144a129c0492bc48ff
     m_Address: Watermill/pennant
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7060bc4795884a5a86c59465093cf86c
+    m_Address: Watermill/GuildUI/PrologueFlood
     m_ReadOnly: 0
     m_SerializedLabels:
     - entry-required
@@ -920,6 +934,13 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d6d014c36f86b4543b397c4c6a1fe204
     m_Address: Watermill/gear2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d852c6c91f4946aea0faf2e32170f2e8
+    m_Address: Watermill/GuildUI/PrologueRaid
     m_ReadOnly: 0
     m_SerializedLabels:
     - entry-required

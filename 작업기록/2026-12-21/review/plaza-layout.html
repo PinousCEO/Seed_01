@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세븐벨즈 · 광장 그림 비율</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0e292e;color:#fffae9;font:15px/1.55 "Malgun Gothic",sans-serif;margin:0;word-break:keep-all}
+main{margin:auto;max-width:1192px;padding:28px 28px 20px}
+header,nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header{justify-content:space-between}
+h1{font-size:25px;margin:0;letter-spacing:-1px}
+a{color:#ffda90;text-underline-offset:4px}
+p{color:#c0dad7;margin:9px 0 15px}
+nav{margin:14px 0 19px}
+button{background:#20424a;color:#edf5ed;border:1px solid #507478;padding:8px 15px;font:inherit;min-height:42px;cursor:pointer;border-radius:12px}
+button[aria-pressed=true]{background:#ffda90;color:#452d19;border-color:transparent;font-weight:700}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+figure{margin:0}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:9px}
+small{color:#a7c7c7;font-size:13px}
+b{font-size:17px;letter-spacing:-.5px}
+figure+figure b{color:#ffda90}
+canvas,img{display:block;width:100%;height:auto;border-radius:7px}
+#archive{overflow:hidden;border-radius:7px}
+footer{color:#b8d0d0;font-size:13px;margin-top:16px}
+@media(max-width:750px){main{padding:14px}section{grid-template-columns:1fr}figure{max-width:450px;width:100%;margin:auto}figure:first-child{order:2}h1{font-size:22px}button{font-size:14px}}
+</style>
+<main>
+<header><h1>세븐벨즈　광장 배경 비율 비교</h1><a href="index.html#plaza">기존 메뉴 캡처 보기</a></header>
+<p>오른쪽 두 칸은 이전 배치식을 그린 브라우저 미리보기입니다. 이후 수정된 상단 배경과 길, 공사 시계는 <a href="unity/index.html">최신 Unity 플레이 모드 캡처</a>에서 확인할 수 있습니다.</p>
+<nav aria-label="미리보기 화면 크기">
+<button data-height="1280">720 × 1280</button>
+<button data-height="1424" aria-pressed="true">720 × 1560　상단 여백 136</button>
+<button data-height="1600">720 × 1600</button>
+<button id="bounds" aria-pressed="false">버튼 영역 보기</button>
+</nav>
+<section>
+<figure><figcaption><b>중간 빌드 · 실제 캡처</b><small>720 × 1560 고정</small></figcaption>
+<a href="plaza.png"><div id="archive"><img src="plaza.png" alt="중간 빌드 원정 광장"></div></a></figure>
+<figure><figcaption><b>수정 배치 · 착공 전</b><small>미리보기</small></figcaption><canvas id="empty"></canvas></figure>
+<figure><figcaption><b>수정 배치 · 건물 위치</b><small>미리보기</small></figcaption><canvas id="town"></canvas></figure>
+</section>
+<footer id="description"></footer>
+</main>
+<script>
+const base='../../../Codex_01/Assets/SevenBells/Content/Plaza/';
+const art={}, widths=document.querySelectorAll('[data-height]');
+const bounds=document.querySelector('#bounds');
+let height=1424, guides=false;
+const load=key=>new Promise((ok,fail)=>{
+ const im=art[key]=new Image();
+ im.onload=ok; im.onerror=fail; im.src=base+(key==='sky'?'../Library/Watermill/DungeonPostcards/ferry.jpg':key+'.png');
+});
+const sites=[
+ [34,12,378,399,157,282,267],[431,10,391,381,131,803,283],
+ [827,49,421,333,898,1254,351],[31,425,365,373,960,818,278],
+ [430,464,402,304,664,454,190],[844,423,402,374,207,1254,350],
+ [34,811,357,427,828,79,160],[481,806,294,431,412,127,148]
+];
+const units=1336/1024, paperTop=278*units-68;
+function draw(canvas,built){
+ const h=height-88, k=Math.max(720/1336,Math.min(1.14*720/1336,(h-358)/(paperTop+1254)));
+ const px=units*k;
+ const header=height===1424?224:88;
+ canvas.width=720;canvas.height=h+header;
+ const c=canvas.getContext('2d');
+ c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+ const sky=art.sky, cover=Math.max(720/(sky.width*.52),header/(sky.height*.31));
+ c.drawImage(sky,sky.width*.74-360/cover,sky.height*.31-header/cover,720/cover,header/cover,0,0,720,header);
+ c.fillStyle='#e6b15e';c.fillRect(0,header-2,720,2);
+ c.translate(0,header);
+ c.fillStyle='#184146'; c.fillRect(0,0,720,h);
+ c.save();c.translate(360-668*k,0);c.scale(k,k);
+ c.drawImage(art.PlazaSpring,0,0,1336,2004);
+ // Approximate the opacity grid in VillageMeadow for the unbuilt and first-paving layouts.
+ {
+   const mask=document.createElement('canvas');mask.width=1024;mask.height=1536;
+   const m=mask.getContext('2d');m.drawImage(art.PlazaRuins,0,0);
+   const field=document.createElement('canvas');field.width=104;field.height=155;
+   const f=field.getContext('2d'), alpha=f.createImageData(104,155);
+   const fade=(a,b,n)=>{const u=Math.max(0,Math.min(1,(n-a)/(b-a)));return u*u*(3-2*u)};
+   for(let j=0;j<155;j++)for(let i=0;i<104;i++){
+     const x=i*1024/103,y=j*1536/154;
+     let clear=0;
+     if(built){
+       const patch=(l,t,r,b)=>fade(l,l+24,x)*fade(r,r-24,x)*fade(t,t+24,y)*fade(b,b-24,y);
+       const d=Math.hypot((x-512)/346,(y-826)/(y<826?202:243));
+       clear=Math.max(fade(1.074,1.006,d),patch(364,587,506,770),patch(289,949,735,1188))*fade(147,175,x)*fade(884,860,x);
+       clear=Math.max(clear,patch(725,657,922,831)*fade(670,695,y-.48*(x-792)),patch(150,591,323,932),patch(705,590,896,939),patch(-30,918,358,1180),patch(666,913,1054,1165));
+     }
+     alpha.data[4*(104*j+i)+3]=255*fade(664,742,y+.30*x)*(1-clear);
+   }
+   f.putImageData(alpha,0,0);
+   m.globalCompositeOperation='destination-in';m.drawImage(field,.5,.5,103,154,0,0,1024,1536);
+   c.drawImage(mask,0,0,1336,2004);
+ }
+ const shade=c.createLinearGradient(0,1784,0,2004);
+ shade.addColorStop(0,'rgba(24,65,70,0)');shade.addColorStop(1,'#184146');
+ c.fillStyle=shade;c.fillRect(0,1784,1336,220);
+ c.translate(125,paperTop);
+ if(!built)c.drawImage(art.PlazaCrew,550,30,459,460,660,461-.298*735-150*.86,150,150);
+ else for(const id of [0,7,6,4,1,3,8,5,2]){
+   if(id===8){
+     const s=444/416;
+     c.drawImage(art.VillageWorks,23,514,382,283,543-222+17*s,885-(339-29)*s,382*s,283*s);
+     continue;
+   }
+   const [u,v,w,j,x,y,size]=sites[id],t=size*j/w;
+   c.drawImage(art.VillageSites,u,v,w,j,x-size/2,y-t,size,t);
+ }
+ c.restore();
+ const fade=c.createLinearGradient(0,h,0,h-463);
+ for(const [at,alpha] of [[0,65],[.39,108],[.54,86],[.81,24],[1,0]])fade.addColorStop(at,'rgba(66,40,19,'+(alpha/255)+')');
+ c.fillStyle=fade;c.fillRect(0,h-463,720,463);
+ if(guides){
+   c.lineWidth=2;c.strokeStyle='#ffe1a1';c.fillStyle='#122c3dc9';
+   const box=(x,y,w,j)=>{c.beginPath();c.roundRect(x,y,w,j,14);c.fill();c.stroke()};
+   const s=Math.max(.88,Math.min(1,((paperTop+818-278*373/365)*k-8-96)/384));
+   box(18,-82,684,76);box(584,8,132,86);
+   for(let i=1;i<5;i++)box(720-136*s,96+88*(i-1)*s,132*s,(86+(i===4?34:0))*s);
+   box(138,h-352,444,60);box(24,h-280,340,110);box(386,h-281,310,112);box(24,h-130,672,100);
+ }
+ document.querySelector('#description').textContent='광장 그림의 가로와 세로 모두 원본의 '+(px*100).toFixed(2)+'%로 표시합니다. 미리보기는 배경과 건물 배치를 보여 줍니다. 조명, 장식, 애니메이션과 실제 게임 UI는 생략했습니다.';
+}
+function show(){
+ widths.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.height===height)));
+ bounds.setAttribute('aria-pressed',String(guides));
+ draw(document.querySelector('#empty'),false);draw(document.querySelector('#town'),true);
+ document.documentElement.dataset.ready='yes';
+}
+widths.forEach(b=>b.onclick=()=>{height=+b.dataset.height;show()});
+bounds.onclick=()=>{guides=!guides;show()};
+const query=new URLSearchParams(location.search);
+if([1280,1424,1600].includes(+query.get('h')))height=+query.get('h');
+guides=query.has('guides');
+Promise.all(['PlazaSpring','PlazaRuins','PlazaCrew','VillageSites','VillageWorks','sky'].map(load))
+ .then(show).catch(()=>document.querySelector('#description').textContent='원본 그림을 열 수 없습니다. 저장소에서 이 파일을 열어 주세요.');
+</script>
+</html>

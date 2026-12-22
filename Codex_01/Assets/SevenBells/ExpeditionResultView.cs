@@ -118,12 +118,14 @@ namespace SevenBells
             card.Space(12);
             var ribbon=card.Row("RunStats",76);
             var plate=GuildPostcard.Plate(ribbon,"Score",0,0,560,76,GuildPostcard.Night,.5f);
-            card.Line(plate,"DamageTitle","총 피해",67,1,90,42,24,Color.white);
-            card.Line(plate,"Damage",b.Points.ToString("N0"),200,1,178,54,35,GuildPostcard.Warm);
-            card.Line(plate,"Best",b.PeakChain+"연쇄",325,1,116,44,25,Color.white,TextAnchor.MiddleCenter);
+            card.Line(plate,"DamageTitle","총 피해",63,1,90,42,24,Color.white);
+            card.Line(plate,"Damage",b.Points.ToString("N0"),197,1,162,54,35,GuildPostcard.Warm);
+            card.Line(plate,"Best",b.PeakChain+"연쇄",338,1,100,44,25,Color.white,TextAnchor.MiddleCenter);
             GuildPostcard.Plate(plate,"Cut",399,0,2,36,new Color32(225,231,224,90));
             card.Line(plate,"See","상세  ›",-81,1,130,52,26,GuildPostcard.Warm,TextAnchor.MiddleCenter,1);
-            GuildPostcard.Press(ribbon,"DetailStats",()=>Report(card,b));
+            // Keep every receipt action behind the report or a pending rewarded ad inert.
+            var controls = card.Sheet.gameObject.AddComponent<CanvasGroup>();
+            GuildPostcard.Press(ribbon,"DetailStats",()=>Report(card,b,game.hud,controls));
             card.Space(10);
             if (firstClear) Unlocks(card, game);
             void Notice(string id,string message) => card.Words(id,card.Row(id+"Row",42),message,22,GuildTheme.Berry,TextAnchor.MiddleCenter);
@@ -147,7 +149,6 @@ namespace SevenBells
             card.TearLine();
             card.Space(20);
             var actions = card.Row("Actions", 86);
-            var controls = actions.gameObject.AddComponent<CanvasGroup>();
             bool canPlay = game.CanChallengeAgain;
             var leave = card.Button(actions, "ReturnToTown", game.Excursion?"도전 목록":game.Festival.Active?"주말 기록":b.Dungeon > 0 ? "던전 목록" : "원정 본부로", !canPlay);
             leave.onClick.AddListener(game.ReturnToTown);
@@ -237,8 +238,10 @@ namespace SevenBells
             card.Line(band,"Item",EquipmentCodex.Name(last)+suffix,305,-28,430,49,25,Color.white,TextAnchor.MiddleLeft);
         }
 
-        static void Report(GuildPostcard receipt,BellBattle battle)
+        static void Report(GuildPostcard receipt,BellBattle battle,ExpeditionHud hud,CanvasGroup controls)
         {
+            if(!controls.interactable || hud.ReportClose)return;
+            controls.interactable=false;
             var card=GuildPostcard.Open(receipt.transform,receipt.Font,"CombatReport","DamageDetails");
             var head=card.Row("Caption",90);
             card.Line(head,"Title","전투 기록",130,0,260,66,36,GuildPostcard.Night);
@@ -252,10 +255,10 @@ namespace SevenBells
             card.Space(16);
             var score=card.Row("Totals",86);
             GuildPostcard.Plate(score,"Score",0,0,560,86,GuildPostcard.Night,.5f);
-            card.Line(score,"Total","총 피해",76,0,100,45,24,Color.white);
-            card.Line(score,"Damage",battle.Points.ToString("N0"),216,0,182,54,35,GuildPostcard.Warm);
-            card.Line(score,"Chain","최고 "+battle.PeakChain+"연쇄",-139,17,218,35,22,Color.white,TextAnchor.MiddleRight,1);
-            card.Line(score,"Deflect","차단 "+battle.Deflections+"회",-139,-16,218,35,22,Color.white,TextAnchor.MiddleRight,1);
+            card.Line(score,"Total","총 피해",72,0,96,45,24,Color.white);
+            card.Line(score,"Damage",battle.Points.ToString("N0"),216,0,174,54,35,GuildPostcard.Warm);
+            card.Line(score,"Chain","최고 "+battle.PeakChain+"연쇄",-139,19,218,34,22,Color.white,TextAnchor.MiddleRight,1);
+            card.Line(score,"Deflect","차단 "+battle.Deflections+"회",-139,-19,218,34,22,Color.white,TextAnchor.MiddleRight,1);
             string[] names={"기본탄","특수","무기","증강","펫","기타"};
             Color32[] shades={new(42,118,126,255),new(196,121,38,255),new(181,83,90,255),new(115,91,165,255),new(72,139,86,255),new(102,107,122,255)};
             int[] order={0,1,2,3,4,5};
@@ -265,7 +268,7 @@ namespace SevenBells
             foreach(int i in order){
                 var row=card.Row("Source"+i,58);
                 int amount=battle.Sources[i];
-                card.Line(row,"Type",names[i],56,0,104,44,24,GuildPostcard.Ink);
+                card.Line(row,"Type",names[i],51,0,94,44,24,GuildPostcard.Ink);
                 GuildPostcard.Plate(row,"Track",257,0,300,16,new Color32(220,207,180,255));
                 if(amount>0){
                     float width=Mathf.Max(6,300f*amount/battle.Sources[order[0]]);
@@ -276,8 +279,12 @@ namespace SevenBells
             }
             card.Space(14);card.TearLine();card.Space(20);
             var close=card.Button(card.Row("Dismiss",82),"CloseReport","확인",true);
+            hud.ReportClose=close;
             close.onClick.AddListener(()=>{
+                if(hud.ReportClose!=close)return;
+                hud.ReportClose=null;
                 GuildMotion.Dismiss((RectTransform)card.transform);
+                controls.interactable=true;
                 if(EventSystem.current)EventSystem.current.SetSelectedGameObject(receipt.Sheet.Find("RunStats/DetailStats").gameObject);
             });
             card.Finish(close);
@@ -293,9 +300,9 @@ namespace SevenBells
                 UiKit.Place(rule.rectTransform, Vector2.zero, Vector2.up, new Vector2(0,12), new Vector2(1.5f,-12));
             }
             var name = card.Words("Label",cell,label,20,GuildPostcard.Muted,TextAnchor.MiddleCenter,false);
-            UiKit.Place(name.rectTransform,Vector2.zero,Vector2.one,new Vector2(3,37),new Vector2(-3,0));
+            UiKit.Place(name.rectTransform,Vector2.zero,Vector2.one,new Vector2(3,40),new Vector2(-3,0));
             var number = card.Words("Value",cell,value,28,GuildPostcard.Ink,TextAnchor.MiddleCenter);
-            UiKit.Place(number.rectTransform,Vector2.zero,Vector2.right,new Vector2(3,0),new Vector2(-3,38));
+            UiKit.Place(number.rectTransform,Vector2.zero,Vector2.right,new Vector2(3,0),new Vector2(-3,36));
         }
 
         static void Split(Button left, Button right)

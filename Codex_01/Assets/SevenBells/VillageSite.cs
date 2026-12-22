@@ -71,6 +71,18 @@ namespace SevenBells
         }
 
         internal static Rect Portrait(int id)=>Layout[id].uv;
+        internal static float LowestFoot=>Max(Layout[2].foot,Layout[5].foot);
+        // The transparent corners above the upgraded hall overlap the wharf.
+        // Keep the wharf's landing tappable when the roof changes at rank 7.
+        Vector2 VisitLimit=>new(.9f,id==TownBook.Plaza
+            ? Min(.91f,(Layout[id].foot-Layout[4].foot)/height) : .91f);
+        internal static float LaboratoryRoof
+        {
+            get{
+                var lab=Layout[3];
+                return lab.foot-lab.width*lab.uv.height/lab.uv.width;
+            }
+        }
         void SizeForRank(int level)
         {
             var place=Layout[id];
@@ -78,6 +90,7 @@ namespace SevenBells
             uv=place.uv;
             height=id==TownBook.Plaza?width/SquareTable.Aspect(level):width*uv.height/uv.width;
             Spot(pad,place.x,place.foot,width,height,.5f,0);
+            if(hit)hit.image.rectTransform.anchorMax=VisitLimit;
         }
         internal void SetVisible(bool visible)=>gameObject.SetActive(visible && (!present || rank>0));
         internal void SetRank(int next)
@@ -204,8 +217,9 @@ namespace SevenBells
             lights=LightLayer("Lamplight",false);
             var touch=UiKit.Panel("Visit"+id,pad,Color.clear,0);
             touch.raycastTarget=true;
-            UiKit.Place(touch.rectTransform,new Vector2(.10f,.063f),new Vector2(.90f,.91f),Vector2.zero,Vector2.zero);
+            UiKit.Place(touch.rectTransform,new Vector2(.10f,.063f),VisitLimit,Vector2.zero,Vector2.zero);
             hit=touch.gameObject.AddComponent<Button>();
+            hit.targetGraphic=touch;
             hit.transition=Selectable.Transition.None;
             hit.navigation=new Navigation{mode=Navigation.Mode.None};
             hit.onClick.AddListener(()=>visit(id));
@@ -226,7 +240,9 @@ namespace SevenBells
         void ReadTown()
         {
             // Keep the old building visible, but leave its tap area to the worksite.
-            hit.gameObject.SetActive(!town.Working(id));
+            bool working=town.Working(id);
+            hit.gameObject.SetActive(!working);
+            if(orb)orb.enabled=!working;
             if(id==0)stocked=town.MillGold>0;
             if(id==4)
             {

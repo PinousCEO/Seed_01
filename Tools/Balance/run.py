@@ -6,7 +6,12 @@ src=here.parents[1]/'Codex_01/Assets/SevenBells'
 runtime=next(line for line in subprocess.check_output(['dotnet','--list-runtimes'],text=True).splitlines() if line.startswith('Microsoft.NETCore.App 8.'))
 runtime=Path(runtime.split('[')[1].split(']')[0])/runtime.split()[1]
 editor=Path(os.getenv('UNITY_DATA','C:/Program Files/Unity/Hub/Editor/6000.3.13f1/Editor/Data'))
-w=Path(os.getenv('SEVENBELLS_RULES',Path(tempfile.gettempdir())/'SevenBells-RunAnalysis'))
+if sys.argv[1:2]==['stress']:
+    # Keep concurrent long runs independent of the quick mobile checks.
+    scratch=tempfile.TemporaryDirectory(prefix='SevenBells-Stress-')
+    w=Path(scratch.name)
+else:
+    w=Path(os.getenv('SEVENBELLS_RULES',Path(tempfile.gettempdir())/'SevenBells-RunAnalysis'))
 w.mkdir(exist_ok=True)
 guild=(src/'GuildCollection.cs').read_text(encoding='utf-8-sig')
 (w/'Guild.cs').write_text(guild[:guild.index('static Sprite[] portraits;')]+'}}\n',encoding='utf-8')

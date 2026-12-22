@@ -212,7 +212,10 @@ namespace SevenBells
                 int i=mode*31+stage;
                 if(t.bestTurns[i]==0 || t.bestTurns[i]>turns)t.bestTurns[i]=turns;
             }
-            if(cascade>=3 && !roomWon)Save();
+            // A campaign checkpoint or a dungeon victory saves these counters with its rewards.
+            // Intermediate dungeon rooms have no payout and a full canal no longer saves water.
+            bool noRoomSave=roomWon && mode>0 && !won && Village.Water>=GuildLife.CanalGoal;
+            if(noRoomSave || (!roomWon && cascade>=3))Save();
         }
         internal bool Earn(int type,int index,int period)
         {

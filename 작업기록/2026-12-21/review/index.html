@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세븐벨즈 · Android 변경 전후</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#112c31;color:#fdf4de;font:16px/1.6 "Malgun Gothic",sans-serif;word-break:keep-all}
+main{width:min(1150px,96%);margin:auto;padding:22px 0 56px}
+header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px}
+h1{font-size:clamp(20px,3vw,30px);margin:0;letter-spacing:-1px}
+a{color:#ffda8b;text-underline-offset:4px}
+p,small{margin:.55em 0;color:#c8e0dc}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 6px}
+button{background:#21434a;border:1px solid #4d7175;color:inherit;padding:8px 14px;min-height:44px;border-radius:12px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#ffda8b;color:#462c17;font-weight:bold;border-color:#ffda8b}
+button:hover{border-color:#ffda8b}
+:focus-visible{outline:3px solid #74f3bc;outline-offset:3px}
+#details{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:880px;margin:0 auto}
+figure{margin:0;text-align:center;min-width:0}
+figcaption{margin:3px auto 8px;font-weight:700;color:#d4e8e7}
+figure+figure figcaption{color:#ffda8b}
+img{display:block;margin:auto;width:100%;max-width:calc(36vh - 24px);height:auto;border-radius:10px;box-shadow:0 3px 13px #0005}
+section{max-width:880px;margin:25px auto 0;padding-top:18px;border-top:1px solid #426269}
+h2{font-size:20px;margin:0 0 8px}
+strong{color:#ffda8b}
+@media(max-width:650px){main{padding-top:12px}body{font-size:14px}nav{gap:5px}button{padding:6px 9px}#details{gap:5px}img{border-radius:6px;max-width:100%}}
+</style>
+<main>
+<header><h1>세븐벨즈 · 메뉴 7개 비교</h1><small>2026. 12. 21.　Android 16 가상 기기에서 촬영한 게임 화면</small></header>
+<p><strong>이 페이지의 두 캡처는 광장 비율 수정 전입니다.</strong> 오른쪽 중간 빌드에서 종탑과 지붕이 세로로 늘어났습니다. <a href="unity/index.html">최신 광장 Unity 플레이 모드 캡처와 수정 전후 비교 보기</a></p>
+<nav aria-label="화면 선택"></nav>
+<p id="note" aria-live="polite"></p>
+<div id="details">
+ <figure><figcaption>변경 전</figcaption><a target="_blank" rel="noopener"><img alt=""></a></figure>
+ <figure><figcaption>중간 빌드</figcaption><a target="_blank" rel="noopener"><img alt=""></a></figure>
+</div>
+<section>
+ <h2>화면을 비교한 기준</h2>
+ <p><a href="https://dreamgames.helpshift.com/hc/en/3-royal-match/faq/3-how-do-i-play-royal-match/">Royal Match</a>는 상단에서 목표와 남은 이동 수를 분리합니다. 세븐벨즈 일반 원정은 라운드 옆에 대기 중인 적까지 포함한 남은 적 수를 표시하도록 코드를 변경했습니다. 마지막 라운드에는 보스 처치가 목표입니다. 전투 화면은 재촬영 전입니다.</p>
+ <p><a href="https://gemsofwar.com/4-1-patch-notes/">Gems of War</a>는 레벨 상승 시 다음 능력치 증가를 보여줍니다. 세븐벨즈에서는 강화에 재화를 쓰기 전 현재 주문 피해 계수와 다음 값을 한 줄에 보여줍니다. 최고 강화 단계에서는 현재 값만 보입니다.</p>
+ <p><a href="https://support.supercell.com/clash-royale/en/articles/trophy-road-5.html">Clash Royale</a>은 홈의 아레나에서 다음 단계에 필요한 조건을 확인할 수 있습니다. 세븐벨즈는 잠긴 공사 터에 필요한 장과 라운드를 표시하고 하단 길잡이에서 다음 목표를 안내합니다.</p>
+ <h2>반복 검사</h2>
+ <p><strong>서로 다른 1,200판</strong>에서 46,025턴과 야영지 복원 5,793회를 검사했습니다. 같은 조건을 다시 실행해 동일한 결과를 얻었습니다. 장별 테스트 장비와 메모리 저장소를 사용한 C# 규칙 검사입니다.</p>
+ <p>중간 빌드의 <strong>메뉴 전환 210회</strong>에서 탭과 제목이 모두 맞았습니다. 7개 탭의 출발·도착 조합 42개를 5번씩 확인했습니다. 장신구·펫·소환은 개방 전 화면입니다. <a href="steps.jsonl">전환별 기록</a></p>
+ <p>홈 복귀와 <a href="gear-short.png">720×1280 화면 전환</a>은 통과했습니다. 실행 도중 카메라 구멍 모양을 바꾼 경우에는 <a href="hole-black.png">검은 화면</a>이 나타났고 <a href="hole-restore.png">설정 복원 뒤에도</a> 화면이 돌아오지 않았습니다. 이 문제는 확인 중입니다.</p>
+ <p><a href="../android/index.html">이전 설치본의 첫 실행과 전투 화면 15장</a>　·　<a href="../../2026-12-20/launch/index.html">출시 점검표</a></p>
+</section>
+</main>
+<script>
+const screens = [
+ ['plaza','광장','원화에 비해 지붕 부분의 세로 배율이 가로 배율의 약 1.46배(왼쪽), 약 2.61배(오른쪽)입니다. 수정 소스는 광장 전체에 같은 가로·세로 배율을 적용합니다.'],
+ ['gear','장비','현재 계수 75%와 강화 후 76%를 한 줄에서 비교할 수 있습니다. 오른쪽 화면에 등불이 중복된 부분은 촬영 후 수정했습니다.'],
+ ['accessories','장신구','잠긴 세공실의 표지판과 상단 지갑을 확인하세요.'],
+ ['pets','펫','잠긴 펫 화면에서 개방 안내와 탭 위치를 확인하세요.'],
+ ['summon','소환','소환 개방 전의 대장간입니다.'],
+ ['dungeon','던전','성장 던전의 재화 필터와 입장 제한 표시입니다.'],
+ ['shop','상점','보급 상점의 교환 비용과 재화 부족 표시입니다.']
+];
+const links=document.querySelectorAll('figure a');
+const nav=document.querySelector('nav');
+const buttons=screens.map(([id,title],i)=>{
+ const b=document.createElement('button');
+ b.textContent=title;b.onclick=()=>{location.hash=id;show(i)};
+ nav.appendChild(b);return b;
+});
+function show(index){
+ const [id,title,note,before='before-'+id+'.png']=screens[index];
+ document.getElementById('note').textContent=note+'　화면을 누르면 원본을 엽니다.';
+ buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+ links.forEach((a,i)=>{
+   const f=i?id+'.png':before;
+   a.href=f;a.firstElementChild.src=f;a.firstElementChild.alt=title+(i?' 중간 빌드':' 변경 전');
+ });
+}
+function current(){return Math.max(0,screens.findIndex(([id])=>id===location.hash.slice(1)))}
+window.onhashchange=()=>show(current());
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   const i=(current()+(e.key==='ArrowRight'?1:-1)+screens.length)%screens.length;
+   buttons[i].click();buttons[i].focus();
+ }
+});
+show(current());
+</script>
+</html>

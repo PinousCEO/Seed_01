@@ -213,7 +213,7 @@ namespace SevenBells
             var page=UiKit.Rect("RewardGallery",front);
             Anchor(page,Middle,Vector2.zero,new Vector2(688,1050));
             var header=GalleryHeader(page,single?322:413,rewards.Count);
-            var confirm=Block(front,"ConfirmButton",0,single?-348:-414,368,88,Color.clear);
+            var confirm=Block(front,"CloseButton",0,single?-348:-414,368,88,Color.clear);
             var button=Click(confirm,()=>{
                 if(ink.interactable)StartCoroutine(DismissSummonResults(ink,originalAlpha,shade,min,max));
             },tap:false);

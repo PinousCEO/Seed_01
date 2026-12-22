@@ -29,15 +29,24 @@ namespace SevenBells
         internal bool Replacing;
         float top = 14;
 
+        internal static RectTransform Overlay(Transform parent, string overlayName, Color32 tint)
+        {
+            var layer = UiKit.Rect(overlayName, parent);
+            UiKit.Fill(layer);
+            // The sheet fits the safe area. Dim the scenery beyond the cutout and the side gutters too.
+            var shade = UiKit.Rect("Backdrop", layer).gameObject.AddComponent<Image>();
+            UiKit.Place(shade.rectTransform, -Vector2.one, Vector2.one*2, Vector2.zero, Vector2.zero);
+            shade.color = tint;
+            shade.raycastTarget = true;
+            return layer;
+        }
+
         internal static GuildPostcard Open(Transform parent, Font font, string overlayName, string sheetName)
         {
-            var shade = UiKit.Rect(overlayName, parent).gameObject.AddComponent<Image>();
-            UiKit.Fill(shade.rectTransform);
-            shade.color = new Color32(17, 27, 36, 200);
-            shade.raycastTarget = true;
-            var card = shade.gameObject.AddComponent<GuildPostcard>();
+            var layer = Overlay(parent, overlayName, new Color32(17, 27, 36, 200));
+            var card = layer.gameObject.AddComponent<GuildPostcard>();
             card.Font = font;
-            var paper = GuildPostcardGraphic.Make(sheetName, shade.transform, GuildPostcardGraphic.Print.Paper);
+            var paper = GuildPostcardGraphic.Make(sheetName, layer, GuildPostcardGraphic.Print.Paper);
             var shadow = paper.gameObject.AddComponent<Shadow>();
             shadow.effectDistance = new Vector2(1, -6);
             shadow.effectColor = new Color32(8, 16, 24, 102);

@@ -19,8 +19,9 @@ namespace SevenBells
         public Text[] marks;
         public GladeBattlefield court;
         public ExpeditionHud hud;
-        public bool CanPause => !choosingRoad && Battle!=null && phase!=Phase.End;
-        public bool CanTouchBoard => phase==Phase.Play && !court.IntroducingBoss && !skillPanel.Busy && !hud.IsPaused && !archive.IsOpen;
+        public bool CanPause => !choosingRoad && Battle!=null && phase!=Phase.End && phase!=Phase.Loading;
+        internal bool AwaitingMove => phase==Phase.Play;
+        public bool CanTouchBoard => AwaitingMove && !court.IntroducingBoss && !skillPanel.Busy && !hud.IsPaused && !archive.IsOpen;
         public bool ReadyForMove => CanTouchBoard && !pinNext;
         internal string PhaseName => phase.ToString();
         public RaidArchiveView archive;
@@ -282,8 +283,8 @@ namespace SevenBells
                     if(offers.Count==0){Battle.rewards=0;break;}
                     editDraft=0;heldCard=-1;
                     progression.ShowCards(earnedLevel,offers);
-                    while(offers!=null)yield return null;
-                    while(progression.ShowingPick)yield return null;
+                    // A pause can arrive between the last acquisition frame and this coroutine.
+                    while(offers!=null || progression.ShowingPick || hud.IsPaused)yield return null;
                 }
             }
             finally
@@ -682,6 +683,7 @@ namespace SevenBells
             }
             while(hud.IsPaused)yield return null;
             yield return ChooseLevelUps();
+            while(hud.IsPaused)yield return null;
             int cascade = Battle.combo;
             int bulbs=Battle.Workshop?.Bulbs.Count??0;
             yield return WaitForRule(Battle.EndTurn());
@@ -695,6 +697,7 @@ namespace SevenBells
             archive.Record(Battle);yield return court.Advance();
             while(skillPanel.IsPlaying || hud.IsPaused)yield return null;
             if(Battle.hp>0)yield return ChooseLevelUps();
+            while(hud.IsPaused)yield return null;
             AfterTurn(cascade);
         }
         string StripValue()
@@ -718,7 +721,7 @@ namespace SevenBells
             message.text=StripValue();
             court.ShowIntents(selected>=0?Battle.GemTarget(selected):null,phase==Phase.Play);
             archive.HideThreatBar();threadButton.gameObject.SetActive(!RankedRun && Battle.pinUses>0 && phase==Phase.Play);
-            threadButton.GetComponentInChildren<Text>().text=pinNext?"선택":"실 고정";
+            if(threadButton.gameObject.activeSelf)threadButton.GetComponentInChildren<Text>().text=pinNext?"선택":"실 고정";
             hud.ReservePinSpace(threadButton.gameObject.activeSelf);
             int matchColor=-1;
             if(phase==Phase.Play && selected>=0)

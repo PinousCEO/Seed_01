@@ -1,0 +1,9 @@
+# 보석 세공실의 조명
+
+내장 imagegen을 사용해 [기존 보석 세공실](../three-rooms/art/Scene2.png)의 진열대를 지우고 작업대에 조명이 비치도록 편집했다. [수정 배경](JewelerLight.png)은 장신구가 없는 1536×1024 그림이다. [미리보기](index.html)의 귀걸이와 설명, 슬롯은 별도 Unity 테스트 플레이어에서 표시했다.
+
+## 편집 프롬프트
+
+```text
+Edit the supplied game background painting, preserving the exact 3:2 horizontal framing, perspective and composition. Make one specific local change: REMOVE the entire burgundy velvet jewelry display bust including its gold base and all of its shadows. Leave this left-center area completely EMPTY, using ONLY beautiful light as the focal point. Restore the continuous polished walnut countertop wood grain across where the base was and the plain deep aubergine shaded wooden cabinet backing behind where the bust used to be. Have the existing brass lamp at upper left cast a delicate warm champagne-gold shaft of light slightly diagonally down and to the right, softly illuminating an empty spot in midair at x=27%, y=50% with a very subtle handful of tiny warm motes suspended in the air. A soft feathered elliptical pool of amber lamplight on the bare desktop below this empty spot at x=28%, y=80%. Fade the light naturally into the dark wood, restrained and elegant like a hand painted 2D casual guild RPG. The brightest light is the bulb and its reflection on the desktop, the air remains mid-dark, for a gold and pearl game sprite to be placed there later. No new objects or ornament, no stand, platform, cushion or pedestal, NO jewelry or item in the light, no jewelry silhouette, no magic circle, starfield, runes or symbols, no white flare or hard-edged beam. Keep the lamp, gems and tools at edges, leaves, shelving and the whole right half unchanged with original relative positions, style, colors and lighting. No text or interface graphics. Single background only.
+```

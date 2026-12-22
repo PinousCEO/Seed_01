@@ -20,7 +20,7 @@ namespace SevenBells
 
         internal static void SignIn()
         {
-            var profile=ExpeditionProfile.Load();
+            var profile=ExpeditionProfile.Load(fromEntry:true);
             if(!Guid.TryParseExact(LocalId,"N",out _))
                 PlayerPrefs.SetString(Id,Guid.NewGuid().ToString("N"));
             PlayerPrefs.SetInt(Auto,1);

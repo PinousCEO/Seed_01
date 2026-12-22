@@ -60,6 +60,17 @@ namespace SevenBells
             Debug.Log("길잡이와 건설 화면의 배너 너비, 버튼 간격과 텍스트를 확인했습니다.");
         }
 
+        const string PlazaCommand = "Seven Bells/검증/광장 배경 원본 비율";
+        [MenuItem(PlazaCommand, true)]
+        static bool CanCheckPlaza() => Application.isPlaying && GameObject.Find("RiverbankArt");
+
+        [MenuItem(PlazaCommand)]
+        static void CheckOpenPlaza()
+        {
+            CheckPlazaArt(GameObject.Find("RiverbankArt").transform);
+            Debug.Log("광장의 그림 비율, 공사 시계와 부두 터치 범위를 확인했습니다.");
+        }
+
         const string AmountCommand = "Seven Bells/검증/현재 메뉴 재화와 시계";
         [MenuItem(AmountCommand, true)]
         static bool CanCheckAmounts() => Application.isPlaying && UnityEngine.Object.FindFirstObjectByType<MainMenu>();
@@ -83,6 +94,66 @@ namespace SevenBells
             Debug.Log("원정 결과의 단계, 목표, 지급액과 화면 여백을 확인했습니다.");
         }
 #endif
+        // Checking the outer rectangle alone missed a vertical stretch inside the roof strip.
+        internal static void CheckPlazaArt(Transform bank)
+        {
+            Canvas.ForceUpdateCanvases();
+            foreach(string name in new[]{"Skyline","UnbuiltRiverbank","RuinedBank","VillagePath"})
+            {
+                var layer=name=="Skyline"?GameObject.Find(name).transform:bank.Find(name);
+                var image=layer.GetComponent<RawImage>();
+                if(name=="VillagePath" && !image.enabled)continue;
+                var mesh=image.canvasRenderer.GetMesh();
+                Require(mesh && mesh.vertexCount>=4 && image.texture,name+" missing painting");
+                var points=mesh.vertices;
+                var uv=mesh.uv;
+                var rt=image.rectTransform;
+                var rect=rt.rect;
+                var crop=image.uvRect;
+                float sx=rt.TransformVector(Vector3.right*rect.width).magnitude/(image.texture.width*crop.width);
+                float sy=rt.TransformVector(Vector3.up*rect.height).magnitude/(image.texture.height*crop.height);
+                Require(sx>0 && Mathf.Abs(sx-sy)<sx*.001f,name+" nonuniform scale");
+                for(int i=0;i<points.Length;i++)
+                {
+                    var target=Rect.NormalizedToPoint(rect,Rect.PointToNormalized(crop,uv[i]));
+                    if(Vector2.Distance(target,(Vector2)points[i])>.5f)
+                        throw new InvalidOperationException(name+" warped at "+uv[i]);
+                }
+            }
+            var page=(RectTransform)GameObject.Find("PageContent").transform;
+            var jobs=(RectTransform)bank.parent.Find("Construction");
+            var blocked=new System.Collections.Generic.List<RectTransform>();
+            foreach(string key in new[]{"PlazaMenu","DailyOrders","VillageBook","Weekend","TravelPass","JourneyGuideButton"})
+            {
+                var control=GameObject.Find(key);
+                Require(control,"missing "+key);
+                blocked.Add((RectTransform)control.transform);
+            }
+            var crystal=bank.parent.Find("Plot3/Fittings/RuneCrystal");
+            if(crystal && crystal.GetComponent<RawImage>().isActiveAndEnabled)
+                Require(!BoundsIn(page,(RectTransform)crystal).Overlaps(BoundsIn(page,(RectTransform)GameObject.Find("TravelPass").transform)),
+                    "season pass covers rune crystal");
+            var pier=jobs.Find("Worksite4");
+            if(pier && pier.gameObject.activeInHierarchy)
+                foreach(var actor in pier.GetComponentsInChildren<RawImage>())
+                    if(actor.name.StartsWith("Carpenter"))blocked.Add(actor.rectTransform);
+            foreach(RectTransform job in jobs)
+            {
+                var clock=(RectTransform)job.Find("Rim");
+                if(!clock || !clock.gameObject.activeInHierarchy)continue;
+                var bounds=BoundsIn(page,clock);
+                Require(Inside(page.rect,bounds),job.name+" clock outside the page");
+                foreach(var other in blocked)
+                    Require(!bounds.Overlaps(BoundsIn(page,other)),job.name+" clock overlaps "+other.name);
+                blocked.Add(clock);
+            }
+            var wharf=GameObject.Find("Visit4");
+            var plaza=GameObject.Find("Visit8");
+            if(wharf && plaza)
+                Require(!BoundsIn(page,(RectTransform)plaza.transform).Overlaps(BoundsIn(page,(RectTransform)wharf.transform)),
+                    "plaza intercepts wharf taps");
+        }
+
         // Catch a return to hand-written prices even when the caller bypasses GuildIcons.
         internal static void CheckAmounts()
         {
@@ -248,10 +319,19 @@ namespace SevenBells
             var title = BoundsIn(frame, (RectTransform)frame.Find("Title"));
             var close = BoundsIn(frame, (RectTransform)body.Find("Footer/CloseButton"));
             Require(Mathf.Abs(frame.rect.yMax-title.yMax - (close.yMin-frame.rect.yMin)) < .2f, "settings top and bottom padding");
-            foreach (var document in new[] { "PrivacyPolicy", "TermsOfService" })
+            var documents = (RectTransform)body.Find("Documents");
+            float above = BoundsIn(documents, (RectTransform)documents.Find("DocumentsHeading")).yMin;
+            foreach (var document in new[] { "ReplayPrologue", "PrivacyPolicy", "SupportEmail", "TermsOfService" })
             {
-                var name = BoundsIn(frame, (RectTransform)body.Find("Documents/" + document + "/Name"));
-                var status = BoundsIn(frame, (RectTransform)body.Find("Documents/" + document + "/Status"));
+                var row = (RectTransform)documents.Find(document);
+                var bounds = BoundsIn(documents, row);
+                Require(Inside(documents.rect, bounds) && bounds.yMax <= above && bounds.height >= 63.9f, document + " bounds");
+                above = bounds.yMin;
+                if (document != "TermsOfService")
+                    Require(row.GetComponent<Button>().interactable, document + " inactive");
+                var name = BoundsIn(frame, (RectTransform)row.Find("Name"));
+                var status = BoundsIn(frame, (RectTransform)row.Find("Status"));
+                Require(name.xMax + 15.9f <= status.xMin, document + " spacing");
                 Require(Mathf.Abs(name.xMin-title.xMin) < .2f && Mathf.Abs(status.xMax-close.xMax) < .2f, document + " alignment");
             }
             foreach (var label in frame.GetComponentsInChildren<Text>()) CheckLine(label);
@@ -354,9 +434,14 @@ namespace SevenBells
         {
             var corners = new Vector3[4];
             child.GetWorldCorners(corners);
-            var low = parent.InverseTransformPoint(corners[0]);
-            var high = parent.InverseTransformPoint(corners[2]);
-            return Rect.MinMaxRect(low.x, low.y, high.x, high.y);
+            // The crystal rotates and a worker facing left has a negative X scale.
+            Vector2 low=parent.InverseTransformPoint(corners[0]),high=low;
+            for(int i=1;i<corners.Length;i++){
+                Vector2 point=parent.InverseTransformPoint(corners[i]);
+                low=Vector2.Min(low,point);
+                high=Vector2.Max(high,point);
+            }
+            return Rect.MinMaxRect(low.x,low.y,high.x,high.y);
         }
 
         static void Require(bool success, string message)

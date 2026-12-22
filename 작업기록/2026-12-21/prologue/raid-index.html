@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>일곱 개의 종탑 · 세븐벨즈</title>
+<style>
+*{box-sizing:border-box}
+:root{--gold:#ffcf73;--paper:#fff4cf;--teal:#0e5158;font-family:"Malgun Gothic",system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,#15545a,#081e25 85%);color:var(--paper);height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(8px + env(safe-area-inset-top)) 8px calc(10px + env(safe-area-inset-bottom));gap:9px}
+header,main,footer{display:grid;place-items:center}
+header{gap:4px}h1{font-size:clamp(20px,3.4vh,32px);margin:0;font-family:serif;letter-spacing:.025em}
+a{color:var(--gold);text-underline-offset:3px}
+main{min-height:0}
+#paper{position:relative;aspect-ratio:720 / 1070;width:min(calc((100vh - 170px) * 720 / 1070),calc(100vw - 16px),720px);width:min(calc((100dvh - 170px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 720 / 1070),calc(100vw - 16px),720px);overflow:hidden;isolation:isolate;cursor:pointer;border-radius:4%;box-shadow:0 10px 26px #021416a8;align-self:center}
+#paper img{position:absolute;width:100%;height:auto;top:-8.59813%;left:0;display:block;pointer-events:none}
+.blank{position:absolute;inset:1% 2.1%;background:linear-gradient(#ffefca,#f3d093)}
+.cut{animation:enter .32s cubic-bezier(.33,1,.67,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(1.25%) scale(.935)}to{opacity:1;transform:none}}
+.strike{animation-name:strike}
+@keyframes strike{from{opacity:0;transform:translateY(-.234375%) scale(1.04)}to{opacity:1;transform:none}}
+footer{gap:9px}
+nav,.controls{display:flex;align-items:center;justify-content:center;gap:10px}
+button{cursor:pointer;font:inherit;font-size:16px;color:var(--paper);border:1px solid #88a295;border-radius:12px;background:var(--teal);padding:9px 16px;font-weight:bold}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,#paper:focus-visible{outline:2px solid white;outline-offset:2px}
+button:active:not(:disabled){transform:translateY(1px)}
+nav button{height:30px;padding:0 16px;border-radius:18px;font-size:14px;border:1px solid transparent;color:#b8d6d6;background:none}
+[aria-current=true]{color:var(--gold);background:#062c32;border-color:#b99958}
+#go{background:linear-gradient(#ffe490,#ffb426);border-color:#ffe19b;color:#48291a;min-width:132px;box-shadow:0 3px #995326}
+small{color:#b3cbcb;font-size:clamp(11px,3vw,13px)}
+@media(max-width:380px){button{font-size:14px;padding:9px 10px}#go{min-width:108px}.controls{gap:6px}}
+@media(max-height:470px){nav,small{display:none}#paper{width:min(55vh,90vw)}}
+</style></head>
+<body>
+<header>
+<h1>일곱 개의 종탑</h1>
+<nav aria-label="장 이동"><button>1장</button><button>2장</button><button>3장</button></nav>
+</header>
+<main><div id="paper" tabindex="0" role="button" aria-label="현재 장 펼치기"></div></main>
+<footer>
+<div class="controls"><button id="back">이전 장</button><button id="go">한 번에 보기</button><button id="again">다시 보기</button></div>
+<small>컷 순서 미리보기 · 무음　<a href="raid-game.html">세 장 비교</a></small>
+</footer>
+<script>
+const positions=[["2.222% 7.969%,97.778% 7.969%,97.778% 30.125%,2.222% 32.011%","50.000% 19.518%"],["2.222% 32.642%,49.306% 31.699%,45.278% 59.748%,2.222% 58.491%","24.757% 45.645%"],["50.417% 31.620%,97.778% 30.756%,97.778% 61.320%,46.389% 59.827%","73.090% 45.881%"],["2.222% 59.122%,35.417% 60.064%,40.278% 90.000%,2.222% 90.000%","20.035% 74.796%"],["36.528% 60.143%,97.778% 61.950%,97.778% 90.000%,41.389% 90.000%","68.368% 75.523%"],["2.222% 7.969%,48.472% 7.969%,44.722% 34.447%,2.222% 33.268%","24.410% 20.913%"],["49.583% 7.969%,97.778% 7.969%,97.778% 35.940%,45.833% 34.526%","72.743% 21.601%"],["2.222% 33.899%,97.778% 36.570%,97.778% 58.727%,2.222% 61.398%","50.000% 47.649%"],["2.222% 62.029%,49.444% 60.693%,46.389% 90.000%,2.222% 90.000%","25.069% 75.680%"],["50.556% 60.693%,97.778% 59.357%,97.778% 90.000%,47.500% 90.000%","73.403% 75.013%"],["2.222% 7.969%,52.917% 7.969%,56.389% 33.583%,2.222% 35.468%","28.438% 21.247%"],["54.028% 7.969%,97.778% 7.969%,97.778% 32.090%,57.500% 33.504%","76.771% 20.383%"],["2.222% 36.099%,35.833% 34.999%,35.417% 64.777%,2.222% 63.677%","18.924% 49.888%"],["36.806% 34.920%,97.778% 32.720%,97.778% 67.056%,36.389% 64.856%","67.188% 49.888%"],["2.222% 64.308%,97.778% 67.686%,97.778% 90.000%,2.222% 90.000%","50.000% 77.998%"]];
+const lines=["아침마다 일곱 종이 울리면 마을에 결계가 생겼어요. 하나, 둘, 셋! 넷, 다섯, 여섯! …일곱은? 그날은 마지막 종이 울리지 않았어요.","둥! 둥! 물레방아 쪽이야! 결계가 풀리자 맷돌가재가 수문을 부쉈어요. 성문을 닫아! 번뜩!","쉿, 들려요? 댕… 화르륵! 불 보석 셋이 나란히 놓이자 창끝에 불이 붙었어요. 길드장님, 성문을 지켜 주세요!"];
+const paper=document.querySelector('#paper'), go=document.querySelector('#go'), back=document.querySelector('#back'), buttons=[...document.querySelectorAll('nav button')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let timer, page=0, playing=false,version=0;
+function finish(){
+  clearTimeout(timer);
+  playing=false;
+  paper.querySelectorAll('.blank,.cut').forEach(node=>node.remove());
+  go.textContent=page===2?'처음부터':'다음 장';
+}
+function show(i,animate=true){
+  const serial=++version;
+  clearTimeout(timer);
+  page=i;
+  buttons.forEach((b,k)=>b.setAttribute('aria-current',String(k===i)));
+  back.disabled=!i;
+  const src='raid/page'+(i+1)+'-1280.png';
+  const full=new Image();
+  full.alt=lines[i];
+  paper.setAttribute('aria-label',(i+1)+'장. '+lines[i]);
+  playing=animate&&!reduce.matches;
+  go.textContent=playing?'한 번에 보기':i===2?'처음부터':'다음 장';
+  full.onload=()=>{
+    if(serial!==version)return;
+    paper.replaceChildren(full);
+    if(!playing)return;
+    const blank=document.createElement('div');
+    blank.className='blank';
+    paper.append(blank);
+    positions.slice(5*i,5*i+5).forEach(([poly,origin],j)=>{
+      const layer=full.cloneNode(false);
+      layer.alt='';
+      layer.className=[7,14].includes(5*i+j)?'cut strike':'cut';
+      layer.style.clipPath='polygon('+poly+')';
+      layer.style.transformOrigin=origin;
+      layer.style.animationDelay=j*1.72+'s';
+      paper.append(layer);
+    });
+    timer=setTimeout(finish,7290);
+  };
+  full.onerror=()=>{if(serial===version)paper.textContent='같은 폴더에서 '+src+' 파일을 찾을 수 없습니다.'};
+  full.src=src;
+}
+function next(){if(playing)finish();else show((page+1)%3)}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+paper.onclick=go.onclick=next;
+back.onclick=()=>{if(page)show(page-1,false)};
+document.querySelector('#again').onclick=()=>show(page);
+document.addEventListener('keydown',event=>{
+  if(event.repeat)return;
+  if(event.key==='ArrowLeft')back.click();
+  else if(event.key==='ArrowRight')next();
+  else if((event.key===' '||event.key==='Enter')&&!event.target.matches('button,a')){event.preventDefault();next()}
+});
+show(0);
+</script>
+</body></html>

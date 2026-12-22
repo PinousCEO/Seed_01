@@ -85,6 +85,13 @@ MonoBehaviour:
     - entry-required
     - sevenbells-session
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4bb7665570db51279dc62af15debd0f9
+    m_Address: Audio/SFX/Guild/prologue_bell
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - entry-required
+    - sevenbells-session
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4edb76e98fe650b880418ea0727545f2
     m_Address: Audio/SFX/Guild/latch
     m_ReadOnly: 0

@@ -38,6 +38,9 @@ namespace SevenBells
     {
         const string SaveKey = "SevenBells.Expedition.v1";
         internal static bool HasLocalSave=>PlayerPrefs.HasKey(SaveKey);
+        // Older saves have no such field, so they opt out automatically.
+        [SerializeField] bool prologuePending;
+        internal bool ProloguePending=>prologuePending;
         [SerializeField] List<int> roster = new List<int>();          // v2 heroes, read only for migration
         [SerializeField] List<int> party;
         [SerializeField] int[] training;
@@ -110,7 +113,7 @@ namespace SevenBells
                 StartingGateHealth+EquipmentCodex.HealthStat(g)-(current==null?0:EquipmentCodex.HealthStat(current))+pairs*2,pieces);
         }
 
-        public static ExpeditionProfile Load()
+        public static ExpeditionProfile Load(bool fromEntry=false)
         {
             string raw = PlayerPrefs.GetString(SaveKey, "");
             ExpeditionProfile profile;
@@ -122,6 +125,8 @@ namespace SevenBells
                 profile=FromJson("");
                 Debug.LogWarning("원정 저장 데이터를 읽을 수 없어 원본을 보관하고 새 원정을 시작합니다.");
             }
+            // Persist the pending story in the first save, even if Entry is interrupted before Main opens.
+            if(fromEntry && !HasLocalSave)profile.prologuePending=true;
             RewardedAds.AdFree=profile.HasPass;
             string normalized=JsonUtility.ToJson(profile);
             if (!string.Equals(raw,normalized,StringComparison.Ordinal))
@@ -130,6 +135,13 @@ namespace SevenBells
                 PlayerPrefs.Save();
             }
             return profile;
+        }
+
+        internal void CompletePrologue()
+        {
+            if(!prologuePending)return;
+            prologuePending=false;
+            Save();
         }
 
         public static ExpeditionProfile FromJson(string json)
@@ -255,7 +267,9 @@ namespace SevenBells
             int uid=nextUid;
             nextUid=uid==int.MaxValue?1:uid+1;
             var g = new GearItem { uid = uid, id = id, tier = tier, level = level };
-            if(town?.history!=null)town.history[id]=1;
+            // Migration can grant gear before TownBook.Normalize expands an older catalog.
+            // Normalize records every owned item after resizing the array.
+            if(town?.history!=null && id<town.history.Length)town.history[id]=1;
             gear.Add(g); return g;
         }
         [NonSerialized] SupplyAmounts previousWallet;
@@ -263,6 +277,9 @@ namespace SevenBells
         {
             PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(this));
             PlayerPrefs.Save();
+#if UNITY_ANDROID && !UNITY_EDITOR
+            MobileServices.OnSaved(this);
+#endif
             PlayJournal.Wallet(previousWallet,Wallet);
             previousWallet=Wallet;
         }
