@@ -28,8 +28,8 @@ namespace SevenBells
                 switch(pet.effect)
                 {
                     case "Heal": await Cue(BattleCue.Heal);hp=Math.Min(HealthLimit,hp+ScaleHealth(power));break;
-                    case "Ward": await Cue(BattleCue.Ward);shield+=ScaleHealth(power);break;
-                    case "Rally": _=Cue(BattleCue.Heal);await Cue(BattleCue.Ward);hp=Math.Min(HealthLimit,hp+ScaleHealth(power));shield+=ScaleHealth(power);break;
+                    case "Ward": await Cue(BattleCue.Ward);AddShield(ScaleHealth(power));break;
+                    case "Rally": _=Cue(BattleCue.Heal);await Cue(BattleCue.Ward);hp=Math.Min(HealthLimit,hp+ScaleHealth(power));AddShield(ScaleHealth(power));break;
                     case "Lead": await Cue(BattleCue.Shot,lead.Cell);await Damage(lead,ScaleAttack(power));break;
                     case "Rear":
                         var rear=living.OrderByDescending(f=>f.y).First();
@@ -104,7 +104,7 @@ namespace SevenBells
                         break;
                     case "StoredWard":
                         await Cue(BattleCue.Ward);
-                        shield+=ScaleHealth(power);
+                        AddShield(ScaleHealth(power));
                         keepWard=true;
                         break;
                     default: throw new InvalidOperationException(pet.effect);

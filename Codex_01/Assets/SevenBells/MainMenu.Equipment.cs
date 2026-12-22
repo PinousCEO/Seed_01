@@ -9,12 +9,12 @@ namespace SevenBells
 {
     public sealed partial class MainMenu
     {
-        const float GearPixels = 2f, GearHeight = 565, InventoryHeight = 184;
+        const float GearPixels = 2f, GearHeight = 565, InventoryHeight = 152;
         const int InventoryColumns = 4, InventoryRowHeight = 75;
         static readonly Color32 Paper = GuildTheme.Ivory, SelectedPaper = GuildTheme.Sea;
         static readonly Color32 LightInk = GuildTheme.White;
         static readonly string[] GearSorts = { "기본순", "등급순", "레벨순" };
-        RectTransform gearStage, gearDetail, sortMenu;
+        RectTransform gearStage, gearDetail, gearField, gearWheel, sortMenu;
         ScrollRect gearScroll;
         const int AllCategories = -1;
         int weaponFilter = AllCategories, accessoryFilter, gearSort;
@@ -104,9 +104,9 @@ namespace SevenBells
         int DefaultSocket(Page page)
         {
             if (page == Page.Gear) return Mathf.Max(0, weaponFilter);
-            if (accessoryFilter >= 0 && profile.InSlot(accessoryFilter) != null) return accessoryFilter;
-            var worn = profile.EquippedAccessories.FirstOrDefault();
-            if (accessoryFilter < 0 && worn != null) return EquipmentCodex.Slot(worn.id);
+            preferredAccessory=-1;
+            foreach(var worn in profile.EquippedAccessories)
+                if(accessoryFilter<0 || EquipmentCodex.Slot(worn.id)==accessoryFilter)return profile.TargetSlot(worn);
             // Show an owned candidate in the inspector when its setting is still empty.
             return -1;
         }
@@ -123,15 +123,23 @@ namespace SevenBells
             var surface=UiKit.Panel("Workshop",pages,GuildTheme.Slate,0);
             UiKit.Fill(surface.rectTransform);
             const float scale = 720f / (390 * GearPixels);
-            var art=UiKit.Rect("WorkshopView",surface.transform);
-            UiKit.Place(art,Vector2.zero,Vector2.one,Vector2.up*((GearHeight-133)*GearPixels*scale),Vector2.zero);
-            SummonFilm.Workshop(art,tab==Page.Accessories?1:0);
+            gearField=UiKit.Rect("WorkshopView",surface.transform);
+            UiKit.Place(gearField,Vector2.zero,Vector2.one,Vector2.up*((GearHeight-177)*GearPixels*scale),Vector2.zero);
+            gearField.gameObject.AddComponent<RectMask2D>();
+            var room=UiKit.Rect("WorkshopBackdrop",gearField).gameObject.AddComponent<RawImage>();
+            room.texture=SummonFilm.Interior(tab==Page.Accessories?1:0);
+            room.raycastTarget=false;
+            room.color=new Color32(139,158,178,255);
+            UiKit.Fill(room.rectTransform);
+            var fit=room.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode=AspectRatioFitter.AspectMode.EnvelopeParent;
+            if(room.texture)fit.aspectRatio=(float)room.texture.width/room.texture.height;
             gearStage=UiKit.Rect(name,surface.transform);
             gearStage.anchorMin=gearStage.anchorMax=gearStage.pivot=Bottom;
             gearStage.sizeDelta=GearPixels*new Vector2(390,GearHeight);
             gearStage.anchoredPosition=Vector2.zero;
             gearStage.localScale=Vector3.one*scale;
-            gearDetail=null;upgradeButton=null;sortMenu=null;
+            gearDetail=null;gearWheel=null;upgradeButton=null;sortMenu=null;
         }
 
         void BuildGearInventoryAndDetail()
@@ -162,36 +170,86 @@ namespace SevenBells
             Refresh();
         }
 
+        int preferredAccessory=-1;
+
         void SelectSocket(int slot)
         {
-            CurrentFilter = slot;
-            Open(tab, slot);
+            if(overlay || leaving || MenuTileWipe.Playing)return;
+            bool jewelry=tab==Page.Accessories;
+            if(jewelry)preferredAccessory=slot;
+            // A matching item selected in the inventory can go straight into this socket.
+            if(focus!=null && selectedSocket<0 && !profile.IsEquipped(focus) && profile.TargetSlot(focus,slot)==slot){
+                EquipFocusedItem();
+                return;
+            }
+            CurrentFilter=jewelry || CurrentFilter==slot?AllCategories:slot;
+            selectedSocket=slot;
+            RebuildGear(false);
         }
 
-        void ShowEquippedSlots()
+        GuildPostcard GearInfo(string title)
         {
-            var panel=PlazaDialog("착용 슬롯",628);
-            if(!panel)return;
-            int first=tab==Page.Accessories?EquipmentCodex.WeaponSlots:0;
-            for(int i=0;i<5;i++)
+            bool jewelry=tab==Page.Accessories;
+            return OpenDetail(title,jewelry?"장신구":"장비",SummonFilm.Interior(jewelry?1:0));
+        }
+
+        void DrawEquipmentWheel()
+        {
+            bool jewelry=tab==Page.Accessories;
+            int first=jewelry?EquipmentCodex.WeaponSlots:0;
+            int count=jewelry?EquipmentCodex.AccessorySlots:EquipmentCodex.WeaponSlots;
+            int target=focus!=null?profile.TargetSlot(focus,preferredAccessory):selectedSocket;
+            if(gearWheel){gearWheel.gameObject.SetActive(false);Destroy(gearWheel.gameObject);}
+            gearWheel=GuildPostcardGraphic.Make("EquippedSlots",gearField,jewelry?Print.AccessoryWheel:Print.WeaponWheel).rectTransform;
+            float stretch=Mathf.InverseLerp(332,610,gearField.rect.height);
+            float side=jewelry?146+40*stretch:128+32*stretch;
+            var margin=new Vector2(jewelry?121:98,side*.5f+16);
+            UiKit.Place(gearWheel,Vector2.zero,Vector2.one,margin,-margin);
+            var hub=UiKit.Rect("Capacity",gearWheel);
+            Anchor(hub,Middle,GuildPostcardGraphic.WheelHub(count),Vector2.one*88);
+            hub.localScale=Vector3.one*GuildPostcardGraphic.HubScale(gearWheel.rect.height);
+            int filled=Enumerable.Range(first,count).Count(slot=>profile.InSlot(slot)!=null);
+            var label=UiKit.Label("Worn",hub,UiKit.SemiBold,18,Cream,TextAnchor.MiddleCenter);
+            Anchor(label.rectTransform,Middle,Vector2.up*15,new Vector2(65,27));
+            label.text="착용";label.raycastTarget=false;
+            var amount=UiKit.Label("Count",hub,UiKit.SemiBold,25,GuildPostcard.Warm,TextAnchor.MiddleCenter);
+            Anchor(amount.rectTransform,Middle,Vector2.down*12,new Vector2(65,33));
+            amount.text=filled+"/"+count;amount.raycastTarget=false;
+            for(int i=0;i<count;i++)
             {
                 int slot=first+i;
                 var item=profile.InSlot(slot);
-                var face=UiKit.Panel(SocketKeys[slot]+"Socket",panel,GuildTheme.Tile,8);
-                FromTop(face.rectTransform,24,24,92+i*82,72);
-                Exhibit(face.transform,"EquippedItem",item!=null?EquipmentIcon(item.id):SlotMark(slot),-188,0,49);
-                var label=UiKit.Label("SocketName",face.transform,font,23,Cream);
-                UiKit.Place(label.rectTransform,Vector2.zero,Vector2.one,new Vector2(81,0),new Vector2(-15,0));
-                label.text=item==null?EquipmentCodex.SlotNames[slot]+" · 미착용":EquipmentCodex.Name(item.id);
-                Click(face,()=>{ClosePlazaDialog();SelectSocket(slot);});
+                bool selected=slot==target;
+                string id=jewelry?"Accessory"+i:SocketKeys[slot];
+                var hit=UiKit.Panel(id+"Socket",gearWheel,Color.clear,0);
+                Anchor(hit.rectTransform,GuildPostcardGraphic.SocketAnchor(i,count),Vector2.zero,new Vector2(side*.88f,side*.95f));
+                var color=item==null?new Color32(107,129,142,255):EquipmentCodex.TierColors[item.tier];
+                var face=GuildPostcardGraphic.Make("Bezel",hit.transform,selected?Print.SocketSelected:Print.Socket,color);
+                Anchor(face.rectTransform,Middle,Vector2.zero,Vector2.one*side);
+                if(item!=null){
+                    var icon=GuildPostcard.Badge(hit.transform,EquipmentIcon(item.id),0,2,side*.63f,.5f,"EquippedItem");
+                    if(selected && enteringPage)GuildMotion.Enter(icon.rectTransform,Vector2.zero,.7f,PageDelay,.23f);
+                }
+                else if(jewelry){
+                    var plus=UiKit.Label("Empty",hit.transform,UiKit.SemiBold,54,Muted,TextAnchor.MiddleCenter);
+                    UiKit.Fill(plus.rectTransform);plus.text="+";plus.raycastTarget=false;
+                }
+                else GuildPostcard.Badge(hit.transform,SlotMark(slot),0,0,55,.5f,"Empty").color=new Color(1,1,1,.55f);
+                if(!jewelry && item!=null){
+                    var badge=UiKit.Panel("Affinity",hit.transform,GuildPostcard.Night,15);
+                    Anchor(badge.rectTransform,Middle,Vector2.down*(side*.5f-11),Vector2.one*31);
+                    badge.raycastTarget=false;
+                    GuildPostcard.Badge(badge.transform,SlotMark(slot),0,0,26,.5f);
+                }
+                Click(hit,()=>SelectSocket(slot));
             }
         }
 
-        void GearShortcut(string id,int column,string label,Print emblem,UnityAction action,Page? nav=null)
+        void GearShortcut(string id,int column,string label,Print emblem,UnityAction action)
         {
             var face=UiKit.Panel(id,gearDetail,Color.clear,0);
-            Anchor(face.rectTransform,TopLeft,new Vector2(92+column*147,-199),new Vector2(136,108));
-            DrawShortcut(face.rectTransform,label,0,action,face,null,emblem,nav);
+            Anchor(face.rectTransform,TopLeft,new Vector2(81+column*618,-293),new Vector2(126,102));
+            DrawShortcut(face.rectTransform,label,0,action,face,null,emblem);
             if(enteringPage)GuildMotion.Enter(face.rectTransform,Vector2.down*20,.85f,PageDelay+column*.045f,.245f,true);
         }
 
@@ -206,106 +264,118 @@ namespace SevenBells
                 if (!rebuild && tile.item == focus) GuildMotion.Pulse(tile.rect,.046f,0,.19f);
             }
             gearDetail=UiKit.Rect("ItemInspector",gearStage);UiKit.Fill(gearDetail);
-            var card=GearPanel(gearDetail,"ItemSummary",Paper,12,140,366,96,7);
+            DrawEquipmentWheel();
+            var card=GearPanel(gearDetail,"ItemSummary",Paper,12,184,366,85,7);
             if(enteringPage)GuildMotion.Row(card.rectTransform,1,PageDelay);
-            GearShortcut("EquippedSlots",0,"착용 슬롯",Print.Setting,ShowEquippedSlots,tab);
             if(focus==null)
             {
                 if(upgradeButton)upgradeButton.gameObject.SetActive(false);
-                GearLabel(card.transform,tab==Page.Accessories?"착용한 장신구가 없습니다":"선택한 무기가 없습니다",
-                    14,17,337,28,16,Ink,TextAnchor.MiddleLeft,true).name="EmptySetting";
+                GearLabel(card.transform,tab==Page.Accessories?"빈 장신구 슬롯":"빈 무기 슬롯",
+                    14,12,337,28,16,Ink,TextAnchor.MiddleLeft,true).name="EmptySetting";
                 string hint=tab==Page.Accessories && !profile.Gear.Any(g=>EquipmentCodex.IsAccessory(g.id))?
                     "1~5장을 클리어하면 장신구를 얻습니다":"보관함에서 장착할 장비를 선택하세요";
-                GearLabel(card.transform,hint,14,48,337,29,13,TealInk);
+                GearLabel(card.transform,hint,14,42,337,29,13,TealInk);
                 return;
             }
 
             var g=focus;
             var frame=GuildPostcardGraphic.Make("ItemGrade",card.transform,Print.Setting,EquipmentCodex.TierColors[g.tier]);
-            GearBox(frame.rectTransform,10,10,74,74);
-            var art=GearArt(card.transform,"SelectedItem",g,47,47,59);
+            GearBox(frame.rectTransform,10,7,71,71);
+            var art=GearArt(card.transform,"SelectedItem",g,45.5f,42.5f,56);
             GuildMotion.Enter(art.rectTransform,Vector2.up*7,.73f,PageDelay,.23f);
             if(upgraded){
                 GuildGlint.Scatter(art.rectTransform,.06f);
                 GuildMotion.Pulse(frame.rectTransform,.115f);
             }
-            var itemName=GearLabel(card.transform,EquipmentCodex.Name(g.id)+(g.level>0?" +"+g.level:""),96,12,254,31,18,Ink,TextAnchor.MiddleLeft,true);
+            var itemName=GearLabel(card.transform,EquipmentCodex.Name(g.id)+(g.level>0?" +"+g.level:""),93,6,258,31,18,Ink,TextAnchor.MiddleLeft,true);
             itemName.name="ItemName";FitLine(itemName,508,62,26);
-            GearPanel(card.transform,"Divider",MapRule,96,46,254,1);
+            GearPanel(card.transform,"Divider",MapRule,93,40,258,1);
             if(EquipmentCodex.IsAccessory(g.id)){
                 var stats=UiKit.Rect("ItemStats",card.transform);
-                Anchor(stats,TopLeft,new Vector2(192,-134),new Vector2(310,48));
+                Anchor(stats,TopLeft,new Vector2(186,-122),new Vector2(310,48));
                 stats.pivot=new Vector2(0,.5f);
                 float end=PartyStat(stats,0,"Attack","GuildUI/Gear",EquipmentCodex.AttackStat(g),Ink);
                 PartyStat(stats,end+24,"Health","GuildUI/Gate",EquipmentCodex.HealthStat(g),Ink);
             }
             else {
                 int spell=RaidCodex.Starter(EquipmentCodex.Prototype(g.id));
-                var order=GearPanel(card.transform,"EquippedSpell",Color.clear,96,50,162,36);
+                var order=GearPanel(card.transform,"EquippedSpell",Color.clear,93,44,162,36);
                 GearImage(order.transform,"SpellIcon",SpellIllustration.Get(spell),0,4,27,27,true);
                 var label=GearLabel(order.transform,RaidCodex.SpellNames[spell],31,2,130,31,14,TealInk,TextAnchor.MiddleLeft,true);
                 FitLine(label,260,60,21);
                 Click(order,()=>OpenItemSkill(g,true));
             }
-            GearShortcut("SkillDetails",1,"스킬 정보",Print.Guide,()=>OpenItemSkill(g,true));
-            GearShortcut("ItemStoryButton",2,g.locked?"잠금 관리":"장비 관리",Print.Cog,()=>OpenDesk(Desk.Equipment));
+            GearShortcut("SkillDetails",0,tab==Page.Accessories?"능력치":"스킬 정보",Print.Guide,()=>OpenItemSkill(g,true));
+            GearShortcut("ItemStoryButton",1,g.locked?"잠금 관리":"장비 관리",Print.Cog,()=>OpenDesk(Desk.Equipment));
             if(!profile.IsEquipped(g)){
-                var equip=GearPanel(card.transform,"EquipButton",Color.clear,266,53,85,31);
+                var replace=profile.InSlot(profile.TargetSlot(g,preferredAccessory));
+                var equip=GearPanel(card.transform,"EquipButton",Color.clear,266,46,85,33);
                 Click(equip,EquipFocusedItem).targetGraphic=GuildTheme.Inlay(equip.transform,Print.Selected);
-                GearLabel(equip.transform,"장착",0,0,85,31,13,GuildTheme.Amber,TextAnchor.MiddleCenter,true);
+                string action=replace==null?"장착":EquipmentCodex.IsAccessory(g.id)?
+                    EquipmentCodex.SlotNames[EquipmentCodex.Slot(replace.id)]+" 교체":"교체";
+                GearLabel(equip.transform,action,0,0,85,33,13,GuildTheme.Amber,TextAnchor.MiddleCenter,true);
             }
-            else GearLabel(card.transform,"착용 중",268,52,80,30,12,TealInk,TextAnchor.MiddleRight,true);
+            else if(tab==Page.Accessories || profile.Party.Length>1){
+                var remove=GearPanel(card.transform,"UnequipButton",Color.clear,266,46,85,33);
+                Click(remove,()=>{
+                    int slot=profile.TargetSlot(g);
+                    if(!profile.Unequip(slot))return;
+                    PlayJournal.Update(d=>d.unequips++);
+                    if(tab==Page.Accessories)preferredAccessory=slot;
+                    selectedSocket=slot;
+                    RebuildGear(true);
+                }).targetGraphic=GuildTheme.Inlay(remove.transform,Print.Secondary);
+                GearLabel(remove.transform,"장착 해제",0,0,85,33,12,Ink,TextAnchor.MiddleCenter,true);
+            }
+            else GearLabel(card.transform,"착용 중",268,46,80,30,12,TealInk,TextAnchor.MiddleRight,true);
             if(!rebuild)GuildMotion.Enter(itemName.rectTransform,Vector2.right*14,1,0,.17f,true);
             UpdateUpgradeButton();
         }
 
         void OpenItemSkill(GearItem g,bool starter)
         {
+            if(overlay || leaving)return;
+            PlayJournal.Update(d=>d.skillViews++);
             bool accessory=EquipmentCodex.IsAccessory(g.id);
             string title=accessory||!starter?EquipmentCodex.SkillName(g.id):EquipmentCodex.SpellName(g.id);
-            var panel=PlazaDialog(title,640);
-            if(!panel)return;
+            var card=accessory?GearInfo(title):BeginDetail();
             int hero=EquipmentCodex.Prototype(g.id);
-            var projected=profile.PreviewEquip(g);
-            int family=TownBook.Set(g.id);
-            var mint=new Color32(150,234,211,255);
-            void Label(string id,string value,float y,int size,Color tint,int height,bool bold=false)
-            {
-                var t=Text(panel,value,size,tint,new Vector2(0,y),TextAnchor.MiddleCenter,446);
-                t.name=id;if(bold)t.font=UiKit.SemiBold;
-                FitLine(t,446,height,18);
-            }
+            var projected=profile.PreviewEquip(g,preferredAccessory);
             if(accessory){
-                Exhibit(panel,"SkillIcon",WatermillArt.ItemIcon(g.id),0,170,104);
-                Label("ItemName",EquipmentCodex.Name(g.id),95,26,Cream,44,true);
-                Label("GearRule",$"공격력 +{EquipmentCodex.AttackStat(g)}     성문 체력 +{EquipmentCodex.HealthStat(g)}",50,22,mint,42,true);
-                var band=GuildPostcard.Plate(panel,"Comparison",0,-38,450,100,GuildPostcard.Night,.5f);
-                string Change(int from,int to)=>from==to?to.ToString():from+" → "+to;
+                int family=TownBook.Set(g.id);
+                var item=card.Row("EquippedAccessory",109);
+                GuildPostcard.Badge(item,WatermillArt.ItemIcon(g.id),56,0,98,id:"SkillIcon");
+                card.Line(item,"ItemName",EquipmentCodex.Name(g.id),340,23,432,48,28,GuildPostcard.Ink);
+                card.Line(item,"GearRule",$"공격력 +{EquipmentCodex.AttackStat(g)}     성문 체력 +{EquipmentCodex.HealthStat(g)}",340,-22,432,45,24,GuildPostcard.Jade);
+                card.Space(14);
+                var band=GuildPostcard.Plate(card.Row("Stats",94),"Comparison",0,0,560,94,GuildPostcard.Night,.5f);
                 void Stat(float x,string path,int from,int to){
-                    GuildPostcard.Badge(band,WatermillArt.Get("GuildUI/"+path),x,0,37).color=GuildPostcard.Warm;
-                    var value=Text(band,Change(from,to),24,to<from?new Color32(255,166,150,255):Cream,
-                        new Vector2(x+99,0),TextAnchor.MiddleCenter,154,new Vector2(0,.5f));
-                    value.font=UiKit.SemiBold;FitLine(value,154,44,19);
+                    GuildPostcard.Badge(band,WatermillArt.Get("GuildUI/"+path),x,0,42).color=GuildPostcard.Warm;
+                    card.Line(band,path,from==to?to.ToString():from+" → "+to,x+134,0,200,54,26,
+                        to<from?new Color32(255,166,150,255):Cream,TextAnchor.MiddleCenter);
                 }
-                Stat(35,"Gear",profile.Attack(profile.Equipped),projected.attack);
-                Stat(254,"Gate",profile.StartingGateHealth,projected.health);
-                Label("SkillCategory",(profile.IsEquipped(g)?"착용 중":"장착 시")+"    ·    "+TownBook.Sets[family]+" 세트 "+projected.pieces+"개",-123,23,GuildPostcard.Warm,42,true);
-                Label("SetBonus","2개  체력 +2     ·     4개  "+BellCodex.Colors[family]+" 기본탄 +15%",-169,21,Cream,42);
+                Stat(42,"Gear",profile.Attack(profile.Equipped),projected.attack);
+                Stat(322,"Gate",profile.StartingGateHealth,projected.health);
+                card.Space(20);
+                card.Section("SkillCategory",(profile.IsEquipped(g)?"착용 중":"장착 시")+"    ·    "+TownBook.Sets[family]+" 세트 "+projected.pieces+"개");
+                BookNote(card,"SetBonus","2개  체력 +2     ·     4개  "+BellCodex.Colors[family]+" 기본탄 +15%",58);
+                FinishDetail(card);
                 return;
             }
 
             bool support=g.tier>=EquipmentCodex.SupportTier;
             int spell=RaidCodex.Starter(hero),element=spell/10;
             int cast=starter?spell:HeroWeave.Spell(hero);
+            DrawSpellBanner(card,g,title,cast,starter);
             int power=EquipmentCodex.SpellPower(g,!starter)+(starter?(support && hero==18?20:0):RaidCodex.EssenceBoost);
-            var example=new EffectStory(panel);
-            GuildPostcard.Pin(example.panel,0,155,624,158,.5f);
-            example.panel.localScale=Vector3.one*.725f;
+            var example=new EffectStory(card.Row("Preview",150));
+            GuildPostcard.Pin(example.panel,0,0,624,158,.5f);
+            example.panel.localScale=Vector3.one*(560f/624f);
             example.Spell(SpellIllustration.Get(cast),cast,BellBattle.Percent(projected.attack,RaidCodex.HitPercent(cast,power)),!starter);
             if(GuildSettings.Motion)StartCoroutine(RepeatExample(example));
             string category=starter?"장착 시 자동 발동 · " + BellCodex.Colors[element] + " 매치":
                 g.tier<EquipmentCodex.SkillTier?"희귀 등급에서 해금":"장착 시 자동 발동 · 정수 생성";
-            Label("SkillCategory",category,63,23,mint,42,true);
+            card.Words("SkillCategory",card.Row("Trigger",65),category,26,GuildPostcard.Jade,TextAnchor.MiddleCenter);
             string rule=(starter?"":HeroWeave.CreationRule(hero)+"\n")+RaidCodex.SpellLine(cast,power,!starter);
             string rider=RaidCodex.SpellRider(cast,starter && support && hero==21);
             if(rider.Length>0)rule+="\n"+rider;
@@ -313,9 +383,51 @@ namespace SevenBells
             if(support && hero==21)passive="턴당 한 번 최대 체력 2% 회복";
             if(support && hero==18)passive="주문 계수 +20%p 적용됨";
             if(starter && passive.Length>0)rule+="\n"+(support?"영웅 효과 · ":"영웅 등급 해금 · ")+passive;
-            Label("GearRule",rule,-37,22,Cream,153);
-            Button(panel,"SwitchWeaponSkill",starter?"정수 스킬 보기":"기본 주문 보기",PanelLight,
-                new Vector2(0,-163),new Vector2(318,62),24,()=>{ClosePlazaDialog();OpenItemSkill(g,!starter);});
+            card.Words("GearRule",card.Row("Description",starter?138:182),rule,24,GuildPostcard.Ink,TextAnchor.MiddleCenter);
+            BookAction(card,"SwitchWeaponSkill",starter?"정수 스킬 보기":"기본 주문 보기",()=>{
+                ClosePlazaDialog();OpenItemSkill(g,!starter);
+            },true);
+            FinishDetail(card);
+        }
+
+        void DrawSpellBanner(GuildPostcard card,GearItem g,string title,int cast,bool starter)
+        {
+            var banner=card.Banner("WeaponSkill",246);
+            var art=GuildPostcard.Scene(banner,SummonFilm.Interior(0),604,246,.55f,.53f,false);
+            art.color=new Color32(131,153,179,255);
+            var stage=(RectTransform)art.transform.parent;
+            var tint=EquipmentCodex.SlotColors[cast/10];
+            var shade=UiKit.Panel("Dusk",stage,new Color32(8,20,37,116),0);
+            UiKit.Fill(shade.rectTransform);shade.raycastTarget=false;
+            var glow=GuildPostcardGraphic.Make("SpellLight",stage,Print.Glow,tint);
+            GuildPostcard.Pin(glow.rectTransform,470,0,460,358);
+            var halo=GuildPostcardGraphic.Make("SpellHalo",stage,Print.SpellHalo,tint);
+            GuildPostcard.Pin(halo.rectTransform,470,0,280,280);
+            var icon=GuildPostcard.Badge(stage,SpellIllustration.Get(cast),470,0,157,id:"CastArt");
+            GuildPostcard.Badge(banner,EquipmentIcon(g.id),56,73,56,id:"SourceWeapon");
+            card.Line(banner,"SourceName",EquipmentCodex.Name(g.id),225,73,266,45,23,GuildPostcard.Warm);
+            var name=card.Line(banner,"Result",title,184,4,308,84,49,Color.white);
+            name.gameObject.AddComponent<Shadow>().effectDistance=Vector2.down*3;
+            var kind=GuildPostcard.Plate(banner,"SkillType",157,-70,248,55,new Color32(9,20,35,204));
+            GuildPostcard.Badge(kind,WatermillArt.Rune(cast/10),29,0,37);
+            card.Line(kind,"Kind",BellCodex.Colors[cast/10]+(starter?"  ·  기본 주문":"  ·  정수 스킬"),147,0,191,46,22,Cream);
+            if(GuildSettings.Motion){
+                GuildGlint.Scatter(icon.rectTransform,.15f);
+                StartCoroutine(AnimateSpell(halo.rectTransform,icon.rectTransform,glow.rectTransform));
+            }
+            card.Space(20);
+        }
+
+        static System.Collections.IEnumerator AnimateSpell(RectTransform halo,RectTransform icon,RectTransform glow)
+        {
+            for(float t=0;halo && halo.gameObject.activeInHierarchy && GuildSettings.Motion;t+=Time.unscaledDeltaTime){
+                float beat=Mathf.Sin(t*2*Mathf.PI/2.4f);
+                halo.localRotation=Quaternion.Euler(0,0,t*15);
+                icon.anchoredPosition=new Vector2(470,beat*6);
+                icon.localScale=Vector3.one*(Mathf.SmoothStep(.68f,1,t/.22f)+.03f*beat);
+                glow.localScale=Vector3.one*(1+.13f*beat);
+                yield return null;
+            }
         }
 
         static System.Collections.IEnumerator RepeatExample(EffectStory example)
@@ -330,22 +442,16 @@ namespace SevenBells
 
         void ShowItemStory(GearItem gear)
         {
+            if(overlay || leaving)return;
             var item=EquipmentCodex.Definition(gear.id);
-            var panel=PlazaDialog(item.name,600);
-            if(!panel)return;
-            var top=new Vector2(.5f,1);
-            var icon=UiKit.Rect("ItemArt",panel).gameObject.AddComponent<Image>();
-            icon.sprite=EquipmentIcon(gear.id);icon.preserveAspect=true;icon.raycastTarget=false;
-            Anchor(icon.rectTransform,top,new Vector2(0,-138),Vector2.one*108);
-            var category=EquipmentCodex.TierNames[gear.tier]+"  ·  "+EquipmentCodex.SlotNames[item.slot];
-            Text(panel,category,20,GradeLettering(gear.tier),new Vector2(0,-216),TextAnchor.MiddleCenter,422,top);
-            var description=Text(panel,item.description,24,Cream,new Vector2(0,-283),TextAnchor.MiddleCenter,430,top);
-            description.name="ItemDescription";FitLine(description,430,96,21);
-            var divider=UiKit.Panel("Rule",panel,new Color32(151,151,114,200),0);
-            Anchor(divider.rectTransform,top,new Vector2(0,-345),new Vector2(390,2));
-            var story=UiKit.Label("ItemLore",panel,font,24,LightInk,TextAnchor.MiddleLeft,FontStyle.Normal);
-            Anchor(story.rectTransform,top,new Vector2(0,-422),new Vector2(424,138));
-            story.text=item.lore;FitLine(story,424,138,20);
+            var card=GearInfo(item.name);
+            var art=card.Row("Artwork",148);
+            GuildPostcard.Badge(art,EquipmentIcon(gear.id),0,0,132,.5f,"ItemArt");
+            card.Section("Category",EquipmentCodex.TierNames[gear.tier]+"  ·  "+EquipmentCodex.SlotNames[item.slot]);
+            card.Words("ItemDescription",card.Row("Description",110),item.description,26,GuildPostcard.Ink,TextAnchor.MiddleCenter);
+            card.TearLine();
+            card.Words("ItemLore",card.Row("Story",160),item.lore,24,GuildPostcard.Muted,TextAnchor.MiddleLeft,false);
+            FinishDetail(card);
         }
 
         void UpdateUpgradeButton()
@@ -382,9 +488,11 @@ namespace SevenBells
                 FitLine(upgradeGold,98,84,20);FitLine(upgradeStone,88,84,20);
             }
             else {
-                int mode=profile.Gold<gold?1:2;
+                int mode=profile.MaterialRoute(focus);
                 string need=mode==1?$"{GuildIcons.LowGold} {gold-profile.Gold:N0}":$"{GuildIcons.LowStones} {stones-profile.Stones:N0}";
-                string source=profile.HasDungeon(mode)?DungeonChallenge.Name(mode)+"  ›":DungeonChallenge.Name(mode)+" 잠김";
+                int count=profile.UpgradeRuns(focus,mode,profile.DungeonOpen(mode));
+                string source=profile.HasDungeon(mode)?DungeonChallenge.Name(mode)+" "+count+"회"+(mode==1?" 이내":"")+"  ›":
+                    JourneyGuide.Target(JourneyGuide.Dungeon(mode))+" 돌파 후 개방";
                 GuildIcons.Set(upgradeCaption,need+" 부족  ·  "+source);
             }
         }
@@ -395,7 +503,12 @@ namespace SevenBells
             if (!profile.CanUpgrade(focus))
             {
                 if (leaving || overlay || MenuTileWipe.Playing) return;
-                int mode = profile.Gold < profile.UpgradePrice(focus.level) ? 1 : 2;
+                int mode=profile.MaterialRoute(focus);
+                PlayJournal.Update(d=>{
+                    if(profile.Shortfall(focus,1)>0)d.lackGold++;
+                    if(profile.Shortfall(focus,2)>0)d.lackStones++;
+                    if(!profile.HasDungeon(mode))d.lockedMaterials++;
+                });
                 OpenDungeonShortcut(mode,focus);
                 return;
             }
@@ -415,7 +528,10 @@ namespace SevenBells
 
         void EquipFocusedItem()
         {
-            if (!profile.Equip(focus)) return;
+            if (!profile.Equip(focus,preferredAccessory)) return;
+            PlayJournal.Update(d=>{if(EquipmentCodex.IsAccessory(focus.id))d.jewelryEquips++;else d.gearEquips++;});
+            selectedSocket=profile.TargetSlot(focus);
+            preferredAccessory=-1;
             GameSfx.Play("Interface/equip", .71f, priority: 142);
             RebuildGear(true);
         }
@@ -424,23 +540,25 @@ namespace SevenBells
         {
             bool jewelry = tab == Page.Accessories;
             int firstSlot = jewelry ? EquipmentCodex.WeaponSlots : 0;
-            int count = jewelry ? EquipmentCodex.AccessorySlots : EquipmentCodex.WeaponSlots;
-            GearLabel(gearStage, jewelry ? "장신구 보관함" : "무기 보관함", 16, 248, 107, 27, 15, Cream, TextAnchor.MiddleLeft, true);
-            var total = GearLabel(gearStage, "보유 " + items.Count, jewelry ? 113 : 98, 250, jewelry ? 52 : 67, 24, 11, Muted);
+            int count = jewelry ? EquipmentCodex.AccessoryTypes : EquipmentCodex.WeaponSlots;
+            GearLabel(gearStage, jewelry ? "장신구 보관함" : "무기 보관함", 16, 280, 107, 27, 15, Cream, TextAnchor.MiddleLeft, true);
+            var total = GearLabel(gearStage, "보유 " + items.Count, jewelry ? 113 : 98, 282, jewelry ? 52 : 67, 24, 11, Muted);
             FitLine(total, total.rectTransform.sizeDelta.x, 48, 18);
-            GearAction(gearStage, "SortButton", GearSorts[gearSort] + " ▼", 305, 247, 64, 28, ToggleGearSort);
-            var auto = GearAction(gearStage, "AutoEquipButton", "빈칸 장착", 169, 247, 66, 28, () => {
+            GearAction(gearStage, "SortButton", GearSorts[gearSort] + " ▼", 305, 279, 64, 28, ToggleGearSort);
+            var auto = GearAction(gearStage, "AutoEquipButton", "빈칸 장착", 169, 279, 66, 28, () => {
                 profile.AutoEquip(InGearFilter);
+                PlayJournal.Update(d=>d.autoEquips++);
                 GameSfx.Play("Interface/equip", .71f, priority: 142);
                 RebuildGear(true);
             }, tap: false);
-            auto.interactable = Enumerable.Range(firstSlot, count).Any(slot =>
-                profile.InSlot(slot) == null && items.Any(g => EquipmentCodex.Slot(g.id) == slot));
+            auto.interactable = items.GroupBy(g=>EquipmentCodex.Slot(g.id))
+                .Any(group=>profile.InSlot(profile.TargetSlot(group.First()))==null);
             int merge = ExpeditionProfile.CountMerges(items);
-            var fuse = GearAction(gearStage, "MergeButton", "합성" + (merge > 0 ? " " + merge : ""), 239, 247, 62, 28, () => {
+            var fuse = GearAction(gearStage, "MergeButton", "합성" + (merge > 0 ? " " + merge : ""), 239, 279, 62, 28, () => {
                 var made = profile.MergeAll(InGearFilter);
                 if (made.Count > 0)
                 {
+                    PlayJournal.Update(d=>d.merges+=made.Count);
                     GameSfx.Play("Interface/fuse", .80f, priority: 120);
                     int steps = made.Count;
                     var retained = new HashSet<GearItem>(profile.Gear);
@@ -452,12 +570,12 @@ namespace SevenBells
             if (!auto.interactable) auto.GetComponentInChildren<Text>().color = Muted;
             if (!fuse.interactable) fuse.GetComponentInChildren<Text>().color = Muted;
 
-            var rail = GearPanel(gearStage, "CategoryRail", GuildTheme.Tile, 24, 280, 342, 29, 5);
+            var rail = GearPanel(gearStage, "CategoryRail", GuildTheme.Tile, 24, 312, 342, 29, 5);
             BuildCategoryFilter(rail.rectTransform, AllCategories, 0);
             for (int i = 0; i < count; i++) BuildCategoryFilter(rail.rectTransform, firstSlot + i, i + 1);
 
             var view = UiKit.Rect("InventoryViewport", gearStage);
-            GearBox(view, 21, 320, 348, InventoryHeight);
+            GearBox(view, 21, 352, 348, InventoryHeight);
             var hit = view.gameObject.AddComponent<Image>();
             hit.color = Color.clear;
             view.gameObject.AddComponent<RectMask2D>();
@@ -479,7 +597,7 @@ namespace SevenBells
 
             if (height > InventoryHeight)
             {
-                var track = GearPanel(gearStage, "ScrollTrack", GuildTheme.Tile, 373, 320, 3, InventoryHeight, 1);
+                var track = GearPanel(gearStage, "ScrollTrack", GuildTheme.Tile, 373, 352, 3, InventoryHeight, 1);
                 var thumb = UiKit.Panel("ScrollThumb", track.transform, GuildTheme.Rule, 4);
                 UiKit.Fill(thumb.rectTransform);
                 track.raycastTarget = thumb.raycastTarget = true;
@@ -563,7 +681,7 @@ namespace SevenBells
             Click(hit, () => {
                 if (CurrentFilter == slot) return;
                 CurrentFilter = slot;
-                if (selectedSocket != slot) selectedSocket = -1;
+                selectedSocket=-1;
                 RebuildGear(false);
             });
         }
@@ -589,7 +707,7 @@ namespace SevenBells
             anchor.anchorMin = anchor.anchorMax = anchor.pivot = Bottom;
             anchor.sizeDelta = gearStage.sizeDelta;
             anchor.localScale = gearStage.localScale;
-            var skin = GearPanel(anchor, "SortMenu", GuildTheme.Ivory, 260, 276, 109, 118, 6);
+            var skin = GearPanel(anchor, "SortMenu", GuildTheme.Ivory, 260, 308, 109, 118, 6);
             skin.raycastTarget = true;
             GearPanel(skin.transform, "Inset", GuildTheme.Slate, 1, 1, 107, 116, 5);
             GuildMotion.Enter(skin.rectTransform,Vector2.up*12,.96f,0,.17f,true);

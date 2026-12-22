@@ -34,6 +34,8 @@ namespace SevenBells
             Badge(seal,WatermillArt.Get("GuildUI/Compass"),0,0,53,.5f).color=Warm;
             c.Line(objective,"Progress",(b.Timed || b.TripMode==Trip.Tower?"":"라운드  ")+chapter.text,324,22,447,35,22,Jade);
             menuObjective=c.Line(objective,"Objective",b.Objective,324,-17,447,51,28,Night);
+            if(!game.Excursion && !game.Festival.Active)
+                ExpeditionResultView.ShowLoot(c,game);
             c.Space(12);
             var row=c.Row("Party",106);
             Plate(row,"Backing",0,0,560,106,Night,.5f);
@@ -58,6 +60,9 @@ namespace SevenBells
             heroWeave=c.Line(effects,"Caption","전투 효과  ›",0,0,176,41,23,Color.white,TextAnchor.MiddleCenter,.5f);
             Button details=null;
             details=Press(effects,"LearnedEffects",()=>ShowEffects(details));
+            var progress=c.Row("ProgressDetails",38);
+            c.Line(progress,"Shield",$"보호막  {b.shield:N0}",102,0,198,34,22,Jade);
+            c.Line(progress,"Experience",$"Lv. {b.Level}    경험치  {b.Experience:N0} / {BellBattle.RequiredExperience(b.Level):N0}",377,0,360,34,22,Ink);
 
             c.TearLine();
             c.Space(18);

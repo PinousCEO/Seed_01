@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Bells · 일일 의뢰와 원정</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10232c;color:#f7f1de;font:16px/1.55 "Malgun Gothic",sans-serif;word-break:keep-all}
+main{width:min(960px,94%);min-height:100dvh;margin:auto;display:grid;gap:6%;grid-template-columns:46% 1fr;align-items:center;padding:26px 0}
+figure{margin:0;display:grid;justify-items:center;gap:12px}
+img{width:min(100%,47dvh);height:auto;aspect-ratio:9/16;border-radius:12px;box-shadow:0 15px 42px #0411179c}
+figcaption{color:#bed4d5;font-size:13px;text-align:center}
+small{letter-spacing:.18em;font-weight:700;color:#ffc979}
+h1{margin:8px 0 12px;font-size:clamp(24px,4vw,37px);letter-spacing:-.04em}
+p{margin:0;color:#c9dcdb;min-height:78px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+button,a{font:inherit;font-weight:bold;text-decoration:none;border-radius:9px;cursor:pointer;padding:10px 14px}
+button{font-size:15px;color:#cfe3e2;background:#1a3642;border:1px solid #365563}
+button:hover,button:focus-visible{border-color:#eac081}
+button[aria-pressed=true]{background:#ffcd83;color:#372911;border-color:#ffcd83}
+a{display:block;background:#176960;color:white;text-align:center}
+aside{margin-top:15px;font-size:13px;color:#a1c0c3}
+@media(max-width:740px){
+ main{display:flex;flex-direction:column;gap:16px;align-items:stretch;padding:14px 0}
+ img{width:min(100%,30dvh)}figure{gap:6px}p{min-height:0;font-size:14px}small{display:none}
+ h1{font-size:20px;margin:0 0 5px}nav{margin:10px 0;gap:5px}button{font-size:13px;padding:9px}
+}
+</style>
+<main>
+ <figure><img id="screen" src="unity-Ready.png" alt="일일 의뢰 보상 수령 전"><figcaption>Unity 플레이 모드 캡처 · 테스트 저장 데이터</figcaption></figure>
+ <section>
+  <small>SEVEN BELLS · 2026.12.22</small>
+  <div aria-live="polite"><h1 id="title">일일 의뢰</h1><p id="note"></p></div>
+  <nav aria-label="확인할 화면"></nav>
+  <a href="../claim/index.html">의뢰 보상 수령 연출 보기　›</a>
+  <a href="report.html" style="margin-top:8px;background:#21424d">플레이 분석 보고서 열기　›</a>
+  <aside>버튼을 눌러 실제 게임 화면을 바꿔 볼 수 있습니다. 보고서의 최근 28일을 선택하면 첫 로그인부터 3라운드까지의 예시가 표시됩니다.</aside>
+ </section>
+</main>
+<script>
+const shots=[
+ ['Ready','6개 달성','일일 의뢰 보상','전투 임무만으로 세 단계 보상을 모두 열 수 있습니다. 열쇠 1개, 건설 가속권 4장, 금화 60개, 각인석 3개를 한 번에 받습니다.'],
+ ['Locked','신규 계정','잠긴 의뢰의 해금 조건','1장 3라운드에 장비 강화, 8라운드에 금화금고, 12라운드에 소환이 열립니다.'],
+ ['Paid','8개 완료','오늘의 의뢰 완료','각 보상은 한 번씩만 지급됩니다. 게임 진행과 수령 기록은 기기에 저장되며 매일 자정에 새 의뢰가 시작됩니다.'],
+ ['Selected','장신구 비교','첫 돌파 장신구 교체','4장 반지를 팔찌와 바꾸면 공격력이 1 오르고 성문 체력은 유지됩니다. 장착을 누르기 전에는 보관만 할 수 있습니다.'],
+ ['Again','연속 패배','다음 도전을 위한 강화 추천','같은 방에서 두 번 패배하면 착용 중인 장비를 추천합니다. 추천 버튼은 해당 장비의 강화 화면으로 연결됩니다.'],
+ ['Upgraded','강화','추천한 무기 강화','추천한 무기가 +1로 강화된 상태입니다. 새로 출발하면 바뀐 장비가 적용됩니다.'],
+ ['Changed','이어하기','야영지에 저장된 장비','현재 장비가 야영지의 장비와 다르면 이어하기와 새 출발의 차이를 표시합니다.'],
+ ['Route','재료 수급','강화까지 필요한 클리어 횟수','금화 35개가 부족한 상황입니다. 단계에 따라 표시가 달라지며 금화금고의 반복 보상 감소도 계산합니다.'],
+ ['Guest','첫 로그인','로그인 전에 통계 선택','기본 설정은 꺼짐입니다. 통계 없이도 게임을 시작하고 의뢰 보상을 받을 수 있습니다.'],
+ ['Consent','수집 안내','내 기기에서만 보는 통계','첫 로그인 전에 동의한 경우에만 웹툰과 첫 전투 진행을 기록합니다. 광장의 원정 기록에서 중지하고 삭제할 수 있습니다.'],
+ ['Week','플레이 통계','최근 7일의 플레이 기록','예시 데이터로 집계한 화면입니다. 저장한 HTML 보고서에서는 미수령 보상과 재료 부족도 확인할 수 있습니다.']
+];
+const nav=document.querySelector('nav'),img=document.querySelector('img');
+shots.forEach(([file,name,title,note],i)=>{
+ const button=document.createElement('button');button.textContent=name;
+ button.onclick=()=>{
+  for(const item of nav.children)item.setAttribute('aria-pressed',item===button);
+  img.src='unity-'+file+'.png';img.alt=title;
+  document.querySelector('h1').textContent=title;document.querySelector('p').textContent=note;
+ };
+ nav.append(button);if(i===0)button.click();
+});
+</script>
+</html>

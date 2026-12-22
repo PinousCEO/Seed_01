@@ -6,17 +6,18 @@ namespace SevenBells
     public static class EquipmentCodex
     {
         public const int WeaponCount = 150, ArchetypeCount = 50, AccessoryStart = 50, Count = 300, MaxTier = 4;
-        public const int WeaponSlots = 5, AccessorySlots = 5, Slots = WeaponSlots + AccessorySlots;
+        public const int WeaponSlots = 5, AccessoryTypes = 5, AccessorySlots = 3, Slots = WeaponSlots + AccessorySlots;
         public const int RareTier = 2, SkillTier = RareTier, SupportTier = 3;
 
         public static readonly string[] SlotNames = {"화염","얼음","번개","자연","빛","귀걸이","목걸이","팔찌","반지","벨트"};
-        // One item family per accessory slot. IDs remain stable across saves and battle cards.
+        // These are item categories, independent of the three places on the jewelry stand.
         static readonly int[] AccessoryIdsBySlot = { 53, 51, 52, 50, 54 };
         public static int AccessoryForSlot(int slot) => AccessoryIdsBySlot[slot - WeaponSlots];
         public static readonly string[] TierNames = {"일반","고급","희귀","영웅","전설"};
         // Weights per thousand, in tier order. Used by both the draw and the published rates.
         static readonly int[] SummonWeights={550,300,120,26,4}, GuaranteedWeights={0,0,900,85,15};
-        public static string RatePercent(int tier,bool guaranteed) => ((guaranteed?GuaranteedWeights:SummonWeights)[tier]/10m).ToString("0.#",System.Globalization.CultureInfo.InvariantCulture)+"%";
+        public static string RatePercent(int tier,bool guaranteed,int outcomes=1) =>
+            ((guaranteed?GuaranteedWeights:SummonWeights)[tier]/(10m*outcomes)).ToString("0.####",System.Globalization.CultureInfo.InvariantCulture)+"%";
         public static string SummonRates(bool guaranteed)
         {
             var weights=guaranteed ? GuaranteedWeights : SummonWeights;

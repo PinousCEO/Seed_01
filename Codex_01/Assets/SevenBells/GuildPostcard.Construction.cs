@@ -61,15 +61,30 @@ namespace SevenBells
             if(kind==Supply.Speed)mark.rectTransform.localRotation=Quaternion.Euler(0,0,11);
             return mark.rectTransform;
         }
-        internal void Materials(TownSupplies paid)
+        internal void Materials(TownSupplies paid,float delay=.52f)
         {
             if(!paid.Any)return;
-            var items=new System.Collections.Generic.List<string>(4);
-            if(paid.Wood>0)items.Add($"{GuildIcons.Wood} +{paid.Wood}");
-            if(paid.Stone>0)items.Add($"{GuildIcons.Stone} +{paid.Stone}");
-            if(paid.Crystal>0)items.Add($"{GuildIcons.Crystal} +{paid.Crystal}");
-            if(paid.Boost>0)items.Add($"{GuildIcons.Speed} +{paid.Boost}   {GuildIcons.Clock} {TownBook.Timer(TownBook.BoostMinutes*60)}");
-            Words("Amount",Row("ConstructionReward",68),string.Join("   ·   ",items),25,Jade,TextAnchor.MiddleCenter);
+            var row=Row("ConstructionReward",68);
+            int count=(paid.Wood>0?1:0)+(paid.Stone>0?1:0)+(paid.Crystal>0?1:0)+(paid.Boost>0?1:0);
+            int index=0;
+            float step=Mathf.Min(156,552f/count);
+            var flight=PickupFlight.Make(row);
+            void Add(Supply kind,int gain)
+            {
+                if(gain<=0)return;
+                float x=step*(index-(count-1)*.5f);
+                bool ticket=kind==Supply.Speed && count==1;
+                var icon=Goods(row,kind,0,0,46);
+                Pin(icon,x-(ticket?105:34),0,46,46,.5f);
+                string time=ticket?"   "+GuildIcons.Clock+" "+TownBook.Timer(TownBook.BoostMinutes*60):"";
+                var text=Line(row,kind+"Total","+"+gain+time,x+25,0,ticket?196:79,53,25,Jade,TextAnchor.MiddleCenter,.5f);
+                flight.Send(0,null,new Vector2(0,75),icon,delay+index*.07f,new Vector2(x*.6f-32,22),
+                    ()=>GuildMotion.Pulse(text.rectTransform,.14f),kind);
+                index++;
+            }
+            Add(Supply.Wood,paid.Wood);Add(Supply.Stone,paid.Stone);
+            Add(Supply.Star,paid.Crystal);Add(Supply.Speed,paid.Boost);
+            flight.transform.SetAsLastSibling();
         }
     }
 }

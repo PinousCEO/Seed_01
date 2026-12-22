@@ -1,0 +1,280 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven Bells · 전투 UI 시안 검수</title>
+<style>
+@font-face{font-family:Guild;src:url('Codex_01/Assets/SevenBells/Resources/NotoSansKR-SemiBold.ttf');font-weight:600}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f5cf88;}
+body{background:#14212b;color:#fbf5e7;margin:0;font:600 16px/1.4 Guild,"Malgun Gothic",sans-serif;word-break:keep-all}
+button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #ffe6a6;outline-offset:4px}
+main{max-width:1900px;margin:auto;padding:clamp(14px,2.2vw,36px)}
+header,footer,.toolbar,.choices,.card-title,.zoom-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #52606a;padding-bottom:16px}
+h1{font-size:clamp(20px,2vw,32px);margin:0;letter-spacing:-.045em}
+small{display:block;color:var(--gold);font-size:12px;letter-spacing:.17em;margin-bottom:5px}
+header p,footer{font-size:14px;color:#b0c0c8;margin:0}
+.toolbar{margin:18px 0 14px}
+.modes{display:flex;gap:6px;padding:4px;background:#0b161f;border-radius:10px}
+.modes button,.tool,.zoom-title button{font-size:15px;padding:9px 17px;border-radius:7px;color:#ccdae1;white-space:nowrap}
+.modes button:hover,.tool:hover,.zoom-title button:hover{background:#304353}
+.modes [aria-pressed=true],.modes button[aria-pressed=true]:hover{background:#f8d38f;color:#362512}
+.tool,.zoom-title button{border:1px solid #4c6270}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.55vw,30px)}
+.card-title{margin:0 0 10px;justify-content:start;gap:10px;font-size:clamp(15px,1.28vw,22px)}
+.tag{display:inline-grid;place-items:center;border:1px solid #cda970;color:var(--gold);width:1.72em;height:1.72em;border-radius:6px;font-size:16px;flex:none}
+.expand{color:#9bb4c4;margin-left:auto;font-size:18px}
+.preview{width:100%;display:block;text-align:left}
+.preview:hover .expand,.preview:hover .card-title{color:var(--gold)}
+.preview:hover .screen{outline:2px solid #f5ce82;outline-offset:2px}
+.desc{font-size:clamp(12px,1vw,16px);color:#b6c7cf;line-height:1.6;margin:12px 0 6px;letter-spacing:-.03em}
+footer{margin-top:17px;border-top:1px solid #435360;padding-top:15px}
+footer a{color:#d0dde1;white-space:nowrap}
+dialog{width:auto;border:0;padding:0;background:transparent;max-height:none;max-width:none;color:#fff;overflow:visible}
+dialog::backdrop{background:#08141bef}
+.zoom-title{margin:0 0 10px}
+.zoom-title button{padding:6px 10px}
+dialog .screen{width:min(91vw,calc(51svh - 56px),670px);margin:auto}
+dialog .modes{margin-top:10px;justify-content:center}
+dialog .modes button{font-size:13px;padding:6px 10px}
+.zoom-nav{display:flex;align-items:center;gap:18px}
+.zoom-nav>button{font-size:36px;padding:10px 16px;border-radius:30px;background:#203644}
+#originals{width:min(95vw,1120px)}
+#originals img{max-height:77svh;max-width:100%;display:block;margin:auto}
+@media(max-width:960px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}header p{max-width:48%}.desc{font-size:14px}}
+@media(max-width:650px){
+  main{padding:13px}header{align-items:start;flex-direction:column;gap:5px}
+  header p{max-width:100%;font-size:12px}
+  .toolbar{margin:8px 0 10px;position:sticky;top:0;z-index:5;background:#14212b;padding:7px 0;gap:4px}
+  .toolbar .modes{gap:0;flex:1;justify-content:space-around}
+  .modes button,.tool,dialog .modes button{font-size:12px;padding:7px 5px}
+  .desc{font-size:12px}.card-title{font-size:14px;gap:6px}.tag{font-size:13px}
+  .expand{font-size:13px}.gallery{gap:12px 10px}
+  .zoom-nav>button{display:none}footer{font-size:12px;flex-wrap:wrap}
+  .zoom-title{font-size:14px}.zoom-title button{font-size:12px}
+}
+@media(min-width:961px) and (max-height:850px){
+  main{max-width:min(100%,calc(225svh - 290px));padding:13px 22px}header{padding-bottom:9px}
+  h1{font-size:22px}small{display:none}.toolbar{margin:9px 0 12px}
+  .modes button,.tool{font-size:14px;padding:6px 14px}.card-title{font-size:16px;margin-bottom:8px}
+}
+@media(max-width:380px){.tool{font-size:0}.tool::after{content:"기존 UI";font-size:11px}.expand{display:none}.toolbar .modes button{font-size:11px}}
+
+/* Each 720 x 1280 view uses the exact same captured board, with two live layout bands. */
+.screen{container-type:inline-size;position:relative;width:100%;aspect-ratio:9/16;
+  border-radius:7px;overflow:hidden;box-shadow:0 4px 13px #0004;
+  color:var(--ink);background:#263440 url("작업기록/2026-12-22/Battle.png") center/100% 100% no-repeat;
+  isolation:isolate;line-height:1.1;letter-spacing:0;font-variant-numeric:tabular-nums;user-select:none}
+.screen.hit{background-image:url("작업기록/2026-12-22/Hit.png")}
+.a{--ink:#573620;--teal:#0d5557;--sea:#143f42;--tone:#045453;--accent:#ffc550;--hp:#ed5360;--panel:1.6% 1%}
+.b{--ink:#fff4cf;--sea:#523821;--tone:#633617;--accent:#ffcd68;--hp:#67cf6b;--panel:100% 0%}
+.c{--ink:#f6f8f3;--sea:#1d2e37;--tone:#8fe4cb;--accent:#8fe4cb;--hp:#52d8ad;--panel:0% 100%}
+.d{--ink:#493122;--sea:#60543b;--tone:#763817;--accent:#ffe2a0;--hp:#fb7443;--panel:100% 100%}
+.screen.hit{--hp:#ef4031}
+.top,.hud{position:absolute;left:0;right:0;background:var(--sea);display:flex;align-items:center}
+.top{top:0;height:6.21%;padding:0 3cqw;gap:2.6cqw;box-shadow:0 .4cqw 1.2cqw #20120555;font-size:3.8cqw}
+.pause{display:grid;place-items:center;margin-left:0;flex:none;width:7.4cqw;height:7.4cqw;border-radius:50%;background:#155959;color:#fff5cd;border:.35cqw solid #d59f56;box-shadow:0 .45cqw #70451f,inset 0 .3cqw .6cqw #ffffff38}
+.pause:after{content:"";width:1.15cqw;height:3.05cqw;border-inline:.9cqw solid}
+.name{font-size:4.35cqw;letter-spacing:-.18cqw;white-space:nowrap}
+.turn{white-space:nowrap;font-size:3.45cqw;margin-left:auto}
+.round{font-size:3.2cqw}
+.a .top{background:linear-gradient(#fff8dd,#fad596);box-shadow:inset 0 -.47cqw #86481a,inset 0 -.83cqw #db963d}
+.a .name{color:#155553}.a .round{background:#126262;color:#fff6d4;padding:.9cqw 2cqw;border-radius:1cqw;box-shadow:0 .28cqw #784728}
+.a .turn{border-left:.16cqw solid #c59c64;padding:0 0 0 2.1cqw}
+.b .top{background:linear-gradient(#40220d2e,#56301462),url("작업기록/2026-12-22/review/Rails.png") 50% 42.4% / 174% 565%;
+  text-shadow:0 .32cqw .4cqw #291307;box-shadow:inset 0 0 0 .5cqw #493024,inset 0 1cqw .9cqw #fac17790}
+.b .round{order:-1;background:#294f36;border:.34cqw solid #f0c470;padding:.85cqw 1.55cqw;border-radius:1.15cqw}
+.b .pause{background:linear-gradient(#fbd177,#dc8d33);color:#5a3218;border-color:#673813}
+.c .top{background:#22313c;box-shadow:inset 0 -.35cqw #639f94;gap:3cqw}
+.c .name{font-size:3.85cqw}
+.c .round{color:var(--accent);display:grid;gap:1.05cqw;position:absolute;left:43%;width:21%;text-align:center}
+.c .round:after{content:"";height:.56cqw;background:linear-gradient(90deg,#80dfc1 45%,#455563 45%);border-radius:1cqw}
+.c .turn{color:#c4d2dd}
+.c .pause{border:none;border-radius:1.3cqw;box-shadow:none;background:#3c505f;color:white}
+.d .top{background:#efd09b url("작업기록/2026-12-22/review/Rails.png") 54% 92.9%/172% 716%;
+  box-shadow:inset 0 -.5cqw #805126;text-shadow:0 .2cqw #ffe4a6}
+.d .round{order:-1;position:relative;align-self:start;padding:2.2cqw 2.3cqw 3.6cqw;background:#9a4028;color:#fff2d3;text-shadow:none;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 83%,0 100%);border-inline:.6cqw solid #e5b456}
+.d .pause{background:#824326;border-color:#ffe0a1}
+.hud{top:54.18%;height:8.18%;font-size:3.3cqw}
+.hud:before{content:"";position:absolute;inset:0;background:url("작업기록/2026-12-22/review/Rails.png") center var(--row) / 103% var(--scale) no-repeat}
+.a .hud{--row:6.27%;--scale:495%}
+.b .hud{--row:36.55%;--scale:482%}
+.c .hud{--row:66.63%;--scale:532%}
+.d .hud{--row:95.95%;--scale:445%}
+.bar{position:absolute;overflow:hidden;left:16%;right:4.5%;top:14%;height:40%;border:.42cqw solid #68412c;
+ border-radius:4cqw;background:#552e2b;box-shadow:inset 0 .5cqw .5cqw #210b0c60,0 .17cqw #fff4bf}
+.fill{height:100%;width:66%;border-radius:inherit;background:linear-gradient(#fff6 2%,#fff1 28%,#fff0 45%,#42060930),var(--hp);box-shadow:inset 0 .28cqw #ffffff70}
+.hit .fill{width:19%}
+.readout,.stats{position:absolute;display:flex;align-items:center;justify-content:space-between}
+.readout{left:16%;right:5%;top:14%;height:40%;padding:0 2.4cqw;color:#fff;font-size:3.45cqw;text-shadow:0 .22cqw .35cqw #351111,0 0 .45cqw #000,0 0 .24cqw #250b0b}
+.readout strong{position:absolute;left:50%;transform:translateX(-50%);font-size:4.45cqw;white-space:nowrap}
+.stats{left:17%;right:6%;top:58%;height:29%;font-size:3.1cqw}
+.stats span{display:flex;align-items:center;gap:.9cqw}
+.hit .loss{color:#bf2518}
+.b.hit .loss,.c.hit .loss{color:#ffe0c9}
+.b .bar{left:19%;right:10%;height:36%;top:19%;box-shadow:0 0 0 .3cqw #fac37a,inset 0 .4cqw .5cqw #1f1609}
+.b .readout{left:19%;right:10%;top:17%;font-size:3.05cqw}
+.b .stats{left:21%;right:10%;top:56%;text-shadow:0 .24cqw .4cqw #361601,0 .1cqw .8cqw #4f240e}
+.b .readout strong{font-size:4cqw}
+.b .fill{background:linear-gradient(#ffffff66,transparent 55%,#153b062a),var(--hp)}
+.c .readout{left:16%;right:5%;padding:0;top:13%;color:var(--accent);font-size:3.05cqw;text-shadow:none}
+.c .readout strong{font-size:4.65cqw;color:#fff}
+.c .bar{top:56%;height:12%;border:0;box-shadow:none;background:#14202b}
+.c .bar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9.55%,#20323d 9.55% 10%)}
+.c .fill{background:var(--hp);box-shadow:none;border-radius:0}
+.c .stats{top:69%;height:20%;font-size:2.6cqw;color:#c8dae0;left:16%;right:5%}
+.c.hit .readout{color:#ffb49b}
+.d .bar{left:17.5%;right:6%;top:38%;height:36%;border-radius:1.25cqw;background:#512b1f;box-shadow:0 0 0 .27cqw #fde1a8}
+.d .fill{border-radius:0}
+.d .bar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 19.55%,#5f311f 19.55% 20%)}
+.d .readout{left:17.5%;right:6%;top:36%;font-size:3cqw}
+.d .readout strong{font-size:3.95cqw}
+.d .stats{top:74%;height:22%;left:21%;right:8%;font-size:2.95cqw;text-shadow:0 0 .4cqw #fff8d4,0 .18cqw .1cqw #ffe4ad}
+.shade{position:absolute;inset:0;background:#0a1629a8;display:grid;place-items:center}
+.popup{position:relative;width:93%;aspect-ratio:1/1.04;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  text-align:center;isolation:isolate;gap:2.65cqw;padding:10cqw 9cqw;font-size:3.8cqw}
+.popup:before{content:"";position:absolute;inset:0;z-index:-1;filter:drop-shadow(0 1.45cqw 1.2cqw #00122244);
+  background:url("작업기록/2026-12-22/review/Panels.png") var(--panel)/200% 200% no-repeat}
+.popup .place{font-size:3.5cqw;color:var(--tone)}
+.popup .title{font-weight:900;font-size:7.3cqw;line-height:1.2;letter-spacing:-.28cqw}
+.popup .rule{height:.24cqw;width:89%;background:currentColor;opacity:.25}
+.popup .tip{font-size:3.3cqw;line-height:1.52}
+.popup .keep{font-size:3.25cqw;display:flex;gap:1.5cqw;justify-content:center;align-items:center}
+.keep img{width:7.4cqw;height:7.4cqw;object-fit:contain}
+.popup .stat-line{width:90%;padding:2.1cqw 1cqw;border-radius:1.5cqw;background:#163c40;color:#fff4d5;font-size:3.5cqw}
+.actions{display:flex;width:94%;justify-content:center;gap:2cqw}
+.actions span{display:grid;place-items:center;min-height:11.2cqw;border-radius:2cqw;flex:1;color:#50311d;font-size:3.7cqw;
+  border:.4cqw solid #86522c;background:linear-gradient(#fff9dd,#f2cf95);box-shadow:0 .5cqw #733919,inset 0 .35cqw #ffffff88}
+.actions .go{flex:1.25;background:linear-gradient(#ffdf73,#ffac33)}
+.b .popup{color:#341d10;text-shadow:0 .12cqw .24cqw #ffdca4;gap:2.35cqw}
+.b .popup .title{color:#fff6d7;text-shadow:0 .4cqw #613218,0 0 1.1cqw #613218}
+.b .stat-line{background:#5c331c;text-shadow:none}.b .go{text-shadow:none}
+.b .actions .go{background:linear-gradient(#618947,#325330);color:#fff8db;border-color:#433522}
+.c .popup{gap:3.3cqw;align-items:flex-start;text-align:left;padding-inline:11cqw}
+.c .popup .place{border-left:.65cqw solid #69cdb3;padding-left:2cqw}
+.c .popup .title{font-size:6.5cqw}
+.c .popup .stat-line{background:#14212c;border-left:.5cqw solid #6bbfaf;color:#f2f6f8;padding:3cqw}
+.c .actions span{border-radius:1.2cqw;background:#425567;color:white;box-shadow:none;border:none}
+.c .actions .go{background:#78d7b7;color:#102e2c}
+.d .popup{gap:2.8cqw;padding-top:12cqw}
+.d .title{color:#793720}
+.d .stat-line{background:#663721}
+.d .actions .go{color:#ffeccc;background:linear-gradient(#bf5940,#8a3022)}
+.popup.camp .keep{font-size:3.8cqw}
+.c .popup.camp .stat-line{width:100%}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><small>SEVEN BELLS &nbsp; / &nbsp; UI REVIEW</small><h1>물수제비 여울 · 전투 UI 시안</h1></div>
+  <p>같은 전투판에 새 UI를 얹은 검토용 시안입니다.<br>화면을 누르면 크게 볼 수 있습니다.</p>
+</header>
+<div class="toolbar">
+  <div class="modes" role="group" aria-label="비교할 장면"></div>
+  <button class="tool" id="ref">기존 메뉴 비교</button>
+</div>
+<section class="gallery" aria-label="디자인 4종"></section>
+<footer>
+  <span>마음에 드는 시안의 알파벳을 채팅에 남겨 주세요. 전투와 팝업을 따로 골라도 됩니다.</span>
+  <a href="spring-preview.html">직전 시안 보기 ↗</a>
+</footer>
+</main>
+<dialog id="zoom" aria-label="시안 확대">
+  <div class="zoom-title"><span></span><button data-close>닫기 ✕</button></div>
+  <div class="zoom-nav"><button aria-label="이전 시안" id="prev">‹</button><div id="enlarged"></div><button aria-label="다음 시안" id="next">›</button></div>
+  <div class="modes" role="group" aria-label="확대할 장면"></div>
+</dialog>
+<dialog id="originals" aria-label="기존 게임 메뉴">
+  <div class="zoom-title"><span>기존 Unity 플레이 화면</span><button data-close>닫기 ✕</button></div>
+  <img src="작업기록/2026-12-20/audit/overview.jpg" alt="장비창, 원정 광장, 합성 결과 창"/>
+</dialog>
+<script>
+const designs=[
+  ['A','원정 광장','크림색 메뉴와 청록 깃발을 유지하고 성문 체력을 붉은 막대로 표시합니다.'],
+  ['B','여울 물레방아','물레방아와 나무 다리를 전투판 사이에 걸고, 체력이 낮아지면 초록에서 빨강으로 바뀝니다.'],
+  ['C','전투 지휘판','장비창의 짙은 회색을 쓰고 체력 숫자 아래에 10칸 눈금을 넣었습니다.'],
+  ['D','돌담 성문','돌담을 따라 체력을 5칸으로 나누고 성문과 같은 높이에 수치를 표시합니다.']
+];
+const modes=['전투 66%','피격 19%','패배','야영지'];
+let mode=0,selected=0;
+const gallery=document.querySelector('.gallery'),zoom=document.querySelector('#zoom');
+const originals=document.querySelector('#originals');
+function popup(){
+  const camp=mode===3;
+  return `<div class="shade"><div class="popup ${camp?'camp':''}">
+    <div class="place">1장 · 물수제비 여울</div>
+    <div class="title">${camp?'원정 이어하기':'성문 함락'}</div>
+    <div class="rule"></div>
+    <div class="keep">${camp?'마지막 야영지 · 8라운드 돌파':'9라운드 시작 지점에서 재도전'}</div>
+    <div class="stat-line">${camp?'성문 66 / 100　 ·　 레벨 1':'획득한 금화 59　 ·　 증강 유지'}</div>
+    <div class="tip">${camp?'출발할 때의 장비로 이어갑니다.<br>새로 출발하면 야영지가 사라집니다.':'성문에 가까운 적과 같은 열에서<br>보석을 맞춰 보세요.'}</div>
+    <div class="actions"><span>${camp?'새로 출발':'원정 본부로'}</span><span class="go">${camp?'9라운드 이어하기':'9라운드 재도전'}</span></div>
+  </div></div>`;
+}
+function layout(i) {
+  const hit=mode===1, hp=hit?19:66;
+  return `<div class="screen ${designs[i][0].toLowerCase()} ${hit?'hit':''}">
+    <div class="top"><span class="name">물수제비 여울</span><span class="round">9 / 20 라운드</span><span class="turn">1턴</span><i class="pause"></i></div>
+    <div class="hud">
+      <div class="bar"><div class="fill"></div></div>
+      <div class="readout"><span>성문</span><strong>${hp} / 100</strong><span>${hp}%</span></div>
+      <div class="stats"><span class="loss">${hit?'−47 HP':'보호막 0'}</span><span>공격력 10</span><span>Lv. 1　0 / 4 XP</span></div>
+    </div>
+    ${mode>=2?popup():''}
+  </div>`;
+}
+const previews=designs.map(([id,title,description],i)=>{
+  const item=document.createElement('article');
+  item.innerHTML=`<button class="preview" aria-label="${id} ${title} 크게 보기">
+    <span class="card-title"><span class="tag">${id}</span>${title}<span class="expand">⤢</span></span>
+    <span class="scene"></span></button><p class="desc">${description}</p>`;
+  gallery.append(item);
+  item.querySelector('button').onclick=()=>{selected=i;updateZoom();zoom.showModal()};
+  return item.querySelector('.scene');
+});
+function updateZoom(){
+  zoom.querySelector('.zoom-title span').textContent=designs[selected].slice(0,2).join(' · ');
+  document.querySelector('#enlarged').innerHTML=layout(selected);
+}
+function changeDesign(by){selected=(selected+by+designs.length)%designs.length;updateZoom()}
+function choose(index){
+  mode=index;
+  previews.forEach((el,i)=>{el.innerHTML=layout(i)});
+  document.querySelectorAll('.modes button').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.mode)===mode));
+  if(zoom.open)updateZoom();
+}
+document.querySelectorAll('.modes').forEach(container=>modes.forEach((label,i)=>{
+  const btn=document.createElement('button');
+  btn.textContent=label;btn.dataset.mode=i;btn.onclick=()=>choose(i);
+  container.append(btn);
+}));
+document.querySelector('#ref').onclick=()=>originals.showModal();
+document.querySelector('#next').onclick=()=>changeDesign(1);
+document.querySelector('#prev').onclick=()=>changeDesign(-1);
+document.querySelectorAll('dialog').forEach(d=>{
+  d.querySelector('[data-close]').onclick=()=>d.close();
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+});
+document.addEventListener('keydown',e=>{
+  if(originals.open||e.altKey||e.ctrlKey||e.metaKey)return;
+  const direction={ArrowLeft:-1,ArrowRight:1}[e.key];
+  if(direction)zoom.open?changeDesign(direction):choose((mode+direction+4)%4);
+});
+let touch;
+zoom.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null};
+zoom.ontouchend=e=>{
+  if(!touch)return;
+  const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)changeDesign(dx<0?1:-1);
+  touch=null;
+};
+choose(0);
+</script>
+</body>
+</html>

@@ -39,6 +39,7 @@ namespace SevenBells
         }
         internal static void Run()
         {
+            CheckDrops();
             ProgressCheck.Run();
             CollectionProgressCheck.Run();
             UseMemorySave();
@@ -112,6 +113,49 @@ namespace SevenBells
             Check(capWallet.Gold==int.MaxValue && capWallet.Keys==int.MaxValue && !capWallet.BuyGoods(0,week),"wallet overflow");
             Console.WriteLine("PASS gold shop, saved limits, stale quotes, trim, maximum wallet");
             ExpansionCheck.Run();
+        }
+
+        static void CheckDrops()
+        {
+            UseMemorySave();
+            var rng=new System.Random(20261222);
+            int gold=0,stones=0,gear=0,bossGear=0;
+            for(int i=0;i<100000;i++){
+                var normal=ExpeditionProfile.RollLoot(rng,false);
+                gold+=normal.gold;stones+=normal.stones;
+                if(normal.gear)gear++;
+                var boss=ExpeditionProfile.RollLoot(rng,true);
+                Check(boss.gold==4 && boss.stones==1,"boss guaranteed drop");
+                if(boss.gear)bossGear++;
+            }
+            Check(gold>34000 && gold<36000 && stones>2700 && stones<3300 &&
+                gear>400 && gear<600 && bossGear>4600 && bossGear<5400,"drop rates");
+            var p=ExpeditionProfile.ProgressKit(1);
+            var battle=new BellBattle(p.Equipped,88,startRoute:p.Region,profile:p);
+            var camp=battle.Pack(p.TrailKit(),default,false);
+            for(camp.seed=1;camp.seed<10000;camp.seed++)
+                if(ExpeditionProfile.RollLoot(new System.Random(camp.seed*397),true).gear)break;
+            p.WriteTrail(camp);
+            var loot=new MonsterLoot();
+            int held=p.Gear.Count;
+            var prior=p.Wallet;
+            var drop=p.CollectLoot(loot,rng,true,0,camp);
+            Check(drop.item!=null && !p.IsEquipped(drop.item) && p.Gear.Count==held+1 &&
+                !EquipmentCodex.Definition(drop.item.id).reserve && p.Town.history[drop.item.id]!=0 &&
+                p.Town.draws==0 && loot.Items.Count==1,"gear drop must only change inventory and collection");
+            var saved=ExpeditionProfile.Load();
+            var again=new MonsterLoot();
+            again.Restore(saved.Trail);
+            Check(saved.CollectLoot(again,rng,true,0,saved.Trail)==default &&
+                again.Items.Count==1 && again.Gold==4 && again.Stones==1 &&
+                saved.Gold==prior.Gold+4 && saved.Stones==prior.Stones+1 && saved.Gear.Count==held+1,"checkpoint double drop");
+            Check(saved.CollectLoot(again,rng,true,-1,null)==default,"forced reinforcements");
+            var fresh=ExpeditionProfile.FromJson("");
+            Check(fresh.CollectLoot(new MonsterLoot(),new System.Random(camp.seed*397),true,0,null).item==null,"early gear");
+            var full=ExpeditionProfile.FromJson("{\"revision\":6,\"silver\":2147483646,\"seals\":2147483647}");
+            var capped=full.CollectLoot(new MonsterLoot(),rng,true,0,null);
+            Check(capped.gold==1 && capped.stones==0 && full.Gold==int.MaxValue,"capped drops");
+            Console.WriteLine($"PASS 100000 normal rolls ({gold} gold, {stones} stones, {gear} gear), 100000 bosses ({bossGear} gear), gates, inventory, checkpoint, caps");
         }
     }
 }

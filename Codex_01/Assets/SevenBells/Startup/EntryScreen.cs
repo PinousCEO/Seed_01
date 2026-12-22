@@ -15,6 +15,8 @@ namespace SevenBells
         RectTransform canvas, painting, dock, action, progress, fill;
         DawnLight glints;
         Button button;
+        Button stats;
+        Text statsLabel;
         Text caption, note, status, percent;
         bool busy;
         Rect previousArea;
@@ -98,6 +100,12 @@ namespace SevenBells
             button.onClick.AddListener(Enter);
             note=Label(dock,"GuestNotice",21,-69,670,66,new Color32(228,236,255,255));
             note.gameObject.AddComponent<Shadow>().effectDistance=new Vector2(0,-2);
+            var choice=Layer("EntryStats",dock,new Color32(9,21,46,218),331,56,-83,25);
+            choice.raycastTarget=true;
+            stats=choice.gameObject.AddComponent<Button>();
+            stats.targetGraphic=choice;
+            statsLabel=Label(choice.rectTransform,"Caption",22,0,314,52,Ivory);
+            stats.onClick.AddListener(StatsChoice);
 
             progress=UiKit.Rect("EntryProgress",dock);UiKit.Fill(progress);
             status=Label(progress,"Status",26,26,404,50,Color.white,TextAnchor.MiddleLeft);
@@ -151,7 +159,159 @@ namespace SevenBells
             dock.anchoredPosition=new Vector2((safe.center.x-Screen.width*.5f)*ratio,bottom+121*scale+.42f*extra);
         }
 
-        void Update()=>Layout();
+        const string StoryKey="SevenBells.Guest.Prologue";
+        void StatsChoice()
+        {
+            if(busy || !stats.interactable)return;
+            stats.interactable=button.interactable=false;
+            var shade=UiKit.Panel("StatsConsent",canvas,new Color32(5,13,30,196),0);
+            UiKit.Fill(shade.rectTransform);shade.raycastTarget=true;
+            var panel=Layer("Consent",shade.rectTransform,Navy,634,474,0,29).rectTransform;
+            Label(panel,"Title",34,180,576,62,Honey).text=Copy("플레이 통계 · 선택 사항","Optional play statistics");
+            Label(panel,"Privacy",23,40,560,206,Color.white).text=Copy(
+                "동의 후 첫 로그인·웹툰·전투 진행과 메뉴 이용,\n장비·소환·건설, 의뢰·재화와 광고 보상을\n이 기기에만 28일간 집계합니다.\n외부 전송은 없으며 광장 메뉴의 원정 기록에서\n언제든지 중지하고 삭제할 수 있습니다.",
+                "After consent, this device keeps 28 days of sign-in, story, combat, menu, equipment, summon, building, quest, currency and ad reward totals. Nothing is sent off-device. Stop and delete from Plaza records anytime.");
+            void Choice(string id,float x,string title,bool accept){
+                var face=Layer(id,panel,accept?Honey:Ivory,267,76,-157,25);
+                face.rectTransform.anchoredPosition+=Vector2.right*x;
+                face.raycastTarget=true;
+                var b=face.gameObject.AddComponent<Button>();b.targetGraphic=face;
+                Label(face.rectTransform,"Title",24,0,258,64,Rich).text=title;
+                b.onClick.AddListener(()=>{
+                    if(accept)PlayJournal.Enable();
+                    stats.interactable=button.interactable=true;
+                    Destroy(shade.gameObject);Prompt(false);
+                });
+                if(!accept && EventSystem.current)EventSystem.current.SetSelectedGameObject(face.gameObject);
+            }
+            Choice("KeepOff",-144,Copy("꺼두기","Keep off"),false);
+            Choice("AcceptStats",144,Copy("동의하고 켜기","Enable"),true);
+        }
+        RectTransform page;
+        int turn;
+
+        void Update()
+        {
+            Layout();
+            if(page)FitPage();
+        }
+
+        void FitPage()
+        {
+            var safe=Screen.safeArea;
+            float unit=canvas.rect.height/Mathf.Max(1,Screen.height);
+            page.localScale=Vector3.one*(unit*Mathf.Min(safe.width/720,safe.height/1280));
+            page.anchoredPosition=(safe.center-new Vector2(Screen.width,Screen.height)*.5f)*unit;
+        }
+
+        void StoryButton(string id,string title,float x,float y,int width,int direction)
+        {
+            bool primary=direction==1;
+            var face=Layer(id,page,primary?Honey:new Color32(36,52,82,255),width,84,y,32);
+            face.rectTransform.anchoredPosition=new Vector2(x,y);
+            face.raycastTarget=true;
+            var control=face.gameObject.AddComponent<Button>();
+            control.targetGraphic=face;
+            control.onClick.AddListener(()=>{if(turn==0)turn=direction;});
+            var titleLabel=Label(face.rectTransform,"Caption",28,0,width-20,74,primary?Rich:Ivory);
+            titleLabel.text=title;
+            titleLabel.raycastTarget=false;
+            if(primary && EventSystem.current)EventSystem.current.SetSelectedGameObject(face.gameObject);
+        }
+
+        // Crop the original illustrations around a focal point measured from the top left.
+        RectTransform Frame(float y,float height,Texture2D art,float x,float top,float span,string line,bool speech=false)
+        {
+            var edge=Layer("Frame",page,Ivory,666,height+6,y,0).rectTransform;
+            var photo=UiKit.Rect("Art",edge).gameObject.AddComponent<RawImage>();
+            photo.rectTransform.sizeDelta=new Vector2(660,height);
+            photo.texture=art;
+            float h=span*art.width*height/(660*art.height);
+            photo.uvRect=new Rect(Mathf.Clamp(x-span/2,0,1-span),Mathf.Clamp(1-top-h/2,0,1-h),span,h);
+            var box=Layer("Dialogue",edge,speech?Ivory:new Color32(9,21,46,240),speech?460:636,68,
+                (speech?1:-1)*(height/2-46),speech?32:4).rectTransform;
+            if(speech)box.anchoredPosition+=Vector2.left*84;
+            Label(box,"Line",26,0,box.sizeDelta.x-22,60,speech?Rich:Ivory).text=line;
+            return edge;
+        }
+
+        void DrawStory(int number)
+        {
+            bool first=number==1;
+            var heading=Label(page,"Chapter",32,562,first?430:620,70,Honey);
+            if(first)heading.rectTransform.anchoredPosition+=Vector2.left*100;
+            heading.text=first?
+                Copy("01   사라진 종소리","01   The Silent Bell"):Copy("02   첫 번째 의뢰","02   The First Request");
+            if(first)
+            {
+                StoryButton("StorySkip",Copy("건너뛰기","Skip"),237,562,180,2);
+                Frame(342,308,EntryContent.Get<Texture2D>("PlazaSpring"),.5f,.56f,1,
+                    Copy("매일 아침, 일곱 종이 광장을 깨웠다.","Each morning, seven bells woke the plaza."));
+                Frame(28,274,dawn,.64f,.38f,.39f,
+                    Copy("그날은 여섯 번에서 멈췄다.","That day, the bells stopped at six."));
+                var ruins=Frame(-322,382,EntryContent.Get<Texture2D>("PlazaRuins"),.5f,.56f,1,
+                    Copy("“광장이… 어디 갔지?”","“Where did the plaza go?”"),true);
+                var cat=UiKit.Rect("Builder",ruins).gameObject.AddComponent<RawImage>();
+                cat.texture=EntryContent.Get<Texture2D>("PlazaCrew");
+                cat.uvRect=new Rect(0,0,.33f,.49f);
+                cat.rectTransform.sizeDelta=new Vector2(252,250);
+                cat.rectTransform.anchoredPosition=new Vector2(175,-58);
+            }
+            else
+            {
+                Frame(354,284,dawn,.265f,.55f,.38f,
+                    Copy("“지도엔 아직 광장이 있어!”","“It’s still on the map!”"),true);
+                var map=Frame(53,272,dawn,.266f,.59f,.115f,
+                    Copy("지도 위, 보석 세 개가 한 줄로 빛났다.","Three gems lit up in a row on the map."));
+                for(int i=-1;i<=1;i++)
+                {
+                    var gem=Layer("Gem",map,Ivory,76,76,36,10).rectTransform;
+                    gem.anchoredPosition+=Vector2.right*(i*130);
+                    gem.localRotation=Quaternion.Euler(0,0,45);
+                    Layer("Sapphire",gem,new Color32(26,119,222,255),66,66,0,9);
+                    Layer("Facet",gem,new Color32(74,225,255,255),44,44,4,7);
+                    Layer("Spark",gem,Color.white,14,14,17,6);
+                }
+                Frame(-307,412,dawn,.5f,.641f,1,
+                    Copy("“성문으로 가자! 마지막 종을 울리러!”","“To the gate! Let’s ring the last bell!”"));
+                StoryButton("StoryBack",Copy("이전","Back"),-222,-576,204,-1);
+            }
+            StoryButton(first?"StoryNext":"StoryFinish",first?Copy("다음   ›","Next   ›"):Copy("원정 광장으로","Enter the plaza"),
+                first?0:110,-576,first?500:416,1);
+        }
+
+        async Task ReadStory(int number,CancellationToken token)
+        {
+            var curtain=UiKit.Panel("Prologue",canvas,Navy,0);
+            UiKit.Fill(curtain.rectTransform);
+            curtain.raycastTarget=true;
+            dock.gameObject.SetActive(false);
+            try
+            {
+                while(number<=2)
+                {
+                    turn=0;
+                    page=UiKit.Rect("StoryPage",curtain.rectTransform);
+                    page.sizeDelta=new Vector2(720,1280);
+                    FitPage();
+                    DrawStory(number);
+                    PlayJournal.Reach(PlayJournal.First.Story);
+                    while(turn==0)await Awaitable.NextFrameAsync(token);
+                    number+=turn;
+                    if(number>2)PlayJournal.Reach(PlayJournal.First.StoryDone,turn==2);
+                    PlayerPrefs.SetInt(StoryKey,number);
+                    PlayerPrefs.Save();
+                    page.gameObject.SetActive(false);
+                    Destroy(page.gameObject);
+                    page=null;
+                }
+            }
+            finally
+            {
+                if(curtain)Destroy(curtain.gameObject);
+                if(dock)dock.gameObject.SetActive(true);
+            }
+        }
 
         void Start()
         {
@@ -162,6 +322,12 @@ namespace SevenBells
         {
             busy=false;
             bool known=ExpeditionProfile.HasLocalSave;
+            bool offer=!known && !failed;
+            stats.gameObject.SetActive(offer);
+            stats.interactable=!PlayJournal.Enabled;
+            statsLabel.text=PlayJournal.Enabled?Copy("플레이 통계 · 켜짐","Statistics on"):Copy("플레이 통계 · 꺼짐  ›","Statistics off  ›");
+            action.anchoredPosition=Vector2.up*(offer?53:0);
+            note.rectTransform.anchoredPosition=Vector2.up*(offer?-18:-69);
             progress.gameObject.SetActive(false);
             note.gameObject.SetActive(true);
             action.gameObject.name=failed?"RetryEntry":"GuestLogin";
@@ -186,6 +352,8 @@ namespace SevenBells
         {
             if(busy)return;
             busy=true;
+            stats.gameObject.SetActive(false);
+            if(!ExpeditionProfile.HasLocalSave)PlayJournal.Reach(PlayJournal.First.Guest);
             action.gameObject.SetActive(false);
             note.gameObject.SetActive(false);
             progress.gameObject.SetActive(true);
@@ -196,11 +364,17 @@ namespace SevenBells
                 Report(0,Copy("게임 준비 중","Starting up"));
                 await Awaitable.NextFrameAsync(token);
                 await EntryContent.Prepare(Report,token);
+                PlayJournal.Reach(PlayJournal.First.Files);
                 if(!Application.CanStreamedLevelBeLoaded("Main"))throw new InvalidOperationException("Missing Main scene.");
                 problem=Copy("저장 기록을 열 수 없습니다. 기기 저장 공간을 확인해 주세요.","Unable to open your save. Check free space on this device.");
                 Report(.8f,Copy("게스트 로그인 중","Signing in as guest"));
                 await Awaitable.NextFrameAsync(token);
+                // Load creates the expedition save. Persist a pending page before that first write.
+                if(!ExpeditionProfile.HasLocalSave)PlayerPrefs.SetInt(StoryKey,1);
                 GuestSession.SignIn();
+                PlayJournal.Reach(PlayJournal.First.Login);
+                int number=PlayerPrefs.GetInt(StoryKey,3);
+                if(number==1 || number==2)await ReadStory(number,token);
                 problem=Copy("광장을 열 수 없습니다. 설치 상태를 확인해 주세요.","The plaza could not open. Check your installation.");
                 string opening=Copy("원정 광장으로 이동 중","Entering the plaza");
                 var scene=SceneManager.LoadSceneAsync("Main");
@@ -222,6 +396,7 @@ namespace SevenBells
             catch(Exception e)
             {
                 if(token.IsCancellationRequested)return;
+                PlayJournal.EntryFailed();
                 Debug.LogError("Entry failed: "+e.GetType().Name);
                 note.text=problem;
                 Prompt(true);

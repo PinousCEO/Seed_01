@@ -1,0 +1,246 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Bells · 물수제비 여울</title>
+<style>
+@font-face {
+  font-family:Guild;
+  src:url("Codex_01/Assets/SevenBells/Resources/NotoSansKR-SemiBold.ttf") format("truetype");
+  font-weight:600;
+  font-display:swap;
+}
+* {box-sizing:border-box}
+:root {
+  --menu:url("Codex_01/Assets/SevenBells/Resources/BellMenu.png");
+  --hud:url("Codex_01/Assets/SevenBells/Resources/BellHud.png");
+  --navy:#102f68;
+  --height:clamp(458px,calc(100svh - 124px),1120px);
+}
+body {
+  margin:0; font:600 16px/1.35 Guild,"Malgun Gothic",sans-serif;
+  color:#53351f; background:#68b9e2; text-rendering:optimizeLegibility;
+}
+body::before {
+  content:""; position:fixed; inset:0; z-index:-1;
+  background:linear-gradient(90deg,rgba(21,49,66,.19),transparent 78%),
+             url("Preview/Brook.png") center / 100% 100% no-repeat;
+}
+button,a {font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent}
+button {border:none; padding:0; background:none}
+:focus-visible {outline:3px solid #fff; box-shadow:0 0 0 6px #2357b2; outline-offset:1px}
+main {display:grid; grid-template-columns:35% 30% 35%; align-items:center;
+  min-height:100vh; min-height:100svh; padding:20px 0; justify-items:center}
+aside {width:min(29vw,48svh,530px); margin-right:1vw; container-type:inline-size; position:relative; z-index:1}
+.art {display:block; background-repeat:no-repeat; pointer-events:none}
+.logo {width:81%; aspect-ratio:743/442; margin:0 auto -6%; position:relative; z-index:2;
+  filter:drop-shadow(0 5px 4px #15396755)}
+.journal {position:relative; isolation:isolate; padding:13% 12% 11%; text-align:center; filter:drop-shadow(0 9px 11px #2b140e55)}
+.paper,.face {position:absolute; inset:0; z-index:-1}
+.eyebrow {color:#996030; display:flex; align-items:center; gap:3cqw; justify-content:center; font-size:3.8cqw}
+.eyebrow::before,.eyebrow::after {content:""; height:1px; background:#dfb468; width:13cqw}
+h1 {margin:.6cqw 0 4cqw; letter-spacing:-.06em; color:var(--navy); font-size:7.6cqw; font-weight:900}
+nav {display:grid; gap:1.7cqw}
+nav button {position:relative; isolation:isolate; display:flex; align-items:center; padding:0 6cqw 0 4.5cqw;
+  width:100%; border-radius:6cqw; height:16.6cqw; gap:3.5cqw; font-size:5.2cqw; letter-spacing:-.045em; text-align:left;
+  text-shadow:0 1px #fff9; transition:transform .14s,filter .14s}
+nav button::after {content:""; width:1.8cqw; height:1.8cqw; transform:rotate(45deg); margin-left:auto;
+  border:solid currentColor; border-width:2px 2px 0 0; opacity:.66}
+nav .icon {width:13cqw; height:11.8cqw; filter:drop-shadow(0 1px 1px #42171044)}
+nav button[aria-current] {color:#fff; text-shadow:0 2px 2px #051e69; transform:scale(1.055)}
+nav button[aria-current]::after {color:#ffdc6a; opacity:1}
+.note {margin:4cqw auto 1cqw; font-size:3.55cqw; color:#776152; letter-spacing:-.025em}
+.stage {display:grid; justify-items:center; gap:19px; width:max-content}
+.frame {position:relative; isolation:isolate; touch-action:pan-y pinch-zoom; border-radius:12px;
+  box-shadow:0 0 0 3px #432411,0 0 0 5px #ffc54e,0 0 0 7px #875220,0 0 0 9px #ffeb96,
+    0 0 0 11px #432411,0 18px 50px 7px #05283da8; background:#142747; overflow:hidden}
+#screen {display:block; width:auto; height:auto; max-width:30vw; max-height:var(--height)}
+.jump {position:absolute; border-radius:15px}
+.jump:hover,.jump:focus-visible {box-shadow:inset 0 0 0 3px #fff5b0,0 0 14px #ffc139}
+.controls {display:flex; align-items:center; gap:10px; justify-content:center; filter:drop-shadow(0 4px 4px #2b1a1980)}
+.controls button,.controls a {height:48px; display:grid; place-items:center; position:relative; isolation:isolate; transition:transform .14s,filter .14s}
+.controls button {width:48px; border-radius:50%; border:2px solid #79410d;
+  background:linear-gradient(#fffa97 0%,#ffe836 37%,#ffaf00 73%,#fe8506);
+  box-shadow:inset 0 0 0 2px #ffec84,inset 0 -5px #f59012}
+.controls svg {width:22px; height:22px; stroke:#743409; stroke-width:3.4; fill:none; stroke-linecap:round; stroke-linejoin:round}
+.controls a {display:flex; justify-content:center; padding:0 20px; gap:10px; min-width:204px; border-radius:18px;
+  text-decoration:none; color:#fff; font-size:16px; text-shadow:0 1px 2px #011f76}
+.controls a svg {stroke:#fff6cf; width:17px; height:17px; stroke-width:2}
+output {white-space:nowrap}
+#error {width:276px; padding:18px; color:white}
+@media (hover:hover) {
+  nav button:hover,.controls button:hover,.controls a:hover {filter:brightness(1.09); transform:translateY(-2px) scale(1.034)}
+}
+button:active,.controls a:active {transform:scale(.97)}
+@media (min-aspect-ratio:21/10) {body::before {background-size:cover; background-position:center 54%}}
+@media (max-aspect-ratio:7/5) and (min-width:901px) {
+  main {grid-template-columns:42% 36% 22%}
+  aside {width:35vw}
+  #screen {max-width:34vw}
+  body::before {background-size:cover; background-position:86% center}
+}
+@media (max-width:900px), (max-aspect-ratio:1/1) {
+  :root {--height:clamp(324px,calc(100svh - 235px),1010px)}
+  body::before {background:linear-gradient(#12325930,#0b305981),url("Preview/Brook.png") 78% center / cover}
+  main {display:flex; flex-direction:column; justify-content:center; padding:8px 12px 14px; gap:18px}
+  aside {display:flex; flex-wrap:wrap; justify-content:center; align-items:center; margin:0; width:min(100%,490px)}
+  .logo {position:absolute; width:min(30%,110px); left:2%; top:0; margin:0}
+  .journal {width:100%; padding:0; filter:none}
+  .paper,.note,.eyebrow::before,.eyebrow::after,nav button::after {display:none}
+  .eyebrow,h1 {color:white; margin:0 0 0 33%; text-shadow:0 2px 3px #072962,0 0 6px #03205f}
+  .eyebrow {font-size:13px; padding-top:5px}
+  h1 {font-size:23px; margin-bottom:17px}
+  nav {display:flex; gap:5px; justify-content:center}
+  nav button {width:17.5%; max-width:65px; height:47px; padding:0; justify-content:center; border-radius:14px}
+  nav .icon {width:37px; height:33px}
+  nav .face {background-size:100% 100%!important; border-radius:14px; border:2px solid #683009;
+    box-shadow:inset 0 0 0 2px #ffd474, inset 0 4px 0 #fff4ad,0 2px 2px #643009bb;
+    background-image:linear-gradient(#fff9df,#edce94)!important}
+  nav button[aria-current] .face {background-image:linear-gradient(#15aeff,#042bb2)!important}
+  nav .text {display:none}
+  nav button[aria-current] {transform:scale(1.09)}
+  #screen {max-width:calc(100vw - 50px)}
+  .stage {gap:18px}
+  .controls {gap:7px}
+  .controls button {width:43px; height:43px}
+  .controls a {min-width:0; padding:0 14px; font-size:14px; height:43px}
+}
+@media (max-width:365px) {
+  h1 {font-size:20px}
+  nav .icon {width:34px; height:30px}
+  .controls a {font-size:13px; padding:0 10px}
+  .controls button {width:39px;height:39px}
+}
+@media (orientation:landscape) and (max-height:590px) and (min-width:640px) {
+  main {display:grid; grid-template-columns:39% 33% 28%; padding:10px 0; gap:0}
+  aside {display:block; width:48svh; margin:0}
+  .logo {position:static; width:80%; margin:0 auto -4%}
+  .eyebrow,.note {display:none}
+  h1 {margin:0 0 2cqw; color:var(--navy); font-size:7cqw; text-shadow:none}
+  .paper,nav .text {display:block}
+  .journal {padding:16% 11%}
+  nav {display:grid; gap:1cqw}
+  nav button {height:18cqw; width:78cqw; max-width:none; justify-content:flex-start; padding-left:4cqw; font-size:5.8cqw}
+  nav .face {border-radius:3cqw}
+  nav .icon {width:14cqw; height:13cqw}
+  .stage {gap:13px}
+  #screen {max-height:calc(100svh - 78px); max-width:31vw}
+  .controls {gap:4px}
+  .controls button {width:36px;height:36px}
+  .controls a {font-size:12px; height:36px; min-width:130px; padding:0 8px; gap:4px}
+}
+@media (prefers-reduced-motion:reduce) {nav button,.controls button,.controls a {transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <aside>
+    <div class="art logo" role="img" aria-label="Seven Bells"></div>
+    <div class="journal">
+      <i class="art paper"></i>
+      <div class="eyebrow">제 1장</div>
+      <h1>물수제비 여울</h1>
+      <nav aria-label="게임 캡처 선택"></nav>
+      <p class="note">원정 플레이 화면 미리보기</p>
+    </div>
+  </aside>
+  <section class="stage" aria-label="Unity 플레이 캡처">
+    <div class="frame">
+      <img id="screen" alt="원정 전투" src="작업기록/2026-12-22/spring/Battle.png">
+      <div id="jumps"></div>
+      <p id="error" hidden>캡처를 찾지 못했습니다. 저장소 안의 index.html을 열어 주세요.</p>
+    </div>
+    <div class="controls">
+      <button id="prev" aria-label="이전 화면" title="이전 화면 (←)"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <a id="original" target="_blank" rel="noopener" aria-label="원본을 새 탭에서 열기" title="원본 크기로 보기">
+        <i class="art face"></i><output aria-live="polite"></output>
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-8 8m-2-7H5v14h14v-5"/></svg>
+      </a>
+      <button id="next" aria-label="다음 화면" title="다음 화면 (→)"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </section>
+</main>
+<script>
+  // Use the same transparent game atlases as BellArt.cs. Coordinates start at top left.
+  function sprite(element,[x,y,w,h],sheet='menu') {
+    element.style.backgroundImage='var(--'+sheet+')';
+    element.style.backgroundSize=(153600/w)+'% '+(102400/h)+'%';
+    element.style.backgroundPosition=(100*x/(1536-w))+'% '+(100*y/(1024-h))+'%';
+  }
+  const ivory=[747,351,740,158], blue=[747,189,740,157];
+  sprite(document.querySelector('.logo'),[392,566,743,442],'hud');
+  sprite(document.querySelector('.paper'),[19,10,686,998]);
+  sprite(document.querySelector('#original .face'),blue);
+  const scenes = [
+    ['First','첫 라운드',[711,520,257,207]],
+    ['Battle','원정 전투',[996,522,251,213]],
+    ['Hit','성문 피격',[1274,534,234,198]],
+    ['Defeat','패배 후 재도전',[708,737,265,252]],
+    ['Town','야영지 이어하기',[978,747,283,249]]
+  ];
+  const paths = scenes.map(([id])=>'작업기록/2026-12-22/spring/'+id+'.png');
+  const links = {
+    Defeat:[['원정 본부로',4,13,70.4,30.5,6],['9라운드 재도전',1,46,70.4,41,6]],
+    Town:[['9라운드 이어하기',1,13,48.5,74,5.2],['새로 출발',0,13,59.8,74,5.3],['닫기',3,13,66.4,74,5.3]]
+  };
+  const picture=document.querySelector('#screen');
+  const jumps=document.querySelector('#jumps');
+  const nav=document.querySelector('nav');
+  const error=document.querySelector('#error');
+  let current=1;
+  const buttons=scenes.map(([,name,crop],i)=>{
+    const button=document.createElement('button');
+    button.innerHTML='<i class="art face"></i><i class="art icon"></i><span class="text"></span>';
+    button.setAttribute('aria-label',name);
+    button.title=name;
+    button.querySelector('.text').textContent=name;
+    sprite(button.querySelector('.icon'),crop);
+    button.onclick=()=>show(i);
+    nav.append(button);
+    return button;
+  });
+  function show(index) {
+    current=(index+scenes.length)%scenes.length;
+    const [id,name]=scenes[current];
+    error.hidden=true;
+    picture.src=paths[current];
+    picture.alt=name+' 플레이 캡처';
+    document.querySelector('#original').href=paths[current];
+    document.querySelector('output').textContent=(current+1)+' / '+scenes.length+'  ·  '+name;
+    buttons.forEach((button,i)=>{
+      if(current===i)button.setAttribute('aria-current','true');
+      else button.removeAttribute('aria-current');
+      sprite(button.querySelector('.face'),i===current?blue:ivory);
+    });
+    jumps.replaceChildren();
+    for(const [label,target,x,y,w,h] of links[id]||[]){
+      const button=document.createElement('button');
+      button.className='jump';
+      button.setAttribute('aria-label',label+' 화면 보기');
+      button.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%';
+      button.onclick=()=>show(target);
+      jumps.append(button);
+    }
+  }
+  picture.onerror=()=>{error.hidden=false;jumps.replaceChildren()};
+  document.querySelector('#next').onclick=()=>show(current+1);
+  document.querySelector('#prev').onclick=()=>show(current-1);
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='ArrowLeft')show(current-1);
+    if(e.key==='ArrowRight')show(current+1);
+  });
+  const frame=document.querySelector('.frame');
+  let start;
+  frame.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  frame.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    start=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)show(current+(dx<0?1:-1));
+  },{passive:true});
+  show(current);
+</script>
+</body>
+</html>

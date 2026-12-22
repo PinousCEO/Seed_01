@@ -164,7 +164,7 @@ namespace SevenBells
                 return;
             }
             if(overlay)ClosePlazaDialog();
-            if(upgrade!=null)PlayJournal.Shortage(upgrade.uid);
+            if(upgrade!=null)PlayJournal.Shortage(upgrade.uid,mode);
             ExpeditionEntry.UpgradeItem=upgrade?.uid??0;
             dungeonFilter=DungeonFilter.All;
             dungeonScroll=1;
@@ -250,7 +250,7 @@ namespace SevenBells
                 BookAction(card,"CanalCard","이번 주 기념 엽서",ShowCanalCard);
                 BookAction(card,"CanalWear","광장 장식 보기",()=>ReopenJournal(0),false);
             }
-            else BookAction(card,"WorkCanal","원정 시작",()=>{ClosePlazaDialog();Depart(0);});
+            else BookAction(card,"WorkCanal",profile.Trail==null?"원정 시작":"원정 이어하기",()=>{ClosePlazaDialog();StartExpedition();});
         }
         void FestivalList(GuildPostcard card)
         {

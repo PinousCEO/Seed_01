@@ -29,6 +29,7 @@ namespace SevenBells
         static readonly Color[] Colors = {new Color(1,.44f,.19f),new Color(.33f,.95f,1),new Color(.93f,.46f,1),new Color(.35f,.94f,.44f),new Color(1,.82f,.33f)};
         float breachDistance = 1.1f;
         Vector3 GatePoint(int lane) => CellPoint(lane) - (CellPoint(lane + BellBattle.Columns) - CellPoint(lane)) * breachDistance;
+        Vector3 GateCenter => (GatePoint(0)+GatePoint(BellBattle.Columns-1))*.5f;
         readonly Dictionary<Foe,Actor> actors = new Dictionary<Foe,Actor>();
         readonly List<Foe> removedFoes = new List<Foe>();
         readonly List<Actor> departing = new List<Actor>();
@@ -246,6 +247,7 @@ namespace SevenBells
         }
         void OnDestroy()
         {
+            DisposeTreasure();
             if(observed!=null)observed.FoeStruck-=OnStrike;
             if(impactGrid)Destroy(impactGrid);
             if(impactInk)Destroy(impactInk);
@@ -422,8 +424,7 @@ namespace SevenBells
             {
                 if(id==47)
                 {
-                    var gateOnly=GatePoint(fallback%BellBattle.Columns);
-                    Vfx.Spells.Cast(element,10,gateOnly,gateOnly,size,0,0,true);
+                    Vfx.Spells.Cast(element,10,GateCenter,GateCenter,size,0,0,true);
                     sound.Contact(fallback);
                 }
                 if(contact!=null)await contact(-1);
@@ -552,7 +553,7 @@ namespace SevenBells
                 if(i==0){
                     sound.Contact(first);
                     // 신성 보호막: the shield comes to stand at the gate.
-                    if(id==47)Vfx.Spells.Cast(element,10,gate,gate,size,0,0,true);
+                    if(id==47)Vfx.Spells.Cast(element,10,GateCenter,GateCenter,size,0,0,true);
                 }
                 if(contact!=null)await contact(i);
             }

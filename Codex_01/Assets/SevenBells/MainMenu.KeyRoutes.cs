@@ -56,9 +56,8 @@ namespace SevenBells
 
                 var amount=HallLabel("KeyReward",footer,reward,23,practice?HallMuted:MapInk);
                 UiKit.Place(amount.rectTransform,Vector2.zero,Vector2.one,new Vector2(22,0),new Vector2(-157,0));
-                RectTransform caption=null;
                 if(profile.TripGate(trip) is JourneyFeature gate && !profile.HasAccess(gate))
-                    caption=CoverLocked(card,gate,title);
+                    CoverLocked(card,gate,title);
                 else
                 {
                     var name=HallLabel("DestinationName",art,title,37,Cream);
@@ -71,7 +70,7 @@ namespace SevenBells
                     if(leaving || overlay || MenuTileWipe.Playing)return;
                     if(trip==Trip.Cache && profile.Town.day!=day){Refresh();return;}
                     if(profile.TripGate(trip) is JourneyFeature required && !profile.HasAccess(required)){
-                        ShowLocked(required,caption);
+                        ShowJourney(required);
                         return;
                     }
                     if(trip==Trip.Tower)profile.ReadLesson(JourneyFeature.Tower);

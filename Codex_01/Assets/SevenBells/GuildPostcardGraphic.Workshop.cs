@@ -4,6 +4,101 @@ namespace SevenBells
 {
     internal sealed partial class GuildPostcardGraphic
     {
+        static Vector2 Spoke(int i,int count)
+        {
+            float a=i*2*Mathf.PI/count;
+            return new Vector2(Mathf.Sin(a),Mathf.Cos(a));
+        }
+
+        // Hit targets and the inlaid lines share normalized positions in the available space.
+        static readonly Vector2[] WeaponAnchors={new(.5f,1),new(1,.62f),new(.76f,0),new(.24f,0),new(0,.62f)};
+        static readonly Vector2[] JewelryAnchors={new(0,1),new(1,1),new(.5f,0)};
+        internal static Vector2 SocketAnchor(int i,int count)=>(count==3?JewelryAnchors:WeaponAnchors)[i];
+        internal static Vector2 WheelHub(int count)=>Vector2.up*(count==3?52:-38);
+        internal static float HubScale(float height)=>1+.28f*Mathf.InverseLerp(180,390,height);
+
+        void WorkshopWheel(int count)
+        {
+            var c=bounds.center+WheelHub(count);
+            Color dark=new Color32(14,25,39,225),gold=new Color32(249,204,125,255);
+            Disc(bounds.center,bounds.width*.91f,bounds.height*1.32f,dark,new Color32(12,20,35,0),64);
+            Vector2 Point(int i)=>Rect.NormalizedToPoint(bounds,SocketAnchor(i%count,count));
+            for(int i=0;i<count;i++){
+                Vector2 a=Point(i),b=Point(i+1);
+                Quad(c,a,b,c,new Color32(17,54,62,205),new Color32(17,32,47,145));
+            }
+            for(int i=0;i<count;i++){
+                Vector2 a=Point(i),b=Point(i+1),delta=b-a;
+                Vector2 n=new Vector2(-delta.y,delta.x).normalized;
+                Line(a,b,7,dark);
+                Line(a,b,3,gold);
+                Line(a-n*8,b-n*8,1.5f,Brass);
+                Line(a,c,2,new Color32(252,213,148,130));
+                var p=(a+b)*.5f;
+                if((p-c).sqrMagnitude<65*65)continue;
+                Disc(p,9,9,dark,dark,8);
+                Disc(p,6,6,Paper,gold,4);
+                for(int k=-2;k<=2;k++){
+                    if(k==0)continue;
+                    var q=p+delta.normalized*(k*14);
+                    Disc(q,2,2,gold,Brass,8);
+                }
+            }
+            float scale=HubScale(bounds.height);
+            Disc(c,65*scale,65*scale,new Color32(245,189,91,155),new Color32(255,197,104,0));
+            Disc(c,46*scale,46*scale,new Color32(42,108,107,255),new Color32(10,37,54,255));
+            Ring(c,46*scale,3,gold);Ring(c,40*scale,1,Brass);
+        }
+
+        void SocketFace(bool selected)
+        {
+            var c=bounds.center;
+            float r=bounds.height*.5f;
+            Color edge=new Color32(33,23,31,255),gold=new Color32(255,188,66,255);
+            Color light=selected?new Color32(255,248,184,255):new Color32(255,225,164,255);
+            Color rim=selected?gold:new Color32(172,109,55,255);
+            Color baseInk=new Color32(15,30,44,255);
+            if(selected)Disc(c,r*1.42f,r*1.42f,gold,new Color32(255,166,21,0));
+            void Hex(float size,float y,Color center,Color outside){
+                var p=c+Vector2.up*y;
+                for(int i=0;i<6;i++)
+                    Quad(p,p+size*Spoke(i,6),p+size*Spoke(i+1,6),p,center,outside);
+            }
+            Hex(r,-4,edge,edge);
+            Hex(r,0,edge,edge);
+            for(int i=0;i<6;i++){
+                var a=Spoke(i,6);var b=Spoke(i+1,6);
+                var tint=Color.Lerp(rim,light,.5f+(a.y+b.y)*.32f);
+                Quad(c+a*(r-11),c+a*(r-3),c+b*(r-3),c+b*(r-11),rim,tint);
+            }
+            Hex(r-9,0,edge,edge);
+            Hex(r-12,0,ink,selected?light:ink);
+            Hex(r-15,0,Color.Lerp(baseInk,ink,selected ? .60f : .36f),baseInk);
+            var jewel=c+Vector2.down*(r-10);
+            Disc(jewel,9,9,edge,edge,4);
+            Disc(jewel,6,6,Paper,ink,4);
+        }
+
+        void SpellHalo()
+        {
+            var c=bounds.center;
+            float r=bounds.width*.5f;
+            Color light=new Color32(255,231,158,226),fade=new Color32(ink.r,ink.g,ink.b,0);
+            Disc(c,r,r,ink,fade,64);
+            Ring(c,r*.69f,2,light,64);
+            Ring(c,r*.74f,1.5f,ink,64);
+            for(int i=0;i<36;i++){
+                var a=Spoke(i,36);var side=new Vector2(-a.y,a.x);
+                var p=c+a*r*.72f;
+                var length=i%6==0?.27f:i%3==0?.18f:.093f;
+                Quad(p-side*3,p+a*(r*length),p+a*(r*length),p+side*3,light,fade);
+                if(i%6==0){
+                    Line(c+a*r*.68f,c+Spoke(i+12,36)*r*.68f,1.5f,light);
+                    Disc(p,6,6,Paper,Brass,4);
+                }
+            }
+        }
+
         // A pair of iron leaves under the stone arch. All dimensions follow the room illustration.
         void FurnaceDoors()
         {

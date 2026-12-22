@@ -79,17 +79,23 @@ namespace SevenBells
             wallet[index] = (cell, icon.rectTransform, number);
         }
 
-        int lastGold,lastStones,lastKeys;
+        int lastGold,lastStones,lastKeys,lastPasses;
         bool walletShown;
-        void RefreshWallet()=>RepaintWallet(false);
-        void RepaintWallet(bool keyInFlight)
+        void RefreshWallet()=>RepaintWallet(true);
+        void RepaintWallet(bool feedback)
         {
-            if(walletShown){
-                if(lastGold!=profile.Gold)WalletFeedback(0,profile.Gold>lastGold);
-                if(lastStones!=profile.Stones)WalletFeedback(1,profile.Stones>lastStones,.055f);
-                if(lastKeys!=profile.Keys && !keyInFlight)WalletFeedback(2,profile.Keys>lastKeys);
+            FinishOrderFlight();
+            int passes=Belfry.Passes;
+            if(walletShown && feedback){
+                if(profile.Gold<lastGold)WalletFeedback(0,false);
+                if(profile.Stones<lastStones)WalletFeedback(1,false,.055f);
+                if(profile.Keys<lastKeys)WalletFeedback(2,false);
+                var before=new SupplyAmounts(lastGold,lastStones,lastKeys);
+                if((profile.Wallet-before).Any || passes>lastPasses)
+                    QueueGain(before,lastPasses);
             }
             walletShown=true;
+            lastPasses=passes;
             lastGold=profile.Gold;lastStones=profile.Stones;lastKeys=profile.Keys;
             wallet[0].amount.text = profile.Gold.ToString("N0");
             wallet[1].amount.text = profile.Stones.ToString("N0");
@@ -188,117 +194,100 @@ namespace SevenBells
             BuildTools();
         }
 
+        GuildPostcard BeginDetail()
+        {
+            ledgerOpener=EventSystem.current?EventSystem.current.currentSelectedGameObject:null;
+            if ((!ledgerOpener || !ledgerOpener.activeInHierarchy) && tab==Page.Expedition)
+                ledgerOpener=plazaMenu.gameObject;
+            return OpenMenuPostcard();
+        }
+
+        GuildPostcard OpenDetail(string title,string location,Texture2D picture)
+        {
+            var card=BeginDetail();
+            card.Header(picture ? picture : GameContent.Load<Texture2D>("Watermill/GuildUI/Plaza"),
+                location,title,GuildPostcard.Edition.Route,false);
+            card.Space(20);
+            return card;
+        }
+
+        void FinishDetail(GuildPostcard card)
+        {
+            card.Space(16);
+            card.TearLine();
+            card.Space(16);
+            var close=card.Dismiss(card.Row("Bottom",76));
+            close.onClick.AddListener(DismissPlaza);
+            card.Finish(close);
+        }
+
         void ShowDestination()
         {
-            int region = profile.Region;
+            if(overlay || leaving)return;
+            int region=profile.Region;
             int reward=region>=profile.AugmentProgress?ExpeditionProfile.FirstClearAccessory(region):-1;
-            bool previous=region>0, next=region<profile.Unlocked;
-            const float infoTop=297;
-            float contentBottom=infoTop+40+(reward>=0?50:0)+(previous||next?74:0);
-            var panel = PlazaDialog(RaidCodex.Routes[region], contentBottom+122, destinations[region], largeMap:true);
-            if (!panel) return;
-            var chapter=UiKit.Label("Chapter",panel,font,26,Cream,TextAnchor.MiddleCenter);
-            FromTop(chapter.rectTransform,32,32,infoTop,40);
-            chapter.text=$"{region+1}장   ·   {RaidCodex.Rounds(region)}라운드";
+            var c=OpenDetail(RaidCodex.Routes[region],$"원정 지역   ·   {region+1}장",destinations[region]);
+            ledgerOpener=destinationShortcut;
+            int rounds=RaidCodex.Rounds(region);
+            int best=Mathf.Clamp(profile.Best(region),0,rounds);
+            var progress=c.Row("RouteProgress",56);
+            c.Line(progress,"Rounds",$"총 {rounds}라운드",137,0,270,48,27,GuildPostcard.Ink);
+            c.Line(progress,"Best",best==0?"첫 도전":$"최고 {best}라운드",418,0,270,48,25,GuildPostcard.Jade,TextAnchor.MiddleRight);
             if(reward>=0)
             {
-                var bounty=UiKit.Rect("FirstClearBounty",panel);
-                FromTop(bounty,32,32,infoTop+47,36);
-                var name=UiKit.Label("ItemName",bounty,font,22,Muted);
-                name.text="첫 클리어 · "+EquipmentCodex.Name(reward);
-                float width=Mathf.Min(390,name.preferredWidth+4);
-                Anchor(name.rectTransform,Middle,new Vector2(22,0),new Vector2(width,36));
-                Exhibit(bounty,"FirstClearItem",EquipmentIcon(reward),-(width+8)*.5f,0,36);
+                var bounty=c.Row("FirstClearBounty",82);
+                var plate=GuildPostcard.Plate(bounty,"Reward",0,0,560,76,GuildPostcard.Night,.5f);
+                GuildPostcard.Badge(plate,EquipmentIcon(reward),43,0,58,id:"FirstClearItem");
+                c.Line(plate,"FirstClear","첫 돌파 보상",154,0,148,42,22,GuildPostcard.Warm);
+                c.Line(plate,"ItemName",EquipmentCodex.Name(reward),379,0,316,48,25,Cream,TextAnchor.MiddleRight);
             }
-            void Choose(int target){ClosePlazaDialog();profile.SelectRegion(target);Refresh();ShowDestination();}
-            var top=new Vector2(.5f,1);
-            if(previous)Button(panel,"PreviousRegion","이전 지역",PanelLight,new Vector2(next?-112:0,29-contentBottom),new Vector2(198,58),22,()=>Choose(region-1),top);
-            if(next)Button(panel,"NextRegion","다음 지역",PanelLight,new Vector2(previous?112:0,29-contentBottom),new Vector2(198,58),22,()=>Choose(region+1),top);
+            bool previous=region>0, next=region<profile.Unlocked;
+            if(previous || next)
+            {
+                c.Space(12);
+                var nav=c.Row("ChooseRoute",76);
+                void Link(int target,string id,string caption,int slot)
+                {
+                    var area=previous && next?Half(nav,id+"Slot",slot):nav;
+                    var button=c.Button(area,id,caption,false);
+                    button.onClick.AddListener(()=>{
+                        ClosePlazaDialog();
+                        profile.SelectRegion(target);
+                        Refresh();
+                        ShowDestination();
+                    });
+                }
+                if(previous)Link(region-1,"PreviousRegion","‹  이전 지역",0);
+                if(next)Link(region+1,"NextRegion","다음 지역  ›",1);
+            }
+            FinishDetail(c);
         }
 
         void ShowExpeditionRecords()
         {
-            var ranked = Enumerable.Range(0,RaidCodex.Routes.Length).Where(i=>profile.Best(i)>0)
+            if(overlay || leaving)return;
+            var ranked=Enumerable.Range(0,RaidCodex.Routes.Length).Where(i=>profile.Best(i)>0)
                 .OrderByDescending(i=>profile.Best(i)).ThenBy(i=>i).Take(5).ToArray();
+            var c=OpenDetail("원정 기록","원정 광장",GameContent.Load<Texture2D>("Watermill/GuildUI/Plaza"));
             int yesterday=profile.Village.Yesterday(System.DateTime.Today);
-            float extra=yesterday>0?56:0;
-            float height = 234 + Mathf.Max(1,ranked.Length)*61+extra;
-            var panel = PlazaDialog("원정 기록",height);
-            if (!panel) return;
             if(yesterday>0)
-                PlazaLabel(panel,$"어제 최고   {yesterday/100}장 {yesterday%100}라운드",23,GuildPostcard.Warm,38,-109,426);
-            if (ranked.Length == 0)
-                Text(panel,"아직 돌파 기록이 없습니다.",23,Cream,new Vector2(0,4),TextAnchor.MiddleCenter,480);
-            for (int i=0;i<ranked.Length;i++)
+                c.Section("Yesterday",$"어제 최고   {yesterday/100}장 {yesterday%100}라운드");
+            if(ranked.Length==0)
             {
-                int region = ranked[i];
-                float y = -114-extra-i*61;
-                PlazaLabel(panel,$"{i+1}",22,Gold,38,y,45);
-                PlazaLabel(panel,RaidCodex.Routes[region],24,Cream,90,y,260);
-                var score=Text(panel,$"{profile.Best(region)}라운드",22,Muted,new Vector2(403,y),TextAnchor.MiddleRight,126,TopLeft);
-                FitLine(score,126,40,17);
+                c.Words("Empty",c.Row("NoResults",60),"아직 돌파한 라운드가 없습니다.",26,GuildPostcard.Ink,TextAnchor.MiddleCenter);
+                BookNote(c,"Hint","라운드를 돌파하면 지역별 최고 기록이 여기에 표시됩니다.",58);
             }
-        }
-
-        RectTransform PlazaDialog(string title, float height, Texture2D painting = null, bool largeMap = false)
-        {
-            if (overlay || leaving) return null;
-            ClearExit();
-            ledgerOpener=EventSystem.current?EventSystem.current.currentSelectedGameObject:null;
-            if ((!ledgerOpener || !ledgerOpener.activeInHierarchy) && tab==Page.Expedition)
-                ledgerOpener=plazaMenu.gameObject;
-            var dim = UiKit.Rect("ModalOverlay",root).gameObject.AddComponent<Image>();
-            dim.color=new Color32(17,27,36,185);
-            overlay = dim.rectTransform;
-            UiKit.Fill(overlay);
-            dim.raycastTarget = true;
-            menuContent.interactable = false;
-            menuContent.blocksRaycasts = false;
-
-            var cover=GuildPostcardGraphic.Make("Panel",overlay,GuildPostcardGraphic.Print.Ledger);
-            var panel=cover.rectTransform;
-            const float ledgerWidth=510;
-            Anchor(panel,Middle,Vector2.zero,new Vector2(ledgerWidth,height));
-            panel.localScale=Vector3.one*(GuildPostcard.Width/ledgerWidth);
-            var shadow=cover.gameObject.AddComponent<Shadow>();
-            shadow.effectColor=new Color32(12,22,28,120); shadow.effectDistance=Vector2.down*4;
-
-            int headerHeight=largeMap?270:67;
-            var header=UiKit.Rect(largeMap?"RegionArt":"LedgerBanner",panel);
-            FromTop(header,12,12,10,headerHeight);
-            var art=header.gameObject.AddComponent<RawImage>();
-            if (!painting)
+            for(int i=0;i<ranked.Length;i++)
             {
-                painting=tab switch {
-                    Page.Gear=>SummonFilm.Interior(0), Page.Accessories=>SummonFilm.Interior(1),
-                    Page.Pets=>SummonFilm.Interior(2), Page.Summon=>SummonFilm.Interior(summonPool),
-                    _=>GameContent.Load<Texture2D>("Watermill/GuildUI/Plaza") };
+                int region=ranked[i];
+                var row=c.Row("Record"+i,74);
+                var plate=GuildPostcard.Plate(row,"Rank",30,0,54,54,i==0?GuildPostcard.Jade:GuildPostcard.Night);
+                c.Words("Place",plate,(i+1).ToString(),24,Cream,TextAnchor.MiddleCenter);
+                c.Line(row,"Region",RaidCodex.Routes[region],224,0,298,48,25,GuildPostcard.Ink);
+                c.Line(row,"Best",$"{profile.Best(region)}라운드",467,0,176,48,25,GuildPostcard.Jade,TextAnchor.MiddleRight);
             }
-            art.texture=painting; art.raycastTarget=false;
-            float src=(float)painting.width/painting.height, dst=(ledgerWidth-24)/headerHeight;
-            float w=Mathf.Min(1,dst/src), h=Mathf.Min(1,src/dst);
-            art.uvRect=new Rect((1-w)*.5f,(1-h)*(largeMap?.91f:.54f),w,h);
-            var shade=UiKit.Rect("TitleShade",header).gameObject.AddComponent<CatalogGradient>();
-            shade.postcard=true;shade.raycastTarget=false;UiKit.Fill(shade.rectTransform);
-            var titleText=UiKit.Label("LedgerTitle",header,font,largeMap?39:32,Cream,TextAnchor.MiddleLeft,FontStyle.Bold);
-            titleText.text=title;titleText.resizeTextForBestFit=true;titleText.resizeTextMinSize=22;titleText.resizeTextMaxSize=titleText.fontSize;
-            UiKit.Place(titleText.rectTransform,Vector2.zero,Vector2.right,new Vector2(20,largeMap?14:3),new Vector2(-20,largeMap?71:64));
-            var trim=UiKit.Panel("Foil",header,new Color32(211,179,123,255),0);
-            UiKit.Place(trim.rectTransform,Vector2.zero,Vector2.right,Vector2.zero,Vector2.up*2);
-
-            var seam=GuildPostcardGraphic.Make("Binding",panel,GuildPostcardGraphic.Print.Perforation);
-            UiKit.Place(seam.rectTransform,Vector2.zero,Vector2.right,new Vector2(26,104),new Vector2(-26,106));
-            var face=GuildPostcardGraphic.Make("CloseButton",panel,GuildPostcardGraphic.Print.Dismiss);
-            UiKit.Place(face.rectTransform,Vector2.zero,Vector2.right,new Vector2(32,24),new Vector2(-32,94));
-            face.raycastTarget=true;
-            var close=face.gameObject.AddComponent<Button>();close.targetGraphic=face;
-            var label=UiKit.Label("Caption",face.transform,font,26,GuildTheme.BrassInk,TextAnchor.MiddleCenter,FontStyle.Bold);
-            UiKit.Fill(label.rectTransform,4);label.text="닫기";GuildTheme.CloseLettering(label);
-            GuildPress.Bind(close);
-            GuildMotion.Open(overlay,panel,lastCloseFrame==Time.frameCount);
-            close.onClick.AddListener(PlayMenuTap);close.onClick.AddListener(DismissPlaza);
-            if(EventSystem.current)EventSystem.current.SetSelectedGameObject(close.gameObject);
-            return panel;
+            BookAction(c,"ViewAnalytics","플레이 통계",()=>ReopenJournal(4),false);
+            FinishDetail(c);
         }
 
         void ClosePlazaDialog()
@@ -310,6 +299,7 @@ namespace SevenBells
 
         void ReleaseDialog()
         {
+            FinishOrderFlight();
             ClearLockNotice();
             lastCloseFrame=Time.frameCount;
             ordersOpen=false;

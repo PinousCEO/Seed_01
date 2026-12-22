@@ -63,6 +63,19 @@ namespace SevenBells
             p.WriteTrail(camp);
             var saved=ExpeditionProfile.Load().Trail;
             Expect(saved!=null && saved.Valid && saved.Fork && saved.revived,"checkpoint");
+            void RejectDamaged(Action<Camp> damage,string label)
+            {
+                var damaged=ExpeditionProfile.Load();
+                damage(damaged.Trail);
+                damaged.WriteTrail(damaged.Trail,false);
+                damaged.ReadTrail();
+                Expect(damaged.Trail==null && damaged.Equipped==p.Equipped,"damaged checkpoint "+label);
+            }
+            RejectDamaged(c=>c.board[0]=7,"color");
+            RejectDamaged(c=>c.board[0]=8<<7,"power");
+            RejectDamaged(c=>c.cards[0]=BellCodex.Names.Length,"augment");
+            RejectDamaged(c=>c.kit="null","kit");
+            RejectDamaged(c=>c.kit="{","truncated kit");
             var copy=ExpeditionProfile.FromJson(saved.kit);
             Expect(copy.Trail==null,"recursive checkpoint");
             var other=new BellBattle(copy.Equipped,99,party:copy.Party,profile:copy);
@@ -86,6 +99,50 @@ namespace SevenBells
             }
             Expect(last.OfferRewards().Count==0 && !last.CanReplace(last.OfferRewards()),"all available augments claimed");
             Console.WriteLine("PASS protected first draft, held card, exile, spent tools, empty pool and deterministic checkpoint");
+        }
+        static void RetryFromCamp()
+        {
+            var profile=ExpeditionProfile.FromJson("");
+            var run=new BellBattle(profile.Equipped,18,party:profile.Party,profile:profile);
+            run.AcquireAugment(AugmentUnlocks.FirstDraft[0]);
+            run.hp=43;
+            for(int room=1;room<run.RoundLimit;room++)
+            {
+                var camp=run.Pack(profile.TrailKit(),default,false);
+                camp.choice=camp.Crossroads?2:1;
+                profile.WriteTrail(camp,false);
+                profile.CompleteGate(room,false);
+                var wallet=profile.Wallet;
+                run.LeaveCamp(camp);
+                Expect(!camp.CanRetry(run),"live battle is not a loss");
+                var board=run.board.runes.ToArray();
+                var entryHp=run.hp;
+                run.hp=0;
+                run.board.runes[0]=new Rune(4);
+                var loaded=ExpeditionProfile.Load();
+                var saved=loaded.Trail;
+                Expect(saved!=null && saved.CanRetry(run),"lost round "+(room+1));
+                var kit=ExpeditionProfile.FromJson(saved.kit);
+                var retry=new BellBattle(kit.Equipped,179,party:kit.Party,profile:kit);
+                retry.Unpack(saved);
+                retry.LeaveCamp(saved);
+                Expect(retry.room==room+1 && retry.hp==entryHp && retry.Elite==run.Elite &&
+                    retry.board.runes.SequenceEqual(board) && retry.cards.SetEquals(run.cards) &&
+                    retry.foes.Select(f=>f.hp).SequenceEqual(run.foes.Select(f=>f.hp)) &&
+                    loaded.Wallet.Equals(wallet),"retry state and wallet "+(room+1));
+                run=retry;
+            }
+            Expect(run.FinalRound,"retry guardian");
+            var other=new BellBattle(profile.Equipped,34,party:profile.Party,profile:profile);
+            other.hp=0;
+            Expect(!profile.Trail.CanRetry(other),"unrelated first round");
+            other.StartTrip(Trip.Tower,1);
+            other.room=run.room;other.hp=0;
+            Expect(!profile.Trail.CanRetry(other),"tower loss");
+            profile.WriteTrail(null,false);
+            profile.CompleteGate(run.room,true);
+            Expect(ExpeditionProfile.Load().Trail==null,"victory retires camp");
+            Console.WriteLine("PASS all 19 chapter one retries, elite choices, guardian, wallet and retirement");
         }
         static void Settlement()
         {
@@ -407,7 +464,7 @@ namespace SevenBells
         internal static void Run()
         {
             PlayerPrefs.StartTest();
-            Shapes();CampAndDraft();Settlement();Receipts();TripRewards();TownGrowth();StoreTransactions();
+            Shapes();CampAndDraft();RetryFromCamp();Settlement();Receipts();TripRewards();TownGrowth();StoreTransactions();
         }
     }
 }

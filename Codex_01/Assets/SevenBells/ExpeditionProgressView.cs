@@ -174,6 +174,7 @@ namespace SevenBells
             if(battle!=null)battle.ExperienceGained-=OnExperience;
             StopAllCoroutines();
             spareShards.Clear();
+            sweep=null;
             incoming=deliveredXP=0;
             filling=false;
             for(int i=pickupLayer.childCount-1;i>=0;i--)
@@ -196,21 +197,24 @@ namespace SevenBells
             if(battle!=null)battle.ExperienceGained-=OnExperience;
         }
 
-        void RefreshMeter(float xp,int target)
+        void RefreshMeter(int xp,int target)
         {
-            level.text="Lv. "+shownLevel;
-            experience.text=Mathf.FloorToInt(xp)+" / "+target+" XP";
-            fill.anchorMax=new Vector2(xp/target,1);
+            fill.anchorMax=new Vector2((float)xp/target,1);
+            experience.text=BattleGaugeArt.Count(xp,target);
         }
 
-        void OnExperience(int cell,int amount)
+        Vector2 FieldPoint(int cell)
         {
             var court=game.court;
             var viewport=court.viewport.rectTransform;
             var point=court.lens.WorldToViewportPoint(court.groundCells[cell].transform.position);
             Vector2 origin=Rect.NormalizedToPoint(viewport.rect,new Vector2(point.x,point.y));
+            return pickupLayer.InverseTransformPoint(viewport.TransformPoint(origin));
+        }
+        void OnExperience(int cell,int amount)
+        {
             incoming++;
-            StartCoroutine(Collect(pickupLayer.InverseTransformPoint(viewport.TransformPoint(origin)),amount));
+            StartCoroutine(Collect(FieldPoint(cell),amount));
         }
 
         IEnumerator Collect(Vector2 origin,int amount)
@@ -219,9 +223,10 @@ namespace SevenBells
             shard.SetAsLastSibling();
             shard.GetComponentInChildren<Text>(true).text="+"+amount;
             shard.gameObject.SetActive(true);
+            var track=(RectTransform)fill.parent;
             for(float time=0;time<.62f;time+=Time.deltaTime)
             {
-                Vector2 end=pickupLayer.InverseTransformPoint(meter.TransformPoint(meter.rect.center));
+                Vector2 end=pickupLayer.InverseTransformPoint(track.TransformPoint(track.rect.center));
                 float t=Mathf.Clamp01((time-.12f)/.5f);
                 shard.anchoredPosition=Vector2.Lerp(origin,end,t*t)+Vector2.up*(22f+36f*Mathf.Sin(t*Mathf.PI))*(1f-t);
                 shard.localScale=Vector3.one*Mathf.Lerp(1,.5f,t*t);
@@ -245,7 +250,8 @@ namespace SevenBells
                 int start=shownXP;
                 for(float time=0;time<.16f;time+=Time.deltaTime)
                 {
-                    RefreshMeter(start+gain*Mathf.SmoothStep(0,1,time/.16f),target);
+                    float current=start+gain*Mathf.SmoothStep(0,1,time/.16f);
+                    fill.anchorMax=new Vector2(current/target,1);
                     yield return null;
                 }
                 shownXP+=gain;
@@ -254,7 +260,7 @@ namespace SevenBells
                 {
                     yield return new WaitForSeconds(.16f);
                     shownLevel++;
-                    MangaImpact.Play(meter,Vector2.zero,98,4,9,.46f,echo:true);
+                    MangaImpact.Play((RectTransform)fill.parent,Vector2.zero,98,4,9,.46f,echo:true);
                     shownXP=0;
                     RefreshMeter(0,BellBattle.RequiredExperience(shownLevel));
                 }

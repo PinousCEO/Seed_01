@@ -7,6 +7,34 @@ namespace SevenBells
     internal sealed class SupplyReceipt : MonoBehaviour
     {
         Text gold, stones, keys;
+        PickupFlight flight;
+
+        internal void Celebrate(SupplyAmounts before,SupplyAmounts after,RectTransform source=null)
+        {
+            if(flight)flight.Settle();
+            if(!GuildSettings.Motion){UpdateTotals(after);return;}
+            var row=(RectTransform)transform;
+            if(!flight)flight=PickupFlight.Make(row);
+            Vector2 start=source?(Vector2)row.InverseTransformPoint(source.TransformPoint(source.rect.center)):Vector2.up*154;
+            void Stream(Text label,int slot,int prior,int total)
+            {
+                if(!label || total<=prior)return;
+                var icon=label.transform.parent.Find("Icon").GetComponent<Image>();
+                int parts=Mathf.Min(total-prior,5);
+                for(int i=0;i<parts;i++){
+                    int value=prior+(int)((long)(total-prior)*(i+1)/parts);
+                    flight.Send(slot,icon.sprite,start,icon.rectTransform,(source?0:.14f)+.045f*slot+.055f*i,
+                        new Vector2((i%2==0?1:-1)*(42+7*i),source?-28:50),()=>{
+                            label.text="+"+value.ToString("N0");
+                            if(value==total)GuildGlint.Scatter(icon.rectTransform);
+                        });
+                }
+            }
+            UpdateTotals(before);
+            Stream(gold,0,before.Gold,after.Gold);
+            Stream(stones,1,before.Stones,after.Stones);
+            Stream(keys,2,before.Keys,after.Keys);
+        }
 
         internal static SupplyReceipt Draw(GuildPostcard card, string id, SupplyAmounts paid)
         {

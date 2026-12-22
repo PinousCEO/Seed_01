@@ -11,6 +11,8 @@ namespace SevenBells
     {
         public int region,room,hp,kills,level,xp,elapsed,peak,powers,rerolls,exiles,forge,elites,blocks,seed;
         public int gold,stones,keys,choice,boosts;
+        public int dropGold,dropStones,looted;
+        public int[] dropItems;
         public bool revived;
         public int[] board,owners,cards,counts,sources,excluded,fractions;
         public string kit;
@@ -18,11 +20,16 @@ namespace SevenBells
         // The elite road pays in attack for later rooms, so the stop right before the guardian offers the waystation alone.
         internal bool Crossroads=>Fork && room+1<RaidCodex.Rounds(region);
         internal int Market=>(room/4)%4;
+        internal bool CanRetry(BellBattle battle) =>
+            battle.Dungeon==0 && battle.TripMode==Trip.Ordinary && !battle.victory && battle.hp<=0
+            && region==battle.Region && room+1==battle.room;
         internal string Site=>new[]{"행상인","제단","보물 상자","야전 대장간"}[Market];
         internal string Offer=>new[]{"보급 교환 · 다시 뽑기 +1","성문 수리 · 최대 체력 25% 회복","두꺼운 문장 · 다음 방 보호막 30%","담금질 · 이번 원정 공격력 +6%"}[Market];
         internal bool Valid=>region>=0 && region<RaidCodex.Routes.Length && room>=1 && room<RaidCodex.Rounds(region)
             && hp>0 && !string.IsNullOrEmpty(kit) && board?.Length==RuneBoard.Count && owners?.Length==board.Length
-            && counts?.Length==50 && sources?.Length==6 && excluded!=null && cards!=null;
+            && counts?.Length==50 && sources?.Length==6 && excluded!=null && cards!=null
+            && board.All(bits=>bits>=0 && (bits&7)<5 && (bits>>7)<=(int)RunePower.Resonance)
+            && cards.All(id=>id>=0 && id<BellCodex.Names.Length);
     }
 
     public sealed partial class BellBattle
@@ -79,11 +86,26 @@ namespace SevenBells
         [NonSerialized] internal Camp Trail;
         internal void ReadTrail()
         {
+            Trail=null;
             if(string.IsNullOrEmpty(savedTrail))return;
             try{
                 var saved=JsonUtility.FromJson<Camp>(savedTrail);
-                if(saved!=null && saved.Valid && saved.region<=unlocked)Trail=saved;
+                if(saved==null || !saved.Valid || saved.region>unlocked)return;
+                // Check the embedded loadout without recursively restoring another checkpoint.
+                var snapshot=JsonUtility.FromJson<ExpeditionProfile>(saved.kit);
+                if(snapshot!=null && snapshot.region==saved.region && string.IsNullOrEmpty(snapshot.savedTrail))
+                    Trail=saved;
             }catch(ArgumentException){Trail=null;}
+        }
+        internal bool CampGearChanged()
+        {
+            if(Trail==null)return false;
+            var old=FromJson(Trail.kit);
+            for(int i=0;i<EquipmentCodex.Slots;i++){
+                var a=InSlot(i);var b=old.InSlot(i);
+                if(a?.uid!=b?.uid || a?.id!=b?.id || a?.tier!=b?.tier || a?.level!=b?.level)return true;
+            }
+            return false;
         }
         internal string TrailKit()
         {

@@ -47,6 +47,7 @@ namespace SevenBells
             if (Application.isMobilePlatform) Screen.orientation = ScreenOrientation.Portrait;
             profile = GuestSession.TakeProfile() ?? ExpeditionProfile.Load();
             PlayJournal.Visit();
+            PlayJournal.Orders(profile.TodayOrders);
             accessoryFilter = AllCategories;
             focus = profile.InSlot(selectedSocket);
             Build();
@@ -121,6 +122,7 @@ namespace SevenBells
             root.anchorMin = root.anchorMax = new Vector2(.5f, .5f);
             root.sizeDelta = new Vector2(720, safeSize.y / scale);
             root.localScale = Vector3.one * scale;
+            if(gearWheel && gearWheel.gameObject.activeInHierarchy)DrawEquipmentWheel();
         }
 
         void Open(Page page, int? socket = null)
@@ -173,7 +175,15 @@ namespace SevenBells
                 gearScrollPosition = 1;
             }
             if(page!=Page.Dungeon)mapSelection=0;
+            if(!socket.HasValue || tab!=page)PlayJournal.Update(d=>{
+                d.pages[(int)page]++;
+                if(page==Page.Summon && working){
+                    if(!profile.CanOpen(1))d.lackSingle++;
+                    if(!profile.CanOpen(ExpeditionProfile.BundleDraws))d.lackBundle++;
+                }
+            });
             tab=page;receipt=null;
+            if(page==Page.Expedition)PlayJournal.Reach(PlayJournal.First.Plaza);
             GuildMusic.Menu(page);
             UpdatePlazaChrome(page);
             enteringPage=true;

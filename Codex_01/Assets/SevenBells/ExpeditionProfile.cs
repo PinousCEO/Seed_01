@@ -32,7 +32,7 @@ namespace SevenBells
         public GearItem Clone() => new GearItem { uid = uid, id = id, tier = tier, level = level, locked=locked };
     }
 
-    // Equipment profile. Five elemental weapons and one accessory per jewelry type.
+    // Five elemental weapons and three accessories of distinct types.
     [Serializable]
     public sealed partial class ExpeditionProfile
     {
@@ -48,9 +48,10 @@ namespace SevenBells
         [SerializeField] int[] slots;
         [SerializeField] int nextUid = 1, unlocked;
         [SerializeField] int accessoryMilestones;
-        // One ordinary piece in each jewelry slot across the first five chapter clears.
+        [NonSerialized] internal GearItem LastAccessoryReward;
+        // All five chapter rewards remain collectible regardless of worn capacity.
         public static int FirstClearAccessory(int region) =>
-            region >= 0 && region < EquipmentCodex.AccessorySlots ? EquipmentCodex.AccessoryForSlot(EquipmentCodex.WeaponSlots+region) : -1;
+            region >= 0 && region < EquipmentCodex.AccessoryTypes ? EquipmentCodex.AccessoryForSlot(EquipmentCodex.WeaponSlots+region) : -1;
 
         public const int PartyLimit = 5, MaxRank = 10;
         public IReadOnlyList<GearItem> Gear => gear;
@@ -85,9 +86,23 @@ namespace SevenBells
         public int Vitality(int id) => EquippedOf(id) is GearItem g ? EquipmentCodex.HealthStat(g) : 0;
         public int GearVitality => EquippedAccessories.Sum(EquipmentCodex.HealthStat);
         public int StartingGateHealth => BellBattle.MaxHealth + GearVitality + 2*(town?.facilities?[6]??0) + TownBook.PlazaLife(town?.plazaLevel??0) + (HasAccess(JourneyFeature.Pets)?(pets?.Count??0)/5:0) + SetPairs*2;
-        internal (int attack,int health,int pieces) PreviewEquip(GearItem g)
+        internal int TargetSlot(GearItem g,int preferred=-1)
         {
-            var current=InSlot(EquipmentCodex.Slot(g.id));
+            int type=EquipmentCodex.Slot(g.id);
+            if(type<EquipmentCodex.WeaponSlots)return type;
+            int empty=-1;
+            for(int i=EquipmentCodex.WeaponSlots;i<EquipmentCodex.Slots;i++){
+                var item=InSlot(i);
+                if(item!=null && EquipmentCodex.Slot(item.id)==type)return i;
+                if(item==null && empty<0)empty=i;
+            }
+            if(preferred>=EquipmentCodex.WeaponSlots && preferred<EquipmentCodex.Slots)return preferred;
+            return empty>=0?empty:EquipmentCodex.WeaponSlots;
+        }
+
+        internal (int attack,int health,int pieces) PreviewEquip(GearItem g,int preferred=-1)
+        {
+            var current=InSlot(TargetSlot(g,preferred));
             int family=TownBook.Set(g.id),prior=current==null?-1:TownBook.Set(current.id);
             int pieces=InSet(family)+(family==prior?0:1);
             int pairs=family==prior?0:(pieces==2?1:0)-(prior>=0 && InSet(prior)==2?1:0);
@@ -138,8 +153,8 @@ namespace SevenBells
             }
             p.roster ??= new List<int>();
             if (p.bestGates == null || p.bestGates.Length != RaidCodex.Routes.Length) Array.Resize(ref p.bestGates, RaidCodex.Routes.Length);
-            // Version 3 stored any equipped accessory UID in the sixth slot.
-            int legacyAccessory = p.slots?.Length == EquipmentCodex.WeaponSlots + 1 ? p.slots[EquipmentCodex.WeaponSlots] : 0;
+            // The original six-slot format already has its accessory in the first free position.
+            MigrateAccessorySlots(ref p.slots,1);
             if (p.slots == null || p.slots.Length != EquipmentCodex.Slots) Array.Resize(ref p.slots, EquipmentCodex.Slots);
             // The roster-only Windows build also wrote revision 3, before gear was serialized.
             if (p.revision < 3 || (p.gear.Count == 0 && p.roster.Count > 0))
@@ -148,15 +163,9 @@ namespace SevenBells
                 p.Migrate();
             }
             foreach (var g in p.gear) { g.tier = Mathf.Clamp(g.tier, 0, EquipmentCodex.MaxTier); g.level = Mathf.Clamp(g.level, 0, EquipmentCodex.LevelCap(g.tier)); }
-            if (legacyAccessory != 0)
-            {
-                var item = p.gear.Find(g => g.uid == legacyAccessory && EquipmentCodex.IsAccessory(g.id));
-                p.slots[EquipmentCodex.WeaponSlots] = 0;
-                if (item != null) p.slots[EquipmentCodex.Slot(item.id)] = item.uid;
-            }
             p.RestorePets();
             p.revision = Math.Max(5, p.revision);
-            for (int s = 0; s < EquipmentCodex.Slots; s++) { var g = p.InSlot(s); if (g == null || EquipmentCodex.Slot(g.id) != s) p.slots[s] = 0; }
+            p.ValidateLoadout(p.slots,true);
             if (p.Party.Length == 0)
             {
                 if (!p.gear.Exists(g => !EquipmentCodex.IsAccessory(g.id))) p.Add(0, 2, 0);
@@ -176,6 +185,37 @@ namespace SevenBells
             p.ReadTrail();
             p.previousWallet=p.Wallet;
             return p;
+        }
+
+        // Compact each legacy outfit separately. Removing a reference never removes the owned item.
+        internal static void MigrateAccessorySlots(ref int[] ids,int outfits)
+        {
+            const int oldSize=EquipmentCodex.WeaponSlots+EquipmentCodex.AccessoryTypes;
+            if(ids==null || ids.Length!=outfits*oldSize)return;
+            var compact=new int[outfits*EquipmentCodex.Slots];
+            for(int n=0;n<outfits;n++){
+                int from=n*oldSize,to=n*EquipmentCodex.Slots;
+                Array.Copy(ids,from,compact,to,EquipmentCodex.WeaponSlots);
+                int next=EquipmentCodex.WeaponSlots;
+                for(int i=next;i<oldSize && next<EquipmentCodex.Slots;i++)
+                    if(ids[from+i]!=0)compact[to+next++]=ids[from+i];
+            }
+            ids=compact;
+        }
+
+        bool ValidateLoadout(int[] ids,bool repair)
+        {
+            int used=0;
+            for(int i=0;i<ids.Length;i++){
+                if(ids[i]==0)continue;
+                var item=gear.Find(g=>g.uid==ids[i]);
+                int type=item==null?-1:EquipmentCodex.Slot(item.id);
+                bool valid=i<EquipmentCodex.WeaponSlots?type==i:type>=EquipmentCodex.WeaponSlots;
+                if(valid && (used & (1<<type))==0)used|=1<<type;
+                else if(repair)ids[i]=0;
+                else return false;
+            }
+            return true;
         }
 
         void Migrate()
@@ -200,7 +240,7 @@ namespace SevenBells
                 foreach (int id in members)
                 {
                     var g = gear.Find(x => x.id == id);
-                    if (g != null && slots[EquipmentCodex.Slot(id)] == 0) slots[EquipmentCodex.Slot(id)] = g.uid;
+                    if (g != null)TryFill(g);
                 }
             }
             FillEmptySlots(null);
@@ -234,16 +274,21 @@ namespace SevenBells
             Save();
         }
 
+        void TryFill(GearItem item)
+        {
+            int slot=TargetSlot(item);
+            if(slots[slot]==0)slots[slot]=item.uid;
+        }
         void FillEmptySlots(Func<GearItem,bool> include)
         {
             var candidates = include == null ? gear.AsEnumerable() : gear.Where(include);
-            for (int s = 0; s < EquipmentCodex.Slots; s++)
-                if (InSlot(s) == null) { var g = Best(candidates.Where(x => EquipmentCodex.Slot(x.id) == s)); if (g != null) slots[s] = g.uid; }
+            foreach(var group in candidates.GroupBy(g=>EquipmentCodex.Slot(g.id)).OrderBy(group=>group.Key))
+                TryFill(Best(group));
         }
-        public bool Equip(GearItem g)
+        public bool Equip(GearItem g,int preferred=-1)
         {
             if (g == null || !gear.Contains(g) || !CanUseGear(g.id)) return false;
-            slots[EquipmentCodex.Slot(g.id)] = g.uid; Save(); return true;
+            slots[TargetSlot(g,preferred)] = g.uid; Save(); return true;
         }
         public bool Unequip(int slot)
         {
@@ -253,10 +298,26 @@ namespace SevenBells
             slots[slot] = 0; Save(); return true;
         }
         public bool CanUpgrade(GearItem g) => g != null && CanUseGear(g.id) && g.level < EquipmentCodex.LevelCap(g.tier) && seals >= EquipmentCodex.StoneCost(g.level) && silver >= UpgradePrice(g.level);
+        internal GearItem UpgradeTarget=>gear.Where(g=>IsEquipped(g) && CanUseGear(g.id) && g.level<EquipmentCodex.LevelCap(g.tier))
+            .OrderByDescending(CanUpgrade).ThenBy(g=>g.level).ThenBy(g=>g.uid).FirstOrDefault();
+        internal int Shortfall(GearItem g,int mode)=>Math.Max(0,mode==1?UpgradePrice(g.level)-Gold:EquipmentCodex.StoneCost(g.level)-Stones);
+        internal int MaterialRoute(GearItem g)=>Shortfall(g,1)>0?1:2;
+        internal int UpgradeRuns(GearItem g,int mode,int stage)=>ClearsNeeded(Shortfall(g,mode),
+            DungeonPayout(mode,region,stage),mode==1,stage>DungeonBest(mode),Town.Current?Math.Max(0,3-town.vault):0);
+        // A first clear does not use a full-rate repeat. Exclude puzzle coin drops and optional ads.
+        internal static int ClearsNeeded(int missing,int payout,bool vault,bool first,int fullRepeats)
+        {
+            if(missing<=0 || payout<=0)return 0;
+            int full=vault?fullRepeats+(first?1:0):int.MaxValue;
+            int required=1+(missing-1)/payout;
+            if(required<=full)return required;
+            return full+1+(missing-full*payout-1)/Math.Max(1,payout/4);
+        }
         public bool Upgrade(GearItem g)
         {
             if (!CanUpgrade(g) || !gear.Contains(g)) return false;
-            seals -= EquipmentCodex.StoneCost(g.level); silver -= UpgradePrice(g.level); g.level++; Save(); return true;
+            seals -= EquipmentCodex.StoneCost(g.level); silver -= UpgradePrice(g.level); g.level++;
+            GrowthOrder(false);Save();return true;
         }
 
         // Three identical pieces of the same rarity fuse into one piece of the next rarity.
@@ -272,12 +333,13 @@ namespace SevenBells
                 foreach (var group in candidates.Where(g => !g.locked && g.tier < EquipmentCodex.MaxTier).GroupBy(g => (g.id, g.tier)).Where(x => x.Count() >= 3).ToList())
                 {
                     var parts = group.OrderByDescending(IsEquipped).ThenByDescending(g => g.level).Take(3).ToList();
-                    bool wasEquipped = parts.Any(IsEquipped);
+                    int worn=Array.FindIndex(slots,uid=>parts.Any(g=>g.uid==uid));
                     int level = Mathf.Min(parts.Max(g => g.level), EquipmentCodex.LevelCap(group.Key.tier + 1));
                     foreach (var g in parts) { gear.Remove(g); for (int s = 0; s < slots.Length; s++) if (slots[s] == g.uid) slots[s] = 0; }
                     var result = Add(group.Key.id, group.Key.tier + 1, level);
                     for(int k=0;k<town.outfit.Length;k++)if(parts.Any(p=>p.uid==town.outfit[k]))town.outfit[k]=result.uid;
-                    if (wasEquipped || InSlot(EquipmentCodex.Slot(result.id)) == null) slots[EquipmentCodex.Slot(result.id)] = result.uid;
+                    if(worn>=0)slots[worn]=result.uid;
+                    else TryFill(result);
                     made.Add(result); changed = true;
                 }
             }
@@ -332,6 +394,7 @@ namespace SevenBells
                 result.Add(Add(id, tier, 0));
             }
             tickets -= SummonCost(amount);town.draws=Credit(town.draws,amount);
+            GrowthOrder(true);
             FillEmptySlots(accessories.HasValue ? g=>EquipmentCodex.IsAccessory(g.id)==accessories.Value : null);
             Save();
             return result.Select(g => g.Clone()).ToList();
@@ -370,13 +433,12 @@ namespace SevenBells
         }
         void GrantMilestones(int chaptersCleared)
         {
-            for(int i=0;i<Math.Min(chaptersCleared,EquipmentCodex.AccessorySlots);i++)
+            for(int i=0;i<Math.Min(chaptersCleared,EquipmentCodex.AccessoryTypes);i++)
             {
                 int bit=1<<i;
                 if((accessoryMilestones & bit)!=0)continue;
-                int id=FirstClearAccessory(i), slot=EquipmentCodex.Slot(id);
-                var item=Add(id,0,0);
-                if(slots[slot]==0)slots[slot]=item.uid;
+                LastAccessoryReward=Add(FirstClearAccessory(i),0,0);
+                TryFill(LastAccessoryReward);
                 accessoryMilestones|=bit;
             }
         }
@@ -419,7 +481,7 @@ namespace SevenBells
         public bool Train(int id) => Upgrade(EquippedOf(id) ?? Best(gear.Where(g => g.id == id)));
         public bool CanRecruit(int amount) => CanOpen(amount);
         public int[] Recruit(int amount) => OpenChest(amount).Select(g => g.id).ToArray();
-        public bool Assign(int id, int slot) => Equip(Best(gear.Where(g => g.id == id)));
-        public bool Remove(int id) { var g = EquippedOf(id); return g != null && Unequip(EquipmentCodex.Slot(g.id)); }
+        public bool Assign(int id, int slot) => Equip(Best(gear.Where(g => g.id == id)),slot);
+        public bool Remove(int id) { var g = EquippedOf(id); return g != null && Unequip(TargetSlot(g)); }
     }
 }

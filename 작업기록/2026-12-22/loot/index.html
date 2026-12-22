@@ -1,0 +1,93 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Bells · 전리품과 획득 연출</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 28% 46%,#254b54,#0b1e28 73%);color:#fff1ce;font:16px/1.58 "Malgun Gothic",sans-serif;word-break:keep-all}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:center;gap:5%;max-width:1020px;margin:auto;min-height:100dvh;padding:18px}
+figure{margin:0;display:grid;justify-items:center;gap:12px}
+video{display:block;aspect-ratio:9/16;width:min(48dvh,100%);border-radius:12px;box-shadow:0 20px 65px #031821b3,0 0 0 1px #ecd4a02e;background:#142a32;cursor:pointer}
+button{font:inherit;border-radius:10px;font-weight:700;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #61ebdb;outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0 18px}
+nav button{padding:10px 3px;font-size:15px;color:#d0e3e1;background:#183543;border:1px solid #395764}
+nav button[aria-pressed=true],nav button:hover{background:#1a544f;color:#fff5cc;border-color:#72b0a7}
+#watch{padding:12px 16px;width:100%;background:linear-gradient(#ffdd8b,#f2ad48);color:#4b3018;border:1px solid #fbb954;box-shadow:0 3px #9d5d27;font-size:18px}
+h1{font-size:clamp(25px,3vw,37px);letter-spacing:-.055em;margin:5px 0 10px}
+small{font-weight:bold;color:#ffca73;letter-spacing:.19em}
+p{min-height:78px;color:#cee2df;margin:0}
+figcaption,aside{font-size:13px;color:#b9cfd3;text-align:center}
+aside{text-align:left;margin-top:20px}
+a{color:#fcd798;text-underline-offset:.24em}
+footer{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:14px}
+@media(max-width:700px){
+ main{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px}
+ section{width:min(450px,100%)}
+ video{width:min(31dvh,100%)}
+ figure{gap:5px}
+ small{display:none}
+ h1{font-size:21px;margin:0}
+ nav{gap:5px;margin:9px 0}
+ nav button{padding:7px 2px;font-size:13px}
+ #watch{padding:9px;font-size:16px}
+ p{font-size:13px;min-height:0;margin-top:4px}
+ figcaption{font-size:11px}
+ aside,footer{font-size:12px;margin-top:11px}
+}
+</style>
+</head>
+<body>
+<main>
+ <figure>
+  <video playsinline preload="auto" poster="../ground/Land3.png" src="../ground/ground.mp4" aria-label="게임 보상 획득 영상"></video>
+  <figcaption>Unity 플레이 모드 녹화 · 테스트 계정 · 효과음 별도 합성</figcaption>
+ </figure>
+ <section>
+  <small>SEVEN BELLS　/　보상 획득</small>
+  <h1>라운드가 끝나면 한꺼번에</h1>
+  <p aria-live="polite"></p>
+  <nav aria-label="획득 장면 선택"></nav>
+  <button id="watch">▶　획득 연출 보기</button>
+  <aside>일반 적은 금화 35%, 각인석 3%, 장비 0.5%로 각각 추첨합니다. 최종 보스는 금화 4개와 각인석 1개가 확정이며 장비는 5%입니다. 검수 영상은 드롭이 나오는 난수와 테스트 전투 상황으로 녹화했습니다.</aside>
+  <footer><a href="../ground/index.html">전리품 가방</a><a href="../ground/Details.png">드롭 확률</a><a href="../ground/Result.png">전투 결과</a><a href="../claim/index.html">의뢰 수령 연출</a></footer>
+ </section>
+</main>
+<script>
+const clips=[
+ ['../ground/ground','일반 몬스터','라운드가 끝나면 한꺼번에','일반 몬스터 세 마리가 떨어뜨린 금화 3개, 각인석 2개, 보물상자 1개가 전투판에 남습니다. 14라운드를 돌파하면 상자 속 장비가 배낭으로 날아갑니다.'],
+ ['../ground/guardian','보스 처치','보스가 떨어뜨린 전리품','보스를 잡으면 금화 4개와 각인석 1개가 떨어집니다. 이 장면에서는 별잡이의 나침반도 함께 나옵니다.'],
+ ['sweep','던전 소탕','금화금고 소탕','금화 90개가 상단에 쌓이고, 이어서 목재 10개와 석재 4개가 소탕 결과창으로 날아옵니다.'],
+ ['season','시즌 여행첩','여행첩 보상 모두 받기','시즌 별 60개를 모아 열린 여섯 칸의 보상을 한 번에 받습니다. 금화 240개와 열쇠 3개가 각자 지갑으로 들어갑니다.'],
+ ['wish','선택 장비','50회 소환 보상','선택한 창이 장비함으로 날아갑니다. 상단 왼쪽에는 장비함에 보관 중인 전체 장비 수가 잠시 표시됩니다.'],
+ ['shop','상점 교환','원정 보급 상자 교환','금화 180개를 사용하고 열쇠 2개와 각인석 5개를 얻습니다. 지불한 금화는 바로 차감되고, 받은 재화만 날아갑니다.']
+];
+const video=document.querySelector('video'),nav=document.querySelector('nav'),play=document.querySelector('#watch');
+function start(){
+ video.controls=true;
+ video.currentTime=0;
+ video.play().catch(e=>{if(e.name!=='AbortError')play.textContent='▶　영상 재생'});
+}
+function choose(i,run){
+ const [file,name,title,note]=clips[i];
+ Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ document.querySelector('h1').textContent=title;
+ document.querySelector('p').textContent=note;
+ if(!run)return;
+ if(video.getAttribute('src')!==file+'.mp4'){
+  video.removeAttribute('poster');
+  video.src=file+'.mp4';
+ }
+ start();
+}
+clips.forEach((item,i)=>{const b=document.createElement('button');b.textContent=item[1];b.onclick=()=>choose(i,true);nav.append(b)});
+play.onclick=start;
+video.addEventListener('click',e=>{if(!video.controls){e.preventDefault();start();}});
+video.onplaying=()=>play.textContent='↻　처음부터 다시 보기';
+video.onended=()=>play.textContent='▶　다시 보기';
+choose(0,false);
+</script>
+</body>
+</html>

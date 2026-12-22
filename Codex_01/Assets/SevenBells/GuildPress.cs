@@ -13,6 +13,15 @@ namespace SevenBells
         RectTransform visual;
         Graphic zone;
         int? pointer;
+        static int lastFrame=-1;
+        static Vector3 lastPoint;
+        internal static Vector2 Origin(RectTransform root)=>lastFrame==Time.frameCount
+            ? (Vector2)root.InverseTransformPoint(lastPoint):Vector2.down*145;
+        void Remember()
+        {
+            lastFrame=Time.frameCount;
+            lastPoint=visual.TransformPoint(visual.rect.center);
+        }
 
         internal static void Bind(Button button,RectTransform visual=null)
         {
@@ -39,11 +48,15 @@ namespace SevenBells
             GuildMotion.Touch(visual,false,zone);
         }
 
-        public void OnPointerUp(PointerEventData data)=>Release(data.pointerId);
+        public void OnPointerUp(PointerEventData data)
+        {
+            if(pointer==data.pointerId)Remember();
+            Release(data.pointerId);
+        }
         public void OnPointerExit(PointerEventData data)=>Release(data.pointerId);
         public void OnSubmit(BaseEventData data)
         {
-            if(source && source.IsInteractable())GuildMotion.Touch(visual,false,zone);
+            if(source && source.IsInteractable()){Remember();GuildMotion.Touch(visual,false,zone);}
         }
         void OnDisable()
         {

@@ -343,8 +343,8 @@ namespace SevenBells
                 activated=true;
                 if(index<=0)
                 {
-                    if(id==47)shield+=ScaleHealth(7);
-                    else if(element==4 && firstWave){shield+=ScaleHealth(2);_=Cue(BattleCue.Ward);}
+                    if(id==47)AddShield(ScaleHealth(7));
+                    else if(element==4 && firstWave){AddShield(ScaleHealth(2));_=Cue(BattleCue.Ward);}
                     if(lead==null)return;
                     if(element==1 && firstWave && Slow(lead))_=Cue(BattleCue.Slow,lead.Cell);
                     if(element==3 && firstWave){lead.poison=Math.Max(2,lead.poison);_=Cue(BattleCue.Poison,lead.Cell);}
@@ -355,7 +355,7 @@ namespace SevenBells
                 if(id==22 && target.armor>0){totalWorn+=target.armor;target.armor=0;_=Cue(BattleCue.Peel,target.Cell);}
                 await DealDamage(target,amount,element,poisonKill:false,baseSpellId:baseSpellId);
                 dealt+=target.lastHpLoss;
-                if(id==49)shield+=ScaleHealth(3+index)-ScaleHealth(2+index);
+                if(id==49)AddShield(ScaleHealth(3+index)-ScaleHealth(2+index));
                 if(target.hp<=0)return;
                 switch(id)
                 {
@@ -540,8 +540,8 @@ namespace SevenBells
         async Task EnhanceSpell(int hero,Foe lead)
         {
             if(hero==18)_=Cue(BattleCue.Buff);
-            if(hero==22){shield+=ScaleHealth(5);_=Cue(BattleCue.Ward);}
-            if(hero==28){shield+=ScaleHealth(5);keepWard=true;_=Cue(BattleCue.Ward);}
+            if(hero==22){AddShield(ScaleHealth(5));_=Cue(BattleCue.Ward);}
+            if(hero==28){AddShield(ScaleHealth(5));keepWard=true;_=Cue(BattleCue.Ward);}
             if(hero==21 && !enhancedThisTurn){hp=Math.Min(HealthLimit,hp+ScaleHealth(2));enhancedThisTurn=true;_=Cue(BattleCue.Heal);}
             if(lead==null)return;
             int behind=lead.y+lead.size;

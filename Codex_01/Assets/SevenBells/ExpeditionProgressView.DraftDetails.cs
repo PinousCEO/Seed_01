@@ -2,6 +2,7 @@ namespace SevenBells
 {
     public sealed partial class ExpeditionProgressView
     {
+        const string WardHint="\n이번 턴, HP보다 먼저 소모됩니다";
         internal static string DraftCondition(int id)
         {
             var card=BellCodex.Augments[id];
@@ -19,7 +20,7 @@ namespace SevenBells
             string value=high==low?$"{low}%":$"{low}%  ·  5개↑ {high}%";
             return card.Action switch {
                 AugmentAction.Missile=>"무작위 적  "+value+" 피해",
-                AugmentAction.Guard=>"최대 체력 "+value+" 보호막",
+                AugmentAction.Guard=>"최대 체력 "+value+" 보호막"+WardHint,
                 AugmentAction.Heal=>"최대 체력 "+value+" 회복",
                 AugmentAction.Rear=>"맨 뒤 적  "+value+" 피해",
                 AugmentAction.Pierce=>"세로 한 열  "+value+" 피해",
@@ -53,6 +54,8 @@ namespace SevenBells
                 int after = battle.HealthWithBonus(bonus);
                 return $"최대 체력  {battle.HealthLimit} → {after}\n획득 즉시 체력 {after - battle.HealthLimit} 회복";
             }
+            if(card.Action==AugmentAction.Guard || id is 95 or 97 or 100)
+                return card.Effect+WardHint;
             return card.Effect;
         }
     }

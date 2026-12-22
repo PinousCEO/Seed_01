@@ -39,6 +39,7 @@ namespace SevenBells
         ExpeditionProfile guestProfile;
         bool broken, returning, done, progress, mid, clicked;
         string folder, originalId, originalSave;
+        int storyClicks;
         bool testLogout,restore;
         double started, since, shown = -1;
         int engineErrors;
@@ -211,6 +212,18 @@ namespace SevenBells
                 case Step.Loading:
                     if (scene=="Entry")
                     {
+                        if (Ready("StoryNext") || Ready("StoryFinish"))
+                        {
+                            if (originalSave.Length!=0 || storyClicks>=4)
+                            { Finish("unexpected prologue",61); return; }
+                            if (!Stable(true,.5)) return;
+                            string target=new[]{"StoryNext","StoryBack","StoryNext","StoryFinish"}[storyClicks];
+                            Capture("Prologue"+storyClicks);
+                            storyClicks++;
+                            shown=-1;
+                            Click(target);
+                            return;
+                        }
                         if (Ready("RetryEntry"))
                         {
                             if (!broken || !clicked) { Finish("unexpected retry",32); return; }
@@ -224,6 +237,8 @@ namespace SevenBells
                         }
                         return;
                     }
+                    if (originalSave.Length==0 && storyClicks!=4)
+                    { Finish("missing first login prologue",62); return; }
                     if (scene!="Main" || !progress || returning==clicked)
                     { Finish("invalid Entry to Main transition",33); return; }
                     Advance(Step.Plaza);

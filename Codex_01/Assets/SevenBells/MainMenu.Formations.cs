@@ -152,7 +152,8 @@ namespace SevenBells
                 if(used){
                     for(int j=0;j<slots;j++){
                         var gear=profile.Gear.FirstOrDefault(x=>x.uid==t.outfit[offset+j]);
-                        if(gear!=null)Badge(strip,EquipmentIcon(gear.id),24+j%5*48,slots==EquipmentCodex.WeaponSlots?0:j<5?25:-25,46);
+                        int column=j<EquipmentCodex.WeaponSlots?j:j-EquipmentCodex.WeaponSlots+1;
+                        if(gear!=null)Badge(strip,EquipmentIcon(gear.id),24+column*48,slots==EquipmentCodex.WeaponSlots?0:j<EquipmentCodex.WeaponSlots?25:-25,46);
                     }
                 }
                 else c.Words("Empty",strip,"빈 슬롯",24,GuildPostcard.Muted,TextAnchor.MiddleCenter);
@@ -184,7 +185,15 @@ namespace SevenBells
                 "장비와 장신구를 합쳐 50회 소환할 때마다 선택한 장비 한 점을 희귀 등급 이상으로 받습니다.\n\n기본 소환 확률은 그대로이며, 남은 횟수는 이월됩니다.");
             c.Space(12);
             if(chosen>=0 && draws>=50){
-                BookAction(c,"GrantWish","선택한 장비 받기",()=>OpenDesk(Desk.Wishes,WithCue(profile.ClaimWish()!=null,"Guild/claim")?"선택한 장비를 받았습니다":"수령 기록을 확인하세요"));
+                BookAction(c,"GrantWish","선택한 장비 받기",()=>{
+                    var item=profile.ClaimWish();
+                    OpenDesk(Desk.Wishes,item!=null?"선택한 장비를 받았습니다":"수령 기록을 확인하세요");
+                    if(item==null)return;
+                    StartFlight("선택 장비 획득");
+                    orderFlight.AddSideCounter(GuildPress.Origin(root),profile.Gear.Count-1,1,currentLocation.rectTransform,
+                        EquipmentIcon(item.id),EquipmentCodex.Name(item.id));
+                    orderFlight.Play();
+                });
                 c.Space(13);
             }
             var items=GuildCollection.Data.items.Where(x=>TownBook.Set(x.id)==sortFamily && profile.CanWish(x.id)).ToArray();

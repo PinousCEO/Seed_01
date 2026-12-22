@@ -26,9 +26,12 @@ namespace SevenBells
             if(Battle.Elite){Battle.EliteWins++;Battle.Forge+=10;}
             if(Battle.victory){profile.WriteTrail(null,false);return;}
             var next=Battle.Pack(originalKit,Haul,revived);
+            Loot.Record(next);
             next.boosts=ConstructionHaul.Boost+(profile.Town.BoostNext?1:0);
             var prize=RegionalEncounter.Get(Battle.Region,Battle.room);
-            next.gold+=prize.silver;next.stones+=prize.stones;next.keys+=prize.keys;
+            next.gold+=System.Math.Min(prize.silver,int.MaxValue-profile.Gold);
+            next.stones+=System.Math.Min(prize.stones,int.MaxValue-profile.Stones);
+            next.keys+=System.Math.Min(prize.keys,int.MaxValue-profile.Keys);
             profile.WriteTrail(next,false);
         }
         void ContinueRoad(Camp c,bool reload)
@@ -36,6 +39,7 @@ namespace SevenBells
             if(reload)
             {
                 Haul=new SupplyAmounts(c.gold,c.stones,c.keys);
+                Loot.Restore(c);
                 ConstructionHaul=new TownSupplies(boost:c.boosts);
                 rewardedRoom=c.room;revived=c.revived;
             }

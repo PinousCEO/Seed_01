@@ -9,7 +9,7 @@ namespace SevenBells
     {
         internal enum Print { Paper, Ledger, Stamp, Display, Perforation, Coupon, Primary, Secondary, Header, FooterFade, Dock, Selection, Tactic, Bubble, Jewel, Orbit, Setting, Guide, Arc, Spark, Waterline, Departure, Waypoint, Hall, Cup, SealCheck, Glow, RouteFlag, Cog, Selected, Slate, Upgrade, Sound, Timber, Masonry, SpeedTicket, Keep, Reroll, Banish, CountSeal, PurseRule, PartyFlag, RouteCard, GuildTag, PlazaMenu, SettingsBezel,
             SettingsPaper, SettingsRule, MotionBadge, BrassKnob, SwitchOn, SwitchOff, Choice, ChoiceActive, StarryStamp, Dismiss, FurnaceDoors, RestSign, TradeArrow, SoldStamp, Shortage,
-            MergeStage, MergeRibbon }
+            MergeStage, MergeRibbon, Socket, SocketSelected, WeaponWheel, AccessoryWheel, SpellHalo, Backpack }
         Print pattern;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         internal bool IsDismiss => pattern==Print.Dismiss;
@@ -40,6 +40,9 @@ namespace SevenBells
             mesh = vh;
             switch (pattern)
             {
+                case Print.Socket: case Print.SocketSelected: SocketFace(pattern==Print.SocketSelected);break;
+                case Print.WeaponWheel: case Print.AccessoryWheel: WorkshopWheel(pattern==Print.WeaponWheel?5:3);break;
+                case Print.SpellHalo: SpellHalo();break;
                 case Print.MergeStage: MergeStage();break;
                 case Print.MergeRibbon: MergeRibbon();break;
                 case Print.FurnaceDoors: FurnaceDoors();break;
@@ -68,6 +71,7 @@ namespace SevenBells
                 case Print.Cup: ChallengeCup();break;
                 case Print.RouteFlag: RouteFlag();break;
                 case Print.Cog: Cog();break;
+                case Print.Backpack: Backpack();break;
                 case Print.Sound: Speaker();break;
                 case Print.Upgrade: UpgradeChevron();break;
                 case Print.SealCheck: SealCheck();break;

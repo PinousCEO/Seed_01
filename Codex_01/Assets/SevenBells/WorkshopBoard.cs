@@ -224,7 +224,7 @@ namespace SevenBells
                     var targets=foes.ToArray();
                     if(targets.Length>0)await Cue(BattleCue.Sweep,Array.ConvertAll(targets,f=>f.Cell));
                     foreach(var foe in targets)await Damage(foe,ScaleAttack(80*amount));
-                    shield+=ScaleHealth(8*amount);
+                    AddShield(ScaleHealth(8*amount));
                     if(Workshop.LargeMerge && FeaturedFoe!=null && FeaturedFoe.hp>0){
                         FeaturedFoe.rooted=true;
                         tideInterrupted=true;

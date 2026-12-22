@@ -16,9 +16,44 @@ namespace SevenBells
             RewardCheck.UseMemorySave();
             var previous=UnityEngine.Random.Seeded;
             UnityEngine.Random.Seeded=new System.Random(731);
-            try { CheckGearAndWishes();CheckPets();CheckChainMerge(); }
+            try { CheckGearAndWishes();CheckPets();CheckChainMerge();CheckAccessorySlots(); }
             finally { UnityEngine.Random.Seeded=previous; }
             Console.WriteLine("PASS equipment, preserved outfit slots, summon pools, wish selection, pets and route access");
+        }
+
+        static void CheckAccessorySlots()
+        {
+            var p=ExpeditionProfile.ProgressKit(5);
+            var items=p.Gear.Where(g=>EquipmentCodex.IsAccessory(g.id)).ToArray();
+            Check(items.Length==5 && p.EquippedAccessories.SequenceEqual(items.Take(3)),"five milestones, three places");
+            items[4].locked=true;
+            var old=p.Gear.Take(10).Select(g=>g.uid).ToArray();
+            var sparse=(int[])old.Clone();
+            sparse[5]=sparse[7]=0;
+            p.Town.outfit=old.Concat(sparse).Concat(old).ToArray();
+            // Serialize a five-accessory loadout and three legacy presets.
+            string raw=JsonUtility.ToJson(p);
+            string firstEight=string.Join(",",old.Take(8));
+            raw=raw.Replace("\"slots\":["+firstEight+"]","\"slots\":["+string.Join(",",old)+"]");
+            Check(raw.Contains("\"slots\":["+string.Join(",",old)+"]"),"legacy slots fixture");
+            var restored=ExpeditionProfile.FromJson(raw);
+            Check(restored.Gear.Count==p.Gear.Count && restored.Gear.Last().locked &&
+                  restored.Gear.Last().level==items[4].level,"legacy ownership and upgrade state");
+            Check(restored.EquippedAccessories.Select(g=>g.uid).SequenceEqual(old.Skip(5).Take(3)),"legacy equipped order");
+            Check(restored.Preset(1,false) && restored.InSlot(5).uid==old[6] && restored.InSlot(6).uid==old[8] &&
+                  restored.InSlot(7).uid==old[9] && restored.Preset(2,false) && restored.InSlot(5).uid==old[5],"preset boundaries");
+            var expected=p.PreviewEquip(items[3],6);
+            Check(p.Equip(items[3],6) && p.InSlot(6)==items[3] && !p.IsEquipped(items[1]) &&
+                  p.Attack(0)==expected.attack && p.StartingGateHealth==expected.health,"chosen swap and stats");
+            var duplicate=p.TestItem(items[3].id,2);
+            Check(p.Equip(duplicate,7) && p.InSlot(6)==duplicate && p.InSlot(7)==items[2],"one per type");
+            p.AutoEquip();
+            Check(p.EquippedAccessories.Count()==3 && p.InSlot(6)==duplicate,"auto equip must preserve full loadout");
+            var after=ExpeditionProfile.FromJson(JsonUtility.ToJson(p));
+            Check(after.InSlot(6).uid==duplicate.uid && after.EquippedAccessories.Count()==3,"reloaded slot order");
+            p.TestItem(duplicate.id,2);p.TestItem(duplicate.id,2);
+            var result=p.MergeAll(g=>g.id==duplicate.id && g.tier==2);
+            Check(result.Count==1 && p.InSlot(6)==result[0] && p.EquippedAccessories.Count()==3,"merge retained physical slot");
         }
 
         static void CheckChainMerge()

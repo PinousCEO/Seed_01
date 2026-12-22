@@ -1,0 +1,90 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Bells · 전리품 가방</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 28% 46%,#254b54,#0b1e28 73%);color:#fff1ce;font:16px/1.58 "Malgun Gothic",sans-serif;word-break:keep-all}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:center;gap:5%;max-width:1020px;margin:auto;min-height:100dvh;padding:18px}
+figure{margin:0;display:grid;justify-items:center;gap:12px}
+video{display:block;aspect-ratio:9/16;width:min(48dvh,100%);border-radius:12px;box-shadow:0 20px 65px #031821b3,0 0 0 1px #ecd4a02e;background:#142a32;cursor:pointer}
+button{font:inherit;border-radius:10px;font-weight:700;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #61ebdb;outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0 18px}
+nav button{padding:10px 3px;font-size:15px;color:#d0e3e1;background:#183543;border:1px solid #395764}
+nav button[aria-pressed=true],nav button:hover{background:#1a544f;color:#fff5cc;border-color:#72b0a7}
+#watch{padding:12px 16px;width:100%;background:linear-gradient(#ffdd8b,#f2ad48);color:#4b3018;border:1px solid #fbb954;box-shadow:0 3px #9d5d27;font-size:18px}
+h1{font-size:clamp(25px,3vw,37px);letter-spacing:-.055em;margin:5px 0 10px}
+small{font-weight:bold;color:#ffca73;letter-spacing:.19em}
+p{min-height:78px;color:#cee2df;margin:0}
+figcaption,aside{font-size:13px;color:#b9cfd3;text-align:center}
+aside{text-align:left;margin-top:20px}
+a{color:#fcd798;text-underline-offset:.24em}
+footer{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:14px}
+@media(max-width:700px){
+ main{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px}
+ section{width:min(450px,100%)}
+ video{width:min(31dvh,100%)}
+ figure{gap:5px}
+ small{display:none}
+ h1{font-size:21px;margin:0}
+ nav{gap:5px;margin:9px 0}
+ nav button{padding:7px 2px;font-size:13px}
+ #watch{padding:9px;font-size:16px}
+ p{font-size:13px;min-height:0;margin-top:4px}
+ figcaption{font-size:11px}
+ aside,footer{font-size:12px;margin-top:11px}
+}
+</style>
+</head>
+<body>
+<main>
+ <figure>
+  <video playsinline preload="auto" poster="Land3.png" src="ground.mp4" aria-label="몬스터 드롭과 라운드 회수 영상"></video>
+  <figcaption>Unity 플레이 모드 녹화 · 테스트 계정 · 효과음 별도 합성</figcaption>
+ </figure>
+ <section>
+  <small>SEVEN BELLS　/　전리품 가방</small>
+  <h1>라운드가 끝나면 한꺼번에</h1>
+  <p aria-live="polite"></p>
+  <nav aria-label="획득 장면 선택"></nav>
+  <button id="watch">▶　전리품 회수 보기</button>
+  <aside>게임에서는 상단의 배낭을 눌러 전리품을 확인하세요. 영상은 드롭이 잘 보이도록 처치 상황과 난수를 지정한 테스트입니다. 실제 일반 적의 장비 확률은 0.5%, 최종 보스는 5%입니다.</aside>
+  <footer><a href="Land3.png">바닥에 남은 전리품</a><a href="Fly13.png">회수 순간</a><a href="BagPending.png">가방 안쪽</a><a href="../loot/index.html">다른 보상</a></footer>
+ </section>
+</main>
+<script>
+const clips=[
+ ['ground','일반 몬스터','라운드가 끝나면 한꺼번에','1장 14라운드에서 일반 몬스터 세 마리가 쓰러집니다. 동전과 각인석은 바닥에 남고, 장비는 보물상자로 표시됩니다. 라운드를 마치면 상자 속 깃펜이 배낭으로 날아갑니다.'],
+ ['bag','가방 열기','바닥에 남은 장비 확인하기','15라운드에서 새로 발견한 장비가 보물상자에 들어 있습니다. 상단의 배낭을 누르면 가방에 담은 장비와 아직 회수하지 않은 장비를 따로 볼 수 있습니다.'],
+ ['guardian','보스전','보스 처치와 자동 회수','보스를 처치한 자리에 금화 4개, 각인석 1개, 장비 상자 1개가 떨어집니다. 상자 안의 별잡이의 나침반이 배낭에 들어가면 전투 결과가 열립니다.']
+];
+const video=document.querySelector('video'),nav=document.querySelector('nav'),play=document.querySelector('#watch');
+function start(){
+ video.controls=true;
+ video.currentTime=0;
+ video.play().catch(e=>{if(e.name!=='AbortError')play.textContent='▶　영상 재생'});
+}
+function choose(i,run){
+ const [file,name,title,note]=clips[i];
+ Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ document.querySelector('h1').textContent=title;
+ document.querySelector('p').textContent=note;
+ if(!run)return;
+ if(video.getAttribute('src')!==file+'.mp4'){
+  video.removeAttribute('poster');
+  video.src=file+'.mp4';
+ }
+ start();
+}
+clips.forEach((item,i)=>{const b=document.createElement('button');b.textContent=item[1];b.onclick=()=>choose(i,true);nav.append(b)});
+play.onclick=start;
+video.addEventListener('click',e=>{if(!video.controls){e.preventDefault();start();}});
+video.onplaying=()=>play.textContent='↻　처음부터 다시 보기';
+video.onended=()=>play.textContent='▶　다시 보기';
+choose(0,false);
+</script>
+</body>
+</html>

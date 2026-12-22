@@ -11,6 +11,7 @@ namespace SevenBells
         public int lastHpLoss, lastAbsorbed;
         internal int lastBaseSpellId = -1;
         public bool rooted,shards,traitUsed,waxSeal;
+        internal int dropIndex=-1;
         public int petMark, burn;
         internal bool bottleBurn;
         // Turns left frozen (no move, no action), turns until a parasitic seed blooms and what the bloom deals.
@@ -153,6 +154,15 @@ namespace SevenBells
             FinalRound?"보스 "+EnemyName(3)+" 처치":encounter?.LeaderKind==4?EnemyName(4)+"와 호위를 처치하세요":Dungeon==1?"금화 아래에서 매치해 맨 아래로 떨어뜨리세요.":Dungeon==2?"4개 이상 매치로 추가 피해를 주세요.":InBelfry?"사슬 옆에서 매치해 봉인을 깨세요.":"몬스터를 모두 처치하세요";
         public event Action<int> HeroSkillActivated;
         public event Action<int,int> ExperienceGained;
+        internal Action<int> PresentShield;
+
+        // Some wards are granted and spent inside EndTurn, before the next board render.
+        void AddShield(int amount)
+        {
+            shield+=amount;
+            if(amount>0)PresentShield?.Invoke(shield);
+        }
+        internal event Action<Foe> EnemyDefeated;
         public struct DamageTotal { public int hp, armor, hits; }
         public readonly DamageTotal[] damageBySpecies=new DamageTotal[RaidCodex.Species.Length];
         public event Action<Foe,int> FoeStruck;
@@ -214,7 +224,8 @@ namespace SevenBells
             for(int dy=0;dy<f.size;dy++)for(int dx=0;dx<f.size;dx++){var o=At(x+dx,y+dy);if(o!=null && o!=f)return false;}
             return true;
         }
-        Foe Add(int x,int y,int kind)
+        int dropSequence;
+        Foe Add(int x,int y,int kind,bool reinforcement=false)
         {
             if(At(x,y)!=null)return null;
             int id=Scenery*5+kind;
@@ -227,6 +238,7 @@ namespace SevenBells
             f.hp=(troopHp*rolePercent+50)/100;
             if(Dungeon==1)f.armor+=kind==3?Percent(encounter.TargetHealth,VaultBossArmorPercent):Percent(f.hp,VaultArmorPercent);
             if(Dungeon>0)f.hp=Percent(f.hp,DungeonHealthPercent);
+            if(!reinforcement)f.dropIndex=dropSequence++;
             JoinTower(f);f.maxHp=f.hp;foes.Add(f);return f;
         }
         public int VaultCoinCell { get; private set; } = -1;
@@ -298,6 +310,7 @@ namespace SevenBells
             if(Dungeon>0)encounter.ArrangeDungeon(Dungeon,DungeonStage,room,RoundLimit,EntranceLane());
             encounterLeader=null; regionalLeader=null; FeaturedFoe=null; objectiveGuard=null; patternCount=0; nextPatternTurn=3; tideInterrupted=false;
             arrivals=encounter.ReserveCount;
+            dropSequence=0;
             var opening=encounter.Lanes;
             if(FinalRound)
             {
@@ -415,6 +428,7 @@ namespace SevenBells
             foreach(var ally in foes.Where(n=>RaidCodex.TraitFor(n.species)==7 && n.y==y && !n.traitUsed)){ally.traitUsed=true;ally.armor++;}
             // Replacement guards keep the puzzle under pressure after the authored wave has paid its XP.
             if(f==objectiveGuard)return Task.CompletedTask;
+            if(f.dropIndex>=0)EnemyDefeated?.Invoke(f);
             int earned = RaidCodex.ExperienceFor(f.species);
             Experience += earned;
             while (Experience >= ExperienceToNext)
@@ -667,7 +681,9 @@ namespace SevenBells
             var cols=Enumerable.Range(0,Columns).Where(x=>At(x,row)==null).ToList();
             if(cols.Count==0)return null;
             int lane=cols[random.Next(cols.Count)];
-            var f=Add(lane,row,kind>=0 ? kind : encounter.ReserveKind);Enter(f);return f;
+            // Forced guards and boss reinforcements can repeat indefinitely.
+            var f=Add(lane,row,kind>=0 ? kind : encounter.ReserveKind,kind>=0);
+            Enter(f);return f;
         }
         Task Strike(Foe f,int? power=null)
         {

@@ -61,39 +61,78 @@ namespace SevenBells
 
         void OpenSummonDetails()
         {
-            var page=PlazaDialog(PoolNames[summonPool]+" 소환 확률",624,summonFilm.Poster);
-            if(!page)return;
-            var table=UiKit.Rect("RateTable",page);
-            FromTop(table,32,32,94,250);
-            void Rate(string id,string copy,float left,float right,float y,int size,TextAnchor align)
+            if(overlay || leaving)return;
+            PlayJournal.Update(d=>d.rateViews++);
+            bool pets=summonPool==2;
+            var c=OpenDetail(PoolNames[summonPool]+" 소환 확률","소환 안내",summonFilm.Poster);
+            var head=GuildPostcard.Plate(c.Row("RateHeader",68),"Columns",0,0,560,68,GuildPostcard.Night,.5f);
+            c.Line(head,"Grade","등급 / 품목",137,0,226,54,24,GuildPostcard.Warm);
+            c.Line(head,"Base","기본 확률",337,0,126,54,24,GuildPostcard.Warm,TextAnchor.MiddleRight);
+            c.Line(head,"Guaranteed","보장 확률",471,0,132,54,24,GuildPostcard.Warm,TextAnchor.MiddleRight);
+            var body=c.Row("Rates",526);
+            var view=UiKit.Panel("RateViewport",body,Color.clear,0);
+            UiKit.Fill(view.rectTransform);
+            view.raycastTarget=true;
+            view.gameObject.AddComponent<RectMask2D>();
+            var list=UiKit.Rect("RateTable",view.transform);
+            list.anchorMin=Vector2.up;list.anchorMax=Vector2.one;
+            list.pivot=new Vector2(.5f,1);
+            float top=0;
+            RectTransform Row(string id,int height,Color color)
             {
-                var label=UiKit.Label(id,table,font,size,Cream,align);
-                FromTop(label.rectTransform,left,right,y,39);
-                label.text=copy;
+                var row=UiKit.Panel(id,list,color,6);
+                row.raycastTarget=false;
+                GuildPostcard.Pin(row.rectTransform,0,-top-height*.5f,560,height,.5f,1);
+                top+=height;
+                return row.rectTransform;
             }
-            Rate("Grade","등급",0,280,0,21,TextAnchor.MiddleLeft);
-            Rate("Base","기본 확률",163,110,0,21,TextAnchor.MiddleRight);
-            Rate("Guaranteed","보장 칸",336,0,0,21,TextAnchor.MiddleRight);
-            for(int i=0;i<EquipmentCodex.TierNames.Length;i++)
+            void Values(RectTransform row,int tier,int count)
             {
-                float y=41+i*42;
-                var swatch=UiKit.Panel("GradeColor"+i,table,EquipmentCodex.TierColors[i],4);
-                UiKit.Place(swatch.rectTransform,TopLeft,TopLeft,new Vector2(1,-y-26),new Vector2(14,-y-13));
-                Rate("Name"+i,EquipmentCodex.TierNames[i],25,280,y,23,TextAnchor.MiddleLeft);
-                Rate("Base"+i,EquipmentCodex.RatePercent(i,false),163,110,y,23,TextAnchor.MiddleRight);
-                Rate("Guaranteed"+i,EquipmentCodex.RatePercent(i,true),336,0,y,23,TextAnchor.MiddleRight);
+                c.Line(row,"Base",EquipmentCodex.RatePercent(tier,false,count),337,0,126,50,24,GuildPostcard.Ink,TextAnchor.MiddleRight);
+                c.Line(row,"Guaranteed",EquipmentCodex.RatePercent(tier,true,count),471,0,132,50,24,GuildPostcard.Jade,TextAnchor.MiddleRight);
             }
-            var rule=UiKit.Panel("RateRule",page,new Color32(124,143,140,255),0);
-            FromTop(rule.rectTransform,32,32,347,2);
-            void Note(string id,string copy,float top,float height)
-            {
-                var label=UiKit.Label(id,page,font,20,FinePrint,TextAnchor.MiddleLeft,FontStyle.Normal);
-                FromTop(label.rectTransform,32,32,top,height);
-                GuildIcons.Set(label,copy);
+            Color stripe=new Color32(230,219,194,140);
+            for(int tier=0;tier<=EquipmentCodex.MaxTier;tier++){
+                var row=Row("Grade"+tier,62,tier%2==0?Color.clear:stripe);
+                var gem=GuildPostcardGraphic.Make("GradeColor",row,GuildPostcardGraphic.Print.Jewel,EquipmentCodex.TierColors[tier]);
+                GuildPostcard.Pin(gem.rectTransform,35,0,28,30);
+                c.Line(row,"Name",EquipmentCodex.TierNames[tier],156,0,188,52,26,GuildPostcard.Ink);
+                Values(row,tier,1);
             }
-            Note("GuaranteeRule","첫 9회에 희귀 이상이 없으면 10번째에 보장 확률 적용",361,54);
-            Note("BonusRule","보너스 1회는 기본 확률 적용",419,32);
-            Note("DuplicateRule",summonPool==2?$"중복 펫은 등급에 따라 {GuildIcons.Stones} 1~5개로 교환":"같은 품목·등급 3개로 합성 가능",457,46);
+            // Each draw selects a grade, then samples uniformly from that grade's live pool.
+            for(int tier=EquipmentCodex.MaxTier;tier>=0;tier--){
+                var items=pets?null:GuildCollection.ItemPool(summonPool==1,tier);
+                var companions=pets?GuildCollection.PetPool(tier):null;
+                int count=pets?companions.Length:items.Length;
+                top+=10;
+                var band=Row("Pool"+tier,56,GuildPostcard.Night);
+                var dot=UiKit.Panel("GradeColor",band,EquipmentCodex.TierColors[tier],5);
+                GuildPostcard.Pin(dot.rectTransform,35,0,21,21);
+                c.Line(band,"Tier",EquipmentCodex.TierNames[tier]+"  ·  "+count+"종",205,0,286,48,24,Cream);
+                c.Line(band,"Unit","개별 확률",460,0,154,48,21,GuildPostcard.Warm,TextAnchor.MiddleRight);
+                for(int i=0;i<count;i++){
+                    var row=Row("Outcome"+tier+"_"+i,70,i%2==0?Color.clear:stripe);
+                    var icon=pets?GuildCollection.Portrait(companions[i].id):EquipmentIcon(items[i].id);
+                    GuildPostcard.Badge(row,icon,36,0,53);
+                    string title=pets?companions[i].name:items[i].name;
+                    c.Line(row,"Name",title,181,0,222,60,22,GuildPostcard.Ink);
+                    Values(row,tier,count);
+                }
+            }
+            list.sizeDelta=new Vector2(0,top);
+            var scroll=view.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport=view.rectTransform;scroll.content=list;scroll.horizontal=false;
+            scroll.movementType=ScrollRect.MovementType.Clamped;scroll.scrollSensitivity=46;
+            var track=UiKit.Panel("RateTrack",body,new Color32(211,193,160,255),4);
+            UiKit.Place(track.rectTransform,Vector2.right,Vector2.one,new Vector2(9,0),new Vector2(17,0));
+            var thumb=UiKit.Panel("Thumb",track.transform,GuildPostcard.Jade,4);
+            UiKit.Fill(thumb.rectTransform);
+            var bar=track.gameObject.AddComponent<Scrollbar>();
+            bar.direction=Scrollbar.Direction.BottomToTop;bar.handleRect=thumb.rectTransform;bar.targetGraphic=thumb;
+            bar.navigation=new Navigation{mode=UnityEngine.UI.Navigation.Mode.None};
+            scroll.verticalScrollbar=bar;
+            scroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.AutoHide;
+            FinishDetail(c);
         }
         static string OfferContents(ExpeditionProfile.Offer offer)
         {
@@ -108,6 +147,8 @@ namespace SevenBells
             // Keep shortcut IDs stable when a disabled section is omitted.
             bool offers=profile.HasAccess(JourneyFeature.Summon);
             bool Visible(int section)=>section switch {
+                // The two singles already appear in Supplies with the same daily stock.
+                1=>false,
                 2=>offers && (RewardedAds.Cap(AdPlacement.ShopSilver)>0 || RewardedAds.Cap(AdPlacement.ShopSeals)>0),
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
                 4=>offers || System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-shopPreview")>=0,
@@ -122,19 +163,19 @@ namespace SevenBells
 #endif
             lastDungeonDay=System.DateTime.Today;
             if(shopSection==3)GuildMarket(p);
-            else if(shopSection==0 || shopSection==1)
+            else if(shopSection==0)
             {
-                int count=shopSection==0?ExpeditionProfile.Offers.Length:2;
-                for(int i=0;i<count;i++){
+                for(int i=0;i<ExpeditionProfile.Offers.Length;i++){
                     var offer=ExpeditionProfile.Offers[i];
                     var card=Block(p,"MarketStall"+i,0,182-i*144,664,125,Vellum,12);
                     if(receipt==null)GuildMotion.Row(card.rectTransform,i,PageDelay);
                     Exhibit(card.transform,"Merchandise",WatermillArt.Get(i switch {0=>"GuildUI/ShopKey",1=>"GuildUI/ShopPouch",_=>"GuildUI/ShopChest"}),-263,0,87);
                     Block(card.transform,"Rule",-204,0,1,64,GuildTheme.Rule);
                     Caption(card.transform,offer.name,-182,17,331,31,Ink);
-                    Caption(card.transform,OfferContents(offer)+"  ·  오늘 "+profile.ExchangeLeft(i)+"회",-182,-27,328,21,GuildTheme.SecondaryInk);
+                    Caption(card.transform,OfferContents(offer)+"  ·  오늘 "+profile.ExchangeLeft(i)+"회 남음",-182,-27,328,22,GuildTheme.SecondaryInk);
                     BuyButton(card.transform,i,237,0,166);
                 }
+                if(receipt==null)Caption(p,"보급 상점의 교환 횟수는 매일 자정에 초기화됩니다.",-316,-232,632,22,FinePrint,TextAnchor.MiddleCenter);
             }else if(shopSection==2){
                 // Free supplies for watching a rewarded ad, a few times a day.
                 int row=0;

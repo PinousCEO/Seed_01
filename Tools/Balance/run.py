@@ -33,7 +33,16 @@ args+=['"'+str(f)+'"' for f in [w/'Guild.cs',src/'DungeonChallengeRegression.cs'
 rsp=w/'run.rsp'
 rsp.write_text('\n'.join(args),encoding='utf-8-sig')
 main.with_suffix('.runtimeconfig.json').write_text(json.dumps({'runtimeOptions':{'tfm':'net8.0','framework':{'name':'Microsoft.NETCore.App','version':runtime.name}}}))
-result=subprocess.run([editor/'NetCoreRuntime/dotnet.exe',editor/'DotNetSdkRoslyn/csc.dll','@'+str(rsp)])
+host=editor/'NetCoreRuntime/dotnet.exe'
+compiler=editor/'DotNetSdkRoslyn/csc.dll'
+if not (host.is_file() and compiler.is_file()):
+    # Newer Unity installations bundle Roslyn inside the full .NET SDK.
+    host=editor/'DotNetSdk/dotnet.exe'
+    candidates=list((editor/'DotNetSdk/sdk').glob('*/Roslyn/bincore/csc.dll'))
+    if not host.is_file() or not candidates:
+        sys.exit(f'Unity Roslyn not found under {editor}. Set UNITY_DATA to Editor/Data.')
+    compiler=max(candidates,key=lambda p:tuple(int(v) for v in p.parents[2].name.split('-')[0].split('.')))
+result=subprocess.run([host,compiler,'@'+str(rsp)])
 if result.returncode:sys.exit(result.returncode)
 if sys.argv[1:]==['compile']:sys.exit(0)
 os.environ['DOTNET_PROCESSOR_COUNT']='3'

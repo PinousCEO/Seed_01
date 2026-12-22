@@ -113,7 +113,6 @@ namespace SevenBells
                 foreach(int i in ids)if(profile.Earn(1,i,period)){
                     if(i%2==1)gold+=80;else keys++;
                 }
-                if(keys+gold>0)GameSfx.Play("Guild/claim",.6f);
                 var result=new List<string>();
                 if(keys>0)result.Add($"{GuildIcons.Keys} +{keys}");
                 if(gold>0)result.Add($"{GuildIcons.Gold} +{gold:N0}");

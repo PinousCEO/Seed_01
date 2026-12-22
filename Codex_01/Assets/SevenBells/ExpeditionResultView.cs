@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -7,6 +8,17 @@ namespace SevenBells
 {
     internal static class ExpeditionResultView
     {
+        internal static string UpgradePlan(ExpeditionProfile save,GearItem g,int mode,int stage)
+        {
+            if(g==null || g.level>=EquipmentCodex.LevelCap(g.tier))return "";
+            if(save.CanUpgrade(g))return "재료 준비 완료  ·  강화할 수 있어요";
+            int material=save.Shortfall(g,mode)>0?mode:save.MaterialRoute(g);
+            string amount=(material==1?GuildIcons.LowGold:GuildIcons.LowStones)+" "+save.Shortfall(g,material)+" 부족";
+            if(!save.HasDungeon(material))return amount+"  ·  "+JourneyGuide.Condition(JourneyGuide.Dungeon(material));
+            if(material!=mode)return amount+"  ·  "+DungeonChallenge.Name(material)+"에서 획득";
+            if(!save.DungeonStageOpen(mode,stage))return amount+"  ·  이전 단계 돌파 필요";
+            return amount+"  ·  "+stage+"단계 "+save.UpgradeRuns(g,mode,stage)+"회"+(mode==1?" 이내":"")+"  (기본 보상)";
+        }
         internal static Texture Destination(SevenBellsGame game) => game.Battle.Dungeon > 0
             ? WatermillArt.DungeonPainting(game.Battle.Dungeon, false)
             : game.court.regionalFields[game.Battle.Region];
@@ -61,6 +73,10 @@ namespace SevenBells
                     if(hit.hpLost>0)tip=$"{hit.from%BellBattle.Columns+1}열을 먼저 지켜 보세요.";
                 }
                 card.Words("RetryTip", card.Row("Advice", 52), tip, 22, GuildPostcard.Ink, TextAnchor.MiddleCenter);
+                if(game.RetryFromCamp)
+                    card.Words("SavedCamp",card.Row("Checkpoint",46),
+                        $"장비와 증강을 유지하고 {b.Region+1}장 {b.room}라운드부터 다시 시작합니다.",
+                        22,GuildPostcard.Jade,TextAnchor.MiddleCenter);
             }
             card.Space(14);
             var paid = game.PaidSupplies;
@@ -75,11 +91,16 @@ namespace SevenBells
             }
             else if (paid.Any)
             {
+                if(game.RetryFromCamp)
+                    card.Words("AlreadyPaid",card.Row("PaidSummary",38),"이번 원정에서 이미 받은 보상",
+                        21,GuildPostcard.Muted,TextAnchor.MiddleCenter);
                 // The reward art is the focus of the receipt.
                 receipt = SupplyReceipt.Draw(card, "EarnedSupplies", paid);
+                if(b.victory)receipt.Celebrate(default,paid);
             }
             else if (b.InBelfry && b.victory && !game.BelfryPaid)
                 card.Words("EmptyReward",card.Row("Rewards",42),"오늘의 종탑 보상 수령 완료",23,GuildPostcard.Muted,TextAnchor.MiddleCenter);
+            if(game.Loot.Any)ShowLoot(card,game);
             card.Materials(game.ConstructionHaul);
             if(game.Excursion){
                 string note=b.TripMode switch {
@@ -135,7 +156,8 @@ namespace SevenBells
             {
                 int next = game.NextDungeonStage;
                 string caption = b.Dungeon > 0 ? next + (next > b.DungeonStage ? "단계 도전" : "단계 재도전")
-                    : game.NextChapter ? (b.Region + 2) + "장 출발" : "다시 도전";
+                    : game.NextChapter ? (b.Region + 2) + "장 출발"
+                    : game.RetryFromCamp ? b.room+"라운드 재도전" : "다시 도전";
                 if(game.Excursion)caption=b.TripMode switch {
                     Trip.Tower when b.victory=>b.Floor<BellBattle.Summit?$"{b.Floor+1}층 도전":"정상에서 연습",
                     Trip.Cache when game.CurrentSave.Town.treasure>0=>"다시 연습",
@@ -146,9 +168,22 @@ namespace SevenBells
                 play.onClick.AddListener(()=>game.ChallengeAgain(play));
                 focus = play;
             }
-            if(game.SuggestGear || (!game.Excursion && b.Dungeon>0 && !game.Festival.Active && ExpeditionEntry.UpgradeItem>0)){
+            Action refreshPlan=null;
+            var upgrade=game.SuggestGear?game.CurrentSave.UpgradeTarget:null;
+            bool returning=!game.Excursion && b.Dungeon>0 && !game.Festival.Active && ExpeditionEntry.UpgradeItem>0;
+            if(upgrade!=null || returning){
                 card.Space(10);
-                var gear=card.Button(card.Row("GearRoute",74),"ReturnForUpgrade",game.SuggestGear?"장비 강화하러 가기":"강화하던 장비로",false);
+                if(upgrade!=null){
+                    string note=game.RetryFromCamp?"이어하기는 출발 장비 유지  ·  강화는 새 출발부터 적용":"강화 후 새 원정에서 다시 도전해 보세요.";
+                    card.Words("UpgradeTiming",card.Row("Apply",44),note,21,GuildPostcard.Wine,TextAnchor.MiddleCenter);
+                }else if(b.Dungeon==1 || b.Dungeon==2){
+                    var target=game.CurrentSave.Gear.FirstOrDefault(g=>g.uid==ExpeditionEntry.UpgradeItem);
+                    var plan=card.Words("Remaining",card.Row("MaterialsLeft",45),"",22,GuildPostcard.Jade,TextAnchor.MiddleCenter);
+                    refreshPlan=()=>GuildIcons.Set(plan,UpgradePlan(game.CurrentSave,target,b.Dungeon,b.DungeonStage));
+                    refreshPlan();
+                }
+                string titleGear=upgrade==null?"강화하던 장비로":EquipmentCodex.Name(upgrade.id)+" +"+(upgrade.level+1)+" 강화 추천  ›";
+                var gear=card.Button(card.Row("GearRoute",74),"ReturnForUpgrade",titleGear,false);
                 gear.onClick.AddListener(()=>game.ReturnForUpgrade(gear));
             }
             if (watch)
@@ -158,8 +193,10 @@ namespace SevenBells
                     watch.interactable = controls.interactable = false;
                     RewardedAds.Show(AdPlacement.DoubleReward, () =>
                     {
+                        var prior=game.PaidSupplies;
                         game.ClaimDoubleHaul();
-                        receipt.UpdateTotals(game.PaidSupplies);
+                        refreshPlan?.Invoke();
+                        receipt.Celebrate(prior,game.PaidSupplies,(RectTransform)watch.transform);
                         watch.GetComponentInChildren<Text>().text = "추가 보상 수령 완료";
                         controls.interactable = true;
                         if (EventSystem.current) EventSystem.current.SetSelectedGameObject(focus.gameObject);
@@ -168,6 +205,36 @@ namespace SevenBells
                 });
             }
             card.Finish(focus, b.victory);
+        }
+
+        internal static void ShowLoot(GuildPostcard card,SevenBellsGame game)
+        {
+            var loot=game.Loot;
+            card.Space(6);
+            var row=card.Row("MonsterLootSummary",loot.Items.Count==0?62:124);
+            var band=GuildPostcard.Plate(row,"Spoils",0,0,560,row.sizeDelta.y,GuildPostcard.Night,.5f);
+            float y=loot.Items.Count==0?0:31;
+            card.Line(band,"Source","처치 보상",87,y,152,46,25,GuildPostcard.Warm);
+            string total=(loot.Gold>0?$"{GuildIcons.Gold} +{loot.Gold:N0}  ":"")+
+                (loot.Stones>0?$"{GuildIcons.Stones} +{loot.Stones:N0}":"");
+            card.Line(band,"Total",total.Length==0?(loot.Any?"장비 획득":"아직 없음"):total,266,y,201,46,24,Color.white);
+            bool pending=game.court.HasTreasure || game.progression.CollectingDrops;
+            card.Line(band,"Status",pending?"회수 대기":loot.Any?"수령 완료":"드롭 확률",434,y,119,46,21,new Color32(142,230,210,255));
+            var details=UiKit.Rect("List",band);
+            GuildPostcard.Pin(details,-35,y,64,56,1);
+            string items=string.Join("\n",loot.Items.GroupBy(id=>id).Select(group=>EquipmentCodex.Name(group.Key)+"  × "+group.Count()));
+            card.More(details,"LootDetails","처치 보상",
+                (items.Length>0?items+"\n\n":"")+
+                $"일반 적은 금화와 각인석을 각각 {ExpeditionProfile.GoldPercent}%, {ExpeditionProfile.StonePercent}% 확률로 한 개씩 떨어뜨립니다.\n\n"+
+                $"장비 확률은 일반 적 {ExpeditionProfile.GearPerThousand/10f:0.#}%, 최종 보스 {ExpeditionProfile.BossGearPerThousand/10f:0.#}%입니다. "+
+                "무기와 장신구는 각 메뉴가 열리면 나옵니다.\n\n처치 보상은 즉시 저장하고 라운드가 끝날 때 자동으로 담습니다. 추가 소환된 적과 광고 2배 보상에는 적용되지 않습니다.",
+                $"최종 보스 확정   {GuildIcons.Gold} +{ExpeditionProfile.BossGold}    {GuildIcons.Stones} +{ExpeditionProfile.BossStones}");
+            if(loot.Items.Count==0)return;
+            int last=loot.Items.Last();
+            var icon=GuildPostcard.Badge(band,WatermillArt.ItemIcon(last)??game.progression.EquipmentIcon(last),56,-28,56);
+            if(GuildSettings.Motion)GuildGlint.Scatter(icon.rectTransform,.38f);
+            string suffix=loot.Items.Count>1?" 외 "+(loot.Items.Count-1)+"개":"";
+            card.Line(band,"Item",EquipmentCodex.Name(last)+suffix,305,-28,430,49,25,Color.white,TextAnchor.MiddleLeft);
         }
 
         static void Report(GuildPostcard receipt,BellBattle battle)
@@ -258,7 +325,7 @@ namespace SevenBells
             }
             int accessory = ExpeditionProfile.FirstClearAccessory(region);
             if (accessory < 0) return;
-            var gear = card.Row("FirstClearGear", 53);
+            var gear = card.Row("FirstClearGear", 72);
             var band = UiKit.Panel("Tint", gear, new Color32(231,219,193,255), 5);
             UiKit.Fill(band.rectTransform);
             var icon = UiKit.Rect("FirstClearGearIcon",gear).gameObject.AddComponent<Image>();
@@ -266,8 +333,91 @@ namespace SevenBells
             icon.preserveAspect = true;
             icon.raycastTarget = false;
             UiKit.Place(icon.rectTransform,Vector2.zero,Vector2.up,new Vector2(10,4),new Vector2(55,-4));
-            var text = card.Words("GearName",gear,EquipmentCodex.Name(accessory)+" 획득",22,GuildPostcard.Ink);
-            UiKit.Place(text.rectTransform,Vector2.zero,Vector2.one,new Vector2(66,0),new Vector2(-12,0));
+            var save=game.CurrentSave;
+            var item=save.LastAccessoryReward;
+            if(item==null || item.id!=accessory)return;
+            if(GuildSettings.Motion)
+                PickupFlight.Make(gear).Send(3,icon.sprite,Vector2.up*108,icon.rectTransform,.48f,new Vector2(-42,30),
+                    ()=>GuildGlint.Scatter(icon.rectTransform));
+            bool worn=save.IsEquipped(item);
+            string name=EquipmentCodex.Name(accessory);
+            var text=card.Words("GearName",gear,name+" 획득",23,GuildPostcard.Ink);
+            UiKit.Place(text.rectTransform,Vector2.zero,Vector2.one,new Vector2(66,0),new Vector2(-170,0));
+            var action=card.Line(gear,"CompareLabel",worn?"자동 착용":"세 칸 비교  ›",475,0,155,55,23,GuildPostcard.Jade,TextAnchor.MiddleCenter);
+            if(!worn){
+                Button compare=null;
+                compare=GuildPostcard.Press(gear,"CompareReward",()=>CompareAccessory(card,save,item,compare,action));
+            }
+        }
+
+        static void CompareAccessory(GuildPostcard result,ExpeditionProfile save,GearItem reward,Button opener,Text caption)
+        {
+            if(!opener.interactable || save.IsEquipped(reward))return;
+            opener.interactable=false;
+            PlayJournal.Update(d=>d.compared++);
+            var c=GuildPostcard.Open(result.transform,result.Font,"AccessoryCompare","SwapSheet");
+            var item=c.Row("NewItem",120);
+            GuildPostcard.Badge(item,WatermillArt.ItemIcon(reward.id),56,0,101);
+            c.Line(item,"New","첫 돌파 보상  ·  "+TownBook.Sets[TownBook.Set(reward.id)]+" 세트",336,30,430,46,22,GuildPostcard.Jade);
+            c.Line(item,"Name",EquipmentCodex.Name(reward.id),336,-18,430,64,32,GuildPostcard.Night);
+            int attack=save.Attack(save.Equipped),hp=save.StartingGateHealth;
+            var strip=GuildPostcard.Plate(c.Row("Before",76),"Stats",0,0,560,76,GuildPostcard.Night,.5f);
+            c.Words("Current",strip,$"현재    공격력 {attack}      성문 체력 {hp}",26,GuildPostcard.Warm,TextAnchor.MiddleCenter);
+            c.Space(12);
+            c.Section("Guide","교체할 칸을 선택하세요");
+            int selected=-1;
+            var tiles=new Image[EquipmentCodex.AccessorySlots];
+            Button confirm=null;
+            Text summary=null;
+            string Change(int value,int before)=>value+" ("+(value-before).ToString("+0;-0;0")+")";
+            for(int i=0;i<tiles.Length;i++){
+                int index=i,slot=EquipmentCodex.WeaponSlots+i;
+                var old=save.InSlot(slot);
+                var row=c.Row("Slot"+i,139);
+                bool available=save.TargetSlot(reward,slot)==slot;
+                var tile=tiles[i]=UiKit.Panel("Surface",row,new Color32(238,227,205,255),12);
+                UiKit.Fill(tile.rectTransform,3);
+                if(old!=null)GuildPostcard.Badge(row,WatermillArt.ItemIcon(old.id),57,0,86);
+                var projected=save.PreviewEquip(reward,slot);
+                string label=old==null?"빈칸":EquipmentCodex.Name(old.id)+" +"+old.level;
+                c.Line(row,"Old",label,325,34,432,47,25,GuildPostcard.Ink);
+                string details=available?$"공격 {Change(projected.attack,attack)}    체력 {Change(projected.health,hp)}":"같은 종류를 착용한 칸에서만 교체 가능";
+                c.Line(row,"Change",details,325,-6,432,40,22,available?GuildPostcard.Jade:GuildPostcard.Muted);
+                int family=TownBook.Set(reward.id);
+                string sets=TownBook.Sets[family]+" "+save.InSet(family)+" → "+projected.pieces;
+                if(old!=null && TownBook.Set(old.id)!=family){
+                    int former=TownBook.Set(old.id);
+                    sets+="   ·   "+TownBook.Sets[former]+" "+save.InSet(former)+" → "+(save.InSet(former)-1);
+                }
+                if(!available)continue;
+                c.Line(row,"Sets",sets,325,-42,432,38,20,GuildPostcard.Muted);
+                GuildPostcard.Press(row,"PickSlot"+i,()=>{
+                    selected=slot;
+                    for(int k=0;k<tiles.Length;k++)tiles[k].color=k==index?new Color32(186,222,197,255):new Color32(238,227,205,255);
+                    summary.text=label+"  →  "+EquipmentCodex.Name(reward.id);
+                    confirm.interactable=true;
+                });
+            }
+            summary=c.Words("Selection",c.Row("SwapSummary",70),"장착을 누르기 전까지 현재 장비가 유지됩니다.",22,GuildPostcard.Ink,TextAnchor.MiddleCenter);
+            var actions=c.Row("Actions",84);
+            var back=c.Button(actions,"KeepReward","보관하기",false);
+            confirm=c.Button(actions,"WearReward","선택한 칸에 장착",true);
+            Split(back,confirm);confirm.interactable=false;
+            void Close(){
+                bool worn=save.IsEquipped(reward);
+                opener.interactable=!worn;
+                if(worn)caption.text="장착 완료";
+                c.gameObject.SetActive(false);UnityEngine.Object.Destroy(c.gameObject);
+                if(!worn && EventSystem.current)EventSystem.current.SetSelectedGameObject(opener.gameObject);
+            }
+            back.onClick.AddListener(Close);
+            confirm.onClick.AddListener(()=>{
+                if(selected<0 || save.IsEquipped(reward) || save.TargetSlot(reward,selected)!=selected || !save.Equip(reward,selected))return;
+                PlayJournal.Update(d=>{d.replaced++;d.jewelryEquips++;});
+                GameSfx.Play("Interface/upgrade",.7f);
+                Close();
+            });
+            c.Finish(back);
         }
 
         internal static void OfferRevive(SevenBellsGame game, Action revive, Action giveUp)

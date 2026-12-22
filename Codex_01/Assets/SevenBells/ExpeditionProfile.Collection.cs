@@ -36,7 +36,7 @@ namespace SevenBells
                 if(pets.Contains(pet.id)){refund=1+tier;seals=Credit(seals,refund);}else pets.Add(pet.id);
                 results.Add(new PetReward(pet,refund));
             }
-            tickets-=SummonCost(amount);Save();return results;
+            tickets-=SummonCost(amount);GrowthOrder(true);Save();return results;
         }
         public readonly struct Offer
         {

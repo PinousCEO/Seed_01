@@ -246,7 +246,7 @@ namespace SevenBells
             var r=go.AddComponent<MeshRenderer>();r.sharedMaterial=paint;r.shadowCastingMode=ShadowCastingMode.Off;r.receiveShadows=false;
             return f;
         }
-        internal void SetRune(int index,Rune rune,bool selected)
+        internal void SetRune(int index,Rune rune,bool selected,int matchColor=-1)
         {
             var b=floats[index];
             int rock=game.Battle.Workshop?.Rocks[index]??0;
@@ -266,24 +266,29 @@ namespace SevenBells
                 b.emblemRenderer.sharedMaterial=rock>0?stonePaint[rock-1]:symbol>=6?Paint(Texture2D.whiteTexture):paints[symbol];
             }
             b.selected=selected;
-            int id=rock==0 && !rune.coin && rune.essence?(rune.owner>=0?rune.owner:game.Battle.hero):-1;
+            int id=rock==0 && !rune.coin && !rune.glass && rune.essence?(rune.owner>=0?rune.owner:game.Battle.hero):-1;
+            bool matching=matchColor>=0 && rock==0 && rune.MatchKey==matchColor;
+            b.halo.gameObject.SetActive(matchColor>=0 ? matching : id>=0);
+            b.halo.localScale=Vector3.one*(matching?1.12f:.94f);
             if(id<0)
             {
+                if(b.owner>=0)b.emblem.transform.SetParent(b.hull,false);
                 b.emblem.transform.localPosition=new Vector3(0,rock>0?0:bedDungeon>0?.018f:.035f,-.13f);
                 b.emblem.transform.localScale=Vector3.one*(rock>0?.88f:.69f);
             }
             if (b.owner==id) return;
             b.owner=id;
             b.gear.gameObject.SetActive(id>=0);
-            b.halo.gameObject.SetActive(id>=0);
             if(id<0)return;
-            b.emblem.transform.localPosition=new Vector3(-.24f,-.245f,-.22f);
-            b.emblem.transform.localScale=Vector3.one*.235f;
+            // Keep the actual matching gem in front, even when a tall weapon tilts towards the camera.
+            b.emblem.transform.SetParent(b.root,false);
+            b.emblem.transform.localPosition=new Vector3(-.19f,-.165f,-.72f);
+            b.emblem.transform.localScale=Vector3.one*.46f;
             int itemId=game.Profile.BattleWeapon(id)?.id ?? id;
             var art=game.progression.EquipmentIcon(itemId);
             if(!itemMeshes.TryGetValue(art,out var mesh))itemMeshes[art]=mesh=Own(BuoyGeometry.Card(art));
             b.gear.sharedMesh=mesh;b.gearRenderer.sharedMaterial=Paint(art.texture);
-            b.gear.transform.localScale=Vector3.one*.9f;
+            b.gear.transform.localScale=Vector3.one*.74f;
         }
         internal void Collecting(int cell,bool collecting) => floats[cell].gearRenderer.enabled=!collecting;
 
@@ -416,7 +421,7 @@ namespace SevenBells
                 b.hull.localPosition=bedDungeon>0 || relief!=null ? Vector3.zero : new Vector3(0,Mathf.Sin(beat)*.017f,0);
                 b.hull.localRotation=bedDungeon>0 ? Quaternion.Euler(b.symbol>=8?3:14,0,0) : relief!=null ? Quaternion.Euler(23,0,0) : Quaternion.Euler(29+2*Mathf.Sin(beat),3*Mathf.Cos(beat),2*Mathf.Sin(beat*.81f));
                 if(b.owner<0)continue;
-                b.gear.transform.localPosition=new Vector3(.025f,-.115f+(bedDungeon==0 && relief==null?.013f*Mathf.Sin(beat*1.4f):0),-.29f);
+                b.gear.transform.localPosition=new Vector3(.08f,-.045f+(bedDungeon==0 && relief==null?.013f*Mathf.Sin(beat*1.4f):0),-.29f);
                 b.gear.transform.localRotation=bedDungeon>0 || relief!=null ? Quaternion.Euler(-8,0,0) : Quaternion.Euler(-21,0,3*Mathf.Sin(beat));
             }
         }

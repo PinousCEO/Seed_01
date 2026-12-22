@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Bells · 화면 비교</title>
+<style>
+@font-face{font-family:Guild;src:url("../../../Codex_01/Assets/SevenBells/Resources/NotoSansKR-SemiBold.ttf")}
+*{box-sizing:border-box}
+body{margin:0;background:#101c26;color:#f8eed9;font:15px Guild,sans-serif;color-scheme:dark}
+main{width:min(100%,1160px);margin:auto;display:grid;grid-template-columns:212px 1fr;gap:28px;align-items:center;min-height:100vh;min-height:100dvh;padding:18px 24px}
+small{display:block;color:#dbb477;font-size:12px;letter-spacing:.12em}
+h1{margin:4px 0 18px;font-size:23px;font-weight:normal}
+button,select{font:inherit;background:none;border:0;color:inherit;cursor:pointer;border-radius:7px}
+button:hover{background:#213440}
+:focus-visible{outline:2px solid #ffd78b;outline-offset:2px}
+nav{display:grid;gap:2px}
+nav button{text-align:left;padding:9px 14px;color:#bdccd1}
+nav span{font-size:12px;margin-right:14px;opacity:.72;font-variant-numeric:tabular-nums}
+[aria-pressed=true]{background:#245754;color:#fff3cc}
+nav [aria-pressed=true]{box-shadow:inset 3px 0 #f7c46e}
+section{min-width:0;text-align:center}
+article{display:flex;justify-content:center;gap:18px}
+figure{margin:0;min-width:0}
+figcaption{margin-bottom:10px;color:#b7c6ce;font-size:14px}
+figure:last-child figcaption{color:#ffda96}
+img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 126px);max-height:calc(100dvh - 126px);border-radius:6px;box-shadow:0 6px 22px #02090f80}
+footer{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:14px auto 0;max-width:800px}
+footer button{font-size:23px;width:44px;height:44px;flex:none;background:#1c303e;color:#ffe2aa}
+output{font-size:14px;word-break:keep-all}
+select,#switch{display:none}
+@media(max-width:930px),(max-height:640px){
+ main{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:12px}
+ header{display:flex;gap:10px;max-width:100%;align-items:center}
+ header>div:first-child{display:none}
+ select{display:block;min-width:0;max-width:100%;background:#1c303e;padding:8px 10px;height:42px}
+ section{max-width:100%}
+ img{max-height:calc(100vh - 177px);max-height:calc(100dvh - 177px)}
+ footer{margin-top:9px;gap:7px}
+}
+@media(max-width:620px){
+ header{width:min(100%,380px);gap:8px}
+ select{flex:1;padding-inline:6px;font-size:14px}
+ #switch{display:flex;background:#1c303e;border-radius:7px;padding:3px}
+ #switch button{padding:8px 10px;font-size:14px;white-space:nowrap}
+ figcaption,article[data-side=after] figure:first-child,article[data-side=before] figure:last-child{display:none}
+ img{max-height:calc(100vh - 144px);max-height:calc(100dvh - 144px)}
+ output{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <small>SEVEN BELLS</small>
+      <h1>게임 화면 비교</h1>
+      <nav aria-label="비교할 화면"></nav>
+    </div>
+    <select aria-label="비교할 화면"></select>
+    <div id="switch" role="group" aria-label="변경 전후">
+      <button data-side="before" aria-pressed="false">변경 전</button>
+      <button data-side="after" aria-pressed="true">변경 후</button>
+    </div>
+  </header>
+  <section aria-label="Unity 게임 캡처">
+    <article data-side="after">
+      <figure><figcaption>변경 전</figcaption><a><img alt=""></a></figure>
+      <figure><figcaption>변경 후</figcaption><a><img alt=""></a></figure>
+    </article>
+    <footer>
+      <button id="prev" aria-label="이전 화면">‹</button>
+      <output aria-live="polite"></output>
+      <button id="next" aria-label="다음 화면">›</button>
+    </footer>
+  </section>
+</main>
+<script>
+const screens = [
+  ['Town','야영지 이어하기','이어갈 라운드와 새 출발 시 사라지는 기록을 구분했습니다.'],
+  ['Defeat','패배와 재도전','재도전할 라운드와 유지되는 장비를 안내합니다.'],
+  ['Destination','원정 지역','총 라운드와 최고 기록을 한 줄에 놓았습니다.'],
+  ['Records','원정 기록','첫 기록이 언제 생기는지 안내합니다.'],
+  ['NewDungeon','성장 던전','목록에서 각 던전의 개방 조건과 스크롤 위치를 볼 수 있습니다.'],
+  ['NewGear','잠긴 장비 탭','개방 방법을 누르면 원정 길잡이가 열립니다.'],
+  ['Sockets','착용 슬롯','선택한 장비를 색과 글자로 표시합니다.'],
+  ['Skill','무기 스킬','발동 방식과 효과를 나누고 정수 스킬 버튼을 키웠습니다.'],
+  ['Jewelry','장신구 능력치','장신구 효과와 장착 세트 수를 구분했습니다.'],
+  ['Rates','소환 확률','기본 확률과 보장 확률을 나란히 비교할 수 있습니다.'],
+  ['NewShop','보급 상점','중복 탭을 합치고 오늘 남은 교환 횟수와 초기화 시간을 표시합니다.']
+];
+const nav = document.querySelector('nav');
+const picker = document.querySelector('select');
+const pair = document.querySelector('article');
+const sides = document.querySelectorAll('#switch button');
+function show(i) {
+  const index = (i + screens.length) % screens.length;
+  const [key, name, note] = screens[index];
+  picker.selectedIndex = index;
+  [...nav.children].forEach((btn,n) => btn.setAttribute('aria-pressed', n === index));
+  pair.querySelectorAll('img').forEach((img,n) => {
+    const path = (n ? 'after/' : 'before/') + key + '.png';
+    img.src = path;
+    img.alt = name + (n ? ' 변경 후' : ' 변경 전') + ' Unity 캡처 원본 보기';
+    img.parentNode.href = path;
+  });
+  document.querySelector('output').textContent = note;
+}
+screens.forEach(([,name], i) => {
+  const number = String(i+1).padStart(2,'0');
+  const btn = document.createElement('button');
+  const label = document.createElement('span');
+  label.textContent = number;
+  btn.append(label, name);
+  btn.onclick = () => show(i);
+  nav.append(btn);
+  picker.add(new Option(name));
+});
+for (const button of sides) button.onclick = () => {
+  pair.dataset.side = button.dataset.side;
+  sides.forEach(b => b.setAttribute('aria-pressed',b === button));
+};
+picker.onchange = () => show(picker.selectedIndex);
+document.querySelector('#next').onclick = () => show(picker.selectedIndex+1);
+document.querySelector('#prev').onclick = () => show(picker.selectedIndex-1);
+document.addEventListener('keydown', e => {
+  if (e.target === picker || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.key === 'ArrowLeft') show(picker.selectedIndex-1);
+  if (e.key === 'ArrowRight') show(picker.selectedIndex+1);
+});
+show(0);
+</script>
+</body>
+</html>

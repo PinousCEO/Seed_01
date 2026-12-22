@@ -168,6 +168,13 @@ namespace SevenBells
         internal static void CheckMap(RectTransform list)
         {
             Canvas.ForceUpdateCanvases();
+            var scroll=list.parent.GetComponent<ScrollRect>();
+            Require(scroll && scroll.verticalScrollbar && scroll.verticalScrollbar.handleRect,
+                "missing dungeon scroll indicator");
+            var viewport=scroll.viewport;
+            var bar=(RectTransform)scroll.verticalScrollbar.transform;
+            Require(scroll.verticalScrollbarVisibility==ScrollRect.ScrollbarVisibility.AutoHide &&
+                    BoundsIn(viewport,bar).xMin>=viewport.rect.xMax, "dungeon scrollbar overlaps destinations");
             var buttons = list.GetComponentsInChildren<Button>();
             Require(buttons.Length > 0 && buttons.Length <= DungeonChallenge.Count, "dungeon count");
             if (list.Find("KeyCache") || list.Find("KeyTower"))
@@ -194,6 +201,13 @@ namespace SevenBells
                     var caption=blocked.Find("LockCaption");
                     Require(veil && veil.color.a>.7f && caption && caption.Find("Locked") && caption.Find("Unavailable")
                             && !challenge,site.name+" lock state");
+                    var name=BoundsIn(site,(RectTransform)caption.Find("DestinationName"));
+                    var icon=BoundsIn(site,(RectTransform)caption.Find("Locked"));
+                    var condition=caption.Find("Unavailable").GetComponent<Text>();
+                    Require(name.xMax<=icon.xMin && icon.xMax<=BoundsIn(site,condition.rectTransform).xMin,
+                        site.name+" lock caption overlap");
+                    Require(System.Array.Exists(JourneyGuide.Route,step=>condition.text==JourneyGuide.Condition(step.Feature)),
+                        site.name+" missing unlock condition");
                 }else Require(!site.Find("Card/CardFoot/Dim") && !site.Find("Card/Banner/LockNotice"), site.name+" stale lock");
                 foreach (var label in site.GetComponentsInChildren<Text>()) CheckLine(label);
             }

@@ -38,7 +38,7 @@ namespace SevenBells
         static int lostChapter=-1,lostRoom;
         internal bool SuggestGear { get; private set; }
         int ReportMode => Excursion?9+(int)trip:Festival.Active?9:Battle.Dungeon;
-        int ReportStage => Festival.Active?Festival.Mode:trip==Trip.Tower?Battle.Floor:trip==Trip.Guardian?tripPeriod:Battle.Dungeon==0?Battle.Region:Battle.DungeonStage;
+        int ReportStage => trip==Trip.Tower?Battle.Floor:trip==Trip.Guardian?tripPeriod:Battle.Dungeon==0?Battle.Region:Battle.DungeonStage;
         internal void ReportOutcome(bool abandoned)
         {
             if(outcomeRecorded || Battle==null)return;
@@ -48,7 +48,7 @@ namespace SevenBells
                 lostChapter=Battle.victory?-1:Battle.Region;
                 lostRoom=Battle.room;
             }
-            PlayJournal.End(ReportMode,ReportStage,Battle.victory,abandoned);
+            PlayJournal.End(Battle.room,Battle.victory,abandoned);
         }
         void Update()
         {
@@ -81,9 +81,20 @@ namespace SevenBells
         static Sprite sealArt;
         // What this expedition has paid out so far, for the doubled-haul offer on the result screen.
         internal SupplyAmounts Haul { get; private set; }
+        internal MonsterLoot Loot { get; }=new();
+        readonly System.Random lootRandom=new();
+        void EnemyLoot(Foe foe)
+        {
+            var camp=Battle.Dungeon==0?profile.Trail:null;
+            if(camp!=null && (camp.room+1!=Battle.room || camp.region!=Battle.Region))return;
+            var drop=profile.CollectLoot(Loot,lootRandom,foe.kind==3,foe.dropIndex,camp);
+            if(drop.gold>0 || drop.stones>0 || drop.item!=null)
+                court.ScatterLoot(foe,drop.gold,drop.stones,drop.item);
+        }
         internal TownSupplies ConstructionHaul { get; private set; }
         bool revived, doubled;
-        internal SupplyAmounts PaidSupplies => doubled ? Haul + Haul : Haul;
+        SupplyAmounts bonusPaid;
+        internal SupplyAmounts PaidSupplies => Haul + bonusPaid;
         bool DoubleEligible => !Excursion && !Festival.Active && Battle!=null && Battle.Dungeon==0 && Battle.victory
             && profile.HasAccess(JourneyFeature.Summon) && !doubled && Haul.Any;
         internal bool CanDoubleHaul => DoubleEligible && RewardedAds.Available(AdPlacement.DoubleReward);
@@ -91,7 +102,9 @@ namespace SevenBells
         {
             if (!DoubleEligible) return;
             doubled = true;
+            var before=profile.Wallet;
             profile.GrantAdBonus(Haul.Gold, Haul.Stones, Haul.Keys);
+            bonusPaid=profile.Wallet-before;
             PlayJournal.Update(d=>d.adDoubles++);
         }
         ExpeditionProfile profile;
@@ -155,20 +168,25 @@ namespace SevenBells
             Battle=new BellBattle(kit.Equipped,seed,startRoute:region,party:kit.Party,profile:kit,dungeon:dungeon,dungeonStage:stage,festival:Festival.Active);
             if(Excursion)Battle.StartTrip(trip,trip==Trip.Guardian?1:profile.Town.NextFloor);
             if(resumed)Battle.Unpack(profile.Trail);
-            PlayJournal.Start(ReportMode,ReportStage);
+            // Weekend puzzles and treasure routes can reuse the same stage number in different dungeons.
+            PlayJournal.Start(ReportMode,ReportStage,resumed,Festival.Active || trip==Trip.Cache ? Battle.Dungeon : 0);
+            if(!Excursion && dungeon==0 && region==0)PlayJournal.Reach(PlayJournal.First.Battle);
             Battle.PresentSpell=PresentSpell;
             Battle.PresentAugmentMissiles=(element,cells)=>court.PlayWorldSpell(element,-1,cells,cells[0],.86f,destroyCancellationToken);
             Battle.PresentAugmentWithContact=(element,cell,shape,radius,contact)=>court.PlayAugmentWithContact(element,cell,shape,radius,destroyCancellationToken,contact);
             Battle.PresentStarterAttack=(id,element,cells,detail)=>court.PlayStarterAttack(id,element,cells,detail,destroyCancellationToken);
             Battle.PresentStarterSupport=hud.PlayStarterSupport;
+            Battle.PresentShield=gateHealth.ShowShield;
             Battle.ConfirmStarterDrain=court.ConfirmStarterDrain;
             Battle.PresentCue=(cue,look,cells)=>court.PlayCue(cue,look,cells,destroyCancellationToken);
             new ExpeditionSkillSounds().Bind(Battle);
             Battle.PresentTransmutation=ShowTransmutation;
             progression.Bind(Battle);
+            if(!Excursion && !Festival.Active)Battle.EnemyDefeated+=EnemyLoot;
             hud.BindEffects(Battle);
             if(resumed)ContinueRoad(profile.Trail,true);
             else BeginRoom(null);
+            if(!Excursion && !Festival.Active)hud.BuildPurse();
         }
         public void ReturnToTown()
         {
@@ -207,12 +225,14 @@ namespace SevenBells
             if(phase!=Phase.End)return;
             phase=Phase.Loading;
             if(!await PrepareNextScene(GameContent.PrepareWorkshop(destroyCancellationToken),button))return;
+            if(SuggestGear)ExpeditionEntry.UpgradeItem=profile.UpgradeTarget?.uid??0;
             ExpeditionEntry.ReturnGear=true;
             ReturnToTown();
         }
         internal int NextDungeonStage => !Excursion && !Festival.Active && Battle.Dungeon > 0 && Battle.victory
             ? Mathf.Min(Battle.DungeonStage+1, profile.DungeonOpen(Battle.Dungeon)) : Battle.DungeonStage;
         internal bool CanChallengeAgain => ExpeditionEntry.CanStart(profile,Excursion?0:Battle.Dungeon,NextDungeonStage,trip,Festival);
+        internal bool RetryFromCamp => !Festival.Active && !Excursion && profile.Trail?.CanRetry(Battle)==true;
         internal bool NextChapter => !Excursion && Battle.Dungeon == 0 && Battle.victory && Battle.Region < profile.Unlocked;
         internal async void ChallengeAgain(Button button)
         {
@@ -221,7 +241,12 @@ namespace SevenBells
             int? nextRegion=NextChapter?Battle.Region+1:(int?)null;
             if(Excursion){ExpeditionEntry.Prepare(0,1);ExpeditionEntry.Special=trip;}
             else if(Festival.Active)ExpeditionEntry.PrepareFestival(new FestivalRun(Festival.Mode,System.DateTime.Today));
-            else ExpeditionEntry.Prepare(Battle.Dungeon,NextDungeonStage,Battle.BelfryOaths);
+            else
+            {
+                ExpeditionEntry.Prepare(Battle.Dungeon,NextDungeonStage,Battle.BelfryOaths);
+                // Select the saved equipment before loading the weapon and terrain assets.
+                ExpeditionEntry.Continue=RetryFromCamp;
+            }
             if(!await PrepareNextScene(GameContent.PrepareBattle(profile,destroyCancellationToken,nextRegion),button))return;
             if(nextRegion.HasValue)profile.SelectRegion(nextRegion.Value);
             hud.Resume();Time.timeScale=1;
@@ -229,6 +254,7 @@ namespace SevenBells
         }
         void OnDestroy()
         {
+            if(Battle!=null)Battle.EnemyDefeated-=EnemyLoot;
             if(Application.isMobilePlatform && previousOrientation!=default)
                 Screen.orientation=previousOrientation;
         }
@@ -268,10 +294,27 @@ namespace SevenBells
             }
             phase=Phase.Resolving;
         }
-        void AfterTurn(int cascade = 0)
+        bool OfferingRevive=>!Festival.Active && Battle.hp<=0 && !revived && RewardedAds.Available(AdPlacement.Revive);
+        IEnumerator FinishRound(int cascade,bool moved,bool giveUp=false)
         {
+            threadButton.gameObject.SetActive(false);
+            hud.ReservePinSpace(false);
+            yield return court.CollectTreasure();
+            if(giveUp)BattleSkin.Result(this,false);
+            else AfterTurn(cascade,moved);
+        }
+        void AfterTurn(int cascade = 0,bool moved=true)
+        {
+            if(court.HasTreasure && !OfferingRevive && (Battle.cleared || Battle.hp<=0 || Battle.victory)){
+                phase=Phase.Resolving;
+                StartCoroutine(FinishRound(cascade,moved));
+                return;
+            }
             bool firstClear=false;
             bool cleared = Battle.hp > 0 && Battle.cleared && Battle.room > rewardedRoom;
+            if(cleared)PlayJournal.RoomCleared(Battle.room);
+            if(cleared && !Excursion && Battle.Dungeon==0 && Battle.Region==0 && Battle.room<=3)
+                PlayJournal.Reach(PlayJournal.First.Room1+(Battle.room-1));
             if(Excursion)
             {
                 if(cleared)rewardedRoom=Battle.room;
@@ -289,9 +332,8 @@ namespace SevenBells
                 Render();return;
             }
             if(!Festival.Active){
-                profile.RecordTurnOrders(cascade, Battle, cleared);
+                profile.RecordTurnOrders(cascade,Battle,cleared,moved);
                 profile.TravelProgress(cleared,cascade,Battle.victory,Battle.Dungeon,Battle.DungeonStage,Battle.ExpeditionTurn);
-                if(Battle.hp<=0 && Battle.Dungeon==0 && profile.Trail!=null)profile.WriteTrail(null);
             }
             if(cleared && Festival.Active)
             {
@@ -305,13 +347,13 @@ namespace SevenBells
             {
                 rewardedRoom=Battle.room;
                 int water=profile.Village.Water;
-                if(Battle.Dungeon==0 && Battle.room==3)PlayJournal.Update(d=>d.third++);
                 profile.ContributeWater();
                 FinishedCanal |= water<GuildLife.CanalGoal && profile.Village.Water==GuildLife.CanalGoal;
                 bool unstamped=Battle.Dungeon>0 && Battle.victory && profile.DungeonBest(Battle.Dungeon)==0;
                 var before = profile.Wallet;
                 var stock=profile.Town.Stock;
                 if(Battle.Dungeon==0){
+                    // Replace the camp only on a clear. A loss keeps the last paid room.
                     RecordRoad();
                     firstClear=profile.CompleteGate(Battle.room,Battle.victory);
                     GuideMilestone(Battle.room);
@@ -321,6 +363,8 @@ namespace SevenBells
                 else if(Battle.victory)profile.DungeonReward(Battle.Dungeon,Battle.VaultBonus,Battle.DungeonStage);
                 Haul += profile.Wallet - before;
                 var gained=profile.Town.Stock-stock;
+                if(!Battle.victory && Battle.Dungeon==0)
+                    progression.ShowRoomPayout(Battle.room,profile.Wallet-before,gained.Boost);
                 if(gained.Any)ConstructionHaul=new TownSupplies(gained.Wood,gained.Stone,gained.Crystal,ConstructionHaul.Boost+gained.Boost);
                 if(unstamped && profile.DungeonBest(Battle.Dungeon)>0)
                 {
@@ -328,11 +372,11 @@ namespace SevenBells
                     profile.RestoreCollection();
                 }
             }
-            if(!Festival.Active && Battle.hp<=0 && !revived && RewardedAds.Available(AdPlacement.Revive))
+            if(OfferingRevive)
             {
                 // One rewarded revive per expedition; declining goes to the normal result.
                 phase=Phase.End;
-                BattleSkin.ReviveOffer(this,ResumeAfterRevive,()=>BattleSkin.Result(this,false));
+                BattleSkin.ReviveOffer(this,ResumeAfterRevive,()=>StartCoroutine(FinishRound(0,false,true)));
                 Render();archive.Present();
                 return;
             }
@@ -356,7 +400,7 @@ namespace SevenBells
             Battle.Revive();
             GameSfx.Play("Guild/revive",.72f,priority:74);
             if(!Battle.cleared)court.ResumeAfterRevive();
-            AfterTurn();
+            AfterTurn(moved:false);
         }
         RectTransform Socket(int i) => (RectTransform)runeIcons[i].transform.parent;
         void ResetDrag()
@@ -385,6 +429,8 @@ namespace SevenBells
             Render();
         }
         void OnApplicationFocus(bool focused) { if(!focused && hud)hud.CancelBoardInput(); }
+        void OnApplicationPause(bool paused){if(paused)PlayJournal.Flush();}
+        void OnApplicationQuit()=>PlayJournal.Flush();
         public void RetractDrag()
         {
             selected=-1;
@@ -457,6 +503,10 @@ namespace SevenBells
             board.Swap(a,b);
             var matches=board.Matches(b,a);
             bool valid=matches.Count>0 || board.ShiftsBead(a,b);
+            // A legal first match happens before any level-up choice can pause the turn.
+            if(valid && !Excursion && Battle.Dungeon==0 && Battle.Region==0)
+                PlayJournal.Reach(PlayJournal.First.Move);
+            if(!valid && PlayJournal.Current is PlayJournal.Day miss)miss.invalidSwaps++;
             if(valid && ((a==suggestedA && b==suggestedB) || (a==suggestedB && b==suggestedA)))PlayJournal.Update(d=>d.followed++);
             suggestedA=suggestedB=-1;
             if(!valid)board.Swap(a,b);
@@ -635,6 +685,11 @@ namespace SevenBells
             int cascade = Battle.combo;
             int bulbs=Battle.Workshop?.Bulbs.Count??0;
             yield return WaitForRule(Battle.EndTurn());
+            // Count resolved turns once. A revive may re-enter AfterTurn without another move.
+            if(PlayJournal.Current is PlayJournal.Day day){
+                day.turns++;
+                if(cascade>=3)day.chain3++;
+            }
             if(Battle.Dungeon==WorkshopDungeon.Glasshouse && Battle.Workshop.Bulbs.Count>bulbs)
                 GameSfx.Play("Guild/freeze",.58f,priority:103);
             archive.Record(Battle);yield return court.Advance();
@@ -647,7 +702,9 @@ namespace SevenBells
             if(phase!=Phase.Play)return "";
             if(selected>=0){
                 var rune=Battle.board.runes[selected];
-                if(rune.Powered)return RuneBoard.PowerNames[rune.star?6:(int)rune.power];
+                if(rune.star)return "별빛  ·  교환한 색을 모두 제거";
+                if(rune.essence)return BellCodex.Colors[rune.color]+" 정수  ·  같은 모양 3개를 한 줄로";
+                if(rune.Powered)return BellCodex.Colors[rune.color]+"  ·  "+RuneBoard.PowerNames[(int)rune.power];
             }
             if(Battle.Dungeon==0 && Battle.Region==0 && Battle.room==1 && Battle.turn==0)return "같은 색 3개";
             return "";
@@ -663,11 +720,17 @@ namespace SevenBells
             archive.HideThreatBar();threadButton.gameObject.SetActive(!RankedRun && Battle.pinUses>0 && phase==Phase.Play);
             threadButton.GetComponentInChildren<Text>().text=pinNext?"선택":"실 고정";
             hud.ReservePinSpace(threadButton.gameObject.activeSelf);
+            int matchColor=-1;
+            if(phase==Phase.Play && selected>=0)
+            {
+                var focus=Battle.board.runes[selected];
+                if(focus.essence || focus.Powered)matchColor=focus.MatchKey;
+            }
             for(int i=0;i<RuneBoard.Count;i++)
             {
                 Rune r=Battle.board.runes[i];
                 runeIcons[i].sprite=r.star?wildStar:r.essence?essenceArt[r.color]:runeArt[r.color];
-                if(watermill)watermill.SetRune(i,r,selected==i);
+                if(watermill)watermill.SetRune(i,r,selected==i,matchColor);
                 SetRuneVisible(i,runeIcons[i].enabled);
                 marks[i].text=Battle.pin==i?"고정":"";
                 ShowSeal(i,Battle.RuneSealed(i));

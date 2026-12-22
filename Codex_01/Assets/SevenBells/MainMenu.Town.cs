@@ -30,7 +30,14 @@ namespace SevenBells
             }
             if(overlay)ClosePlazaDialog();
             if(tab==Page.Expedition)ledgerOpener=pages.Find(page==Desk.Gift?"TravelPass":"VillageBook")?.gameObject;
-            if(status.Length>0){Refresh();townStatus=status;}
+            if(status.Length>0){
+                Refresh();townStatus=status;
+                if(queuedWallet.HasValue)rewardHeading=page switch {
+                    Desk.Gift=>"여행첩 보상",Desk.Collect=>"도감 보상",Desk.League=>"조합 선물",
+                    Desk.Dock=>completed?"교역 완료":profile.Gold>queuedWallet.Value.Gold?"금화 수확":"배달 보상",
+                    Desk.Pass=>"구매 보상",_=>rewardHeading
+                };
+            }
             else townStatus="";
             if(page==Desk.Mill || page==Desk.Trails){
                 profile.ReadLesson(page==Desk.Mill?JourneyFeature.Construction:JourneyFeature.Tower);
@@ -306,7 +313,17 @@ namespace SevenBells
                 Gauge(row,value,goal,78,186,26);
                 var slot=UiKit.Rect("Right",row);
                 UiKit.Place(slot,Vector2.right,Vector2.one,new Vector2(-165,19),new Vector2(0,-19));
-                if(!taken && value>=goal)c.Button(slot,"Weekly"+i,"받기",true).onClick.AddListener(()=>OpenDesk(Desk.Dispatches,WithCue(profile.Earn(0,i,week),"Guild/claim")?$"{GuildIcons.Stones} +3   {GuildIcons.Star} +6 획득":"기간이 바뀌었습니다"));
+                if(!taken && value>=goal)c.Button(slot,"Weekly"+i,"받기",true).onClick.AddListener(()=>{
+                    if(!c || overlay!=c.transform || leaving)return;
+                    FinishOrderFlight();
+                    var before=profile.Wallet;
+                    int stars=profile.Town.seasonXP;
+                    Vector2 from=root.InverseTransformPoint(slot.position);
+                    if(!profile.Earn(0,i,week)){OpenDesk(Desk.Dispatches,"기간이 바뀌었습니다");return;}
+                    RepaintWallet(false);
+                    OpenDesk(Desk.Dispatches,$"{GuildIcons.Stones} +3   {GuildIcons.Star} +6 획득");
+                    PlayOrderFlight(before,stars,new[]{from,from,from,from},true);
+                });
                 else c.Words("State",slot,taken?"수령 완료":GuildPostcard.Progress(value,goal),27,taken?GuildPostcard.Jade:GuildPostcard.Muted,TextAnchor.MiddleCenter);
                 if(i<2)c.TearLine();
             }
@@ -326,7 +343,7 @@ namespace SevenBells
                 "서로 다른 장비를 모으면 황동 열쇠를 받습니다. 장비를 합성해도 수집 기록은 남습니다.");
             c.Space(16);
             var readyList=new System.Collections.Generic.List<int>();
-            void Take(int index) => OpenDesk(Desk.Collect,WithCue(profile.Earn(2,index,period),"Guild/claim")?$"{GuildIcons.Keys} +1":"기록을 확인하세요");
+            void Take(int index) => OpenDesk(Desk.Collect,profile.Earn(2,index,period)?$"{GuildIcons.Keys} +1":"기록을 확인하세요");
             for(int line=0;line<2;line++){
                 int count=line==0?4:3;
                 var row=c.Row("Stamps",198);
@@ -352,7 +369,6 @@ namespace SevenBells
             }
             if(readyList.Count>1)BookAction(c,"TakeMilestones","모두 받기   × "+readyList.Count,()=>{
                 int keys=readyList.Count(i=>profile.Earn(2,i,period));
-                if(keys>0)GameSfx.Play("Guild/claim",.6f);
                 OpenDesk(Desk.Collect,keys>0?$"{GuildIcons.Keys} +{keys}":"기록을 확인하세요");
             });
         }
@@ -375,11 +391,17 @@ namespace SevenBells
             var camp=profile.Trail;
             if(camp==null){Depart(0);return;}
             var c=OpenMenuPostcard();
-            c.Header(GameContent.Load<Texture2D>("Watermill/GuildUI/Plaza"),"마지막 야영지","원정 이어하기",GuildPostcard.Edition.Route,false);
-            c.Space(24);c.Section("Route",RaidCodex.Routes[camp.region]+"  ·  "+(camp.room+1)+"라운드");
-            BookNote(c,"Save","성문 체력 "+camp.hp+"  ·  레벨 "+camp.level+"  ·  출발 당시 장비로 재개");
-            BookAction(c,"ContinueTrail","이어하기",()=>SetOut(resume:true));
-            c.Space(16);BookNote(c,"Overwrite","새로 출발하면 기존 야영 기록은 사라집니다.");
+            c.Header(destinations[camp.region],$"마지막 야영지  ·  {camp.region+1}장","원정 이어하기",GuildPostcard.Edition.Route,false);
+            c.Space(18);
+            var route=c.Row("Route",56);
+            c.Line(route,"Region",RaidCodex.Routes[camp.region],168,0,320,50,29,Night);
+            c.Line(route,"Progress",$"{camp.room+1} / {RaidCodex.Rounds(camp.region)}라운드",438,0,218,48,25,Jade,TextAnchor.MiddleRight);
+            BookNote(c,"Save",$"성문 체력 {camp.hp}  ·  레벨 {camp.level}  ·  출발 당시 장비 유지");
+            if(profile.CampGearChanged())
+                c.Words("CampGear",c.Row("LoadoutChange",82),"현재 착용 장비와 야영지 장비가 달라요.\n교체와 강화는 새로 출발할 때 적용됩니다.",23,GuildPostcard.Wine,TextAnchor.MiddleCenter);
+            BookAction(c,"ContinueTrail",$"{camp.room+1}라운드 이어하기",()=>SetOut(resume:true));
+            c.Space(22);c.TearLine();c.Space(12);
+            c.Words("Overwrite",c.Row("Warning",46),"새로 출발하면 기존 야영 기록이 사라집니다.",22,GuildPostcard.Wine,TextAnchor.MiddleCenter);
             BookAction(c,"NewTrail",RaidCodex.Routes[profile.Region]+" 새로 출발",()=>SetOut(replaceCamp:true),false);
             c.Space(ActionGap);
             var close=c.Dismiss(c.Row("Cancel",74));

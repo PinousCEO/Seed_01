@@ -7,36 +7,46 @@ namespace SevenBells
     {
         public RectTransform fill, trail;
         public Text value, shieldValue, feedback;
+        internal Image shieldRim;
+        Image shieldBadge;
+        RawImage shieldIcon;
+        int shownShield=-1, blocked, added;
+        float shieldNotice;
         public Image bar;
-        static readonly Color Ruby = new Color32(230,68,84,255);
+        static readonly Color Ruby = new Color32(243,48,78,255);
+        static readonly Color Critical = new Color32(225,39,57,255);
+        bool LowHealth => shownHp*4<=capacity;
+        Color HealthColor => LowHealth ? Critical : Ruby;
+        Color ValueColor => LowHealth ? new Color32(255,148,132,255) : normalValue;
         static readonly Color Gold = new Color32(255,213,141,255);
         static readonly Color Mint = new Color32(133,246,186,255);
         static readonly Color Rose = new Color32(255,171,164,255);
-        static readonly Color Ice = new Color32(157,229,246,255);
         BellBattle bound;
         int capacity=BellBattle.MaxHealth;
-        int shownHp=-1, shownShield=-1;
+        int shownHp=-1;
         float damageTime, trailValue;
         const float GainDuration=.78f;
-        float healthGainTime, shieldGainTime;
-        Color normalValue, normalShield, gainColor;
+        float healthGainTime;
+        Color normalValue, gainColor;
         bool capturedColors;
-        Image gainedHealth, shieldUnderline;
+        Image gainedHealth;
 
         public void Bind(BellBattle battle)
         {
             bool changed=bound!=battle;
             bound=battle; gameObject.SetActive(battle!=null);
-            damageTime=0;feedback.enabled=false;shieldValue.enabled=true;bar.color=Ruby;
-            shownHp=shownShield=-1;
+            damageTime=0;bar.color=Ruby;
+            shownHp=-1;
+            shownShield=-1;
+            shieldNotice=0;
+            blocked=added=0;
             if(battle==null)return;
             if(changed)
             {
-                if(!capturedColors){normalValue=value.color;normalShield=shieldValue.color;capturedColors=true;}
-                healthGainTime=shieldGainTime=0;
-                value.color=normalValue;shieldValue.color=normalShield;
+                if(!capturedColors){normalValue=value.color;capturedColors=true;}
+                healthGainTime=0;
+                value.color=normalValue;
                 if(gainedHealth)gainedHealth.enabled=false;
-                if(shieldUnderline)shieldUnderline.enabled=false;
             }
             capacity=battle.HealthLimit;Sync(battle.hp,battle.shield);
             trailValue=fill.anchorMax.x;Width(trail,trailValue);
@@ -56,48 +66,87 @@ namespace SevenBells
                 if(hp<shownHp && healthGainTime>0){healthGainTime=0;DrawHealthGain();}
                 if(shownHp>=0)GuildMotion.Pulse(value.rectTransform,hp>shownHp?.09f:.065f,0,.225f);
                 shownHp=hp;
-                value.text=hp+" / "+capacity;
+                value.text=BattleGaugeArt.Count(hp,capacity);
+                if(bound!=null && healthGainTime<=0)value.color=ValueColor;
                 float ratio=(float)hp/capacity;
+                if(damageTime<=0)bar.color=HealthColor;
                 Width(fill,ratio);
                 if(ratio>trailValue){trailValue=ratio;Width(trail,ratio);}
             }
-            if(shownShield!=shield){
-                bool raised=shownShield>=0 && shield>shownShield;
-                shownShield=shield;shieldValue.text="보호막 "+shield;Layout();
-                if(raised)GuildMotion.Pulse(shieldValue.rectTransform,.11f);
-            }
+            ShowShield(shield);
         }
 
-        void Layout()
+        internal void BuildShieldBadge(RectTransform rail)
         {
-            bool detail=shownShield>0 || feedback.enabled;
-            shieldValue.enabled=shownShield>0 && !feedback.enabled;
-            value.rectTransform.anchoredPosition=new Vector2(0,detail?7:0);
-            value.fontSize=detail?20:23;
+            shieldBadge=UiKit.Panel("ShieldBadge",rail,new Color32(10,41,66,235),10);
+            shieldBadge.raycastTarget=false;
+            shieldIcon=BellArt.Make(shieldBadge.transform,BellArt.Part.Shield,"ShieldIcon");
+            var label=shieldValue;
+            label.rectTransform.SetParent(shieldBadge.transform,false);
+            label.gameObject.SetActive(true);
+            label.font=UiKit.SemiBold;
+            label.fontSize=19;
+            label.fontStyle=FontStyle.Normal;
+            label.alignment=TextAnchor.MiddleCenter;
+            label.alignByGeometry=true;
+            label.resizeTextForBestFit=false;
+            label.horizontalOverflow=HorizontalWrapMode.Overflow;
+            label.verticalOverflow=VerticalWrapMode.Overflow;
+            label.raycastTarget=false;
+            shieldBadge.gameObject.SetActive(false);
         }
+
+        internal void ShowShield(int amount)
+        {
+            if(!shieldBadge || amount==shownShield)return;
+            bool gain=shownShield>=0 && amount>shownShield;
+            if(gain)
+            {
+                blocked=0;
+                if(shownShield>0)added+=amount-shownShield;
+                shieldNotice=added>0?1f:0;
+            }
+            else if(amount<shownShield)
+            {
+                added=0;
+                if(blocked==0)shieldNotice=amount==0?.9f:0;
+            }
+            shownShield=amount;
+            shieldRim.enabled=amount>0;
+            DrawShield();
+            if(gain)GuildMotion.Pulse(shieldBadge.rectTransform,.14f,0,.28f);
+        }
+
+        void DrawShield()
+        {
+            bool active=shownShield>0;
+            shieldBadge.gameObject.SetActive(active || shieldNotice>0);
+            shieldIcon.enabled=active;
+            if(!active && shieldNotice<=0)return;
+            string text=active ? $"보호막 {shownShield}" : "보호막 종료";
+            if(added>0)text+=$"  (+{added})";
+            if(blocked>0)text=(active?text+"  ·  ":"")+$"피해 {blocked} 흡수";
+            shieldValue.text=text;
+            shieldValue.color=active ? new Color32(202,249,255,255) : GuildTheme.White;
+            shieldBadge.color=active ? new Color32(10,41,66,242) : new Color32(18,32,44,221);
+            float w=Mathf.Ceil(shieldValue.preferredWidth);
+            // Centre the icon and its current text together, independently of the HP fill.
+            float badgeWidth=w+(active?44:20);
+            GuildPostcard.Pin(shieldBadge.rectTransform,0,0,badgeWidth,22,.5f);
+            GuildPostcard.Pin(shieldIcon.rectTransform,17,0,25,27);
+            GuildPostcard.Pin(shieldValue.rectTransform,active?12:0,0,w+2,26,.5f);
+        }
+
         internal void ShowSupportGain(int id)
         {
             if(bound==null)return;
             int previous=shownHp;
             Sync(bound.hp,bound.shield);
-            if(id==1)
-            {
-                if(!shieldUnderline)
-                {
-                    shieldUnderline=UiKit.Rect("ShieldGainUnderline",shieldValue.transform).gameObject.AddComponent<Image>();
-                    shieldUnderline.raycastTarget=false;
-                    var rect=shieldUnderline.rectTransform;
-                    rect.anchorMin=rect.anchorMax=new Vector2(.5f,0);
-                    rect.pivot=new Vector2(.5f,0);
-                }
-                shieldGainTime=GainDuration;
-                DrawShieldGain();return;
-            }
+            if(id==1)return;
             if(previous<0 || shownHp<=previous)return;
             if(!gainedHealth)
             {
-                gainedHealth=UiKit.Rect("RecoveredHealth",fill).gameObject.AddComponent<Image>();
-                gainedHealth.raycastTarget=false;
+                gainedHealth=UiKit.Panel("RecoveredHealth",fill,Mint,BattleSkin.HealthHeight/2);
             }
             // The coloured section is exactly the newly gained part of the filled HP.
             float from=(float)previous/shownHp;
@@ -110,37 +159,35 @@ namespace SevenBells
         void DrawHealthGain()
         {
             float strength=Mathf.SmoothStep(0,1,healthGainTime/GainDuration);
-            value.color=Color.Lerp(normalValue,gainColor,strength);
+            value.color=Color.Lerp(ValueColor,gainColor,strength);
             gainedHealth.color=new Color(gainColor.r,gainColor.g,gainColor.b,strength);
             gainedHealth.enabled=healthGainTime>0;
         }
 
-        void DrawShieldGain()
-        {
-            float t=1-shieldGainTime/GainDuration;
-            float strength=1-Mathf.SmoothStep(0,1,t);
-            shieldValue.color=Color.Lerp(normalShield,Ice,strength);
-            var rect=shieldUnderline.rectTransform;
-            float width=Mathf.Min(shieldValue.rectTransform.rect.width,shieldValue.preferredWidth);
-            rect.sizeDelta=new Vector2(width*Mathf.Lerp(.22f,.95f,Mathf.SmoothStep(0,1,t*4)),2);
-            shieldUnderline.color=new Color(Ice.r,Ice.g,Ice.b,strength);
-            shieldUnderline.enabled=shieldGainTime>0 && shieldValue.enabled;
-        }
         public void Hit(int hp,int shield,int lost,int absorbed)
         {
             Sync(hp,shield);
             if(lost==0 && absorbed==0)return;
-            feedback.text=lost>0?"−"+lost+" HP":"방어 "+absorbed;
-            feedback.color=lost>0?new Color32(255,151,142,255):Gold;
-            feedback.enabled=true;Layout();damageTime=.9f;
+            if(absorbed>0 && shieldBadge)
+            {
+                blocked=absorbed;
+                shieldNotice=1.2f;
+                DrawShield();
+            }
+            damageTime=.9f;
             bar.color=lost>0?new Color32(255,220,204,255):Gold;
         }
 
         void Update()
         {
             if(Time.deltaTime<=0)return;
+            if(shieldNotice>0)
+            {
+                shieldNotice=Mathf.Max(0,shieldNotice-Time.deltaTime);
+                if(shieldNotice==0){blocked=added=0;DrawShield();}
+            }
             if(healthGainTime>0){healthGainTime=Mathf.Max(0,healthGainTime-Time.deltaTime);DrawHealthGain();}
-            if(shieldGainTime>0){shieldGainTime=Mathf.Max(0,shieldGainTime-Time.deltaTime);DrawShieldGain();}
+            bool flashing=damageTime>0;
             damageTime=Mathf.Max(0f,damageTime-Time.deltaTime);
             float goal=fill.anchorMax.x;
             if(trailValue>goal && damageTime<.68f)
@@ -148,9 +195,9 @@ namespace SevenBells
                 trailValue=Mathf.MoveTowards(trailValue,goal,Time.deltaTime*.7f);
                 Width(trail,trailValue);
             }
-            if(!feedback.enabled)return;
-            bar.color=Color.Lerp(bar.color,Ruby,Mathf.Min(1f,Time.deltaTime*12f));
-            if(damageTime==0){feedback.enabled=false;Layout();bar.color=Ruby;}
+            if(!flashing)return;
+            bar.color=Color.Lerp(bar.color,HealthColor,Mathf.Min(1f,Time.deltaTime*12f));
+            if(damageTime==0)bar.color=HealthColor;
         }
     }
 }

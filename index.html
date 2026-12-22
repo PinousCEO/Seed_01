@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Bells · 보호막과 정수 보석</title>
+<style>
+  * { box-sizing:border-box }
+  body {
+    margin:0; min-height:100vh; min-height:100dvh;
+    background:radial-gradient(ellipse at 28% 26%,#213f47,transparent 65%),#0d1924;
+    color:#f8f5e9; font:15px/1.5 "Malgun Gothic",sans-serif;
+    display:flex; align-items:center; justify-content:center; gap:clamp(20px,4vw,76px);
+    word-break:keep-all;
+  }
+  button { font:inherit; border:none; color:inherit; background:none; cursor:pointer; padding:0; touch-action:manipulation }
+  button:focus-visible,a:focus-visible { outline:2px solid white; outline-offset:2px }
+  img { display:block }
+  #full { box-shadow:0 12px 46px #0005 }
+  #full img { max-width:42vw; max-height:100vh; max-height:100dvh }
+  main { width:min(48vw,820px); padding:20px 0 }
+  header { display:flex; align-items:center; justify-content:space-between; gap:8px; color:#ecc788; font-weight:700; font-size:13px; letter-spacing:.12em }
+  a { color:#b2c7cf; font-size:13px; letter-spacing:0; font-weight:400; text-decoration:underline; text-underline-offset:4px }
+  h1 { margin:6px 0 18px; font-size:clamp(24px,2.2vw,36px); letter-spacing:-.05em }
+  nav { display:flex; gap:5px; margin-bottom:8px }
+  nav button { flex:1; min-height:40px; border-radius:9px; background:#08151ec9; color:#cfdee5; font-size:clamp(13px,1.1vw,16px); font-weight:600; white-space:nowrap }
+  nav button:hover { background:#ffffff1c }
+  nav button[aria-pressed=true] { background:#83e7ce; color:#0b3037 }
+  nav+nav button[aria-pressed=true] { background:#ffda91; color:#39250a }
+  article { margin-top:clamp(16px,3vh,34px) }
+  h2 { margin:0; font-size:clamp(17px,1.4vw,23px); color:#96f2de; letter-spacing:-.03em }
+  p { color:#d6e4e8; margin:5px 0 16px; min-height:3em }
+  #detail { width:min(100%,calc(48vh * 720 / var(--h))); margin:auto; overflow:hidden; aspect-ratio:720/var(--h); border-radius:10px; background:#142632 }
+  #detail img { width:100%; transform:translateY(calc(-100% * var(--top) / 1280)) }
+  footer { display:flex; justify-content:space-between; gap:8px; margin-top:15px; color:#a9bec6; font-size:13px }
+  @media (orientation:portrait) and (max-width:900px) {
+    body { flex-direction:column-reverse; gap:14px; justify-content:flex-end }
+    main { width:100%; padding:20px 12px 4px }
+    #full img { max-width:100vw }
+    nav { gap:4px }
+    nav button { font-size:clamp(11px,3.3vw,15px) }
+    footer,footer a { font-size:12px }
+    p { font-size:14px }
+  }
+  @media (max-height:580px) and (orientation:landscape) {
+    body { gap:2vw }
+    main { width:60vw; padding:8px 0 }
+    header,footer { display:none }
+    h1 { font-size:18px; margin:0 0 5px }
+    h2 { font-size:15px }
+    nav { margin-bottom:4px }
+    nav button { min-height:29px; font-size:12px }
+    article { margin-top:7px }
+    p { font-size:12px; margin:0 0 5px }
+    #detail { max-width:calc(45vh * 720 / var(--h)) }
+  }
+</style>
+</head>
+<body>
+  <a id="full" href="작업기록/2026-12-22/shield/Gain.png" target="_blank" rel="noopener" aria-label="전투 화면 원본 보기"><img alt="물수제비 여울 전투 화면"></a>
+  <main>
+    <header>SEVEN BELLS <a href="작업기록/2026-12-22/gauge-spacing/index.html">이전 상태바 비교</a></header>
+    <h1>보호막과 정수 보석</h1>
+    <nav aria-label="보호막 상태">
+      <button data-scene="Draft">증강</button><button data-scene="Gain">발동</button><button data-scene="Stack">중첩</button><button data-scene="Block">흡수</button><button data-scene="Break">소진</button><button data-scene="Expired">종료</button>
+    </nav>
+    <nav aria-label="정수 보석과 매치할 속성">
+      <button data-scene="Items">보석판</button><button data-scene="Select0">화염</button><button data-scene="Select1">얼음</button><button data-scene="Select2">번개</button><button data-scene="Select3">자연</button><button data-scene="Select4">빛</button>
+    </nav>
+    <article aria-live="polite">
+      <h2></h2><p></p>
+      <div id="detail"><img alt=""></div>
+    </article>
+    <footer><span>Unity 테스트 전투 캡처</span><a id="original" target="_blank" rel="noopener">전체 화면 보기 ↗</a></footer>
+  </main>
+<script>
+const directory = '작업기록/2026-12-22/shield/';
+const scenes = {
+  Draft: ['방패를 고른 뒤 보석을 맞춰 보세요', '방패는 매치할 때 발동합니다. 강철 방패는 4개 이상을 맞춰야 하고, 지속 효과인 보호막은 턴이 시작될 때 생깁니다.', 365,600],
+  Gain: ['보호막 3 · HP 66/100', '방패가 발동하면 체력바에 흰 테두리가 생깁니다. 위쪽 연출이 사라져도 가운데 방패와 숫자는 보호막이 남은 동안 계속 보입니다.',548,257],
+  Stack: ['보호막 22 · 이번에 19 추가', '남아 있던 3에 두 효과로 15와 4가 더해졌습니다. 괄호 안의 증가량이 사라지면 남은 보호막 22가 표시됩니다.',548,257],
+  Block: ['피해 7 흡수 · 보호막 15 남음', '보호막 22에서 7을 먼저 차감해 체력은 66으로 유지됩니다. 흡수량은 잠시 표시됩니다.',603,222],
+  Break: ['피해 18 중 15 흡수 · HP 3 감소', '남은 보호막을 모두 쓰면 방패와 흰 테두리가 사라집니다. 체력은 66에서 63으로 줄었습니다.',603,222],
+  Expired: ['턴 종료 · 보호막 해제', '피해를 받지 않아도 기본 보호막은 턴이 끝나면 사라집니다. 별도의 유지 효과가 있으면 그만큼 다음 턴으로 넘어갑니다.',603,222],
+  Items: ['무기 왼쪽 아래의 보석을 확인하세요', '같은 모양을 가로나 세로로 3개 이상 맞추세요. 위에서 속성을 고르면 해당 정수 보석을 눌렀을 때의 모습이 보입니다.',655,625]
+};
+['화염 · 빨간 불꽃','얼음 · 파란 마름모','번개 · 보라색 번개','자연 · 초록 잎','빛 · 노란 해'].forEach((title,i)=>{
+  scenes['Select'+i]=[title,'정수 보석을 누르면 같은 속성의 보석이 빛납니다. 교환할 때는 바로 옆 칸이나 위아래 칸을 선택하세요.',655,625];
+});
+const buttons=document.querySelectorAll('[data-scene]');
+function show(name) {
+  const [title,note,top,height]=scenes[name];
+  const file=directory+name+'.png';
+  const detail=document.querySelector('#detail');
+  detail.style.setProperty('--top',top);
+  detail.style.setProperty('--h',height);
+  document.querySelector('h2').textContent=title;
+  document.querySelector('p').textContent=note;
+  for (const image of document.images) image.src=file;
+  document.querySelector('#full img').alt=title+' 전투 화면';
+  for (const link of document.querySelectorAll('#full,#original')) link.href=file;
+  for (const button of buttons) button.setAttribute('aria-pressed', String(name===button.dataset.scene));
+}
+for (const button of buttons) button.addEventListener('click',()=>show(button.dataset.scene));
+show('Gain');
+</script>
+</body>
+</html>

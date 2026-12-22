@@ -65,63 +65,113 @@ namespace SevenBells
             UiKit.Place(edge.rectTransform,Vector2.zero,Vector2.right,Vector2.zero,Vector2.up);
         }
 
+        internal const int HealthHeight=22;
+        // Allow for the 3 px bezel on each rail and 2 px trim on the strip.
+        const int GaugeGap=12, ExperienceHeight=14;
+        const int SideInset=10, LegendWidth=90, LegendGap=8;
+        internal const int GaugeStripHeight=HealthHeight+ExperienceHeight+3*GaugeGap;
+
+        static void GaugeLegend(RectTransform parent, BellArt.Part symbol, string caption, Text value)
+        {
+            bool health=symbol==BellArt.Part.Heart;
+            var icon=BellArt.Make(parent,symbol,caption+"Icon");
+            var iconSize=health ? new Vector2(40,26) : new Vector2(24,22);
+            float centerY=health ? -GaugeGap-HealthHeight*.5f : GaugeGap+ExperienceHeight*.5f-GaugeStripHeight;
+            var center=new Vector2(20,centerY);
+            UiKit.Place(icon.rectTransform,Vector2.up,Vector2.up,center-iconSize*.5f,center+iconSize*.5f);
+            var tint=health ? new Color32(255,217,183,255) : new Color32(135,244,223,255);
+            var label=UiKit.Label(caption+"Label",parent,UiKit.SemiBold,19,tint,TextAnchor.MiddleCenter);
+            label.text=caption;
+            label.alignByGeometry=true;
+            label.horizontalOverflow=HorizontalWrapMode.Overflow;
+            UiKit.Place(label.rectTransform,Vector2.up,Vector2.up,new Vector2(42,centerY-12),new Vector2(LegendWidth-LegendGap,centerY+12));
+
+            // Mirror the legend on the right so changing values never move the tracks.
+            var number=value.rectTransform;
+            number.SetParent(parent,false);
+            number.pivot=Vector2.one*.5f;
+            UiKit.Place(number,Vector2.one,Vector2.one,new Vector2(LegendGap-LegendWidth,centerY-16),new Vector2(0,centerY+16));
+            value.font=UiKit.SemiBold;
+            value.fontStyle=FontStyle.Normal;
+            value.fontSize=value.resizeTextMaxSize=21;
+            value.resizeTextMinSize=12;
+            value.resizeTextForBestFit=true;
+            value.supportRichText=true;
+            value.color=health ? GuildTheme.White : new Color32(159,250,232,255);
+            value.alignment=TextAnchor.MiddleCenter;
+            value.alignByGeometry=true;
+            value.horizontalOverflow=HorizontalWrapMode.Wrap;
+            value.verticalOverflow=VerticalWrapMode.Truncate;
+            value.raycastTarget=false;
+        }
+
         static void StyleHealth(SevenBellsGame game)
         {
             var hp=game.gateHealth;
-            var rail=(RectTransform)hp.fill.parent;
-            var track=rail.GetComponent<Image>();
-            if(!track)track=rail.gameObject.AddComponent<Image>();
-            track.sprite=UiKit.Rounded(8);track.type=Image.Type.Sliced;track.color=new Color32(17,35,36,255);
-            UiKit.Place(rail,new Vector2(.65f,.5f),new Vector2(1,.5f),new Vector2(0,-7),new Vector2(-1,7));
-            foreach(var bar in new[]{hp.trail,hp.fill})
-            {
-                bar.offsetMin+=new Vector2(2,3);bar.offsetMax-=new Vector2(0,3);
-                var image=bar.GetComponent<Image>();image.sprite=UiKit.Rounded(6);image.type=Image.Type.Sliced;
-            }
-            foreach(var etching in hp.fill.GetComponentsInChildren<VitalInk>(true))etching.enabled=false;
-            hp.trail.GetComponent<Image>().color=new Color32(255,213,123,255);
-            foreach(Transform c in rail)if(c.name=="RubySetting" || c.name=="HealthTicks")c.gameObject.SetActive(false);
-            hp.value.color=GuildTheme.White;
             var strip=hp.transform.parent.GetComponent<Image>();
-            var notice=game.message.transform.parent.GetComponent<Image>();
-            GuildTheme.Surface(strip,GuildTheme.Slate,0);notice.color=Color.clear;
+            BattleGaugeArt.Backing(strip);
             foreach(var edge in new[]{"TopGilt","BottomGilt"})
+                strip.transform.Find(edge)?.gameObject.SetActive(false);
+
+            var sideInset=Vector2.right*SideInset;
+            UiKit.Place((RectTransform)hp.transform,Vector2.zero,Vector2.one,sideInset,-sideInset);
+            foreach(var id in new[]{"Shadow","GiltFrame","NavyBacking","TopEdge","HealthLabel","LifeHeart"})
+                hp.transform.Find(id)?.gameObject.SetActive(false);
+            hp.feedback.gameObject.SetActive(false);
+
+            void Round(Image image,int radius,Color tint)
             {
-                var prior=strip.transform.Find(edge);if(prior)prior.gameObject.SetActive(false);
+                image.sprite=UiKit.Rounded(radius);
+                image.type=Image.Type.Sliced;
+                image.color=tint;
+                image.raycastTarget=false;
             }
-            var line=UiKit.Panel("RailEdge",strip.transform,GuildTheme.Rule,0);
-            UiKit.Place(line.rectTransform,Vector2.up,Vector2.one,new Vector2(0,-1),Vector2.zero);
-            UiKit.Place((RectTransform)hp.transform,Vector2.zero,new Vector2(.29f,1),new Vector2(18,0),Vector2.zero);
-            var hpLabel=hp.transform.Find("HealthLabel");if(hpLabel)hpLabel.gameObject.SetActive(false);
-            var heart=hp.transform.Find("LifeHeart");
-            if(heart)
-            {
-                var image=UiKit.Rect("GateIcon",heart.parent).gameObject.AddComponent<Image>();
-                image.sprite=WatermillArt.Get("GuildUI/Gate");image.preserveAspect=true;image.raycastTarget=false;
-                UiKit.Place(image.rectTransform,new Vector2(0,.5f),new Vector2(0,.5f),new Vector2(3,-13),new Vector2(32,16));
-                heart.gameObject.SetActive(false);
-            }
-            var value=hp.value.rectTransform;value.anchorMin=new Vector2(.15f,.5f);value.anchorMax=new Vector2(.64f,.5f);
-            value.pivot=new Vector2(.5f,.5f);value.sizeDelta=new Vector2(0,27);value.anchoredPosition=Vector2.zero;
-            hp.value.alignment=TextAnchor.MiddleCenter;hp.value.resizeTextForBestFit=true;hp.value.resizeTextMinSize=16;hp.value.resizeTextMaxSize=23;
-            hp.value.horizontalOverflow=HorizontalWrapMode.Overflow;hp.value.verticalOverflow=VerticalWrapMode.Truncate;
-            foreach(var info in new[]{hp.feedback,hp.shieldValue})
-            {
-                UiKit.Place(info.rectTransform,new Vector2(.13f,.5f),new Vector2(.67f,.5f),new Vector2(0,-21),new Vector2(0,-1));
-                info.alignment=TextAnchor.MiddleCenter;info.fontSize=15;info.resizeTextForBestFit=true;info.resizeTextMinSize=12;info.resizeTextMaxSize=16;
-            }
-            UiKit.Fill(notice.rectTransform);
-            var meter=game.progression.meter;meter.pivot=new Vector2(1,.5f);
-            meter.anchorMin=meter.anchorMax=new Vector2(1,.5f);meter.sizeDelta=new Vector2(138,46);meter.anchoredPosition=new Vector2(-15,-1);
-            var log=game.message;log.color=GuildTheme.White;log.font=UiKit.SemiBold;log.resizeTextForBestFit=true;
+            var rail=(RectTransform)hp.fill.parent;
+            UiKit.Place(rail,Vector2.up,Vector2.one,new Vector2(LegendWidth,-GaugeGap-HealthHeight),new Vector2(-LegendWidth,-GaugeGap));
+            GaugeLegend((RectTransform)hp.transform,BellArt.Part.Heart,"HP",hp.value);
+            Round(rail.GetComponent<Image>(),HealthHeight/2,new Color32(50,23,41,255));
+            foreach(Transform child in rail)
+                if(child!=hp.fill && child!=hp.trail)child.gameObject.SetActive(false);
+            foreach(Transform child in hp.fill)child.gameObject.SetActive(false);
+            hp.trail.offsetMin=hp.trail.offsetMax=Vector2.zero;
+            hp.fill.offsetMin=hp.fill.offsetMax=Vector2.zero;
+            Round(hp.trail.GetComponent<Image>(),HealthHeight/2,new Color32(255,190,96,255));
+            Round(hp.bar,HealthHeight/2,hp.bar.color);
+            BattleGaugeArt.Dress(rail,hp.fill,HealthHeight,true);
+            hp.shieldRim=UiKit.Panel("ShieldRim",rail,Color.white,HealthHeight/2,3);
+            UiKit.Fill(hp.shieldRim.rectTransform);
+            hp.shieldRim.enabled=false;
+            hp.BuildShieldBadge(rail);
+
+            // Keep the original augment button easy to tap even though the XP line is thin.
+            var xp=game.progression;
+            var meter=xp.meter;
+            meter.pivot=new Vector2(.5f,.5f);
+            UiKit.Place(meter,Vector2.zero,Vector2.one,sideInset,-sideInset);
+            xp.inspectAugments.targetGraphic=meter.GetComponent<Image>();
+            xp.level.gameObject.SetActive(false);
+            meter.Find("OwnedAugments").gameObject.SetActive(false);
+            var xpTrack=(RectTransform)xp.fill.parent;
+            UiKit.Place(xpTrack,Vector2.zero,Vector2.right,new Vector2(LegendWidth,GaugeGap),new Vector2(-LegendWidth,GaugeGap+ExperienceHeight));
+            GaugeLegend(meter,BellArt.Part.Star,"EXP",xp.experience);
+            Round(xpTrack.GetComponent<Image>(),ExperienceHeight/2,new Color32(9,48,58,255));
+            Round(xp.fill.GetComponent<Image>(),ExperienceHeight/2,new Color32(21,218,183,255));
+            BattleGaugeArt.Dress(xpTrack,xp.fill,ExperienceHeight,false);
+
+            // Transient match hints and combos float above the gauges, outside the strip.
+            var log=game.message;
+            var notice=log.transform.parent.GetComponent<Image>();
+            notice.color=Color.clear;notice.raycastTarget=false;
+            UiKit.Place(notice.rectTransform,Vector2.up,Vector2.one,Vector2.zero,new Vector2(0,44));
+            log.color=GuildTheme.White;log.font=UiKit.SemiBold;log.resizeTextForBestFit=true;
             log.horizontalOverflow=HorizontalWrapMode.Wrap;log.verticalOverflow=VerticalWrapMode.Truncate;
             log.resizeTextMaxSize=25;log.resizeTextMinSize=18;log.alignment=TextAnchor.MiddleCenter;
-            UiKit.Place(log.rectTransform,new Vector2(.29f,0),new Vector2(1,1),new Vector2(6,2),new Vector2(-161,-3));
+            UiKit.Place(log.rectTransform,Vector2.zero,Vector2.one,new Vector2(164,0),new Vector2(-164,0));
+            WatermillArt.Lettering(log);
 
             var pin=(RectTransform)game.threadButton.transform;
-            pin.anchorMin=pin.anchorMax=new Vector2(.29f,.5f);pin.pivot=new Vector2(0,.5f);
-            pin.anchoredPosition=new Vector2(5,0);pin.sizeDelta=new Vector2(88,42);
-            game.progression.fill.GetComponent<Image>().color=WatermillArt.Gold;
+            pin.SetParent(game.roomTitle.transform.parent,false);
+            UiKit.Place(pin,new Vector2(1,.5f),new Vector2(1,.5f),new Vector2(-254,-27),new Vector2(-162,27));
             game.roomTitle.color=GuildTheme.White;
         }
 

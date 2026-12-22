@@ -188,7 +188,7 @@ namespace SevenBells
                 int broken=opened.Length;
                 if (broken == 0) continue;
                 SealsBroken += broken;
-                shield+=ScaleHealth(Belfry.ChainWardPercent*broken);
+                AddShield(ScaleHealth(Belfry.ChainWardPercent*broken));
                 if (group.Key.hp > 0 && foes.Contains(group.Key))
                 {
                     await Cue(BattleCue.ExtraHit, group.Key.Cell);

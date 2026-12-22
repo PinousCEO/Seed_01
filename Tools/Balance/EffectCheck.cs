@@ -21,6 +21,8 @@ namespace SevenBells
             string at=$"{b.Region}/{b.Dungeon}/{b.DungeonStage}/{b.room}";
             Expect(b.foes.Count>0 && b.board.HasMove() && b.board.Matches().Count==0,"opening "+at);
             var used=new HashSet<int>();
+            Expect(b.foes.Count+b.Remaining<=32 && b.foes.Select(f=>f.dropIndex).OrderBy(n=>n)
+                .SequenceEqual(Enumerable.Range(0,b.foes.Count)),"loot indices "+at);
             foreach(var f in b.foes){
                 Expect(f.hp>0 && f.hp==f.maxHp && f.x>=0 && f.x+f.size<=BellBattle.Columns &&
                     f.y>=0 && f.y+f.size<=BellBattle.Rows,"spawn "+at);

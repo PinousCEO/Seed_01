@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Bells · 장비와 소환</title>
+<style>
+@font-face{font-family:Guild;src:url("../../../Codex_01/Assets/SevenBells/Resources/NotoSansKR-SemiBold.ttf")}
+*{box-sizing:border-box}
+body{margin:0;background:#101c26;color:#f6eedf;font:15px Guild,sans-serif;color-scheme:dark}
+main{min-height:100vh;min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:14px;padding:12px}
+nav{display:flex;align-items:center;gap:8px}
+button,select{font:inherit;border:0;color:inherit;background:#223746;border-radius:7px;cursor:pointer}
+button{height:43px;min-width:43px;padding:0 14px}
+button:hover{background:#345262}
+select{padding:9px 12px;width:210px;height:43px}
+button[aria-pressed=true]{color:#ffe2a5;background:#245754}
+:focus-visible{outline:2px solid #ffd38c;outline-offset:3px}
+section{display:flex;justify-content:center;gap:18px;max-width:100%}
+figure{margin:0;min-width:0;text-align:center}
+figcaption{padding-bottom:9px;color:#ffdb9a}
+img,video{display:block;max-width:100%;max-height:calc(100vh - 117px);max-height:calc(100dvh - 117px);border-radius:6px;box-shadow:0 6px 24px #04101885}
+video{max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px)}
+[hidden],#sides{display:none}
+@media(max-width:620px){
+ main{gap:10px;padding:10px}
+ nav{max-width:100%;gap:6px}
+ select{width:190px}
+ #sides:not([hidden]){display:flex;gap:6px}
+ #sides button{font-size:14px;padding:0 10px;height:36px}
+ figcaption,section[data-view="0"] figure:last-child,section[data-view="1"] figure:first-child{display:none}
+ img{max-height:calc(100vh - 132px);max-height:calc(100dvh - 132px)}
+}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Unity 플레이 화면">
+    <button id="prev" aria-label="이전 화면">‹</button>
+    <select aria-label="장면 선택"></select>
+    <button id="next" aria-label="다음 화면">›</button>
+  </nav>
+  <div id="sides" role="group" aria-label="화면 선택"><button></button><button></button></div>
+  <section aria-label="실제 게임 캡처" data-view="0">
+    <figure><figcaption></figcaption><a><img alt=""></a></figure>
+    <figure><figcaption></figcaption><a><img alt=""></a></figure>
+  </section>
+  <video hidden controls loop muted playsinline preload="metadata" poster="Skill.png" src="spells.mp4" aria-label="Unity에서 기본 주문과 정수 스킬 전환"></video>
+</main>
+<script>
+const pages = [
+  ['착용 슬롯', 'Gear','무기 5칸','Accessories','장신구 3칸'],
+  ['무기 스킬 영상'],
+  ['기본 주문과 정수 스킬','Skill','파이어볼','Essence','화염 방사'],
+  ['무기 교체 후 스킬','AltSkill','메테오','AltEssence','인페르노'],
+  ['무기 장착','EmptyWeapon','화염 슬롯 해제','ReplaceWeapon','철퇴 장착'],
+  ['장신구 교체','Swap','목걸이 선택','Worn','반지로 교체'],
+  ['빈칸 장착','Empty','빈 장신구 슬롯','Accessories','세 칸 착용'],
+  ['장비 소환 확률','Rates0','등급별 확률','Middle0','품목별 확률'],
+  ['장신구 소환 확률','Rates1','등급별 확률','Middle1','품목별 확률'],
+  ['펫 소환 확률','Rates2','등급별 확률','Bottom2','마지막 항목'],
+  ['720 × 1440','MidGear','무기','MidAccessories','장신구'],
+  ['720 × 1560','LongGear','무기','LongAccessories','장신구']
+];
+const list=document.querySelector('select');
+const player=document.querySelector('video');
+const pair=document.querySelector('section');
+const sides=document.querySelector('#sides');
+const figures=pair.querySelectorAll('figure');
+function displaySide(i){
+  pair.dataset.view=i;
+  [...sides.children].forEach((button,n)=>button.setAttribute('aria-pressed',i===n));
+}
+function show(index){
+  list.selectedIndex=(index+pages.length)%pages.length;
+  const page=pages[list.selectedIndex];
+  const movie=page.length===1;
+  player.hidden=!movie;
+  pair.hidden=sides.hidden=movie;
+  if(movie){
+    player.currentTime=0;
+    player.play().catch(()=>{});
+    return;
+  }
+  player.pause();
+  figures.forEach((figure,i)=>{
+    const src=page[2*i+1]+'.png';
+    const title=page[2*i+2];
+    sides.children[i].textContent=figure.querySelector('figcaption').textContent=title;
+    figure.querySelector('a').href=src;
+    const image=figure.querySelector('img');
+    image.src=src;
+    image.alt=title+' 게임 캡처 원본 보기';
+  });
+  displaySide(0);
+}
+pages.forEach(([title],i)=>list.add(new Option(String(i+1).padStart(2,'0')+'  '+title)));
+list.onchange=()=>show(list.selectedIndex);
+document.querySelector('#prev').onclick=()=>show(list.selectedIndex-1);
+document.querySelector('#next').onclick=()=>show(list.selectedIndex+1);
+[...sides.children].forEach((button,i)=>button.onclick=()=>displaySide(i));
+document.addEventListener('keydown',e=>{
+  if(e.target===list || e.target===player || e.metaKey || e.altKey || e.ctrlKey)return;
+  if(e.key==='ArrowLeft')show(list.selectedIndex-1);
+  if(e.key==='ArrowRight')show(list.selectedIndex+1);
+});
+show(0);
+</script>
+</body>
+</html>

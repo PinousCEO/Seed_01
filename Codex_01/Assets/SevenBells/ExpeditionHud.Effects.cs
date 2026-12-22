@@ -7,8 +7,7 @@ namespace SevenBells
 {
     public sealed partial class ExpeditionHud
     {
-        // This strip shares the existing message area. A pinned rune automatically
-        // reduces the space available to it. Never intercept taps on the board.
+        // Effect readouts share the floating match hint above the gauges.
         sealed class Receipt
         {
             internal RectTransform root;
@@ -46,6 +45,8 @@ namespace SevenBells
         Sprite WeaponArt(int owner)=>SpellIllustration.Get(RaidCodex.Starter(owner));
         void ShowReceipt(BattleEffect e)
         {
+            // A separate shield-only receipt can outlive the ward on the HP bar.
+            if(e.Shield>0 && e.Heal==0 && e.Damage==0 && e.Armor==0)return;
             var b=game.Battle;
             if(lastTurn!=b.ExpeditionTurn || leftToShow<=0)shown=0;
             lastTurn=b.ExpeditionTurn;
@@ -81,25 +82,21 @@ namespace SevenBells
             LayoutReceipts();
             GuildMotion.Pulse(row.icon.rectTransform,.25f);
         }
-        bool compactReceipts;
         void LayoutReceipts()
         {
-            compactReceipts=game.threadButton.gameObject.activeSelf;
-            int count=compactReceipts?Mathf.Min(2,shown):shown;
             for(int i=0;i<receipts.Length;i++){
-                bool visible=i<shown && i>=shown-count;
+                bool visible=i<shown;
                 var r=receipts[i].root;
                 if(visible!=r.gameObject.activeSelf)r.gameObject.SetActive(visible);
-                if(visible)r.anchoredPosition=new Vector2((i-shown+(count+1)*.5f)*112,0);
+                if(visible)r.anchoredPosition=new Vector2((i-(shown-1)*.5f)*112,0);
             }
         }
         void UpdateEffects()
         {
-            if(!effectStrip || leftToShow<=0)return;
-            if(compactReceipts!=game.threadButton.gameObject.activeSelf)LayoutReceipts();
+            if(!effectStrip)return;
             bool hide=paused || combatHeld || game.Finished || game.archive.IsOpen || game.progression.modal.activeSelf
                 || attackGainTime>0 || !game.message.enabled;
-            if(!hide)leftToShow=Mathf.Max(0,leftToShow-Time.deltaTime);
+            if(leftToShow>0 && !hide)leftToShow=Mathf.Max(0,leftToShow-Time.deltaTime);
             hide|=!string.IsNullOrEmpty(game.message.text) || (weakLane && weakLane.gameObject.activeSelf);
             effectStrip.alpha=hide?0:Mathf.Clamp01(leftToShow/.22f);
         }

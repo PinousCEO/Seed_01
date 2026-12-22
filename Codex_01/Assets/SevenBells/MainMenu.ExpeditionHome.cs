@@ -10,7 +10,7 @@ namespace SevenBells
     public sealed partial class MainMenu
     {
         RectTransform plazaMenu, plazaTools;
-        GameObject orderShortcut;
+        GameObject orderShortcut, destinationShortcut;
 
         void TogglePlazaTools()
         {
@@ -186,6 +186,7 @@ namespace SevenBells
             var strip=UiKit.Rect("ExpeditionStrip",pages);
             UiKit.Place(strip,Vector2.zero,Vector2.right,new Vector2(SideMargin,18),new Vector2(-SideMargin,152));
             var destination=UiKit.Panel("DestinationNote",strip,Color.clear,0);
+            destinationShortcut=destination.gameObject;
             Anchor(destination.rectTransform,Middle,new Vector2(-166,0),new Vector2(340,110));
             UiKit.Fill(GuildPostcardGraphic.Make("Paper",destination.transform,Print.RouteCard).rectTransform);
             var medal=GuildPostcardGraphic.Make("MapRim",destination.transform,Print.Waypoint);

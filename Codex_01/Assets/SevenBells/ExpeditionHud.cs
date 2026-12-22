@@ -40,6 +40,7 @@ namespace SevenBells
             }
             if(!weakLane){
                 weakLane=GuildPostcard.Plate(battleControls,"WeakLane",0,0,80,37,GuildPostcard.Warm,.5f);
+                weakLane.anchorMin=weakLane.anchorMax=new Vector2(.5f,0);
                 var text=UiKit.Label("Bonus",weakLane,UiKit.SemiBold,22,GuildPostcard.Night,TextAnchor.MiddleCenter,FontStyle.Bold);
                 text.text="+75%";UiKit.Fill(text.rectTransform);
             }
@@ -47,9 +48,7 @@ namespace SevenBells
             float x=(b.HeartLane-(BellBattle.Columns-1)*.5f)*columnPitch;
             float width=Mathf.Min(78,columnPitch*.91f);
             weakLane.sizeDelta=new Vector2(width,36);
-            float left=battleControls.rect.xMin+.29f*battleControls.rect.width+(game.threadButton.gameObject.activeSelf?97:3);
-            float right=battleControls.rect.xMax-157;
-            weakLane.anchoredPosition=new Vector2(x,x-width*.5f<left || x+width*.5f>right?-29:0);
+            weakLane.anchoredPosition=new Vector2(x,-15);
         }
         float attackGainTime;
         const float AttackNoticeDuration=1.15f;
@@ -66,7 +65,7 @@ namespace SevenBells
 
             const float puzzleInset = 12f, fieldMargin = 32f;
             var rail = (RectTransform)battleRail.transform;
-            const float controlHeight=58f, bankLip=40f;
+            const float controlHeight=BattleSkin.GaugeStripHeight, bankLip=40f;
             rail.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,size.x);
             rail.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,controlHeight);
             battleControls.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,controlHeight);
@@ -88,12 +87,18 @@ namespace SevenBells
             stage.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, trayHeight);
             return columnPitch;
         }
-        internal void ReservePinSpace(bool reserve)
+        bool pinSpaceReserved;
+        internal void ReservePinSpace(bool reserve,bool refresh=false)
         {
-            var log=game.message.rectTransform;
-            float left=reserve?95f:6f;
-            if(Mathf.Approximately(log.offsetMin.x,left))return;
-            log.offsetMin=new Vector2(left,log.offsetMin.y);
+            // Reading the title's live offset during its entrance bakes the slide into its margin.
+            if(!refresh && reserve==pinSpaceReserved)return;
+            pinSpaceReserved=reserve;
+            var title=game.roomTitle.rectTransform;
+            GuildMotion.Stop(title);
+            GuildMotion.Stop(chapter.rectTransform);
+            float right=PurseMargin(reserve);
+            title.offsetMax=new Vector2(right,title.offsetMax.y);
+            chapter.rectTransform.offsetMax=new Vector2(right,chapter.rectTransform.offsetMax.y);
         }
         public bool IsPaused => paused;
         internal void PlayStarterSupport(int id)
@@ -173,7 +178,7 @@ namespace SevenBells
             chapter.color=WatermillArt.Gold;
             chapter.text=battle.Timed?$"{Mathf.Max(0,20-battle.ExpeditionTurn)}턴 남음   ·   {battle.Points:N0} 피해":
                 battle.TripMode==Trip.Tower?BellBattle.Trials[battle.Rule]:
-                $"{battle.room}/{battle.RoundLimit}"+(battle.Dungeon>0?"   "+battle.RoomProgress:"")+
+                $"{battle.room}/{battle.RoundLimit}"+(battle.Dungeon>0?"  ·  "+battle.RoomProgress:"")+
                 (battle.Warning>0?"   ! "+battle.NextPressure+"턴":"");
             game.roomTitle.text=game.Excursion?game.TripTitle:game.Festival.Active
                 ? (game.Festival.Ranked?"주말 도전":"연습")+"  ·  누적 "+battle.ExpeditionTurn+"턴"

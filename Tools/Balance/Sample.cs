@@ -17,7 +17,8 @@ namespace SevenBells
                 // progress or changing the augment pool. Earned runs never call this.
                 p.retainedFeatures|=JourneyGuide.At(JourneyFeature.Accessories).Bit;
                 p.GrantMilestones(tier==1?3:5);
-                if(p.EquippedAccessories.Count()!=(tier==1?3:5))throw new Exception("missing accessory fixture");
+                if(p.EquippedAccessories.Count()!=EquipmentCodex.AccessorySlots ||
+                    p.Gear.Count(g=>EquipmentCodex.IsAccessory(g.id))!=(tier==1?3:5))throw new Exception("missing accessory fixture");
                 foreach(var item in p.gear){
                     item.tier=tier==1?2:4;
                     item.level=tier==1?5:20;

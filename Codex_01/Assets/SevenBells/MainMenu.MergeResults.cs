@@ -41,8 +41,14 @@ namespace SevenBells
             {
                 var hero = BuildMergeSlot(body, true);
                 BindMergeSlot(hero, items[0], 0);
-                GuildMotion.Enter(hero.icon.rectTransform, Vector2.down*24, .53f, .09f, .30f, true);
-                GuildGlint.Scatter(hero.icon.rectTransform, .29f);
+                if(GuildSettings.Motion){
+                    var landed=hero.icon.rectTransform;
+                    hero.icon.enabled=false;
+                    PickupFlight.Make(body).Send(3,hero.icon.sprite,Vector2.down*120,landed,.06f,new Vector2(-94,30),()=>{
+                        hero.icon.enabled=true;
+                        GuildGlint.Scatter(landed);
+                    });
+                }
                 GuildMotion.Enter(hero.ribbon.rectTransform, Vector2.down*12, .78f, .18f, .24f, true);
             }
             else BuildMergeGrid(body, items, rows, columns, pitch);

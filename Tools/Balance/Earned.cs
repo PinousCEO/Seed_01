@@ -136,12 +136,12 @@ namespace SevenBells
                         if(p.CanPass(current,gear))worn.level=current.level;
                         return (EquipmentCodex.AttackStat(worn),worn.tier,EquipmentCodex.HealthStat(worn));
                     }
-                    var best=p.Gear.Where(g=>EquipmentCodex.Slot(g.id)==slot)
+                    var best=p.Gear.Where(g=>EquipmentCodex.IsAccessory(g.id) && p.TargetSlot(g,slot)==slot)
                         .OrderByDescending(Rank).ThenByDescending(g=>g==current).FirstOrDefault();
                     if(best==null || best==current)continue;
                     Tick(4);
                     if(p.CanPass(current,best))p.PassLevel(current,best);
-                    if(!p.Equip(best))throw new Exception("equip");
+                    if(!p.Equip(best,slot))throw new Exception("equip");
                     Note("equip",best.id.ToString());
                 }
             }
@@ -252,6 +252,14 @@ namespace SevenBells
                 int seed=30017+79*id+7919*starts[mode]+313*mode;
                 var noise=new Random(seed+14+(camp?.elapsed??0));
                 var b=new BellBattle(kit.Equipped,seed,startRoute:kit.Region,party:kit.Party,profile:kit,dungeon:mode,dungeonStage:stage);
+                var loot=new MonsterLoot();
+                var drops=new Random(seed+83);
+                if(camp!=null)loot.Restore(camp);
+                b.EnemyDefeated+=foe=>{
+                    var prior=p.Wallet;
+                    var prize=p.CollectLoot(loot,drops,foe.kind==3,foe.dropIndex,camp);
+                    if(prize!=default)Note("drop",prize.item==null?"currency":"item-"+prize.item.id,p.Wallet-prior);
+                };
                 SupplyAmounts haul=default;
                 if(camp!=null){
                     haul=new SupplyAmounts(camp.gold,camp.stones,camp.keys);
@@ -294,6 +302,7 @@ namespace SevenBells
                         else{
                             var prize=RegionalEncounter.Get(b.Region,b.room);
                             camp=b.Pack(saved,haul+new SupplyAmounts(prize.silver,prize.stones,prize.keys),false);
+                            loot.Record(camp);
                             camp.boosts=(p.Trail?.boosts??0)+(Town.BoostNext?1:0);
                             if(camp.Fork)camp.choice=1;
                             p.WriteTrail(camp,false);

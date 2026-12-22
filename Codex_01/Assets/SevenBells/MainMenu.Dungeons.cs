@@ -138,6 +138,18 @@ namespace SevenBells
             }
             if(dungeonFilter==DungeonFilter.Key)KeyRoutes(sites,ref count);
             sites.sizeDelta=new Vector2(0,count*(CardHeight+CardGap)-CardGap);
+            // Put the scroll indicator in the gutter so it never covers a destination.
+            var track=UiKit.Panel("DungeonScrollTrack",surface,GuildTheme.Tile,3);
+            UiKit.Place(track.rectTransform,Vector2.right,Vector2.one,new Vector2(-15,14),new Vector2(-9,-97));
+            var thumb=UiKit.Panel("Thumb",track.transform,GuildTheme.Amber,3);
+            UiKit.Fill(thumb.rectTransform);
+            var bar=track.gameObject.AddComponent<Scrollbar>();
+            bar.direction=Scrollbar.Direction.BottomToTop;
+            bar.handleRect=thumb.rectTransform;
+            bar.targetGraphic=thumb;
+            bar.navigation=new Navigation{mode=UnityEngine.UI.Navigation.Mode.None};
+            scroll.verticalScrollbar=bar;
+            scroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.AutoHide;
             Canvas.ForceUpdateCanvases();
             float overflow=sites.rect.height-viewport.rect.height;
             if(focusRow>=0 && overflow>0)dungeonScroll=1-Mathf.Clamp01(focusRow*(CardHeight+CardGap)/overflow);
@@ -177,10 +189,10 @@ namespace SevenBells
                 var symbol=Picture("RewardIcon",footer,"GuildUI/"+reward);symbol.preserveAspect=true;
                 Anchor(symbol.rectTransform,new Vector2(1,.5f),new Vector2(-40,0),new Vector2(38,42));
             }
-            var caption=locked?CoverLocked(card,JourneyGuide.Dungeon(mode)):null;
+            if(locked)CoverLocked(card,JourneyGuide.Dungeon(mode));
             return Click(border,()=>{
                 if(leaving || overlay)return;
-                if(!profile.HasDungeon(mode)){ShowLocked(JourneyGuide.Dungeon(mode),caption);return;}
+                if(!profile.HasDungeon(mode)){ShowJourney(JourneyGuide.Dungeon(mode));return;}
                 GameSfx.Play("Guild/chart",.45f);
                 lastDestination=mapSelection=mode;selectedStage=profile.DungeonOpen(mode);Refresh();
             });
@@ -262,7 +274,9 @@ namespace SevenBells
             UiKit.Place(paper.rectTransform,Vector2.zero,Vector2.one,new Vector2(SideMargin,169),new Vector2(-SideMargin,-101));
             paper.gameObject.AddComponent<Mask>().showMaskGraphic=true;
             var banner=UiKit.Rect("DestinationView",paper.transform);
-            float bodyHeight=tower?550:360;
+            var target=ExpeditionEntry.UpgradeItem>0 && (mode==1 || mode==2)?
+                profile.Gear.FirstOrDefault(g=>g.uid==ExpeditionEntry.UpgradeItem):null;
+            float bodyHeight=tower?550:target!=null?417:360;
             UiKit.Place(banner,Vector2.zero,Vector2.one,new Vector2(0,bodyHeight),Vector2.zero);
             PaintDestination(banner,mode,true);
             var title=HallLabel("SelectedDestination",banner,DungeonChallenge.Name(mode),51,Cream);
@@ -309,6 +323,10 @@ namespace SevenBells
             if(mode==1){
                 var hint=HallLabel("VaultHint",mechanics.transform,DungeonCourses.VaultInstruction,25,MapInk,TextAnchor.MiddleLeft,false);
                 FromTop(hint.rectTransform,0,0,38,38);
+            }
+            if(target!=null){
+                var progress=HallLabel("UpgradePlan",body,ExpeditionResultView.UpgradePlan(profile,target,mode,stage),24,GuildPostcard.Jade);
+                FromTop(progress.rectTransform,0,0,251,57);
             }
             var lootLine=UiKit.Panel("Payout",body,new Color32(224,222,218,255),10).rectTransform;
             if(tower)FromTop(lootLine,0,0,240,60);
@@ -435,7 +453,7 @@ namespace SevenBells
             card.Space(20);
             card.Section("RewardTitle","획득 보상");
             SupplyReceipt.Draw(card,"SweepReward",paid);
-            card.Materials(profile.Town.Stock-stock);
+            card.Materials(profile.Town.Stock-stock,1.48f);
             card.Space(18);
             card.TearLine();
             card.Space(20);
@@ -462,6 +480,7 @@ namespace SevenBells
 
         GuildPostcard OpenMenuPostcard()
         {
+            FinishOrderFlight();
             ClearExit();
             ClearLockNotice();
             var card=GuildPostcard.Open(root,font,"ModalOverlay","Panel");

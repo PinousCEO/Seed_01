@@ -45,6 +45,7 @@ namespace SevenBells
             for(int i=0;i<facilities.Length;i++)facilities[i]=Math.Clamp(facilities[i],0,MaxRank);
             for(int i=0;i<research.Length;i++)research[i]=Math.Clamp(research[i],0,facilities[3]);
             NormalizeWorks();
+            ExpeditionProfile.MigrateAccessorySlots(ref outfit,3);
             Array.Resize(ref outfit,3*EquipmentCodex.Slots);
             Array.Resize(ref history,EquipmentCodex.Count);
             Array.Resize(ref records,9);
@@ -133,8 +134,7 @@ namespace SevenBells
             {
                 var copy=town.outfit.Skip(start).Take(count).ToArray();
                 if(copy.Take(EquipmentCodex.WeaponSlots).All(x=>x==0))return false;
-                for(int i=0;i<copy.Length;i++)
-                    if(copy[i]!=0 && !gear.Exists(g=>g.uid==copy[i] && EquipmentCodex.Slot(g.id)==i))return false;
+                if(!ValidateLoadout(copy,false))return false;
                 Array.Copy(copy,slots,count);
             }
             Save();return true;

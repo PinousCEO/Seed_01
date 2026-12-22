@@ -5,6 +5,7 @@ namespace SevenBells
 {
     static class PlayJournal
     {
+        public static void Orders(GuildOrders orders) => UnityEngine.PlayerPrefs.RequireTest();
         internal sealed class Day { public int ready, claimed; }
         public static void Update(Action<Day> record) => UnityEngine.PlayerPrefs.RequireTest();
         public static void Wallet(SupplyAmounts a,SupplyAmounts b) => UnityEngine.PlayerPrefs.RequireTest();
@@ -52,7 +53,11 @@ namespace UnityEngine
     {
         // Approximate Unity field serialization only for the in-memory save tests.
         internal static JsonSerializerOptions TestFields;
-        public static T FromJson<T>(string raw)=>JsonSerializer.Deserialize<T>(raw,TestFields??new JsonSerializerOptions{IncludeFields=true});
+        public static T FromJson<T>(string raw)
+        {
+            try { return JsonSerializer.Deserialize<T>(raw,TestFields??new JsonSerializerOptions{IncludeFields=true}); }
+            catch(JsonException ex) { throw new ArgumentException("Invalid JSON",nameof(raw),ex); }
+        }
         public static string ToJson(object item)=>JsonSerializer.Serialize(item,TestFields??throw new NotSupportedException());
     }
 }

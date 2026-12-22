@@ -35,11 +35,10 @@ namespace SevenBells
             else if(cue==BattleCue.Heal || cue==BattleCue.Ward || cue==BattleCue.Buff)
             {
                 var gate=AugmentGate(tile);
-                // A light spell can grant a shield and heal or bless on the very same hit.
-                // Leave the middle clear for the shot and show each gain on its own side of the gate.
+                // Keep the ward over the HP readout. A simultaneous heal or blessing sits beside it.
                 if(look==0 && art!=null){
-                    float side=cue==BattleCue.Ward?-1:1;
-                    gate+=lens.transform.right*(side*.69f*tile)-lens.transform.up*(.27f*tile);
+                    if(cue!=BattleCue.Ward)gate+=lens.transform.right*(.69f*tile);
+                    gate-=lens.transform.up*(.27f*tile);
                     tile*=.61f;
                 }
                 Vfx.Spells.Cue(cue,gate,gate,tile,false,look);

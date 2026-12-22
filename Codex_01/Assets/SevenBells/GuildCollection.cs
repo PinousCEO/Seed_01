@@ -78,17 +78,20 @@ namespace SevenBells
         public static GuildCollection Data => current ??= JsonUtility.FromJson<GuildCollection>(Resources.Load<TextAsset>("GuildCollection").text);
         static readonly GuildItem[][] itemPools=new GuildItem[2*(EquipmentCodex.MaxTier+1)][];
         static readonly GuildPet[][] petPools=new GuildPet[EquipmentCodex.MaxTier+1][];
-        public static int DrawItem(bool jewelry, int grade)
+        internal static GuildItem[] ItemPool(bool jewelry, int grade)
         {
             int index=grade+(jewelry ? EquipmentCodex.MaxTier+1 : 0);
-            var pool=itemPools[index];
-            if(pool==null) itemPools[index]=pool=BuildItemPool(jewelry,grade);
+            return itemPools[index]??=BuildItemPool(jewelry,grade);
+        }
+        internal static GuildPet[] PetPool(int grade) => petPools[grade]??=BuildPetPool(grade);
+        public static int DrawItem(bool jewelry, int grade)
+        {
+            var pool=ItemPool(jewelry,grade);
             return pool[UnityEngine.Random.Range(0,pool.Length)].id;
         }
         public static GuildPet DrawPet(int grade)
         {
-            var pool=petPools[grade];
-            if(pool==null) petPools[grade]=pool=BuildPetPool(grade);
+            var pool=PetPool(grade);
             return pool[UnityEngine.Random.Range(0,pool.Length)];
         }
         static GuildItem[] BuildItemPool(bool jewelry,int grade) =>

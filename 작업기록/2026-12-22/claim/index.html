@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Bells · 의뢰 보상</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 30% 36%,#234551,#0d202b 74%);color:#fdf1ce;font:16px/1.58 "Malgun Gothic",sans-serif;word-break:keep-all}
+main{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;max-width:980px;margin:auto;min-height:100dvh;padding:18px}
+figure{margin:0;display:grid;justify-items:center;gap:10px}
+video{display:block;aspect-ratio:9/16;width:min(49dvh,100%);border-radius:12px;box-shadow:0 20px 65px #031821b3,0 0 0 1px #ecd4a02e;background:#142a32;cursor:pointer}
+button{font:inherit;border-radius:10px;font-weight:700;cursor:pointer}
+button:focus-visible{outline:3px solid #61ebdb;outline-offset:3px}
+nav{display:flex;gap:7px;margin:24px 0 18px}
+nav button{flex:1;padding:10px 4px;font-size:15px;color:#d0e3e1;background:#183543;border:1px solid #395764}
+nav button[aria-pressed=true],nav button:hover{background:#1a544f;color:#fff5cc;border-color:#72b0a7}
+#watch{padding:12px 16px;width:100%;background:linear-gradient(#ffdd8b,#f2ad48);color:#4b3018;border:1px solid #fbb954;box-shadow:0 3px #9d5d27;font-size:18px}
+h1{font-size:clamp(25px,3vw,38px);letter-spacing:-.055em;margin:4px 0 10px}
+small{font-weight:bold;color:#ffca73;letter-spacing:.19em}
+p{min-height:78px;color:#cee2df;margin:0}
+figcaption,aside{font-size:13px;color:#abbfc4}
+aside{margin-top:21px}
+@media(max-width:700px){
+ main{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:10px}
+ section{width:min(450px,100%)}
+ video{width:min(33dvh,100%)}
+ figure{gap:5px}
+ small,aside{display:none}
+ h1{font-size:19px;margin:0}
+ nav{margin:6px 0 9px}
+ nav button{padding:9px 3px;font-size:13px}
+ #watch{padding:9px;font-size:16px}
+ p{font-size:13px;min-height:0;margin-top:5px}
+ figcaption{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+ <figure>
+  <video playsinline controls preload="auto" poster="ready.png" aria-label="의뢰 수령 동영상"></video>
+  <figcaption>Unity 플레이 모드 녹화 · 테스트 계정 · 게임 효과음 별도 합성</figcaption>
+ </figure>
+ <section>
+  <small>SEVEN BELLS　/　의뢰 보상</small>
+  <h1>일일 의뢰 모두 받기</h1>
+  <p aria-live="polite"></p>
+  <nav aria-label="수령 방식"></nav>
+  <button id="watch">▶　수령 연출 보기</button>
+  <aside>게임에서는 광장 → 일일 의뢰에서 달성한 보상 칸을 직접 누르거나 ‘모두 받기’를 누르세요. 주간 의뢰는 조합 본부에서 열 수 있습니다.<br><a href="../loot/index.html" style="color:#ffda96">몬스터 드롭과 다른 보상 연출 보기</a></aside>
+ </section>
+</main>
+<script>
+const entries=[
+ ['all','모두 받기','일일 의뢰 모두 받기','건설 가속권 4장과 금화 60개, 각인석 3개, 열쇠 1개가 들어옵니다. 금화는 아이콘 하나가 도착할 때마다 10씩 올라갑니다.'],
+ ['single','하나씩 받기','원하는 순서로 받기','6개, 4개, 2개 달성 보상 순으로 받는 장면입니다. 이미 받은 보상에는 수령 표시가 남습니다.'],
+ ['weekly','주간 의뢰','주간 의뢰 보상','받기를 누르면 시즌 별 6개와 각인석 3개가 쌓입니다. 별 보유량은 수령하는 동안 상단 왼쪽에 표시됩니다.']
+];
+const video=document.querySelector('video'),nav=document.querySelector('nav'),play=document.querySelector('#watch');
+function start(){video.currentTime=0;video.play().catch(()=>{play.textContent='▶　영상 재생';});}
+function choose(i,run){
+ const [file,name,title,note]=entries[i];
+ Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ document.querySelector('h1').textContent=title;
+ document.querySelector('p').textContent=note;
+ if(file==='single')video.removeAttribute('poster');
+ else video.poster=file==='weekly'?'weekly.png':'ready.png';
+ video.src=file+'.mp4';
+ if(run)start();
+}
+entries.forEach((item,i)=>{const b=document.createElement('button');b.textContent=item[1];b.onclick=()=>choose(i,true);nav.append(b)});
+play.onclick=start;
+video.onplaying=()=>play.textContent='↻　처음부터 다시 보기';
+video.onended=()=>play.textContent='▶　다시 보기';
+choose(0,false);
+</script>
+</body>
+</html>

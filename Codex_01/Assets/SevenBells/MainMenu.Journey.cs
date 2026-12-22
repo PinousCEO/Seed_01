@@ -46,6 +46,12 @@ namespace SevenBells
             var label=HallLabel("UnlockCondition",sign,goal,26,new Color32(255,243,211,255),TextAnchor.MiddleCenter);
             Anchor(label.rectTransform,Middle,Vector2.down*49,new Vector2(486,44));
             FitLine(label,486,44,22);
+            var guide=UiKit.Panel("OpenUnlockGuide",view,Color.clear,0);
+            Anchor(guide.rectTransform,new Vector2(.5f,.37f),Vector2.down*152,new Vector2(342,84));
+            GuildTheme.Inlay(guide.transform,GuildPostcardGraphic.Print.Primary);
+            var caption=HallLabel("Caption",guide.transform,"개방 방법 보기",27,GuildTheme.BrassInk,TextAnchor.MiddleCenter);
+            UiKit.Fill(caption.rectTransform);caption.alignByGeometry=true;
+            Click(guide,()=>ShowJourney(feature));
             GuildMotion.Enter(sign,Vector2.up*12,1,PageDelay,.25f,true);
         }
 
@@ -92,7 +98,7 @@ namespace SevenBells
             journeyCaption.text=next.HasValue?(pending.HasValue?"개방  ":("다음  "+GuildPostcard.Goal(JourneyGuide.Target(next.Value.Feature))+"   "))+next.Value.Name+"   ›":"원정 길잡이   ›";
         }
 
-        // A locked shortcut stays in its own menu. Only the guide button opens lesson pages.
+        // Compact shortcuts use a temporary notice. Dungeon cards open the full guide.
         static readonly Color32 GateShade=new(13,28,40,199);
         CanvasGroup lockNotice,restingCaption;
 
@@ -106,17 +112,18 @@ namespace SevenBells
             return caption;
         }
 
-        RectTransform CoverLocked(RectTransform card,JourneyFeature feature,string title=null)
+        void CoverLocked(RectTransform card,JourneyFeature feature,string title=null)
         {
             var caption=LockedCaption((RectTransform)card.Find("Banner"),2);
             var name=HallLabel("DestinationName",caption,title??JourneyGuide.Title(feature),34,Cream);
-            UiKit.Place(name.rectTransform,Vector2.zero,Vector2.one,Vector2.right*23,Vector2.left*193);
-            LockBadge(caption,new Vector2(1,.5f),new Vector2(-148,0),1.37f);
-            var stop=HallLabel("Unavailable",caption,"입장 불가",23,GuildTheme.Amber,TextAnchor.MiddleRight);
-            Anchor(stop.rectTransform,new Vector2(1,.5f),new Vector2(-75,0),new Vector2(105,52));
+            UiKit.Place(name.rectTransform,Vector2.zero,Vector2.one,Vector2.right*23,Vector2.left*298);
+            name.resizeTextForBestFit=true;name.resizeTextMinSize=23;name.resizeTextMaxSize=34;
+            LockBadge(caption,new Vector2(1,.5f),new Vector2(-264,0),1.3f);
+            var stop=HallLabel("Unavailable",caption,JourneyGuide.Condition(feature),23,GuildTheme.Amber,TextAnchor.MiddleRight);
+            Anchor(stop.rectTransform,new Vector2(1,.5f),new Vector2(-130,0),new Vector2(216,52));
+            FitLine(stop,216,52,19);
             var dim=UiKit.Panel("Dim",card.Find("CardFoot"),new Color32(19,32,46,83),2);
             UiKit.Fill(dim.rectTransform);
-            return caption;
         }
 
         static void MarkBlocked(Button action)

@@ -64,7 +64,7 @@ namespace SevenBells
         void GrantAugmentShield(int id,int percent)
         {
             int ward=ScaleHealth(percent);
-            shield+=ward;
+            AddShield(ward);
             EffectResolved?.Invoke(new BattleEffect(EffectKind.Augment,id,shield:ward));
             AugmentActivated?.Invoke(id);
             _=Cue(BattleCue.Ward);
